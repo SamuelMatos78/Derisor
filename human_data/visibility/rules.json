@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source": "Installed Balatro 1.0.1o-FULL: Blind.stay_flipped, Card.get_nominal, CardArea.sort",
+  "computation": {
+    "samples": 128,
+    "max_attempts": 1000000,
+    "max_evaluations": 1000000,
+    "exact_limit": 1024,
+    "seed": 0
+  },
+  "notes": "Seed is synthetic and independent of the game's RNG. Current actions are fixed across hidden hypotheses; no future draw order is read.",
+  "blinds": {
+    "The Wheel": {
+      "denominator": 7,
+      "source": "Blind.stay_flipped in installed 1.0.1o-FULL"
+    }
+  }
+}

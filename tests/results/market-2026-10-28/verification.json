@@ -1,0 +1,41 @@
+{
+  "installed_project_tests": 165,
+  "installed_bridge_tests": 80,
+  "native_c_tests": "passed",
+  "sanitizers": "ASan/UBSan native controls and 158 Python/FFI tests passed before benchmark harness additions",
+  "native_and_ffi_sources_unchanged": true,
+  "native_unchanged_sha256": "2c6f046b114fb00ac22584dea56056fdafacc6520ddec6e365ff9453e775b4d1",
+  "exact_joint_controls": "10% target: 19% in two slots; 16/52/108-point outcomes: mean 23.4; shared cash and duplicate exclusion",
+  "pack_controls": "32 native prototypes; one pack charge; pick limits; visible native targets; all five pack generators",
+  "fresh_joker_control": "prospective Ice Cream uses fresh 100 chips instead of missing live fields",
+  "seed_protocol": {
+    "first": "D0000000",
+    "last": "D0000019",
+    "count": 20,
+    "deck": "b_red",
+    "stake": 1,
+    "skip": "disabled"
+  },
+  "benchmark_real_matches_started": 0,
+  "benchmark_scope": "dry-run + mocked lifecycle + real Lua routing tests; not a 20-run win-rate result",
+  "live_test": {
+    "mode": "read-only CLI at main menu after reloading Lua",
+    "phase": "MENU",
+    "profile": "Derisor",
+    "all_unlocked": true,
+    "market_schema": 1,
+    "benchmark_schema": 1,
+    "bridge_connected": true
+  },
+  "financial_gates_removed": [
+    "mandatory interest reserve",
+    "cash divided by remaining shops",
+    "default two-reroll cap"
+  ],
+  "limits": [
+    "one paid revelation, followed by supported transactions; no global shop stopping-time optimum",
+    "unknown effects are skippable exclusions, not zero-effect purchases",
+    "weighted conditional player intervals and outer offer error are separate",
+    "full 32-offer archived $81 replay cost 227.795 seconds and 51820 KiB RSS; no live-win claim"
+  ]
+}

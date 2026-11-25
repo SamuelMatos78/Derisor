@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source": "Declared connection_rules.json mechanics; rarity/eligibility from the public API; edition components verified in decision.c process_card and score_hand.",
+  "edition_components": {
+    "foil": {
+      "chips": 50
+    },
+    "holo": {
+      "mult": 10
+    },
+    "polychrome": {
+      "xmult": 0.5
+    }
+  },
+  "native_scope": "Observed next-blind candidates only; unopened packs and regenerated shop rows use graph estimates.",
+  "future_option": "Best probability-weighted connected partner; availability is conditional on current public pools, future shop access and funding.",
+  "selection_order": [
+    "native clearance lower bound",
+    "current native response plus graph continuation",
+    "model clearance",
+    "conditional wealth",
+    "lower cost",
+    "fewer items",
+    "native points per hand",
+    "stable ID"
+  ],
+  "effect_moments": {
+    "JOCKER_RANDOM_MULT": {
+      "unit": "mult",
+      "field": "amount",
+      "factor": 0.5,
+      "condition": "Uniform integer 0..amount, verified in decision.c."
+    },
+    "JOCKER_RAISED_FIST": {
+      "unit": "mult",
+      "factor": 2,
+      "condition": "Expected minimum nominal rank in a uniform held subset; native observed checks replace this estimate."
+    }
+  }
+}

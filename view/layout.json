@@ -1,0 +1,30 @@
+{
+  "name": "balatro_play_1366x768",
+  "reference_size": [1366, 768],
+  "regions": {
+    "blind_name": [65, 57, 351, 105],
+    "blind_description": [67, 107, 346, 159],
+    "target_chips": [215, 165, 335, 225],
+    "round_score": [212, 284, 335, 329],
+    "hand_name": [67, 343, 349, 414],
+    "hand_chips": [142, 416, 187, 474],
+    "hand_multiplier": [224, 416, 279, 474],
+    "hands_left": [193, 522, 240, 565],
+    "discards_left": [286, 522, 332, 565],
+    "money": [231, 589, 299, 637],
+    "ante": [183, 682, 221, 723],
+    "round": [278, 682, 335, 723],
+    "jokers": [365, 20, 980, 200],
+    "joker_count": [376, 196, 427, 220],
+    "consumables": [987, 30, 1265, 196],
+    "consumable_count": [1217, 196, 1263, 221],
+    "played_cards": [370, 228, 1125, 430],
+    "hand": [360, 430, 1125, 635],
+    "hand_count": [718, 612, 775, 637],
+    "deck": [1124, 550, 1258, 724],
+    "deck_count": [1180, 723, 1245, 750],
+    "play_button": [519, 638, 669, 729],
+    "discard_button": [818, 638, 971, 729],
+    "sort_buttons": [674, 639, 815, 729]
+  }
+}

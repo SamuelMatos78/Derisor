@@ -1,0 +1,723 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "kind": "upgrade",
+      "version": "246531c62f63ef26dc1d6eac2b954b866d16d30827f276bf19694be39c1916f6",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 304,
+      "hand_type": "Full House",
+      "version": "246531c62f63ef26dc1d6eac2b954b866d16d30827f276bf19694be39c1916f6",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9704"
+    },
+    {
+      "kind": "upgrade",
+      "version": "ffb3d536baf3ef00dab781d5752a07f81d8e3e27795417317f95ea2427154f10",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 288,
+      "hand_type": "Flush",
+      "version": "ffb3d536baf3ef00dab781d5752a07f81d8e3e27795417317f95ea2427154f10",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9732"
+    },
+    {
+      "kind": "hand",
+      "score": 117,
+      "hand_type": "Three of a Kind",
+      "version": "ffb3d536baf3ef00dab781d5752a07f81d8e3e27795417317f95ea2427154f10",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9745"
+    },
+    {
+      "kind": "hand",
+      "score": 296,
+      "hand_type": "Straight",
+      "version": "ffb3d536baf3ef00dab781d5752a07f81d8e3e27795417317f95ea2427154f10",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9754"
+    },
+    {
+      "kind": "upgrade",
+      "version": "a05e0e70017847a655dc805d95bdfb210e5712b96ef030f850ba1eb642f0f7e4",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "bcc71f7808dbd68a21964a1bd27263c3c4e7571589090108e1dbcdd19a133bdc",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 712,
+      "hand_type": "Full House",
+      "version": "a05e0e70017847a655dc805d95bdfb210e5712b96ef030f850ba1eb642f0f7e4",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9801"
+    },
+    {
+      "kind": "upgrade",
+      "version": "e47f2a96c9da37f83e9b2e97b9a54a28f360016e4abecd08304a055504f38ce1",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "7050002afb73f55bcf131a9e3b49fa2b6cfac43bbc312a4c91a8793fe967142b",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "2a2c468c8fff956f85a0e3f9d9f07369ad1cd08cc47f7f83658a2b09d21e63e5",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 1084,
+      "hand_type": "Straight",
+      "version": "7050002afb73f55bcf131a9e3b49fa2b6cfac43bbc312a4c91a8793fe967142b",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9835"
+    },
+    {
+      "kind": "upgrade",
+      "version": "10215624f302cabdec6b532c75d985e5af7cc36d5efd8423060c755c008ebd87",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "770934f483214488ef577287b0cf42c52c0deba5b0986e7735fcc4c482d445a5",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "321020667a7d5611dc11f8e653f7dafa3b4c76aa4247784ab96b170b24dbb1b5",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 1330,
+      "hand_type": "Full House",
+      "version": "770934f483214488ef577287b0cf42c52c0deba5b0986e7735fcc4c482d445a5",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9876"
+    },
+    {
+      "kind": "upgrade",
+      "version": "009653613e164c4f9aba9f85af9bd513b5f22da6f2283332e541b5bff500ca8c",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "b72aacf927f63539518b9fb8de057c30acafb4b6e2e1c50c03be63f0b2c3f840",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "cd20d6d4194bd8a510e7bd3409d732f473b5ab5c22edfe6b32c88c83133ce630",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "b72aacf927f63539518b9fb8de057c30acafb4b6e2e1c50c03be63f0b2c3f840",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "2080fe85980f694a1dc24343403cd6d5a99cb01b7596079d6622d8091fcf801e",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 675,
+      "hand_type": "Two Pair",
+      "version": "b72aacf927f63539518b9fb8de057c30acafb4b6e2e1c50c03be63f0b2c3f840",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9924"
+    },
+    {
+      "kind": "upgrade",
+      "version": "23f0740cb2b41cc138d132dbe0f81924e4c13540aa2e7188418c242cc402cdb8",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 710,
+      "hand_type": "Two Pair",
+      "version": "2080fe85980f694a1dc24343403cd6d5a99cb01b7596079d6622d8091fcf801e",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9933"
+    },
+    {
+      "kind": "upgrade",
+      "version": "a328bc5d03c57efb61660cd96b1ac54193ce08683ed15b50ac6254fe1dc76183",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 885,
+      "hand_type": "Three of a Kind",
+      "version": "23f0740cb2b41cc138d132dbe0f81924e4c13540aa2e7188418c242cc402cdb8",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9942"
+    },
+    {
+      "kind": "upgrade",
+      "version": "765d566d559dff1c3153d64ac5cd55586cb262330f5465fffa99890e131b36b1",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "00533cd295870c126ef59a4851431eee472deab75c7b778a5ae608ad489306c1",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "3b91bb6f5afd57e212c8c15c4ac57636226a74ff09beeceaa2ea197f780a0494",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "ba601ad95944ab6ba068669962a94749b8205cb14577b76e2b9a9bd0157c20f7",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "d77ffbccf1d5e09ed5233a4ece8e607fbd8584c443cbe1e23f049490b09b6d2f",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "af5b39f2bf4e061b028edd95ed65a11d96f374f8cf233f5340d487533867ac3d",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 1615,
+      "hand_type": "Flush",
+      "version": "d77ffbccf1d5e09ed5233a4ece8e607fbd8584c443cbe1e23f049490b09b6d2f",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9989"
+    },
+    {
+      "kind": "upgrade",
+      "version": "b2a95269c805a0e789bdbd3c6159e50a9efccb654c7adfe54b7b7a18cae7c4fa",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 975,
+      "hand_type": "High Card",
+      "version": "af5b39f2bf4e061b028edd95ed65a11d96f374f8cf233f5340d487533867ac3d",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:9998"
+    },
+    {
+      "kind": "upgrade",
+      "version": "5e574ebfb3ad5eeac860597bfb8a49f8a4802c6c099bfe5eee581d352dc2d939",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "cb4907d24fc15f5f72ea63c81ee91edeb35febaccffceb0869df803d8f3abef7",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "e34448104e3c9a8809ba3d118a468d6179fd63265fc9a0e41273fb73f879b72e",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "e95b2cd6fe9986a5e4da20b1054b96f1182c4999b3ea55a76201d7426b9681d2",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "b36e7d5fa21d7cbb5f6ad4268915c699473299081fbfd47700a800f1be16f96c",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 11180,
+      "hand_type": "High Card",
+      "version": "e34448104e3c9a8809ba3d118a468d6179fd63265fc9a0e41273fb73f879b72e",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10027"
+    },
+    {
+      "kind": "upgrade",
+      "version": "0b9e97bd9920cab57457ba026c1361651ca6b5c65d94c258db890f6eefe20271",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "d561563a078bb5d9c5f6a0f99dc736ab88c965ad0a74f00ac012108e84a9783c",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "661677f48acfa02f04522487d4e77099b66dfcf583d38429bb98665d7fbcd4c2",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "a23d3da2fde625d8069fce857dae1038e42701577ffe16c1481eefc3e66d3e21",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "98462c23d9ad343a8dd2e42bdcbf19b51cb11346ee9d064a135e0b6795be82cb",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "bbd02f9346164c3b5ce7380f19902ea7c5824caf501216161c1021fbaecdf207",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 9800,
+      "hand_type": "High Card",
+      "version": "a23d3da2fde625d8069fce857dae1038e42701577ffe16c1481eefc3e66d3e21",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10068"
+    },
+    {
+      "kind": "upgrade",
+      "version": "7f203eac25af29fc4200671d8424d5c0c8f79da25a8549618734d02d0c789bc2",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "c8f96709c5baf7676dd7b5b444d69918615e1c6c75214d19533f14d5cf325e10",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "beeca9106343bbfe4a761381719ae6dfa3bc9c37b4932ffbf4d29976a9921cb2",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 20925,
+      "hand_type": "High Card",
+      "version": "c8f96709c5baf7676dd7b5b444d69918615e1c6c75214d19533f14d5cf325e10",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10101"
+    },
+    {
+      "kind": "upgrade",
+      "version": "7de7a9a8274d76a10a281844c3077f98d3bbc3e4c067d101b5a1adbaea389a7a",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "4595eebec17bf65b45a518be796233e4a338a0c7d757696c01144b11da0d2c51",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "4d2bfde0dc0a416cfc73944a4032965615c9888509e150464aa7c496f9d3abe5",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 16650,
+      "hand_type": "Two Pair",
+      "version": "4d2bfde0dc0a416cfc73944a4032965615c9888509e150464aa7c496f9d3abe5",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10154"
+    },
+    {
+      "kind": "upgrade",
+      "version": "d4feab0e29a074010bb8d0a78c3fbb7e814e753213f4919d983c0773c37cfaf0",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "161fcc97abe7fb06fb50ec4762f7870e0769f80ae8c549172e5afcd45c82f949",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "efa5091aa5a856ea23f5622805f24627c45e548488e68e1952c75c61b316d6b1",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "214e6b799f15762f168e34df57ccc8d6c348135f66bbff784cec2ef6c77a9c1a",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "66148e75c33488c62400829e47fcde9a79a8c0310f5030328ac4830697797ffb",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "16913c200adc4a2ae39f8062d043b8cab6cb603c646cc9ae501d6c767c40eecf",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "dec3d9dabc3bbdacd00fe70911208407b8e74f989d8a2bb4c90a2525db29b6ef",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "b6b84807f9daa5de4598d93331e40d0b188bace2eba65867ec9a41ac9f212e73",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 27825,
+      "hand_type": "High Card",
+      "version": "b6b84807f9daa5de4598d93331e40d0b188bace2eba65867ec9a41ac9f212e73",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10217"
+    },
+    {
+      "kind": "upgrade",
+      "version": "26729e49cb8c9eef74d71fa2df8590d431373eb45fbb97d92f72f4fe68894f6d",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "0f4efc65d8d769fec8892c0e4201c9766259315a56b62d7ee0a0f221c8b26415",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "da206c9c151e293af7d92e8891c272300fab94a14930276f16d3973be0c1c915",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "faaf0da3c4de86edefecb19012c9870f98213693e3acf6e6cf0df9d875dae0a0",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 31005,
+      "hand_type": "High Card",
+      "version": "faaf0da3c4de86edefecb19012c9870f98213693e3acf6e6cf0df9d875dae0a0",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10273"
+    },
+    {
+      "kind": "upgrade",
+      "version": "3563aa2ffd0bf979a91f095372bece0e9a0d826a2dcb094c8a5c34ebc6d97d64",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "6d0fbbf065e749629cad74804769e0d23964e8fcc66dec4cf0a4e9b7b4526d6e",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 30906,
+      "hand_type": "Full House",
+      "version": "6d0fbbf065e749629cad74804769e0d23964e8fcc66dec4cf0a4e9b7b4526d6e",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10309"
+    },
+    {
+      "kind": "upgrade",
+      "version": "325e354943b81749ea0f5c507479be587378a4d0d822b2ffd4d2163745a73fb7",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "52197e9a1f1494adeb9a122804be71137448ae3564a03015364bf2c7760c7572",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "ae3b805d6bb64f5ae3ade0c891c5b2d7d10e92567ec67327f9a5559255fd5623",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "a157c4ba0db387405d3133a181b8e23fbbc64e0137199be730ef9d0ebdc1c644",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 27432,
+      "hand_type": "Pair",
+      "version": "a157c4ba0db387405d3133a181b8e23fbbc64e0137199be730ef9d0ebdc1c644",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10362"
+    },
+    {
+      "kind": "upgrade",
+      "version": "353014d8192f44c7a9b5083d8fd3bd98b1934b0b5d9077f1bbd8cfe6e22bbed0",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "1bbd2847168bf1c4a433958f4f90ca7f186e62ba61556908596d59cd9ccf6770",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "c75739e9e1457ef3834aaa195a3e7dfaedbc82c00ee70799d334f5823b016a74",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "198375ed23e8bed37906a1502457e85781e25d62a3b38fd8a8c59cd8a90f7880",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "f41e91d7b3d05052d0f8b797f44174faa2ac9aab92f0dddf1a6e066d5bef5836",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "be4c84e740c0fe67bcfbed5ee3e22bf09241bbc6cbd8a509b401219490bb529c",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "41680d89575625c894387651760a51f85fa1ff6a0019a72f6f74e5d1959d7731",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 30780,
+      "hand_type": "Two Pair",
+      "version": "41680d89575625c894387651760a51f85fa1ff6a0019a72f6f74e5d1959d7731",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10426"
+    },
+    {
+      "kind": "upgrade",
+      "version": "581c140a3c78457f04d371a60ca9c2d6761365e243a96b5f7a21c107e8445aa9",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "7c018ca7aab936d1affedd20cdac8ce9a8f4ca366f04da99c989f5af53d326b4",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "78450fd675ec763afcb280b6d3bc5ba83f6a06287269652ab5af06863ec04e28",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 32604,
+      "hand_type": "High Card",
+      "version": "7c018ca7aab936d1affedd20cdac8ce9a8f4ca366f04da99c989f5af53d326b4",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10466"
+    },
+    {
+      "kind": "upgrade",
+      "version": "aefa5c665a3ee0a036f9e052666fceedba67443925a03105d7b30cf62216e001",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "f2bca233fd7f8e7231b8406b504aa66e3f52dd1f3ecb0855e23741b810789cee",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 32490,
+      "hand_type": "High Card",
+      "version": "f2bca233fd7f8e7231b8406b504aa66e3f52dd1f3ecb0855e23741b810789cee",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10510"
+    },
+    {
+      "kind": "upgrade",
+      "version": "4e56749e23d6b97f136917df1d835730787a6a7becfaa08290d89c3062d2c8e6",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 28050,
+      "hand_type": "High Card",
+      "version": "f2bca233fd7f8e7231b8406b504aa66e3f52dd1f3ecb0855e23741b810789cee",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10518"
+    },
+    {
+      "kind": "upgrade",
+      "version": "6d6edfa4a93cf43d698c9793037e9479dcc2687b34967548bf8f1e1df4f531c1",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "900fd351e6927f6f3d5fb60973113e3ed5b817d52765588c0cdfe8b435727065",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 25740,
+      "hand_type": "High Card",
+      "version": "900fd351e6927f6f3d5fb60973113e3ed5b817d52765588c0cdfe8b435727065",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10556"
+    },
+    {
+      "kind": "upgrade",
+      "version": "c1a01b0a605129b16c6808fab8c2c4308cc2b0d74f9f334bede6acfe13cc4aa7",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 28050,
+      "hand_type": "High Card",
+      "version": "900fd351e6927f6f3d5fb60973113e3ed5b817d52765588c0cdfe8b435727065",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10565"
+    },
+    {
+      "kind": "upgrade",
+      "version": "0f763f51317d0f9a4adb288bf6a0795cd7de5f03b26ab8af4327d9eeb56f0a33",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "e39ef2ba2ec23789776aad274a34291b3593990433bd29dad20a61439693c827",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "ce3f4cc69285c901cd66fe09d9b3477a3631d32934ea74cd5dbcfa31cd64682b",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "ace3993411689312e278d99ce9389b3acc14248f6549dd54cae9b4b8d79666a0",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 19656,
+      "hand_type": "High Card",
+      "version": "ace3993411689312e278d99ce9389b3acc14248f6549dd54cae9b4b8d79666a0",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10617"
+    },
+    {
+      "kind": "hand",
+      "score": 19296,
+      "hand_type": "Two Pair",
+      "version": "ace3993411689312e278d99ce9389b3acc14248f6549dd54cae9b4b8d79666a0",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10624"
+    },
+    {
+      "kind": "hand",
+      "score": 18252,
+      "hand_type": "High Card",
+      "version": "ace3993411689312e278d99ce9389b3acc14248f6549dd54cae9b4b8d79666a0",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10632"
+    },
+    {
+      "kind": "hand",
+      "score": 18000,
+      "hand_type": "Two Pair",
+      "version": "ace3993411689312e278d99ce9389b3acc14248f6549dd54cae9b4b8d79666a0",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10638"
+    },
+    {
+      "kind": "upgrade",
+      "version": "738ccb4acf35f61100a384c54ab87fec612cd9a1dfaa3c08528889d70d4d04fe",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "a8ce3b2c95cac3787ac64eee9de7a03ebaca4b65f9ed4659c7309a757fbe9a8b",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "46d6bc9c40b5325f34966b41d2636a47ab714a173a83847d4edf365b61ffe810",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "64542f3ed854e96a7c3bcb48c7d6ba70fcd3868a63cb8751c2265f1dbb57099a",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "60b30bbaf4e8fb68e44d8d115d7d7f64bb972076d443d88804e9c80c86127c9f",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "95687fccd40627e253812aaa5664dd610fa86221392593f507ff6cac1182409b",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "e30996b98a05c76484494f58b2742e694712f66ff05e6e9e20d54433d157100e",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "959cbb482c9a1856fdbdbed75ec03db5948171dd6ff23272b74e4d2bec0f2557",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 9065,
+      "hand_type": "High Card",
+      "version": "959cbb482c9a1856fdbdbed75ec03db5948171dd6ff23272b74e4d2bec0f2557",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10697"
+    },
+    {
+      "kind": "upgrade",
+      "version": "cdd246b862faf202fbcecbc4abccf03b02bd03b10c32626ad06199904ef7b3bc",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 48262,
+      "hand_type": "High Card",
+      "version": "cdd246b862faf202fbcecbc4abccf03b02bd03b10c32626ad06199904ef7b3bc",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10704"
+    },
+    {
+      "kind": "upgrade",
+      "version": "d751f48e2b4b7534446e098bd0d5ec14ed18268880e8e5fe32188bc8d63271f7",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "2b544d013d4edd0bac661c86d744961194b1feaf676ad7e5a1e6890fd24591bf",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "5f4699217c61eb226d9588f8521157798d91dc367a46edae86e475616be473f4",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "upgrade",
+      "version": "db68016e0a92b2d7a0d9239890e03f17dcac027da8ec020632ec726367a00e27",
+      "reason": "observed persistent scoring configuration changed"
+    },
+    {
+      "kind": "hand",
+      "score": 44043,
+      "hand_type": "High Card",
+      "version": "db68016e0a92b2d7a0d9239890e03f17dcac027da8ec020632ec726367a00e27",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10759"
+    },
+    {
+      "kind": "hand",
+      "score": 43470,
+      "hand_type": "High Card",
+      "version": "db68016e0a92b2d7a0d9239890e03f17dcac027da8ec020632ec726367a00e27",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10764"
+    },
+    {
+      "kind": "hand",
+      "score": 50456,
+      "hand_type": "High Card",
+      "version": "db68016e0a92b2d7a0d9239890e03f17dcac027da8ec020632ec726367a00e27",
+      "event_id": "8bdb9892b494545e01231f06c17ce27a:10791"
+    }
+  ],
+  "pending": {
+    "count": 1,
+    "score": 50456,
+    "hand_type": "High Card",
+    "uncertain_hand": false,
+    "version": "db68016e0a92b2d7a0d9239890e03f17dcac027da8ec020632ec726367a00e27",
+    "event_id": "8bdb9892b494545e01231f06c17ce27a:10800",
+    "acknowledged": true,
+    "session_id": "8bdb9892b494545e01231f06c17ce27a",
+    "ante": 8,
+    "blind": "Verdant Leaf"
+  },
+  "version": "db68016e0a92b2d7a0d9239890e03f17dcac027da8ec020632ec726367a00e27"
+}

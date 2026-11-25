@@ -1,0 +1,102 @@
+{
+  "time": "2026-10-29T00:07:22.427681+00:00",
+  "kind": "decision",
+  "action": {
+    "type": "PLAY_CARDS",
+    "targets": [
+      {
+        "slot": 3,
+        "id": "hand:127"
+      },
+      {
+        "slot": 4,
+        "id": "hand:187"
+      },
+      {
+        "slot": 5,
+        "id": "hand:107"
+      },
+      {
+        "slot": 6,
+        "id": "hand:172"
+      },
+      {
+        "slot": 7,
+        "id": "hand:97"
+      }
+    ]
+  },
+  "bridge_action": {
+    "type": "play_cards",
+    "cards": [
+      "hand:127",
+      "hand:187",
+      "hand:107",
+      "hand:172",
+      "hand:97"
+    ]
+  },
+  "evaluation": {
+    "hand": "Pair",
+    "hand_id": 1,
+    "play_slots": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "minimum_score": 1998,
+    "maximum_score": 1998,
+    "random_mult_processings": 0,
+    "expected_awarded_score": 1998,
+    "guaranteed_money": 0,
+    "scored_rank_processings": {
+      "2": 1,
+      "4": 1,
+      "8": 1
+    },
+    "scored_card_slots": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "chips": 39,
+    "mult": 51.25,
+    "lucky_step": 25,
+    "lucky_processings": 0,
+    "scored_processings": 3,
+    "held_queens": 0,
+    "required_hits": 1,
+    "win_probability": 0,
+    "expected_score": 1998.75,
+    "expected_money": 0,
+    "permanent_mult": 0,
+    "permanent_xmult": 0
+  },
+  "uncertainty": null,
+  "information_boundary": {
+    "draw_pile_cards_read": false,
+    "rng_or_seed_read": false,
+    "public_deck_histogram_read": true,
+    "hidden_card_identities_read": false,
+    "hidden_cards_withheld": 0,
+    "public_full_deck_multiset_read": false,
+    "known_face_up_unavailable_counts_read": false
+  },
+  "decision_context": {
+    "hands_remaining": 1,
+    "discards_remaining": 1,
+    "remaining_score": 2134,
+    "score_per_remaining_hand": 2134,
+    "discard_probability_floor": 0.5,
+    "discard_reason": "no_safe_non_scoring_cards"
+  },
+  "win_probability_scope": "current_play_closes_blind",
+  "evaluation_scope": "current_action",
+  "orchestrator_rules": null,
+  "discard_rank_completion_probability": null,
+  "discard_rank_completion_probability_remaining": null
+}

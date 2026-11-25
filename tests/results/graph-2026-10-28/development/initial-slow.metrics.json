@@ -1,0 +1,24 @@
+{
+  "model": "graph-v3",
+  "seconds": 103.05612995500269,
+  "rss_kib": 51520,
+  "status": "evaluated",
+  "action": "buy",
+  "plan": "jokers:8645:jokers:7182",
+  "budget": {
+    "used": 999904,
+    "limit": 1000000,
+    "exhausted": false
+  },
+  "suppression": {
+    "scalar_json_responses_avoided": 959760,
+    "unsupported_current_actions": 0,
+    "portfolio_actions": 0,
+    "compiled_round_evaluations": 3225,
+    "equivalent_native_inputs": 806,
+    "equivalent_current_selections": 30780,
+    "native_classifications": 37048,
+    "added_card_inclusion_strata": 255,
+    "identical_current_deals": 4339
+  }
+}

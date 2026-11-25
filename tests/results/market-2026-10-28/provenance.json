@@ -1,0 +1,151 @@
+{
+  "created_utc": "2026-10-28T17:02:00.122689+00:00",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "native_sha256": "2c6f046b114fb00ac22584dea56056fdafacc6520ddec6e365ff9453e775b4d1",
+  "engine_sources": [
+    {
+      "path": "Buyer/README.md",
+      "sha256": "d0b2350d63ccd4be360bf08a0539a562f9f5629f3843b242eb6f6dedd7ce4059"
+    },
+    {
+      "path": "Buyer/README.pt-BR.md",
+      "sha256": "e91285388f8666fb0132706cf5e73586f890bd97df9278afac3f99695f5c445a"
+    },
+    {
+      "path": "Buyer/evaluate.py",
+      "sha256": "636ec1bea1739c014b529e75d374764a5dd0f520fbce52aa7df50271bb0f8c9c"
+    },
+    {
+      "path": "Buyer/market.py",
+      "sha256": "6f6fc95b53ba29c45cbbb9b3c26f8f2df3e11d43247176bc0f5daa78f671fd39"
+    },
+    {
+      "path": "Buyer/model.py",
+      "sha256": "4fcef6f88de35ab31193a0fae3cb6047c1a0dc125f1684a5dfc6b15b16bfcb12"
+    },
+    {
+      "path": "Buyer/pricing.py",
+      "sha256": "628089862817ed2e28e01a5a62b5dfe743201ce107c3eb86932123fb732f544d"
+    },
+    {
+      "path": "Buyer/probability.py",
+      "sha256": "7a1a2d68e89dc91734072485008cad7b599ba1ece6ce0c49d17a58331021b621"
+    },
+    {
+      "path": "Buyer/purchase.py",
+      "sha256": "0703d53d872267c6f259207a64a34f913de4ad0ec9b70009bc73ea2b62626e1e"
+    },
+    {
+      "path": "Buyer/shop_search.py",
+      "sha256": "63a6d581fa22a4feb39aa39de6bc9ac880757eaf7847e025cffd5dfeeeb801b8"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "29e9c5e3ddc8650fcc226505eb1e8d28ff98b16431cf9960c4688e3cd244bfd8"
+    },
+    {
+      "path": "docs/buyer-market.md",
+      "sha256": "3242364962a23cec7e16b2156efa1f881b317fb3523546924151d17aa6bd2021"
+    },
+    {
+      "path": "docs/buyer-market.pt-BR.md",
+      "sha256": "750b08d944cdb4794cf21af29e94bf8ae6fcdd754fa02b5008c38d031274c2b1"
+    },
+    {
+      "path": "docs/buyer-math.md",
+      "sha256": "b50f1c3213de1811c144bad58670f581a43d20e8985098dc4b7feb524949d170"
+    },
+    {
+      "path": "docs/buyer-math.pt-BR.md",
+      "sha256": "4a4895fe9057700af9ee410306c0bad0a0de40030ca01e2cce52c1d16ed684fc"
+    },
+    {
+      "path": "docs/seed-benchmark.md",
+      "sha256": "8d510f6043f146c7cfefb1e91d7e9b3b73f7d86f5df8c8934277312c9d788de6"
+    },
+    {
+      "path": "docs/seed-benchmark.pt-BR.md",
+      "sha256": "78e52df4510c3c2bfb29d0995e21924d606312b2a7309a1742164a0d42edf9e7"
+    },
+    {
+      "path": "human_data/buyer/market.json",
+      "sha256": "89c1e92cbf2f5bd8c7ba8ad1bd95426eb89e93563f665eb8bef74b13c133ee6d"
+    },
+    {
+      "path": "human_data/buyer/rules.json",
+      "sha256": "945657ac9b47e915849f2696839a365a8eae64984b6a5ab85393b52532361304"
+    },
+    {
+      "path": "pairplay/README.md",
+      "sha256": "33ea1cfa7c00bddec9f9ea688f77ea5e989dcb62d4509376ca244f6b98ced2b1"
+    },
+    {
+      "path": "pairplay/README.pt-BR.md",
+      "sha256": "bbce3f368c638bb2d941991ca4638672ec7f4aac8dcba8f2aea18d0e20a73278"
+    },
+    {
+      "path": "pairplay/__main__.py",
+      "sha256": "97d40bf50512212a8b5d236c8506eddd884fa09bae563e2e72ccd8cf67bca0ed"
+    },
+    {
+      "path": "pairplay/benchmark.py",
+      "sha256": "441d8f9baf094037a0019e681ee4b5493f85a6528a6ee1e24d255d74570ee67a"
+    },
+    {
+      "path": "pairplay/shopping.py",
+      "sha256": "7c89edaab1f300c16a23cfd1d64a3dcfa4b206acf8ee2f3bfbaff2611e046b89"
+    },
+    {
+      "path": "tests/test_buyer.py",
+      "sha256": "8ad578c244cebedc0c0f852b5164cd581cd97496bec2a8ab564ce18d1e1fc42e"
+    },
+    {
+      "path": "tests/test_market.py",
+      "sha256": "5118ee163d1a9273d19d4d65f176119f4d30236208eddc25e9c6564c2c4995ea"
+    },
+    {
+      "path": "tests/test_pricing.py",
+      "sha256": "81ca66728f111b6cc7e98c1b8c8fb51fe92a207c18b3b470cf56a03340371754"
+    },
+    {
+      "path": "tests/test_seed_benchmark.py",
+      "sha256": "b8ca866095ad2a33077d3adb2395d6190b2ca014f3775ce77f0691df8fdc114b"
+    },
+    {
+      "path": "tests/test_shopping.py",
+      "sha256": "d5428bf5719be987b2a481d59246b98d9445a3fc136d5be95650733e33a4c1e6"
+    }
+  ],
+  "bridge_sources": [
+    {
+      "path": "bridge.lua",
+      "sha256": "2b2c66ebfa840af9fc8bb11989c95e6a4801aac2a50d282c06f90ff6c5e81b4c"
+    },
+    {
+      "path": "server.py",
+      "sha256": "9fc14c535afb402a63b728f57d7dcfd70c67587b11f8699476239d1b6701d63f"
+    },
+    {
+      "path": "api.schema.json",
+      "sha256": "9e9199c904577dec1dad03024f7b162e3826b1b84c25b9cd5ff9264b4b59e457"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8b6f63badd221faba4fe938ca97284d53663d54ba4178178ad5096f3b66f8aa9"
+    },
+    {
+      "path": "tests/test_market_contract.py",
+      "sha256": "cf3f8402d31f4190ab8cd6aa1bbc3cd531954797541eaab487dba92e795cb6eb"
+    },
+    {
+      "path": "tests/test_seed_contract.py",
+      "sha256": "fae6a69e232d90c568387923822ba3dea2be95f401d0a499be89ec9a043e0436"
+    }
+  ],
+  "public_information_only": true,
+  "private_saves_or_proprietary_game_sources_included": false,
+  "development_records": "initial-development contains earlier versions before fresh-Joker correction; never attribute them to final quality",
+  "replay_timing_scope": "the complete corrected fresh-Joker model; subsequent weighted-error diagnostics do not change the recorded choices/scores",
+  "real_seed_benchmark": "not executed; script and protocol are prepared"
+}

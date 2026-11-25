@@ -1,0 +1,85 @@
+{
+  "session_id": "session",
+  "action_revision": 1,
+  "actions_available": [
+    {
+      "type": "reroll_shop"
+    },
+    {
+      "type": "cash_out"
+    }
+  ],
+  "state": {
+    "phase": "SHOP",
+    "busy": false,
+    "money": 80,
+    "ante": 1,
+    "blind": {
+      "name": "Small Blind",
+      "score": 0,
+      "target_score": 300
+    },
+    "hands_left": 1,
+    "discards_left": 0,
+    "hand_limit": 1,
+    "jokers": [],
+    "consumables": [],
+    "full_deck": [
+      {
+        "rank_id": 14,
+        "suit": "Hearts"
+      }
+    ],
+    "offers": [
+      {
+        "id": "pack",
+        "name": "controlled Celestial",
+        "kind": "Booster",
+        "cost": 4,
+        "pack": {
+          "kind": "Celestial",
+          "size": 5,
+          "choose": 1
+        }
+      }
+    ],
+    "buyer": {
+      "samples": 1,
+      "formation_samples": 1,
+      "max_rounds": 1,
+      "max_pairs": 0
+    },
+    "shop_analysis": {
+      "reroll_cost": 5,
+      "next_blind": {
+        "kind": "Small",
+        "score": 10,
+        "hands": 1,
+        "discards": 0
+      },
+      "generation": {
+        "weights": {
+          "Planet": 1
+        },
+        "eligible": {
+          "Planet": [
+            "Pluto"
+          ],
+          "Spectral": [
+            "Aura"
+          ]
+        },
+        "slots_per_reroll": 2
+      },
+      "pricing": {
+        "schema_version": 1,
+        "discount_percent": 0,
+        "inflation": 0,
+        "edition_rate": 1
+      }
+    }
+  },
+  "buyer": {
+    "max_rerolls_per_shop": 0
+  }
+}

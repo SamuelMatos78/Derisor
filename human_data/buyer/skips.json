@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "source": "Installed Balatro 1.0.1o-FULL tag.lua, game.lua and visible blind menu; dynamic tag fields override these native prototypes",
+  "pack_rewards": {
+    "tag_charm": "p_arcana_mega_1",
+    "tag_meteor": "p_celestial_mega_1",
+    "tag_buffoon": "p_buffoon_mega_1",
+    "tag_ethereal": "p_spectral_normal_1",
+    "tag_standard": "p_standard_mega_1"
+  },
+  "tags": {
+    "tag_economy": {
+      "max": 40
+    },
+    "tag_skip": {
+      "skip_bonus": 5
+    },
+    "tag_handy": {
+      "dollars_per_hand": 1
+    },
+    "tag_garbage": {
+      "dollars_per_discard": 1
+    },
+    "tag_investment": {
+      "dollars": 25
+    },
+    "tag_orbital": {
+      "levels": 3
+    },
+    "tag_juggle": {
+      "h_size": 3
+    }
+  },
+  "boss_rules": {
+    "The Club": {
+      "suit": 1
+    },
+    "The Goad": {
+      "suit": 3
+    },
+    "The Window": {
+      "suit": 2
+    },
+    "The Head": {
+      "suit": 0
+    },
+    "The Plant": {
+      "faces": true
+    },
+    "The Psychic": {
+      "required_play_count": 5
+    },
+    "The Manacle": {
+      "hand_size_delta": -1
+    },
+    "The Needle": {
+      "hands": 1
+    },
+    "The Water": {
+      "discards": 0
+    },
+    "The Flint": {
+      "halve_hand_base": true
+    },
+    "The Wall": {},
+    "Violet Vessel": {}
+  },
+  "shop_rewards": {
+    "tag_foil": {
+      "edition": "foil"
+    },
+    "tag_holo": {
+      "edition": "holo"
+    },
+    "tag_polychrome": {
+      "edition": "polychrome"
+    },
+    "tag_negative": {
+      "edition": "negative"
+    },
+    "tag_coupon": {
+      "all_free": true
+    }
+  }
+}

@@ -1,0 +1,2266 @@
+--- before/Buyer/README.md
++++ after/Buyer/README.md
+@@ -1,4 +1,6 @@
+ # Buyer: marginal shop analysis
++
++Default: **connections-v2**, with visible-reward Skip decisions. See [model, controls and limitations](../docs/buyer-connections.md). The former Buyer is archived under `legacy/Buyer/2026-10-28-joint-market-v1`.
+ 
+ [Português](README.pt-BR.md) · [Mathematics](../docs/buyer-math.md) · [Audit/coverage](../docs/buyer-audit.pt-BR.md)
+ 
+@@ -29,7 +31,7 @@
+ 
+ `formation_probabilities(available, held=..., draws=...)` also supports a current held-hand analysis. It never confuses the full run deck with the remaining pool. `compare_deck_transform(state, operation, targets)` requires `editable_card_ids`; in a shop, targeted Tarot purchases instead use a declared native policy on simulated future held cards. They do not assume arbitrary deck-wide targeting.
+ 
+-Each plan contains ordered `items`, `sell_ids`, `net_cost`, `delta_score`, `score_gain_ratio`, `delta_hand_probability`, `prediction` and `dominated`. This is advice against this snapshot, not an executable authorization: reread IDs/prices/legal API actions before a future purchase executor. The opt-in pairplay executor validates the current API revision and legal actions; it does not automatically reroll, skip or assume future purchases.
++Each plan contains ordered `items`, `sell_ids`, `net_cost`, `delta_score`, `score_gain_ratio`, `delta_hand_probability`, `prediction` and `dominated`. This is advice against this snapshot, not an executable authorization: reread IDs/prices/legal API actions before a future purchase executor. The opt-in pairplay executor validates the current API revision and legal actions; rerolls and pack purchases use the joint market model. Blind selection uses the separate visible-reward Skip evaluator described below.
+ 
+ ## Components
+ 
+@@ -46,7 +48,7 @@
+ 
+ ## Budgets and limitations
+ 
+-Defaults: 8 scenario trials, 32 formation trials, at most 4 rounds through final Ante 8, 32 offers, 8 ordered two-item attempts, 20,000 native decision calls and 8 successive native reorders. Set `buyer.samples`, `formation_samples`, `max_rounds`, `final_ante`, `max_offers`, `max_pairs`, `max_native_calls`, `max_reorders`, `exact_limit` (128), `seed` (0), `gamma` (1), `confidence_alpha` (.05). `future_targets` accepts explicit positive score scenarios. Larger budgets improve sampling resolution at a real runtime cost. Exhaustion, omissions and unsupported items are reported.
++Legacy trajectory defaults: 8 scenario trials, 32 formation trials, at most 4 rounds through final Ante 8, 32 offers, 8 ordered two-item attempts, 20,000 native decision calls and 8 successive native reorders. Set `buyer.samples`, `formation_samples`, `max_rounds`, `final_ante`, `max_offers`, `max_pairs`, `max_native_calls`, `max_reorders`, `exact_limit` (128), `seed` (0), `gamma` (1), `confidence_alpha` (.05). `future_targets` accepts explicit positive score scenarios. Larger budgets improve sampling resolution at a real runtime cost. Exhaustion, omissions and unsupported items are reported.
+ 
+ The seed is a **local synthetic sampling seed**, unrelated to the game's seed. Intervals describe conditional model sampling error, not a calibrated run-win probability. Future boss rules, unmodelled growth and future shop purchases are not simulated. Effects lacking an accurate phase model are excluded, including Bloodstone, Vampire, Lucky Cat and Obelisk. See the exhaustive coverage file for the other unsupported entries and partial current-only mappings.
+ 
+@@ -61,7 +63,7 @@
+ DERRISOR_ROOT="/path/to/Derisor" python3 -m unittest discover -s tests -v
+ ```
+ 
+-The recorded benchmark separates time/RSS/reproducibility from mathematical controls; it does not establish improved live win rates. A future Skip evaluator can reuse score forecasts, economy, event evolution and horizon; `skip_interface.implemented_decision` is false.
++The recorded benchmark separates time/RSS/reproducibility from mathematical controls; it does not establish improved live win rates. `Buyer/skips.py` now compares visible Skip rewards with lost shops and blind income. The shop report alone remains advice, while pairplay executes a legal Skip after a separate blind-menu evaluation. See [connections-v2](../docs/buyer-connections.md) for supported tags and approximation limits.
+ 
+ ## Rerolls and packs
+ 
+--- before/Buyer/README.pt-BR.md
++++ after/Buyer/README.pt-BR.md
+@@ -1,4 +1,6 @@
+ # Buyer: avaliação marginal da loja
++
++Padrão: **connections-v2**, com decisão de Skip por recompensas visíveis. Consulte [modelo, controles e limites](../docs/buyer-connections.pt-BR.md). O Buyer anterior está em `legacy/Buyer/2026-10-28-joint-market-v1`. Salve e reabra Balatro para carregar a nova leitura Lua das tags.
+ 
+ [English](README.md) · [Fórmulas](../docs/buyer-math.pt-BR.md) · [Auditoria e cobertura](../docs/buyer-audit.pt-BR.md)
+ 
+@@ -29,7 +31,7 @@
+ 
+ `formation_probabilities(pool, held=..., draws=...)` analisa mão atual e cartas disponíveis separadamente. `compare_deck_transform` exige `editable_card_ids`. Tarôs comprados na loja sem alvos disponíveis recebem uma política declarada de uso na primeira mão simulada; não podem modificar gratuitamente qualquer carta do baralho. Planetas são avaliados por alteração permanente dos níveis, usando os valores do C.
+ 
+-Cada plano informa `items` em ordem, `sell_ids`, `net_cost`, `delta_score`, `score_gain_ratio`, `delta_hand_probability`, `prediction` e `dominated`. Antes de um futuro executor comprar, ele deverá consultar novamente preço, IDs e ações legais da API. O executor opt-in do pairplay usa revisões e ações legais da API. Pode rerrolar com o orçamento limitado descrito abaixo; não pula blinds automaticamente.
++Cada plano informa `items` em ordem, `sell_ids`, `net_cost`, `delta_score`, `score_gain_ratio`, `delta_hand_probability`, `prediction` e `dominated`. Antes de um futuro executor comprar, ele deverá consultar novamente preço, IDs e ações legais da API. O executor opt-in do pairplay usa revisões e ações legais da API. Pode rerrolar e comprar packs pelo modelo conjunto; no menu de blinds, consulta a avaliação separada de Skips por recompensas visíveis.
+ 
+ ## Organização
+ 
+@@ -46,7 +48,7 @@
+ 
+ ## Limites configuráveis
+ 
+-Padrão: 8 amostras de cenário, 32 de formação, até 4 rodadas e Ante final 8, 32 ofertas, 8 tentativas ordenadas de pares de itens, 20.000 decisões nativas, 8 reordenações sucessivas e enumeração exata quando há até 128 distribuições. Campos: `samples`, `formation_samples`, `max_rounds`, `final_ante`, `max_offers`, `max_pairs`, `max_native_calls`, `max_reorders`, `exact_limit`, `seed`, `gamma`, `confidence_alpha`. `future_targets` permite alvos positivos explícitos. Os padrões de desconto e confiança são 1 e .05. A seed é local e sintética.
++Padrões do avaliador legado de trajetórias: 8 amostras de cenário, 32 de formação, até 4 rodadas e Ante final 8, 32 ofertas, 8 tentativas ordenadas de pares de itens, 20.000 decisões nativas, 8 reordenações sucessivas e enumeração exata quando há até 128 distribuições. Campos: `samples`, `formation_samples`, `max_rounds`, `final_ante`, `max_offers`, `max_pairs`, `max_native_calls`, `max_reorders`, `exact_limit`, `seed`, `gamma`, `confidence_alpha`. `future_targets` permite alvos positivos explícitos. Os padrões de desconto e confiança são 1 e .05. A seed é local e sintética.
+ 
+ Os intervalos quantificam erro amostral condicionado ao modelo; não são taxas calibradas de vitória da run. Bosses futuros usam cenários padrão de pontuação sem regras desconhecidas. Crescimento não representado fica congelado no valor observado. Coringas sem modelo confiável são excluídos, com motivo. O JSON de cobertura diferencia mapeamento de pontuação atual, efeitos parciais e ausência de suporte.
+ 
+@@ -61,7 +63,7 @@
+ DERRISOR_ROOT="/caminho/Derisor" python3 -m unittest discover -s tests -v
+ ```
+ 
+-O benchmark mede custo, memória e repetibilidade, separadamente dos controles numéricos. Não comprova aumento de taxa de vitória ao vivo. A interface para Skip permite reutilizar projeções e economia; a decisão de Skip permanece ausente.
++O benchmark mede custo, memória e repetibilidade, separadamente dos controles numéricos. Não comprova aumento de taxa de vitória ao vivo. `Buyer/skips.py` compara recompensas visíveis de Skip com lojas e renda perdidas. O relatório da loja continua sendo conselho; o pairplay executa um Skip legal após avaliação separada do menu de blinds. Consulte [connections-v2](../docs/buyer-connections.pt-BR.md) para tags suportadas e limites.
+ 
+ ## Reroll e packs
+ 
+--- before/Buyer/connections.py
++++ after/Buyer/connections.py
+@@ -0,0 +1,112 @@
++"""Public item/resource connections and aggregated encounter probabilities.
++
++Connections prioritize native evaluations; they never add a score bonus.
++Only exact absence of a required public resource permits structural pruning.
++An unobserved activation in sampled deals is not an impossibility proof.
++"""
++from collections import Counter
++from math import comb, factorial
++import json
++
++from .model import ROOT, JOKERS, CONSUMABLES, RULES, ENCHANT
++
++RELATIONS=json.loads((ROOT/'human_data/buyer/synergies.json').read_text())['relations']
++
++
++def features(row):
++    name=row.get('name');kind=row.get('kind')
++    spec=row.get('engine') or JOKERS.get(name,{}).get('pairplay',{}).get('jocker',{})
++    if not isinstance(spec,dict):spec={}
++    effect=spec.get('effect','');result=set()
++    if spec.get('hand'):result.add('hand:'+spec['hand'])
++    if 'SUIT' in effect:result.add('suit:'+str(spec.get('level',0)))
++    if 'RANK' in effect:
++        result.update('rank:'+str(rank) for rank in spec.get('ranks',[]))
++    if effect=='JOCKER_HELD_LEVEL_XMULT':result.add('rank:'+str(spec.get('level')))
++    if 'HELD' in effect:result.add('held')
++    if 'RETRIGGER' in effect:result.add('retrigger')
++    if 'BLUEPRINT' in effect or 'BRAINSTORM' in effect:result.add('copy')
++    if 'MONEY' in effect:result.add('money')
++    if 'TAROT' in effect or kind=='Tarot':result.add('Tarot')
++    if name=='Constellation' or kind=='Planet':result.add('Planet')
++    if name in ('Hologram',) or kind=='Playing Card':result.add('cards_added')
++    if effect=='JOCKER_DECK_CHIPS' or kind=='Playing Card':result.add('deck_count')
++    profile=RULES['joker_profiles'].get(name,{})
++    if profile.get('deck_scaling'):result.add(profile['deck_scaling']['enchant'])
++    if profile.get('enhanced_threshold'):result.add('enhanced_count')
++    if kind=='Playing Card' and row.get('enhancement_key') in ENCHANT:
++        result.update((ENCHANT[row['enhancement_key']],'enhanced_count'))
++    if 'CHIP' in effect or spec.get('chips'):result.add('chips')
++    if 'MULT' in effect or spec.get('mult') or spec.get('xmult'):result.add('mult')
++    if kind=='Planet':
++        hand=CONSUMABLES.get(name,{}).get('pairplay',{}).get('item',{}).get('hand')
++        if hand:result.add('hand:'+hand)
++    operation=RULES['tarot_transforms'].get(name,{})
++    if operation.get('op')=='suit':result.add('suit:'+str(operation['value']))
++    if operation.get('op')=='enhance':result.add(operation['value'])
++    return result
++
++
++def links(first,second):
++    a=features(first);b=features(second);reasons=[]
++    for row in RELATIONS:
++        if (row['source']==first.get('name') and row['target']==second.get('name') or
++            row['source']==second.get('name') and row['target']==first.get('name')):
++            reasons.append(row['relation'])
++    reasons.extend(sorted(a&b))
++    if 'copy' in a or 'copy' in b:reasons.append('native copy/order interaction')
++    if 'chips' in a and 'mult' in b or 'mult' in a and 'chips' in b:reasons.append('chips × Mult')
++    if 'retrigger' in a and b&{'held','mult','chips'} or 'retrigger' in b and a&{'held','mult','chips'}:
++        reasons.append('activation × retrigger')
++    return sorted(set(reasons))
++
++
++def priority(row,config):
++    edges=[{'with':j['name'],'reasons':why} for j in config['jokers'] if (why:=links(row,j))]
++    counts=Counter(c.level for c in config['deck'] if c.enchant!='ENCHANT_STONE')
++    suits=Counter(c.nipe for c in config['deck'] if c.enchant!='ENCHANT_STONE')
++    resources=[]
++    for feature in sorted(features(row)):
++        if feature.startswith('rank:'):resources.append({'feature':feature,'count':counts[int(feature[5:])]})
++        if feature.startswith('suit:'):resources.append({'feature':feature,'count':suits[int(feature[5:])]})
++    # Lexicographic scheduling only. Native responses determine the value.
++    return (len(edges),sum(r['count'] for r in resources)),edges,resources
++
++
++def favorable_encounter(groups,slots,*,replacement=False):
++    """Exact no-hit mass for fixed category rates and uniform item pools.
++
++    Each group has its per-draw probability and one favorable-variant
++    probability per item. Name exclusion within a category is represented by
++    elementary symmetric means, so 1-(1-p)^n is NOT used for dependent draws.
++    Empty-pool fallback requires a separate model and is rejected here.
++    """
++    if type(slots) is not int or slots<0:raise ValueError('invalid slots')
++    if abs(sum(g['weight'] for g in groups)-1)>1e-8:raise ValueError('incomplete category mass')
++    if replacement:
++        p=sum(g['weight']*sum(g['favorable'])/len(g['favorable']) for g in groups if g['weight'])
++        return 1-(1-p)**slots
++    coeff=[1.0]+[0.0]*slots
++    for group in groups:
++        weight=group['weight'];q=[1-p for p in group['favorable']]
++        if any(not 0<=p<=1 for p in group['favorable']):raise ValueError('invalid favorable variant mass')
++        if not weight:continue
++        if len(q)<slots:raise ValueError('small pool needs conditional fallback model')
++        elementary=[1.0]+[0.0]*slots
++        for miss in q:
++            for k in range(slots,0,-1):elementary[k]+=elementary[k-1]*miss
++        polynomial=[weight**k*elementary[k]/comb(len(q),k)/factorial(k) for k in range(slots+1)]
++        coeff=[sum(coeff[i]*polynomial[k-i] for i in range(k+1)) for k in range(slots+1)]
++    return max(0,min(1,1-factorial(slots)*coeff[slots]))
++
++
++def graph_report(config,offers):
++    nodes=[]
++    for row in offers:
++        score,edges,resources=priority(row,config)
++        nodes.append({'id':row['id'],'name':row.get('name'),'schedule_priority':score,
++                      'connections':edges,'public_resources':resources})
++    return {'nodes':nodes,'evaluation':'C responses on shared public deals',
++            'priority':'connections, public activation resources; final value remains lexicographic',
++            'suppression':'identical native inputs are reused; no sampled-zero effect is declared impossible',
++            'scope':'declared connections schedule work; they are not additive score bonuses'}
+--- before/Buyer/evaluate.py
++++ after/Buyer/evaluate.py
+@@ -8,7 +8,7 @@
+ from statistics import mean, median
+ 
+ import derrisor as d
+-from .model import (RULES, CONSUMABLES, Unsupported, joker, evolve, transform, hand_shift)
++from .model import (RULES, CONSUMABLES, Unsupported, joker, evolve, transform, hand_shift, shift_round_resources)
+ from .probability import dkw_error, formation_probabilities
+ from .history import configuration_version
+ 
+@@ -47,16 +47,31 @@
+ 
+ def _native(config,held,bag,hands,discards,target):
+     j=[joker(row,config["deck"],config["raw"],fresh=row.get("_fresh",False)) for row in config["jokers"]]
+-    held=sorted(held,key=lambda c:(-c.level,c.nipe,c.id))
++    rule=config.get('visible_blind_rule',{})
++    smeared=any(row.effect=='JOCKER_SMEARED' for row in j)
++    pareidolia=any(row.effect=='JOCKER_PAREIDOLIA' for row in j)
++    def observed_debuff(c):
++        wanted=rule.get('suit')
++        suit_match=False
++        if wanted is not None:
++            suit_match=c.enchant!='ENCHANT_STONE' and (c.enchant=='ENCHANT_WILD' or
++                ((c.nipe in (0,2))==(wanted in (0,2)) if smeared else c.nipe==wanted))
++        face_match=rule.get('faces') and (pareidolia or c.enchant!='ENCHANT_STONE' and 11<=c.level<=13)
++        matches=suit_match or face_match
++        return replace(c,debuffed=True) if matches else c
++    held=sorted([observed_debuff(c) for c in held],key=lambda c:(-c.level,c.nipe,c.id))
++    bag=[observed_debuff(c) for c in bag]
+     state=d.GameState(max(0,target),held,money=int(config["money"]),hands=hands,discard=discards,
+                       cards_in_hands_regular=config["hand_size"],deck=sorted(bag,key=lambda c:c.id),
+                       jockers=j,poker_hands=config["levels"],tarot_usage=config["tarot_usage"],
+-                      max_jokers=max(1,config["joker_limit"]),lucky_money_denominator=15)
++                      max_jokers=max(1,config["joker_limit"]),lucky_money_denominator=15,
++                      required_play_count=rule.get('required_play_count',0))
+     return state
+ 
+ 
+ def _prune(config):
+     removed=[r for r in config["jokers"] if r.get("_expired")]
++    for row in removed:shift_round_resources(config,row,-1)
+     config["joker_limit"]-=sum(str(r.get("edition_key","")).removeprefix("e_")=="negative" for r in removed)
+     config["hand_size"]-=sum(hand_shift(r) for r in removed)
+     config["cash_floor"]+=20*sum(r.get("name")=="Credit Card" and not r.get("debuffed") for r in removed)
+@@ -83,7 +98,7 @@
+     return d.decide_blind(state,**kwargs)
+ 
+ 
+-def _one_deferred_tarot(config,held,bag,budget):
++def _one_deferred_tarot(config,held,bag,budget,target_cache=None):
+     pending=config.get("transform")
+     if not pending:return held,bag,None
+     op=pending["operation"];name=pending["name"]
+@@ -94,7 +109,22 @@
+     if item_spec:
+         state=_native(config,held,bag,config["hands"],config["discards"],config["target"])
+         state.items=[d.Item("prospective-tarot",**item_spec)]
+-        decision=_call(state,budget,allow_discard=False)
++        cache_key=None
++        if target_cache is not None:
++            from dataclasses import asdict
++            fields=asdict(state)
++            for group in ('cards_in_hand','jockers','deck','items'):
++                for value in fields[group]:value.pop('id',None)
++            if not any('MONEY' in j.effect for j in state.jockers):fields['money']=0
++            fields['deck']=[{'count':len(state.deck)}] if any(j.effect=='JOCKER_DECK_CHIPS' for j in state.jockers) else []
++            cache_key=configuration_version(fields)
++        cached=target_cache.get(cache_key) if target_cache is not None else None
++        if cached is None:
++            decision=_call(state,budget,allow_discard=False)
++            if target_cache is not None:target_cache[cache_key]=(decision['action']['type'],[r['slot'] for r in decision['action'].get('targets',[])])
++        else:
++            kind,slots=cached
++            decision={'action':{'type':kind,'targets':[{'id':state.cards_in_hand[i].id,'slot':i} for i in slots]}}
+         if decision["action"]["type"] not in ("USE_CONSUMABLE","USE_PLANET"):
+             return held,bag,"Tarot held: native immediate policy did not use it"
+         targets=[t["id"] for t in decision["action"].get("targets",[])]
+@@ -121,11 +151,11 @@
+     return held,bag,"Tarot applied to simulated held cards using native target policy"
+ 
+ 
+-def _deferred_tarot(config,held,bag,budget):
++def _deferred_tarot(config,held,bag,budget,target_cache=None):
+     """Use purchased target Tarots sequentially through the existing C policy."""
+     reasons=[]
+     while config.get('transform'):
+-        held,bag,reason=_one_deferred_tarot(config,held,bag,budget)
++        held,bag,reason=_one_deferred_tarot(config,held,bag,budget,target_cache)
+         if reason:reasons.append(reason)
+         if config.get('transform'):break
+         if config.get('transform_queue'):config['transform']=config['transform_queue'].pop(0)
+@@ -175,7 +205,7 @@
+         if t>0:
+             hands=config["analysis"].get("next_blind",{}).get("base_hands",hands)
+             discards=config["analysis"].get("next_blind",{}).get("base_discards",discards)
+-        lo=hi=expected=0.0;used=0;single_p=None;last_hand=None
++        lo=hi=expected=0.0;used=0;discarded_cards=0;single_p=None;last_hand=None
+         orders=set()
+         while held and hands>0:
+             state=_native(config,held,bag,hands,discards,target-lo)
+@@ -192,7 +222,7 @@
+             if not ids:raise Unsupported("no native played/discarded cards")
+             if kind_action=="DISCARD_CARDS":
+                 if discards<=0:raise Unsupported("native discard without a charge")
+-                discards-=1;evolve(config,"discarded_cards",len(ids));_prune(config)
++                discards-=1;discarded_cards+=len(ids);evolve(config,"discarded_cards",len(ids));_prune(config)
+             elif kind_action=="PLAY_CARDS":
+                 if first_order is None:first_order=[r["id"] for r in config["jokers"]]
+                 stats=decision["evaluation"];last_hand=stats["hand"]
+@@ -218,8 +248,10 @@
+         utility+=gamma**t*float(alive_low)*min(1,lo/target)
+         rounds.append({"minimum_total":lo,"maximum_total":hi,"expected_total":expected,
+                        "clear_low":clear_low,"clear_high":clear_high,"hands_used":used,"target":target,
+-                       "alive_before_low":float(alive_low),"alive_before_high":float(alive_high),"last_hand":last_hand})
++                       "alive_before_low":float(alive_low),"alive_before_high":float(alive_high),"last_hand":last_hand,
++                       'discarded_cards':discarded_cards})
+         alive_low=alive_low and clear_low==1;alive_high=alive_high and clear_high>0
++        rounds[-1]['unused_hand_income']=hands*config['economy'].get('dollars_per_unused_hand',1) if alive_low else 0
+         # Rental/end-of-round effects happen before reward evaluation. Interest
+         # uses the balance BEFORE rewards, unused-hand bonuses and Joker payouts.
+         config["money"]-=config["economy"].get("rental_rate",3)*sum(bool(r.get("rental")) for r in config["jokers"])
+@@ -230,6 +262,7 @@
+             if hazard and rng.random()<min(1,factor*hazard["probability"]):row["_expired"]=True
+             if row.get("perishable") and not row.get("debuffed") and t+1>=row.get("perish_tally",5):
+                 config["hand_size"]-=hand_shift(row)
++                shift_round_resources(config,row,-1)
+                 if row.get("name")=="Credit Card":config["cash_floor"]+=20
+                 row["debuffed"]=True
+             profile=RULES["joker_profiles"].get(row.get("name"),{})
+@@ -288,6 +321,9 @@
+                  "model_clear_probability_interval":[lower,upper],"discounted_clearance_utility":mean(r["utility"] for r in runs),
+                  "terminal_cash":mean(r["terminal_cash"] for r in runs),
+                  "terminal_liquidation_wealth":mean(r["terminal_wealth"] for r in runs),
++                 "expected_unused_hand_income":mean(sum(t['unused_hand_income'] for t in r['rounds']) for r in runs),
++                 "expected_hands_used_next_blind":mean(r['rounds'][0]['hands_used'] for r in runs),
++                 "expected_discarded_cards_next_blind":mean(r['rounds'][0]['discarded_cards'] for r in runs),
+                  "cash_after_purchase":config["money"],"next_interest":interest(config["money"],config["economy"]),
+                  "hand_formation":probabilities,"played_hand_frequency":dict(sum((Counter(r["played"]) for r in runs),Counter())),
+                  "horizon_targets":targets,"horizon_source":source,"samples":len(runs),"exact":exact,
+--- before/Buyer/market.py
++++ after/Buyer/market.py
+@@ -15,7 +15,7 @@
+ 
+ import derrisor as d
+ from .model import (ROOT, JOKERS, CONSUMABLES, HANDS, RULES, Unsupported,
+-                    card, candidate, joker, evolve, normalize, expand_deck)
++                    card, candidate, joker, evolve, normalize, expand_deck, copy_config)
+ from .pricing import context, cost, base_cost, editions
+ from .probability import item_distribution
+ from .evaluate import Evaluator, _native, _call
+@@ -247,6 +247,13 @@
+     if operation['op'] in ('cash_double','sell_total','all_planets'):return row
+     held=config['raw'].get('editable_hand_cards',[])
+     if not held:raise Unsupported('pack effect requires a public or synthetic pack hand')
++    from .response import _effect_key
++    from .history import configuration_version
++    key=configuration_version({'effect':name,'native':_effect_key(config),
++        'held':[asdict(c) for c in held],'target':config['target']})
++    cache=getattr(evaluator,'target_cache',None)
++    if cache is None:cache={};evaluator.target_cache=cache
++    if key in cache:return {**row,'targets':list(cache[key])}
+     spec=CONSUMABLES.get(name,{}).get('pairplay',{}).get('item')
+     if spec:
+         state=_native(config,held,[],config['hands'],config['discards'],config['target'])
+@@ -265,10 +272,15 @@
+         if best:row={**row,'targets':sorted(best[1])}
+     else:raise Unsupported('no native pack target policy')
+     if not row.get('targets'):raise Unsupported('pack effect has no modelled legal targets')
++    cache[key]=list(row['targets'])
+     return row
+ 
+ 
+-def best_observed(config, offers, evaluator, baseline, *, choices=None, pack=False, excluded=None):
++def _offer_key(row):
++    return json.dumps({k:v for k,v in row.items() if k not in ('id','_fresh','targets')},sort_keys=True,default=str)
++
++
++def best_observed(config, offers, evaluator, baseline, *, choices=None, pack=False, excluded=None,singletons=None):
+     """Choose feasible purchases/choices after seeing a complete offer layout.
+ 
+     Shared money, slots, replacement sales, order and combined effects are
+@@ -293,6 +305,9 @@
+                 try:
+                     if pack:row=_targeted_offer(current,row,evaluator)
+                     changed=candidate(current,row,sell=sell)
++                    if singletons is not None and left==(len(offers) if choices is None else choices) and sell is None:
++                        single=evaluator.evaluate(changed,formation=False)
++                        singletons[_offer_key(original)]=projection_key(config,single,baseline)>projection_key(config,projection,baseline)
+                     result=visit(changed,remaining[:index]+remaining[index+1:],left-1)
+                     if projection_key(config,result[1],baseline)>projection_key(config,best[1],baseline):
+                         effective={**row,'cost':changed.get('prices_paid',{}).get(row['id'],row['cost'])}
+@@ -310,6 +325,8 @@
+           'terminal_liquidation_wealth','cash_after_purchase','next_interest','clearance_margin')
+     total=sum(p for _,p in values)
+     result={k:sum(p*r[k] for r,p in values)/total for k in keys}
++    for key in ('expected_unused_hand_income','expected_hands_used_next_blind','expected_unused_hands_next_blind'):
++        if all(key in r for r,_ in values):result[key]=sum(p*r[key] for r,p in values)/total
+     for key in ('clear_probability_interval','model_clear_probability_interval'):
+         result[key]=[sum(p*r[key][i] for r,p in values)/total for i in range(2)]
+     result['surplus_reinvestment_gain']=max(0,result['mean_score_per_played_hand']-baseline['mean_score_per_played_hand'])
+@@ -343,13 +360,13 @@
+     if config['money']-paid_cost<config['cash_floor']:raise Unsupported('market action is unaffordable')
+     if not pack and 'max_rerolls_per_shop' in config['options'] and config['options'].get('rerolls_used',0)>=config['options']['max_rerolls_per_shop']:
+         raise Unsupported('explicit user reroll limit reached')
+-    paid=deepcopy(config);paid['money']-=paid_cost
++    paid=copy_config(config);paid['money']-=paid_cost
+     layouts,exact=worlds(config,slots=slots,pack_kind=spec['kind'] if pack else None)
+     layouts_exact=exact
+-    values=[];excluded=Counter();selected=Counter();beneficial=spend=sale_income=0.0
++    values=[];excluded=Counter();selected=Counter();beneficial=spend=sale_income=0.0;singletons={}
+     sale_prices={j['id']:j.get('sell_value',0) for j in config['jokers']}
+     for number,(rows,probability) in enumerate(layouts):
+-        current=deepcopy(paid)
++        current=copy_config(paid)
+         if pack and spec['kind'] in ('Arcana','Spectral'):
+             rng=random.Random(f"{config['options'].get('market_seed',0)}:pack-hand:{number}")
+             available=current['analysis'].get('available_deck')
+@@ -364,7 +381,8 @@
+             exact=False
+         retained=[] if pack else [row for row in config['offers'] if row['kind']!='Booster' and
+             row.get('shop_area')!='jokers' and (row['kind']=='Voucher' or 'offers' not in config['raw'])]
+-        _,projection,steps=best_observed(current,rows+retained,evaluator,baseline,choices=choices,pack=pack,excluded=excluded)
++        _,projection,steps=best_observed(current,rows+retained,evaluator,baseline,choices=choices,pack=pack,excluded=excluded,
++                                       singletons=singletons if not pack else None)
+         values.append((projection,probability))
+         spend+=probability*(paid_cost+sum(step['row']['cost'] for step in steps))
+         sale_income+=probability*sum(sale_prices.get(step['sell'],0) for step in steps)
+@@ -374,7 +392,31 @@
+     spend/=total;beneficial/=total;sale_income/=total
+     selected={k:v/total for k,v in selected.items()}
+     prediction=_mixture(values,exact,baseline,config['options'].get('confidence_alpha',DATA['computation']['confidence_alpha']),iid=not layouts_exact)
++    encounter=None
++    if not pack:
++        from .connections import favorable_encounter
++        try:
++            groups={};known=favorable=0.0
++            for row,p in _options(config,generation(config,reroll=True),[]):
++                if row is None:raise ValueError('playing-card variants use a sampled current-deal model')
++                k=_offer_key(row);positive=singletons.get(k,False)
++                if k in singletons:known+=p
++                if positive:favorable+=p
++                group=(row['kind'],JOKERS.get(row['name'],{}).get('rarity','ordinary'))
++                names=groups.setdefault(group,{})
++                mass,hit=names.get(row['name'],(0,0));names[row['name']]=(mass+p,hit+p*positive)
++            inputs=[]
++            for names in groups.values():
++                weights=[p for p,_ in names.values()]
++                if max(weights)-min(weights)>1e-9:raise ValueError('nonuniform item pool requires the conditional layout integration')
++                inputs.append({'weight':sum(weights),'favorable':[hit/p for p,hit in names.values()]})
++            chance=favorable_encounter(inputs,slots,replacement=_showman(config))
++            encounter={'probability':chance,'favorable_first_slot_mass':favorable,'evaluated_first_slot_mass':known,
++                'unclassified_first_slot_mass':max(0,1-known),'exact_for_classified_event':True,
++                'scope':'at least one classified favorable affordable singleton; no sale; other outcomes remain unclassified; not the probability of a winning run'}
++        except (ValueError,Unsupported) as error:encounter={'status':'conditional_layout_model','reason':str(error)}
+     return {'status':'evaluated','cost':paid_cost,'slots':slots,'choices':choices,'prediction':prediction,
++            'favorable_encounter':encounter,
+             'selected_items_expected_count':dict(selected),'probability_any_purchase':beneficial,
+             'expected_total_spend':spend,'expected_sale_income':sale_income,'expected_net_spend':spend-sale_income,
+             'mean_purchase_price':(spend-paid_cost)/sum(selected.values()) if selected else None,
+@@ -398,7 +440,8 @@
+         value=deepcopy(row);value['name']=row.get('name');value['kind']=row.get('kind',row.get('set'))
+         if value['kind'] in ('Default','Enhanced'):value['kind']='Playing Card'
+         value['cost']=0;options.append(value)
+-    evaluator=Evaluator();baseline=evaluator.evaluate(config,formation=False);excluded=Counter()
++    from .response import make_evaluator
++    evaluator=make_evaluator(config);baseline=evaluator.evaluate(config,formation=False);excluded=Counter()
+     _,projection,steps=best_observed(config,options,evaluator,baseline,choices=choices,pack=True,excluded=excluded)
+     first=steps[0]['row'] if steps else None
+     action={'type':'choose_pack_item','id':first['id']} if first else {'type':'skip_pack'}
+--- before/Buyer/model.py
++++ after/Buyer/model.py
+@@ -94,6 +94,19 @@
+     return 0 if row.get("debuffed") else RULES["hand_size"].get(row.get("name"),0)
+ 
+ 
++def shift_round_resources(config,row,direction):
++    if row.get('debuffed'):return
++    resources=RULES.get('round_resources',{}).get(row.get('name'),{})
++    if not resources:return
++    config['analysis']=dict(config['analysis'])
++    future=dict(config['analysis'].get('next_blind',{}));config['analysis']['next_blind']=future
++    for key,delta in resources.items():
++        config[key]+=direction*delta
++        base='base_'+key
++        if base in future:future[base]+=direction*delta
++    if config['hands']<1 or config['discards']<0:raise Unsupported('Joker change leaves invalid round resources')
++
++
+ def _path(properties,path):
+     for key in path:properties=properties.get(key) if isinstance(properties,dict) else None
+     return properties
+@@ -121,7 +134,9 @@
+                 if context.get(key)!=value:raise Unsupported(f"{name} requires observed {key}={value}")
+         properties=row.get("visible_properties",{})
+         if name=="Throwback" and _path(properties,["x_mult"]) is None:
+-            raise Unsupported("Throwback requires its observed current xMult, including past skips")
++            skips=context.get('skips',context.get('skip_context',{}).get('skips'))
++            if not fresh or skips is None:raise Unsupported("Throwback requires its observed current xMult or the public skip count for a fresh offer")
++            fields['xmult']=1+number(skips,'public skips',integer=True,minimum=0)*profile['events']['skips']['delta']
+         for field,path in {**metadata.get("api_fields",{}),**profile.get("api_fields",{})}.items():
+             value=_path(properties,path)
+             if value is None and fresh:continue
+@@ -165,10 +180,14 @@
+                           ("exact_limit",0,100000),("max_reorders",1,128),("max_rerolls_per_shop",0,32),
+                           ("rerolls_used",0,100000),("reroll_spent",0,1000000),
+                           ("offer_samples",1,4096),("offer_exact_limit",0,100000),
+-                          ("max_market_native_calls",1,1000000)):
++                          ("max_market_native_calls",1,1000000),("response_samples",1,4096)):
+         if name in options:
+             v=number(options[name],name,integer=True,minimum=low)
+             if v>high:raise ValueError(f"{name} exceeds {high}")
++    if options.get('model','connections-v2') not in ('legacy','connections-v2'):raise ValueError('unknown Buyer model')
++    for field in ('live_execution','response_portfolio','response_cache','connection_priority','verify_native','batch_transport','selection_suppression'):
++        if field in options and type(options[field]) is not bool:raise ValueError(field+' must be boolean')
++    if options.get('skip_policy','enabled') not in ('enabled','disabled'):raise ValueError('unknown Skip policy')
+     if not 0<number(options.get("gamma",1),"gamma")<=1:raise ValueError("gamma must lie in (0,1]")
+     if not 0<number(options.get("confidence_alpha",.05),"confidence_alpha")<1:raise ValueError("confidence_alpha must lie in (0,1)")
+     if "reinvest_surplus" in options and type(options["reinvest_surplus"]) is not bool:
+@@ -275,9 +294,26 @@
+     return result
+ 
+ 
++def copy_config(config):
++    """Copy mutable planning fields; share read-only public observations.
++
++    Cards are replaced, not edited in place. Each branch owns Joker counters,
++    levels, cash/economy and deferred transforms. The raw dictionary itself is
++    copied because pack edits replace its editable-card fields.
++    """
++    out=dict(config)
++    for key in ('jokers','transform','transform_queue'):
++        if key in config:out[key]=deepcopy(config[key])
++    for key in ('deck','offers'):
++        if key in config:out[key]=list(config[key])
++    for key in ('raw','economy','levels','prices_paid'):
++        if key in config:out[key]=dict(config[key])
++    return out
++
++
+ def candidate(config,offer,*,sell=None):
+     """Apply one purchase to a deep copy, accounting for sale, slots and cash."""
+-    out=deepcopy(config);row=deepcopy(offer);row["_fresh"]=True;price=row["cost"]
++    out=copy_config(config);row=deepcopy(offer);row["_fresh"]=True;price=row["cost"]
+     if out["economy"].get("inflation"):
+         raise Unsupported("inflation reprices Joker resale values; this counterfactual price model is not implemented")
+     if sell is not None:
+@@ -286,6 +322,7 @@
+         out["money"]+=number(old.get("sell_value"),"sale value",integer=True,minimum=0)
+         out["jokers"].remove(old)
+         out["hand_size"]-=hand_shift(old)
++        shift_round_resources(out,old,-1)
+         if old.get("name")=="Credit Card" and not old.get("debuffed"):out["cash_floor"]+=20
+         if is_negative(old):out["joker_limit"]-=1
+         evolve(out,"cards_sold");out["cards_sold"]+=1
+@@ -300,6 +337,7 @@
+         if len(out["jokers"])+1>out["joker_limit"]:raise Unsupported("no legal Joker slot")
+         old_shift=sum(hand_shift(r) for r in out["jokers"])
+         out["jokers"].append(row)
++        shift_round_resources(out,row,1)
+         new_shift=sum(hand_shift(r) for r in out["jokers"])
+         out["hand_size"]+=new_shift-old_shift
+         if not 1<=out["hand_size"]<=16:raise Unsupported("unsupported resulting hand size")
+@@ -314,6 +352,8 @@
+         if hand=="STRAIGHT_FLUSH":out["levels"]["ROYAL_FLUSH"]=out["levels"][hand]
+         evolve(out,"planets_used");out["planets_used"]+=1
+     elif kind=="Tarot":
++        if config['options'].get('live_execution') and not row.get('_pack_use') and not CONSUMABLES.get(row['name'],{}).get('pairplay',{}).get('item'):
++            raise Unsupported('Tarot is not executable by the live native player')
+         if not row.get("_pack_use") and (len(config["raw"].get("consumables",[]))+int(bool(config.get("transform")))+len(config.get("transform_queue",[]))
+                 >=config["raw"].get("consumable_limit",2)):
+             raise Unsupported("no consumable slot for Tarot purchase")
+--- before/Buyer/purchase.py
++++ after/Buyer/purchase.py
+@@ -10,6 +10,8 @@
+ from .shop_search import reinvestment_gain, reroll_search, reroll_distribution
+ from .pricing import price_table
+ from .market import DATA, forecast, projection_key, best_observed
++from .response import make_evaluator
++from .connections import graph_report, priority, links
+ 
+ 
+ def synergy_relations(source=None,target=None,relation=None):
+@@ -65,59 +67,53 @@
+     options=config["options"]
+     if not 0<options.get("gamma",1)<=1:raise ValueError("gamma must lie in (0,1]")
+     if not 1<=options.get("max_rounds",4)<=24:raise ValueError("max_rounds must be in 1..24")
+-    evaluator=Evaluator()
++    evaluator=make_evaluator(config)
+     try:baseline=evaluator.evaluate(config)
+     except (Unsupported,d.Error,ValueError,TypeError,KeyError) as error:
+         return {"schema_version":1,"status":"unsupported_baseline","reason":str(error),
+                 "buylist":[{"plan_id":"save","action":"save","items":[],"sell_ids":[],"reason":str(error)}],
+                 "excluded":[]}
+     plans=[_plan(config,[],[],baseline,baseline,"save")]
+-    market_evaluator=Evaluator();market_evaluator.budget=[0,options.get("max_market_native_calls",DATA["computation"]["max_market_native_calls"])]
++    plan_configs={'save':config}
++    market_evaluator=evaluator
++    market_evaluator.budget[1]=options.get('max_market_native_calls',
++        DATA['computation'].get('response_native_calls',300000) if options.get('model','connections-v2')=='connections-v2' else DATA['computation']['max_market_native_calls'])
+     pack_reports=[]
+     evaluated=[];max_offers=options.get("max_offers",32)
+     if type(max_offers) is not int or max_offers<1:raise ValueError("max_offers must be positive")
+-    offers=config["offers"][:max_offers]
++    offers=(sorted(config['offers'],key=lambda r:(r.get('kind')!='Booster',priority(r,config)[0]),reverse=True)
++            if options.get('connection_priority',True) else config['offers'])[:max_offers]
+     for offer in offers:
+-        if offer.get('kind')=='Booster':
+-            try:
+-                report=forecast(config,market_evaluator,baseline,offer=offer)
+-                report['offer_id']=offer['id'];pack_reports.append(report)
+-                prediction={**report['prediction'],'hand_formation':None}
+-                paid=dict(config,money=config['money']-offer['cost'])
+-                plan=_plan(paid,[offer],[],prediction,baseline,offer['id'])
+-                plan.update(action='open_pack',pack=report)
+-                plans.append(plan)
+-            except (Unsupported,d.Error,ValueError,TypeError,KeyError) as error:
+-                excluded.append({'id':offer['id'],'name':offer.get('name'),'reasons':[str(error)]})
+-            continue
++        if offer.get('kind')=='Booster':continue
+         legal=False;errors=[]
+         alternatives=[None]+[r["id"] for r in config["jokers"] if not r.get("eternal")]
+         for sell in alternatives:
+             if sell is not None and offer.get("kind")!="Joker" and config["money"]>=offer["cost"]:continue
+             try:
+                 changed=candidate(config,offer,sell=sell)
+-                prediction=evaluator.evaluate(changed)
++                prediction=evaluator.evaluate(changed,formation=False)
+                 identifier=str(offer["id"])+(":"+str(sell) if sell is not None else "")
+                 plan=_plan(changed,[offer],[] if sell is None else [sell],prediction,baseline,identifier)
+-                plans.append(plan);evaluated.append((plan,changed,offer));legal=True
++                plans.append(plan);plan_configs[identifier]=changed;evaluated.append((plan,changed,offer));legal=True
+             except (Unsupported,d.Error,ValueError,TypeError,KeyError) as error:errors.append(str(error))
+         if not legal:excluded.append({"id":offer["id"],"name":offer.get("name"),"reasons":sorted(set(errors))})
+     # Two observed items only, with an explicit quadratic candidate budget.
+     pair_budget=options.get("max_pairs",8);pairs=0;seen=set()
+     for first,changed,offer in sorted(evaluated,key=lambda r:_key(r[0]),reverse=True):
+         if pairs>=pair_budget:break
+-        for other in offers:
++        ordered_offers=sorted(offers,key=lambda row:len(links(offer,row)),reverse=True) if options.get('connection_priority',True) else offers
++        for other in ordered_offers:
+             if pairs>=pair_budget:break
+             ids=(str(offer["id"]),str(other["id"]))
+             if ids[0]==ids[1] or ids in seen or other.get("kind")=="Booster":continue
+             seen.add(ids);pairs+=1
+             try:
+                 combined=candidate(changed,other)
+-                projection=evaluator.evaluate(combined)
++                projection=evaluator.evaluate(combined,formation=False)
+                 plan=_plan(combined,[offer,other],first["sell_ids"],projection,baseline,"pair:"+":".join(ids))
+                 second=next((r[0] for r in evaluated if r[2]["id"]==other["id"] and not r[0]["sell_ids"]),None)
+                 plan["interaction_delta_score"]=(plan["delta_score"]-first["delta_score"]-second["delta_score"]) if second else None
+-                plans.append(plan)
++                plans.append(plan);plan_configs[plan['plan_id']]=combined
+             except (Unsupported,d.Error,ValueError,TypeError,KeyError) as error:
+                 excluded.append({"id":"pair:"+":".join(ids),"reasons":[str(error)]})
+     # Compare a regenerated row against the SAME feasible joint planner on
+@@ -139,12 +135,40 @@
+                     if step['sell']:ordered.append({'type':'sell_item','id':step['sell']})
+                     row=step['row'];ordered.append({'type':'buy_item','id':row['id'],'name':row['name'],
+                                                    'kind':row['kind'],'cost':prices[row['id']]})
+-                plan['execution_steps']=ordered;plans.append(plan)
++                plan['execution_steps']=ordered;plans.append(plan);plan_configs[identifier]=changed
+         except (Unsupported,d.Error,ValueError) as error:
+             excluded.append({'id':'joint-observed-row','reasons':[str(error)]})
++    for offer in [row for row in offers if row.get('kind')=='Booster']:
++        try:
++            report=forecast(config,market_evaluator,baseline,offer=offer)
++            report['offer_id']=offer['id'];pack_reports.append(report)
++            prediction={**report['prediction'],'hand_formation':None}
++            paid=dict(config,money=config['money']-offer['cost'])
++            plan=_plan(paid,[offer],[],prediction,baseline,offer['id'])
++            plan.update(action='open_pack',pack=report)
++            plans.append(plan)
++        except (Unsupported,d.Error,ValueError,TypeError,KeyError) as error:
++            excluded.append({'id':offer['id'],'name':offer.get('name'),'reasons':[str(error)]})
++    verification=None
++    if options.get('live_execution') and options.get('model','connections-v2')=='connections-v2' and options.get('verify_native',False):
++        validator=Evaluator();native_base=validator.evaluate(config,formation=False)
++        verification={'baseline':native_base,'plans':[],'scope':'existing native multi-hand/discard policy on public synthetic deals; observed finalists only'}
++        finalists=sorted([p for p in plans if p['action']=='buy'],key=_key,reverse=True)[:3]
++        for plan in plans:
++            if plan['action']=='buy':plan['native_eligible']=False
++        for plan in finalists:
++            try:
++                checked=validator.evaluate(plan_configs[plan['plan_id']],formation=False)
++                valid=projection_key(config,checked,native_base)>=projection_key(config,native_base,native_base)
++                plan['native_eligible']=valid
++                verification['plans'].append({'plan_id':plan['plan_id'],'eligible':valid,'prediction':checked})
++            except (Unsupported,d.Error,ValueError) as error:
++                verification['plans'].append({'plan_id':plan['plan_id'],'eligible':False,'reason':str(error)})
++        verification['native_calls']=validator.budget[0]
++    eligible=[p for p in plans if p.get('native_eligible',True)]
+     for plan in plans:
+-        plan["dominated"]=any(_dominates(other["prediction"],plan["prediction"]) for other in plans if other is not plan)
+-    plans.sort(key=lambda row:(not row["dominated"],*_key(row)),reverse=True)
++        plan["dominated"]=not plan.get('native_eligible',True) or any(_dominates(other["prediction"],plan["prediction"]) for other in eligible if other is not plan)
++    plans.sort(key=lambda row:(row.get('native_eligible',True),not row["dominated"],*_key(row)),reverse=True)
+     reroll=reroll_search(config,market_evaluator,baseline,plans[0]['prediction'])
+     recommended_action='reroll_shop' if reroll.get('recommended') else plans[0]['action']
+     recent=PerformanceHistory(state.get("history",config["raw"].get("history",[]))).metrics(config["version"])
+@@ -179,9 +203,12 @@
+             "Held Gold, Blue/Purple seals, random money/items and future shop benefits are not projected as guaranteed resources."]
+     for row in config["jokers"]:
+         spec=JOKERS.get(row.get("name"),{}).get("pairplay",{}).get("jocker",{})
+-        if spec.get("effect")=="JOCKER_NONE" and not (spec.get("mult") or spec.get("xmult") or row.get("name") in RULES["joker_profiles"]):
++        if spec.get("effect")=="JOCKER_NONE" and not (spec.get("mult") or spec.get("xmult") or row.get("name") in RULES["joker_profiles"] or row.get('name') in RULES.get('round_resources',{}) or row.get('name') in RULES['hand_size']):
+             limits.append(f"{row.get('name')}: neutral current scoring; unmodelled resource/generation benefits omitted.")
+     return {"schema_version":1,"status":"evaluated","buylist":plans,"recommended":plans[0]["plan_id"],
++            'model':options.get('model','connections-v2'),
++            'connections':graph_report(config,offers),'suppression':dict(getattr(evaluator,'suppressed',{})),
++            'native_finalist_verification':verification,
+             "recommended_action":recommended_action,"packs":pack_reports,
+             "baseline":baseline,"pareto_frontier":[p["plan_id"] for p in plans if not p["dominated"]],
+             "excluded":excluded,"configuration_version":config["version"],"recent_performance":recent,
+--- before/Buyer/response.py
++++ after/Buyer/response.py
+@@ -0,0 +1,407 @@
++"""Current-deal C responses and aggregate round probabilities.
++
++No successor game states are generated. The response portfolio is built in C
++once for each public deal/classification rule set. Paid offer layouts reuse
++these responses. This is an explicitly conditional approximation, not a run
++win probability or a substitute for the live native player.
++"""
++from collections import Counter
++from copy import deepcopy
++from dataclasses import asdict
++from itertools import combinations
++from math import comb, sqrt, log
++import ctypes as C
++import random
++from statistics import mean, median
++
++import derrisor as d
++from .evaluate import _native, _deferred_tarot, horizon, interest
++from .history import configuration_version
++from .model import joker, Unsupported, RULES, copy_config, evolve, hand_shift, shift_round_resources
++from .model import HANDS
++from .probability import formation_probabilities, dkw_error
++
++
++def make_evaluator(config):
++    model=config['options'].get('model','connections-v2')
++    if model=='legacy':
++        from .evaluate import Evaluator
++        return Evaluator()
++    if model!='connections-v2':raise ValueError('unknown Buyer model')
++    return ResponseEvaluator()
++
++
++def aggregate_round(scores, hands, target,*,upper=False):
++    """Convolve an empirical current-deal distribution, with absorbing success.
++
++    The independence assumption is explicit. There is no deck/RNG transition,
++    action tree or claim that consecutive real hands are independent.
++    """
++    if not scores or hands < 1 or target <= 0:raise ValueError('invalid aggregate round')
++    if isinstance(scores,dict):mass=scores
++    else:
++        mass=Counter(scores);mass={s:n/len(scores) for s,n in mass.items()}
++    average=sum(s*p for s,p in mass.items())
++    active={0.0:1.0};clear=unused=used=0.0
++    for turn in range(1,hands+1):
++        used+=sum(active.values());next_mass=Counter()
++        for total,p in active.items():
++            for score,q in mass.items():
++                value=total+score;weight=p*q
++                if value>=target:clear+=weight;unused+=weight*(hands-turn)
++                else:next_mass[value]+=weight
++        # Conservative lower score bins keep the aggregate bounded. This is
++        # a numerical score-distribution bound, not a dropped probability.
++        if len(next_mass)>4096:
++            width=target/2048
++            merged=Counter()
++            from math import ceil
++            for value,p in next_mass.items():
++                value=(ceil(value/width) if upper else int(value/width))*width
++                if value>=target:clear+=p;unused+=p*(hands-turn)
++                else:merged[value]+=p
++            next_mass=merged
++        active=next_mass
++        if not active:break
++    return {'clear':clear,'unused_hands':unused,'hands_used':used,
++            'expected_score':average*used,
++            'capped_utility':clear+sum(value*p/target for value,p in active.items())}
++
++
++def aggregate_progression(config,rows,used,kind):
++    """Declared event moments on the current distribution, not new deals."""
++    changed=copy_config(config)
++    for row in changed['jokers']:
++        value=joker(row,changed['deck'],changed['raw'],fresh=row.get('_fresh',False))
++        kinds={'JOCKER_HAND_GROWTH':('Two Pair','Full House','Flush House'),
++               'JOCKER_HAND_CHIP_GROWTH':('Straight','Straight Flush','Royal Flush')}.get(value.effect)
++        if kinds:
++            activations=used*sum(weight for stats,_,weight in rows if stats['hand'] in kinds)
++            field='chips' if value.effect=='JOCKER_HAND_CHIP_GROWTH' else 'mult'
++            updated=getattr(value,field)+value.amount*activations
++            row.setdefault('_values',{})[field]=int(updated) if field=='chips' else updated
++        elif value.effect=='JOCKER_WEE_CHIPS':
++            n=used*sum(weight*stats.get('scored_rank_processings',{}).get('2',0) for stats,_,weight in rows)
++            row.setdefault('_values',{})['chips']=int(value.chips+value.amount*n)
++    evolve(changed,'hands',used);evolve(changed,'rounds')
++    for row in changed['jokers']:
++        profile=RULES['joker_profiles'].get(row.get('name'),{})
++        if kind=='Boss' and profile.get('reset_boss'):row.setdefault('_values',{})[profile['reset_boss']]=1
++        if row.get('perishable') and not row.get('debuffed'):
++            row['perish_tally']=row.get('perish_tally',5)-1
++            if row['perish_tally']<=0:
++                changed['hand_size']-=hand_shift(row)
++                shift_round_resources(changed,row,-1)
++                if row.get('name')=='Credit Card':changed['cash_floor']+=20
++                row['debuffed']=True
++    from .evaluate import _prune
++    _prune(changed)
++    return changed
++
++
++def _effect_key(config):
++    """Native inputs only; receipts, IDs and unopened offers are irrelevant."""
++    rows=[asdict(joker(r,config['deck'],config['raw'],fresh=r.get('_fresh',False))) for r in config['jokers']]
++    for row in rows:row.pop('id',None)
++    effects=[row['effect'] for row in rows]
++    cash_sensitive=any('MONEY' in effect for effect in effects)
++    return {'deck':sorted([{k:v for k,v in asdict(c).items() if k!='id'} for c in config['deck']],key=str),
++            'jokers':rows,'levels':config['levels'],'money':config['money'],
++            'tarots':config['tarot_usage'] if 'JOCKER_TAROT_MULT' in effects else 0,'size':config['hand_size'],
++            'hands':config['hands'],'discards':config['discards'],'limit':config['joker_limit'],
++            'transform':config.get('transform'),'queue':config.get('transform_queue',[]),
++            'cash_sensitive':cash_sensitive,'visible_blind':config.get('visible_blind_rule',{})}
++
++
++class ResponseEvaluator:
++    """Memoized response surface; scoring and classification remain in C.
++
++    Only deterministic constant Chips/Mult families share a Pareto portfolio.
++    Other effects score every current selection. Native pair swaps are local.
++    Missing activation in finite deals is not a proof of impossibility.
++    """
++    def __init__(self):
++        self.cache={};self.responses={};self.portfolios={};self.deal_cache={};self.calls=0;self.hits=0
++        self.budget=None;self.suppressed=Counter();self.base_deck=None;self.tarot_cache={}
++
++    def _tick(self):
++        if self.budget is not None:
++            if self.budget[0]>=self.budget[1]:raise Unsupported('native response budget exhausted')
++            self.budget[0]+=1
++
++    def _score(self,handle,slots,swap=(-1,-1)):
++        self._tick()
++        array=(C.c_int*len(slots))(*slots)
++        payload=d._lib().drs_evaluate(handle,array,len(slots),-1,-1,-1,-1,-1,*swap)
++        if payload is None and str(d._error(handle))=='Invalid current action or unsupported effect combination':
++            self.suppressed['unsupported_current_actions']+=1;return None
++        return d._result(handle,payload)['evaluation']
++
++    def _many(self,handle,actions,config,state=None):
++        """Primitive array transport over the SAME C evaluate_action call."""
++        lib=d._lib();n=len(actions)
++        if not n:return []
++        if not hasattr(lib,'drs_evaluate_many') or not config['options'].get('batch_transport',True):
++            return [self._score(handle,slots) for slots in actions]
++        aliases=None
++        allowed={'JOCKER_NONE','JOCKER_FLAT_CHIPS','JOCKER_COUNT_MULT','JOCKER_DISCARD_CHIPS',
++            'JOCKER_DECK_CHIPS','JOCKER_MONEY_CHIPS','JOCKER_MONEY_MULT','JOCKER_HALF_MULT',
++            'JOCKER_NO_DISCARD_MULT','JOCKER_RANDOM_MULT','JOCKER_STENCIL_MULT','JOCKER_SWASHBUCKLER_MULT',
++            'JOCKER_TAROT_MULT','JOCKER_WEE_CHIPS','JOCKER_PLANET_GROWTH','JOCKER_FINAL_HAND_XMULT',
++            'JOCKER_GOLD_CARD_MONEY','JOCKER_FACE_MONEY','JOCKER_PAREIDOLIA','JOCKER_FIRST_FACE_XMULT',
++            'JOCKER_FIRST_CARD_RETRIGGER','JOCKER_LAST_RETRIGGER','JOCKER_LOW_RETRIGGER','JOCKER_FACE_RETRIGGER',
++            'JOCKER_OOPS_ALL_6S','JOCKER_FOUR_FINGERS','JOCKER_SHORTCUT','JOCKER_SMEARED',
++            'JOCKER_BLUEPRINT','JOCKER_BRAINSTORM','JOCKER_SCORED_LEVEL_MULT','JOCKER_SCORED_EVEN_MULT',
++            'JOCKER_SCORED_ODD_CHIPS','JOCKER_SCORED_FACE_CHIPS','JOCKER_SCORED_FACE_MULT',
++            'JOCKER_SCORED_SUIT_MULT','JOCKER_SCORED_RANK_BONUS','JOCKER_SCORED_RANK_XMULT'}
++        safe=state is not None and all(j.effect in allowed for j in state.jockers)
++        if safe and hasattr(lib,'drs_classify_many') and config['options'].get('selection_suppression',True):
++            classify=lib.drs_classify_many
++            classify.argtypes=[C.c_void_p,C.POINTER(C.c_int),C.c_int,C.POINTER(C.c_uint64)];classify.restype=C.c_int
++            inputs=(C.c_int*(6*n))(*(v for slots in actions for v in (len(slots),*slots,*([-1]*(5-len(slots))))))
++            keys=(C.c_uint64*(2*n))();d._check(handle,classify(handle,inputs,n,keys))
++            special={i for i,c in enumerate(state.cards_in_hand) if c.enchant in ('ENCHANT_STEEL','ENCHANT_GOLD','ENCHANT_STONE')}
++            groups={};unique=[];aliases=[]
++            for i,slots in enumerate(actions):
++                key=(keys[2*i],keys[2*i+1],len(slots),tuple(j for j in slots if j in special))
++                if key not in groups:groups[key]=len(unique);unique.append(slots)
++                aliases.append(groups[key])
++            self.suppressed['equivalent_current_selections']+=n-len(unique)
++            self.suppressed['native_classifications']+=n
++            actions=unique;n=len(actions)
++        if self.budget[0]+n>self.budget[1]:raise Unsupported('native response budget exhausted')
++        self.budget[0]+=n
++        function=lib.drs_evaluate_many
++        function.argtypes=[C.c_void_p,C.POINTER(C.c_int),C.c_int,C.POINTER(C.c_double)]
++        function.restype=C.c_int
++        arguments=(C.c_int*(6*n))(*(value for slots in actions for value in (len(slots),*slots,*([-1]*(5-len(slots))))))
++        output=(C.c_double*(9*n))()
++        d._check(handle,function(handle,arguments,n,output))
++        names={d._hand_symbol(symbol):name for name,symbol in HANDS.items()}
++        self.suppressed['scalar_json_responses_avoided']+=n
++        self.suppressed['unsupported_current_actions']+=sum(not output[9*i] for i in range(n))
++        result=[{'hand':names[int(output[9*i+1])],'hand_id':int(output[9*i+1]),
++            'minimum_score':output[9*i+2],'maximum_score':output[9*i+3],
++            'expected_awarded_score':output[9*i+4],'guaranteed_money':int(output[9*i+5]),
++            'chips':output[9*i+6],'mult':output[9*i+7],
++            'scored_rank_processings':{'2':int(output[9*i+8])}} if output[9*i] else None for i in range(n)]
++        return [result[i] for i in aliases] if aliases is not None else result
++
++    @staticmethod
++    def _key(stats):
++        return (stats['expected_awarded_score'],stats['minimum_score'],stats['guaranteed_money'])
++
++    def _deal_response(self,config,held,origin=None):
++        held_ids={c.id for c in held};bag=[c for c in config['deck'] if c.id not in held_ids]
++        state=_native(config,held,bag,config['hands'],config['discards'],config['target'])
++        native=asdict(state)
++        for group in ('cards_in_hand','jockers','deck'):
++            for row in native[group]:row.pop('id',None)
++        native['deck']=[{'count':len(bag)}] if any(j.effect=='JOCKER_DECK_CHIPS' for j in state.jockers) else []
++        native_key=configuration_version(native)
++        if native_key in self.deal_cache and config['options'].get('response_cache',True):
++            stats,swap=self.deal_cache[native_key]
++            order=[r['id'] for r in config['jokers']]
++            if swap!=(-1,-1):i,j=swap;order[i],order[j]=order[j],order[i]
++            self.suppressed['identical_current_deals']+=1
++            return deepcopy(stats),order
++        flat=all(j.effect in ('JOCKER_NONE','JOCKER_FLAT_CHIPS') for j in state.jockers)
++        flat=flat and not any(c.enchant in ('ENCHANT_LUCKY','ENCHANT_MULT') or c.edit=='EDIT_HOLOGRAPHIC'
++                              for c in state.cards_in_hand)
++        shared=flat and config['options'].get('response_portfolio',True)
++        # Hand types depend on these classification rules; levels and scored
++        # features affect portfolio ranking, and therefore belong in its key.
++        classifiers=[asdict(j) for j in state.jockers if j.effect in
++                     ('JOCKER_FOUR_FINGERS','JOCKER_SHORTCUT','JOCKER_SMEARED','JOCKER_PAREIDOLIA','JOCKER_SPLASH')]
++        for row in classifiers:row.pop('id',None)
++        base={'held':[{k:v for k,v in asdict(c).items() if k!='id'} for c in state.cards_in_hand], 'rules':classifiers,
++              'levels':config['levels'],'visible_blind':config.get('visible_blind_rule',{}),
++              'flat_response_family':shared}
++        portfolio_key=configuration_version(base)
++        with d._snapshot(state) as handle:
++            portfolio=self.portfolios.get(portfolio_key) if shared else None
++            if portfolio is None and origin is not None and shared:
++                old_ids={c.id for c in origin}
++                old_state=_native(config,origin,[c for c in config['deck'] if c.id not in old_ids],config['hands'],config['discards'],config['target'])
++                old_base={**base,'held':[{k:v for k,v in asdict(c).items() if k!='id'} for c in old_state.cards_in_hand]}
++                old_portfolio=self.portfolios.get(configuration_version(old_base))
++                if old_portfolio is not None:
++                    indices={c.id:i for i,c in enumerate(state.cards_in_hand)}
++                    old_ids={c.id for c in old_state.cards_in_hand};new_slots={i for i,c in enumerate(state.cards_in_hand) if c.id not in old_ids}
++                    retained=[]
++                    for slots in old_portfolio:
++                        ids=[old_state.cards_in_hand[i].id for i in slots]
++                        if all(i in indices for i in ids):retained.append(tuple(sorted(indices[i] for i in ids)))
++                    new_actions=[slots for n in range(1,min(5,len(held))+1)
++                                 for slots in combinations(range(len(held)),n) if new_slots.intersection(slots)]
++                    portfolio=list(dict.fromkeys(retained+new_actions))
++                    self.portfolios[portfolio_key]=portfolio
++                    self.suppressed['unchanged_card_portfolio_reuse']+=1
++            best=None;best_slots=None
++            if portfolio is None:
++                groups={};all_actions=[]
++                actions=[slots for size in range(1,min(5,len(held))+1)
++                         if config.get('visible_blind_rule',{}).get('required_play_count',0) in (0,size)
++                         for slots in combinations(range(len(held)),size)]
++                for slots,stats in zip(actions,self._many(handle,actions,config,state=state)):
++                    if stats is None:continue
++                    all_actions.append((slots,stats))
++                    groups.setdefault(stats['hand'],[]).append((self._key(stats),slots))
++                    if best is None or self._key(stats)>self._key(best):best,best_slots=stats,slots
++                if shared:
++                    # Within a classified type and the constant nonnegative
++                    # Chips/Mult family, both score axes are monotone. Retain
++                    # their Pareto frontier, including guaranteed money.
++                    # Held/rank/suit/copy effects do NOT use this shortcut.
++                    portfolio=[]
++                    for hand in groups:
++                        axes={}
++                        for slots,stats in all_actions:
++                            if stats['hand']==hand:
++                                axes[(stats['chips'],stats['mult'],stats['guaranteed_money'])]=slots
++                        for value,slots in axes.items():
++                            if not any(all(a>=b for a,b in zip(other,value)) and other!=value for other in axes):portfolio.append(slots)
++                    self.portfolios[portfolio_key]=portfolio
++                else:portfolio=[s for s,_ in all_actions]
++                self.suppressed['portfolio_actions']+=len(all_actions)-len(portfolio)
++            else:
++                self.suppressed['reused_portfolios']+=1
++                portfolio=[slots for slots in portfolio if config.get('visible_blind_rule',{}).get('required_play_count',0) in (0,len(slots))]
++                for slots,stats in zip(portfolio,self._many(handle,portfolio,config,state=state)):
++                    if stats is None:continue
++                    if best is None or self._key(stats)>self._key(best):best,best_slots=stats,slots
++            if best is None:raise Unsupported('no native current-deal response')
++            # Native pair swaps, scored in C. This is a local ordering check,
++            # with no global-order claim and no copied multiplication formula.
++            best_swap=(-1,-1)
++            for i,j in combinations(range(len(state.jockers)),2):
++                stats=self._score(handle,best_slots,(i,j))
++                if stats is None:continue
++                if self._key(stats)>self._key(best):best=stats;best_swap=(i,j)
++        order=[r['id'] for r in config['jokers']]
++        if best_swap!=(-1,-1):i,j=best_swap;order[i],order[j]=order[j],order[i]
++        self.deal_cache[native_key]=(deepcopy(best),best_swap)
++        return best,order
++
++    def _responses(self,config):
++        relevant=_effect_key(config)
++        relevant['sampling']={k:config['options'].get(k) for k in ('seed','samples','response_samples','exact_limit','response_portfolio')}
++        target_ops=[p['operation']['op'] for p in [config.get('transform'),*config.get('transform_queue',[])] if p]
++        if not relevant['cash_sensitive'] and all(op in ('enhance','suit','rank_increment','copy','destroy','seal') for op in target_ops):relevant['money']=0
++        key=configuration_version(relevant)
++        if key in self.responses and config['options'].get('response_cache',True):
++            self.suppressed['equivalent_native_inputs']+=1
++            return self.responses[key]
++        deck=sorted(config['deck'],key=lambda c:tuple(str(v) for k,v in asdict(c).items() if k!='id'))
++        size=min(config['hand_size'],len(deck))
++        total=comb(len(deck),size);limit=config['options'].get('exact_limit',128)
++        exact=total<=limit
++        count=config['options'].get('response_samples',config['options'].get('samples',8))
++        rng=random.Random(config['options'].get('seed',0))
++        if self.base_deck is None:self.base_deck=list(deck)
++        old={c.id:c for c in self.base_deck};new=[c for c in deck if c.id not in old]
++        unchanged=[c for c in deck if c.id in old and c==old[c.id]]
++        if not exact and len(new)==1 and len(unchanged)==len(self.base_deck) and size<=len(unchanged):
++            # Exact inclusion mass h/(N+1), then conditional current-deal
++            # samples. Most added cards are NOT drawn: do not resimulate an
++            # unrelated whole deck for each possible Standard-pack offer.
++            inclusion=size/len(deck);small=min(count,2)
++            originals=[rng.sample(self.base_deck,size) for _ in range(count)]
++            deals=[(held,(1-inclusion)/count,None) for held in originals]
++            for origin in originals[:small]:
++                missing=rng.randrange(size)
++                deals.append((origin[:missing]+origin[missing+1:]+new,inclusion/small,origin))
++            self.suppressed['added_card_inclusion_strata']+=1
++        else:
++            plain=list(combinations(deck,size)) if exact else [rng.sample(deck,size) for _ in range(count)]
++            deals=[(held,1/len(plain),None) for held in plain]
++        result=[]
++        for held,weight,origin in deals:
++            current=copy_config(config);held=list(held)
++            if current.get('transform'):
++                ids={c.id for c in held}
++                held,_,_= _deferred_tarot(current,held,[c for c in current['deck'] if c.id not in ids],self.budget,
++                                         self.tarot_cache if config['options'].get('response_cache',True) else None)
++            stats,order=self._deal_response(current,held,origin=origin);result.append((stats,order,weight))
++        self.calls+=len(result);self.responses[key]=(result,exact)
++        return result,exact
++
++    def evaluate(self,config,*,formation=True):
++        if self.budget is None:self.budget=[0,config['options'].get('max_native_calls',200000)]
++        inputs={k:v for k,v in config.items() if k not in ('offers','version','prices_paid','raw')}
++        inputs['scoring']=_effect_key(config)
++        key=configuration_version({'formation':formation,'inputs':inputs})
++        if key in self.cache and config['options'].get('response_cache',True):self.hits+=1;return deepcopy(self.cache[key])
++        targets,source=horizon(config)
++        if (len(config['deck'])<=config['hand_size'] and config['hands']==1 and config['discards']==0
++                and len(targets)>1 and not config.get('transform')):
++            # A degenerate known deal needs no sampling or stochastic tree.
++            # Preserve the exact native deterministic progression control.
++            from .evaluate import Evaluator
++            exact_engine=Evaluator();exact_engine.budget=self.budget
++            result=exact_engine.evaluate(config,formation=formation)
++            self.calls+=exact_engine.calls;self.cache[key]=deepcopy(result);return result
++        rows,exact=self._responses(config)
++        def distribution(field):
++            result=Counter()
++            for stats,_,weight in rows:result[stats[field]]+=weight
++            return dict(result)
++        def average(field):
++            values={stats[field] for stats,_,_ in rows}
++            return next(iter(values)) if len(values)==1 else sum(stats[field]*weight for stats,_,weight in rows)/sum(r[2] for r in rows)
++        scores=distribution('expected_awarded_score');minimum=distribution('minimum_score');maximum=distribution('maximum_score')
++        hands=config['hands'];alpha=config['options'].get('confidence_alpha',.05)
++        round_low=aggregate_round(minimum,hands,targets[0]);round_high=aggregate_round(maximum,hands,targets[0],upper=True)
++        avg=aggregate_round(scores,hands,targets[0]);err=0 if exact else min(1,hands*sqrt(sum(r[2]**2 for r in rows)*log(2*len(rows)/alpha)/2))
++        if not exact and len({r[2] for r in rows})>1:err=1.0
++        cash=float(config['money']);alive=1.0;utility=0.0;unused_income=0.0;round_income=[]
++        kind_index=('Small','Big','Boss').index(config['next_kind']) if config['next_kind'] in ('Small','Big','Boss') else None
++        gamma=config['options'].get('gamma',1)
++        working=copy_config(config);future_rows=rows;horizon_scores=[]
++        for t,target in enumerate(targets):
++            if t:
++                working['hands']=working['analysis'].get('next_blind',{}).get('base_hands',working['hands'])
++                working['discards']=working['analysis'].get('next_blind',{}).get('base_discards',working['discards'])
++                future_rows,_=self._responses(working)
++            future_distribution=Counter()
++            for stats,_,weight in future_rows:future_distribution[stats['expected_awarded_score']]+=weight
++            model=aggregate_round(dict(future_distribution),working['hands'],target)
++            horizon_scores.append(sum(s*p for s,p in future_distribution.items()))
++            utility+=gamma**t*alive*model['capped_utility']
++            kind=('Small','Big','Boss')[(kind_index+t)%3] if kind_index is not None else 'unknown'
++            income=sum(RULES['joker_profiles'].get(r.get('name'),{}).get('income_per_round',0)
++                       for r in working['jokers'] if not r.get('debuffed'))
++            reward=config['economy'].get('reward_by_kind',{}).get(kind,config['economy'].get('round_reward',0))
++            bonus=model['unused_hands']*config['economy'].get('dollars_per_unused_hand',1)
++            rent=config['economy'].get('rental_rate',3)*sum(bool(r.get('rental')) for r in working['jokers'])
++            payout=alive*(bonus+model['clear']*(reward+income+interest(cash-rent,config['economy']))-rent)
++            # Guaranteed per-play earnings are a model expectation here; they
++            # never enter the observed wallet or an action affordability check.
++            payout+=alive*average('guaranteed_money')*model['hands_used']
++            unused_income+=alive*bonus;cash+=payout;round_income.append(payout);alive*=model['clear']
++            working=aggregate_progression(working,future_rows,model['hands_used'],kind)
++        resale=sum(r.get('_values',{}).get('sell_value',r.get('sell_value',0)) for r in working['jokers'] if not r.get('eternal'))
++        probabilities=formation_probabilities(config['deck'],config['hand_size'],
++            jokers=[joker(r,config['deck'],config['raw'],fresh=r.get('_fresh',False)) for r in config['jokers']],
++            samples=config['options'].get('formation_samples',32),seed=config['options'].get('seed',0),exact_limit=config['options'].get('exact_limit',128)) if formation else None
++        median_score=next(s for s in sorted(scores) if sum(p for v,p in scores.items() if v<=s)>=.5)
++        result={'mean_round_score':avg['expected_score'],'median_round_score':median_score*avg['hands_used'],
++            'mean_score_per_played_hand':average('expected_awarded_score'),'minimum_modelled_round_score':min(minimum)*hands,
++            'maximum_modelled_round_score':max(maximum)*hands,'clearance_margin':average('minimum_score')*hands/targets[0]-1,
++            'clear_probability_interval':[max(0,round_low['clear']-err),min(1,round_high['clear']+err)],
++            'model_clear_probability_interval':[round_low['clear'],round_high['clear']],
++            'discounted_clearance_utility':utility,'terminal_cash':cash,'terminal_liquidation_wealth':cash+resale,
++            'cash_after_purchase':config['money'],'next_interest':interest(config['money'],config['economy']),
++            'expected_unused_hand_income':unused_income,'expected_unused_hands_next_blind':avg['unused_hands'],
++            'expected_hands_used_next_blind':avg['hands_used'],'round_income_projection':round_income,
++            'horizon_mean_score_per_hand':horizon_scores,
++            'hand_formation':probabilities,'played_hand_frequency':dict(Counter(r[0]['hand'] for r in rows)),
++            'horizon_targets':targets,'horizon_source':source,'samples':len(rows),'exact':exact and hands==1,
++            'sampling_cdf_error':err,'scenario_seed':config['options'].get('seed',0),'simulation_steps':0,
++            'representative_joker_order':rows[0][1],
++            'assumptions':['Repeated-hand score convolution assumes IID current-deal responses; no future card states are expanded.',
++                'Discards and unknown boss rules are not simulated; declared growth/decay use aggregate event moments on current deals.',
++                'Pareto action suppression is restricted to the deterministic constant Chips/Mult family; other effects evaluate all current selections.',
++                'Joker order is checked with one native pair swap on the best retained selection.'],
++            'scope':'conditional current-deal C response model; not calibrated full-run survival','model':'connections-v2'}
++        self.cache[key]=deepcopy(result);return result
+--- before/Buyer/skips.py
++++ after/Buyer/skips.py
+@@ -0,0 +1,197 @@
++"""Visible Skip rewards versus a paid blind and its shop opportunity.
++
++The result is conditional on the same public-deck C models as Buyer. No seed,
++future offer, future draw or undisclosed boss is consulted. A combined plan
++may assess both visible optional blinds, but executes one advertised action
++and re-evaluates the newly observed menu.
++"""
++from copy import deepcopy
++import json
++import derrisor as d
++
++from .model import ROOT, normalize, evolve, HANDS, Unsupported, RULES, joker, number
++from .response import ResponseEvaluator
++from .market import forecast, projection_key, DATA as MARKET
++from .evaluate import Evaluator, interest
++
++POLICY='visible-reward-and-lost-shop-v1'
++DATA=json.loads((ROOT/'human_data/buyer/skips.json').read_text())
++PACKS={key:(MARKET['packs'][value]['kind'],MARKET['packs'][value]['size'],MARKET['packs'][value]['choose'])
++       for key,value in DATA['pack_rewards'].items()}
++
++
++def _tag(config,tag,context,*,copies=1):
++    """Apply only visible deterministic rewards; deferred rewards stay deferred."""
++    key=tag.get('key');values={**DATA['tags'].get(key,{}),**tag.get('config',{})};money=0;pending=[];packs=[]
++    for field,value in values.items():
++        if field in ('dollars','max','dollars_per_hand','dollars_per_discard','skip_bonus','h_size','levels'):
++            number(value,'tag '+field,integer=field in ('h_size','levels'),minimum=0)
++    for _ in range(copies):
++        if key=='tag_economy':money=min(values['max'],max(0,config['money']))
++        elif key=='tag_skip':money=(context['skips']+1)*values['skip_bonus']
++        elif key=='tag_handy':money=context['hands_played']*values['dollars_per_hand']
++        elif key=='tag_garbage':money=context['unused_discards']*values['dollars_per_discard']
++        elif key=='tag_investment':pending.append({'when':'Boss','dollars':values['dollars']})
++        elif key=='tag_orbital':
++            hand=HANDS.get(tag.get('orbital_hand'),tag.get('orbital_hand'))
++            if hand not in set(HANDS.values()):raise Unsupported('visible Orbital hand is unavailable')
++            config['levels'][hand]=config['levels'].get(hand,1)+values['levels']
++            if hand=='STRAIGHT_FLUSH':config['levels']['ROYAL_FLUSH']=config['levels'][hand]
++        elif key=='tag_juggle':config['hand_size']+=values['h_size']
++        elif key=='tag_double':context['double_tags']=context.get('double_tags',0)+1
++        elif key in PACKS:packs.append(PACKS[key])
++        else:raise Unsupported('Skip reward not yet modelled: '+str(key))
++        config['money']+=money
++    return pending,packs
++
++
++def _config(snapshot,blind,options):
++    source=deepcopy(snapshot);source['buyer']={**source.get('buyer',{}),**options,'max_rounds':1}
++    analysis=source['state']['shop_analysis']
++    analysis['next_blind']={**analysis['next_blind'],'kind':blind['kind'],'score':blind['score']}
++    analysis['economy']['reward_by_kind'][blind['kind']]=blind['reward']
++    config=normalize(source)
++    if blind['kind']=='Boss':
++        name=blind.get('name')
++        if name not in DATA['boss_rules']:raise Unsupported('Skip projection does not represent visible boss rule: '+str(name))
++        rule=DATA['boss_rules'][name]
++        config['visible_blind_rule']={k:v for k,v in rule.items() if k in ('suit','faces','required_play_count')}
++        config['hand_size']=max(1,config['hand_size']+rule.get('hand_size_delta',0))
++        config['hands']=rule.get('hands',config['hands']);config['discards']=rule.get('discards',config['discards'])
++    return config
++
++
++def decide_skip(snapshot,*,options=None):
++    game=snapshot['state'];context=game.get('skip_context');options=dict(options or {})
++    select=[a for a in snapshot.get('actions_available',[]) if a.get('type')=='select_blind']
++    if len(select)!=1:raise Unsupported('exactly one currently offered Blind is required')
++    kind=select[0].get('parameters',{}).get('blind');action={'type':'select_blind','blind':kind}
++    report={'policy':POLICY,'action':action,'alternatives':[],'limitations':[]}
++    legal=any(a.get('type')=='skip_blind' and a.get('parameters',{}).get('blind')==kind
++              for a in snapshot.get('actions_available',[]))
++    if not legal:
++        report['reason']='the game does not advertise Skip for this blind';return report
++    if options.get('skip_policy','enabled')=='disabled':report['reason']='Skip disabled by user';return report
++    if not isinstance(context,dict) or context.get('schema_version')!=1:
++        report['reason']='reopen Balatro to load visible Skip rewards; selecting normally';return report
++    blinds=context.get('blinds',[])
++    if not isinstance(blinds,list) or any(not isinstance(b,dict) for b in blinds):
++        report['reason']='visible blind metadata is invalid';return report
++    if any(type(b.get('score')) not in (int,float) or b['score']<=0 or type(b.get('reward')) not in (int,float) or b['reward']<0 for b in blinds):
++        report['reason']='visible Blind score/reward is incomplete';return report
++    current=next((b for b in blinds if b.get('current') and b.get('kind')==kind),None)
++    if not current or not current.get('tag'):
++        report['reason']='the current visible Skip reward is incomplete';return report
++    index=('Small','Big','Boss').index(kind)
++    candidates=[]
++    for count in (1,2):
++        end=index+count
++        if end>=3:continue
++        skipped=[next((b for b in blinds if b.get('kind')==('Small','Big','Boss')[i]),None) for i in range(index,end)]
++        after=next((b for b in blinds if b.get('kind')==('Small','Big','Boss')[end]),None)
++        if not after or not all(b and b.get('tag') for b in skipped):continue
++        candidates.append((skipped,after))
++    engine=ResponseEvaluator();best=None
++    for skipped,after in candidates:
++        entry={'skipped':[b['kind'] for b in skipped],'next_blind':after['name'],
++               'shops_forgone':len(skipped),'blind_rewards_forgone':sum(b['reward'] for b in skipped)}
++        try:
++            common=_config(snapshot,after,options);base=engine.evaluate(common,formation=False)
++            changed=deepcopy(common);pending=[];packs=[];double=sum(t.get('key')=='tag_double' and not t.get('triggered') for t in context.get('owned_tags',[]))
++            local_context={**context,'double_tags':double}
++            for blind in skipped:
++                is_double=blind['tag'].get('key')=='tag_double'
++                deferred,reveals=_tag(changed,blind['tag'],local_context,copies=1 if is_double else 1+double)
++                pending+=deferred;packs+=reveals
++                double=local_context['double_tags'] if is_double else 0
++                local_context['double_tags']=double
++                evolve(changed,'skips');local_context['skips']+=1
++                changed['raw']['skips']=local_context['skips']
++            skip=engine.evaluate(changed,formation=False)
++            # A free pack is received immediately, before the next Blind.
++            # Unknown contents are integrated, never inspected in the game.
++            for n,(pack_kind,size,choose) in enumerate(packs):
++                if n:
++                    entry['additional_free_packs_uncredited']=len(packs)-1
++                    break
++                offer={'id':'skip-pack-'+str(n),'name':'Skip reward pack','kind':'Booster','cost':0,
++                       'pack':{'kind':pack_kind,'size':size,'choose':choose}}
++                projected=forecast(changed,engine,base,offer=offer)
++                skip=projected['prediction'];entry['reward_pack']=projected
++            # Compare at a common next-blind endpoint. PLAY earns rewards and
++            # gets shops BEFORE this endpoint; SKIP gets neither. Forecast the
++            # upper row using a generous available wallet, so the omitted
++            # unused-hand dollars cannot make Skip look artificially better.
++            play=deepcopy(common);p_reach=1.0;lost_payout=0.0;lost_unused=0.0
++            for blind in skipped:
++                first=_config(snapshot,blind,options)
++                # The existing native multi-hand/discard policy is affordable
++                # for these few alternatives and preserves the true discard
++                # budget in the immediate blind comparison.
++                exact_engine=Evaluator();first['options']['max_rounds']=1
++                immediate=exact_engine.evaluate(first,formation=False)
++                probability=sum(immediate['model_clear_probability_interval'])/2
++                payout=max(0,immediate['terminal_cash']-first['money'])
++                lost_payout+=payout;lost_unused+=max(0,first['hands']-1)*first['economy'].get('dollars_per_unused_hand',1)
++                p_reach*=probability
++                fixed_income=sum(RULES['joker_profiles'].get(j.get('name'),{}).get('income_per_round',0)
++                                 for j in play['jokers'] if not j.get('debuffed'))
++                optimistic_payout=(blind['reward']+max(0,first['hands']-1)*first['economy'].get('dollars_per_unused_hand',1)
++                                   +interest(play['money'],first['economy'])+fixed_income)
++                play['money']+=max(payout,optimistic_payout)
++                evolve(play,'hands',int(immediate.get('expected_hands_used_next_blind',0)))
++                evolve(play,'discarded_cards',immediate.get('expected_discarded_cards_next_blind',0))
++                evolve(play,'rounds')
++                frequencies=immediate.get('played_hand_frequency',{});samples=immediate['samples']
++                for row in play['jokers']:
++                    value=joker(row,play['deck'],play['raw'],fresh=row.get('_fresh',False))
++                    kinds={'JOCKER_HAND_GROWTH':('Two Pair','Full House','Flush House'),
++                           'JOCKER_HAND_CHIP_GROWTH':('Straight','Straight Flush','Royal Flush')}.get(value.effect)
++                    if kinds:
++                        count=int(sum(frequencies.get(k,0) for k in kinds)/samples)
++                        field='chips' if value.effect=='JOCKER_HAND_CHIP_GROWTH' else 'mult'
++                        row.setdefault('_values',{})[field]=getattr(value,field)+value.amount*count
++                        if field=='chips':row['_values'][field]=int(row['_values'][field])
++                from .evaluate import _prune
++                _prune(play)
++            play['analysis']['reroll_cost']=0
++            play['analysis']=deepcopy(play['analysis'])
++            play['analysis']['generation']['slots_per_reroll']*=len(skipped)
++            shop=forecast(play,engine,base)
++            play_prediction=shop['prediction']
++            # More than one foregone shop is not silently priced as one.
++            # A second unknown shop cannot be represented by repeatedly
++            # granting the same first-shop reward; leave it an explicit gap.
++            entry['shop_opportunity_model']='pooled upper rows with shared money and advance access to all rows; optimistic PLAY approximation'
++            skip_chance=sum(skip['model_clear_probability_interval'])/2
++            for reward in pending:
++                if after['kind']=='Boss':
++                    amount=reward['dollars']*skip_chance
++                    skip={**skip,'terminal_cash':skip['terminal_cash']+amount,
++                          'terminal_liquidation_wealth':skip['terminal_liquidation_wealth']+amount}
++                else:entry.setdefault('deferred_uncredited',[]).append(reward)
++            play_chance=p_reach*sum(play_prediction['model_clear_probability_interval'])/2
++            # Survival first, then cumulative survival-weighted income/value.
++            # No invented conversion between Chips and dollars is introduced.
++            skip_key=(skip_chance,skip['discounted_clearance_utility'],skip['terminal_liquidation_wealth'],skip['mean_score_per_played_hand'])
++            play_key=(play_chance,p_reach*play_prediction['discounted_clearance_utility'],
++                      p_reach*play_prediction['terminal_liquidation_wealth'],play_prediction['mean_score_per_played_hand'])
++            # Missing extra shops cannot be used to authorize a double Skip.
++            usable=True
++            entry.update(status='evaluated',skip_prediction=skip,play_prediction=play_prediction,
++                         play_reach_probability=p_reach,skip_clear_probability=skip_chance,
++                         play_clear_probability=play_chance,lost_payout_projection=lost_payout,
++                         unused_hand_payout_forgone_upper=lost_unused,
++                         future_shop=shop,preferred=usable and skip_key>play_key,
++                         comparable_endpoint=after['kind'])
++            if entry['preferred'] and (best is None or skip_key>best[0]):best=(skip_key,entry)
++        except (Unsupported,d.Error,ValueError,TypeError,KeyError) as error:entry.update(status='unavailable',reason=str(error))
++        report['alternatives'].append(entry)
++    if best:
++        report['action']={'type':'skip_blind','blind':kind};report['reason']='visible reward beats playing plus the foregone shop at the common next-blind endpoint'
++    else:report['reason']='no supported Skip plan beats playing and keeping shop access'
++    report['limitations']=['Conditional public-deck forecasts are not calibrated run win rates.',
++        'Unseen future packs/vouchers are omitted from the shop opportunity; the upper row is explicitly priced.',
++        'Two foregone shops are approximated by pooled upper rows, with advance access to both and shared money.',
++        'Special boss rules beyond the native score scenario are not resolved by this projection.']
++    return report
+--- before/Makefile
++++ after/Makefile
+@@ -29,7 +29,7 @@
+ 	./.build/api-checks
+ 
+ check-python: all
+-	$(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden tests.test_pricing tests.test_market tests.test_seed_benchmark
++	$(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden tests.test_pricing tests.test_market tests.test_seed_benchmark tests.test_connections tests.test_skips tests.test_batch_response
+ 
+ # Visual integration is separate so the C/FFI baseline needs no OpenCV/Tesseract.
+ check-pair: all
+@@ -44,7 +44,7 @@
+ 	$(CC) $(CPPFLAGS) -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer $(API_CHECKS) derrisor_api.c $(CORE) $(LDLIBS) -o .build/api-sanitize
+ 	ASAN_OPTIONS=detect_leaks=0 ./.build/api-sanitize
+ 	$(CC) $(CPPFLAGS) -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=undefined -fno-sanitize-recover=all -fPIC -shared derrisor_api.c $(CORE) $(LDLIBS) -o .build/libderrisor-ubsan.so
+-	DERRISOR_LIBRARY="$(CURDIR)/.build/libderrisor-ubsan.so" $(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden tests.test_pricing tests.test_market tests.test_seed_benchmark
++	DERRISOR_LIBRARY="$(CURDIR)/.build/libderrisor-ubsan.so" $(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden tests.test_pricing tests.test_market tests.test_seed_benchmark tests.test_connections tests.test_skips tests.test_batch_response
+ 
+ clean:
+ 	rm -rf .build
+--- before/derrisor_api.c
++++ after/derrisor_api.c
+@@ -518,6 +518,74 @@
+     choice_clear(&choice);
+     return result;
+ }
++int drs_classify_many(DerrisorSnapshot *s, const int *rows, int count, uint64_t *keys) {
++    if (!s || !rows || !keys || count<1 || count>16384)
++        return fail(s,"Invalid current-classification batch buffers or count");
++    if (!prepare(s)) return 0;
++    if (tam(&s->state.cards_in_hand)>64) return fail(s,"Current classification mask exceeds 64 cards");
++    for (int row=0;row<count;row++) {
++        const int *record=rows+6*row;
++        if (record[0]<1 || record[0]>5) return fail(s,"A batch play needs 1..5 card slots");
++        Choice choice;choice_init(&choice);
++        for (int i=0;i<record[0];i++) {
++            if (record[i+1]<0 || record[i+1]>=tam(&s->state.cards_in_hand)) {
++                choice_clear(&choice);return fail(s,"Invalid batch card slot");
++            }
++            for (int j=0;j<i;j++) if (record[i+1]==record[j+1]) {
++                choice_clear(&choice);return fail(s,"Duplicate batch card slot");
++            }
++            if (!push(&choice.selected,&record[i+1],sizeof(int))) {
++                choice_clear(&choice);return fail(s,"Allocation failed");
++            }
++        }
++        List scored;ini(&scored);
++        keys[2*row]=classify_choice(&s->state,&choice,&scored);keys[2*row+1]=0;
++        for (Node *n=scored.start;n;n=n->next) keys[2*row+1]|=UINT64_C(1)<<*(int *)n->data;
++        clear(&scored);choice_clear(&choice);
++    }
++    return 1;
++}
++int drs_evaluate_many(DerrisorSnapshot *s, const int *rows, int count, double *scores) {
++    if (!s || !rows || !scores || count < 1 || count > 16384)
++        return fail(s, "Invalid current-action batch buffers or count");
++    for (int row = 0; row < count; row++) {
++        if (!prepare(s)) return 0;
++        const int *record = rows + 6*row;
++        if (record[0] < 1 || record[0] > 5)
++            return fail(s, "A batch play needs 1..5 card slots");
++        for (int i=0;i<record[0];i++) {
++            if (record[i+1]<0 || record[i+1]>=tam(&s->state.cards_in_hand))
++                return fail(s, "Invalid batch card slot");
++            for (int j=0;j<i;j++) if (record[i+1]==record[j+1])
++                return fail(s, "Duplicate batch card slot");
++        }
++        double *out = scores + 9*row;
++        for (int i=0;i<9;i++) out[i]=0;
++        Choice choice;
++        choice_init(&choice);
++        for (int i = 0; i < record[0]; i++) {
++            if (!push(&choice.selected, &record[i+1], sizeof(int))) {
++                choice_clear(&choice); return fail(s, "Allocation failed");
++            }
++        }
++        if (!evaluate_action(&s->state, &choice)) {
++            choice_clear(&choice); continue;
++        }
++        const Statistics *v = &choice.stats;
++        if (!isfinite(v->chips) || !isfinite(v->mult) || !isfinite(v->lucky_step) ||
++            !isfinite(v->expected_score) || !isfinite(v->expected_money) ||
++            !isfinite(v->permanent_mult) || !isfinite(v->permanent_xmult) ||
++            !isfinite(v->win_probability) || !isfinite(v->minimum_score) ||
++            !isfinite(v->maximum_score) || !isfinite(v->expected_awarded_score)) {
++            choice_clear(&choice); return fail(s, "Effect arithmetic exceeds finite statistics range");
++        }
++        out[0]=1;out[1]=v->hand;out[2]=v->minimum_score;out[3]=v->maximum_score;
++        out[4]=v->expected_awarded_score;out[5]=v->guaranteed_money;
++        out[6]=v->chips;out[7]=v->mult;out[8]=v->scored_rank_processings[2];
++        choice_clear(&choice);
++    }
++    return 1;
++}
+ double drs_deck_chance(DerrisorSnapshot *s, int draws, int level, int nipe) {
+     if (!s || draws < 0 || (level != 0 && (level < 2 || level > 14)) || nipe < -1 || nipe > 3) {
+         fail(s, "Invalid count query"); return NAN;
+--- before/derrisor_api.h
++++ after/derrisor_api.h
+@@ -1,5 +1,6 @@
+ #ifndef DERRISOR_API_H
+ #define DERRISOR_API_H
++#include <stdint.h>
+ /* Scalar ABI. ctypes never mirrors C structs/Lists. Returned text is borrowed. */
+ typedef struct DerrisorSnapshot DerrisorSnapshot;
+ enum { DRS_HAND, DRS_DECK, DRS_USED_ITEMS };
+@@ -32,6 +33,16 @@
+ const char *drs_evaluate(DerrisorSnapshot *s, const int *slots, int count, int item,
+                          int first, int second, int sell, int sell_item,
+                          int swap_first, int swap_second);
++/* Optional ABI-v1 transport query, no action execution or policy change.
++   rows: count records of 6 ints: length, then up to 5 current-card slots.
++   scores: count records of 9 doubles: supported, hand_id, min, max, awarded,
++   guaranteed money, chips, mult, scored twos. Unsupported effect combinations
++   have supported=0; malformed arguments fail the whole query. Ignore all
++   output on return 0. */
++int drs_evaluate_many(DerrisorSnapshot *s, const int *rows, int count, double *scores);
++/* Same current-action records; output pairs are native hand ID and scored
++   current-card bit mask. This is classification only, not a scoring policy. */
++int drs_classify_many(DerrisorSnapshot *s, const int *rows, int count, uint64_t *keys);
+ /* Public anonymous multiset and verified ordering for uncertain CURRENT cards. */
+ int drs_public_card(DerrisorSnapshot *, int count, int level, int chips, int enchant,
+                     int edit, int seal, int nipe, int royal, int debuffed,
+--- before/docs/buyer-connections.md
++++ after/docs/buyer-connections.md
+@@ -0,0 +1,57 @@
++# Buyer: connections, probabilities and Skips
++
++The default is now `connections-v2`. The previous Buyer was frozen in `legacy/Buyer/2026-10-28-joint-market-v1`, including source, JSON, tests and fingerprints. The original `Buyer/results/d0000000-d0000019` series is preserved. Strategic C algorithms and `derrisor.py` remain unchanged. Only `derrisor_api.c/.h` gain optional numeric-array queries for current-action classification/scoring. These call the existing C functions and execute no actions. ABI 1 and existing scalar queries remain compatible.
++
++## Evaluation, priority and suppression
++
++`Buyer/connections.py` links items, hand patterns and public resources: Baron/Mime/Kings, Blueprint/neighbors, Constellation/Planets, Hologram/added cards, Chips/Mult and declared relationships. Connections schedule native evaluations and observed pairs. They do not add arbitrary score bonuses.
++
++`Buyer/response.py` scores synthetic current public-deck deals in C and reuses equivalent native inputs. Cash remains relevant for money-dependent effects. An added card is integrated with inclusion probability `h/(N+1)`, using conditional deals with and without it. Paid offer layouts reuse these responses rather than repeatedly simulating complete blind trajectories.
++
++Final priority is lexicographic: conditional survival, blind utility, score per hand growth while progression remains, wealth and cash. No arbitrary Chips/dollars conversion is introduced. All observed upper slots, shared purchasing money and actual voucher-modified rates are used. Rerolls retain packs and vouchers.
++
++Suppression reuses equivalent native inputs and current deals. Native classification groups selections sharing type, scored cards, played-card count and retained special-card inputs, restricted to an audited set of effects. Held-card and unrepresented pattern dependencies keep all selections. `buyer.selection_suppression=false` disables this grouping; `buyer.batch_transport=false` uses the earlier scalar transport. A per-type Pareto frontier is shared only in the deterministic constant Chips/Mult family, excluding card effects that add Mult or introduce luck. Chips, Mult and guaranteed-money coordinates retain monotonicity in this family. Held, rank, suit, copy and other dependencies score **all current selections**. An ablation exposed Raised Fist underestimation in the preliminary three-actions-per-type version; that reduction was removed. Controls can set `buyer.response_portfolio=false`, `buyer.response_cache=false` or `buyer.connection_priority=false`. No mathematical novelty or changes to the independent HS project are claimed.
++
++The fast path scores current deals/actions in C and validates current IDs, prices and advertised API permissions before execution. Optional `buyer.verify_native=true` checks up to three finalists with the earlier multi-hand/discard estimator. It defaults to false because it reintroduces trajectory cost; it does not prove global optimality or validate an unseen reroll. Revealed pack choices are evaluated after opening, with actual visible targets and limits. Scoring contexts retain remaining deck size (`N-h`) and available discards for Blue Joker, Banner and Mystic Summit.
++
++## Favorable encounters
++
++Reports separate integrated purchase probability from `favorable_encounter`: the analytic chance of at least one classified favorable affordable singleton, without selling. Unclassified probability mass remains explicit. This is not run-win probability; combinations can be useful even when neither singleton is useful alone.
++
++Uniform name pools without replacement use elementary symmetric means of item miss probabilities, combined with fixed category/rarity rates. The IID `1-(1-p)^n` formula is not applied to dependent draws. Showman permits the replacement formula when its assumptions hold. Small pools with fallbacks and unmodelled variants retain conditional offer integration instead of a false exact claim.
++
++Round clearance convolves an empirical distribution of current-deal scores. **Successive hands are approximated as IID**; no successor deck states are expanded. Discards, moment-based growth/decay and unrepresented boss restrictions remain structural approximation errors. Optional native finalist validation uses the earlier trajectory policy. Sampling intervals do not bound these structural errors; dependent weighted strata use conservative uncertainty.
++
++## Unused-hand income
++
++Vanilla pays `$1 × unused hands`, subject to observed modifiers in `shop_analysis.economy.dollars_per_unused_hand`. Both evaluators expose `expected_unused_hand_income`; the earlier evaluator already included it in terminal cash. The response model also reports expected used/unused hands. Bonuses are projected only on winning outcomes and never become current purchase funds. The C play policy was not changed.
++
++## Skips
++
++Buying/selling Troubadour and Merry Andy updates hand size and future hand/discard resources from `human_data/buyer/rules.json`. A fresh Throwback uses the observed public Skip count instead of assuming zero; owned Throwback retains its observed xMult.
++
++`Buyer/skips.py` compares playing and receiving its shop with skipping and having to clear the next blind before shopping. Lua publishes `skip_context` only from visible blind-menu boxes and tags. It creates no tags, reads no RNG and exports no undisplayed future bosses.
++
++Plans may consider one or two visible optional blinds, but execute one advertised legal Skip and re-evaluate. Boss Skip is never invented. Confirmation requires a changed offered blind or entry into the reward pack; a revision change alone is insufficient.
++
++The model accounts for lost rewards, unused-hand income, declared growth, reaching the next shop and the upper-row shop opportunity. Two lost shops are approximated by pooled rows with shared money and advance access: an optimistic PLAY approximation. Unknown future packs/vouchers are omitted. Between-blind growth uses approximate moments/integer counters, not guaranteed observations.
++
++Economy, Skip, Handy, Garbage, Investment, Orbital, Juggle, Double and five free-pack types have models. Investment is credited only after a projected boss victory. Extra duplicated free packs are explicitly uncredited. Shop creation/modification tags, Top-up and unknown rewards remain unpriced; the agent selects the blind normally if it cannot justify Skip. Audited constants live in `human_data/buyer/skips.json`, overridden by visible dynamic fields.
++
++Supported boss projections cover The Club/Goad/Window/Head/Plant/Psychic/Manacle/Needle/Water/Wall and Violet Vessel. Other boss rules do not receive invented favorable forecasts; ordinary native play remains available.
++
++## Running and controls
++
++Save and reopen Balatro to load the updated Lua observation, then run:
++
++```sh
++python -u -m pairplay --live --auto-buy
++```
++
++Use `--no-skips` for a Skip ablation and `--buyer-model legacy` for the earlier trajectory estimator. Start the revised seed series in its own directory:
++
++```sh
++python -u -m pairplay.benchmark --output Buyer/results/d0000000-d0000019-connections-v2
++```
++
++The manifest records model, Skip policy, fingerprints and parameters. Old results cannot resume under changed code as if they were the same experiment. Logs distinguish decisions, projections and real outcomes. Offline speed improvements do not establish better purchases or higher win rate.
+--- before/docs/buyer-connections.pt-BR.md
++++ after/docs/buyer-connections.pt-BR.md
+@@ -0,0 +1,57 @@
++# Buyer: conexões, probabilidades e Skips
++
++O padrão agora é `connections-v2`. O Buyer anterior foi congelado em `legacy/Buyer/2026-10-28-joint-market-v1`, com fontes, JSONs, testes e hashes. A série original em `Buyer/results/d0000000-d0000019` permanece intacta. Os algoritmos estratégicos C e `derrisor.py` permanecem intactos. Somente `derrisor_api.c/.h` recebem consultas opcionais em lote, para classificação e pontuação de ações atuais por arrays numéricos. Elas chamam as funções C existentes e não executam ações. O ABI 1 e as consultas individuais permanecem compatíveis.
++
++## Avaliação, prioridade e supressão
++
++`Buyer/connections.py` conecta itens, padrões de mão e recursos públicos: Baron/Mime/Kings, Blueprint/vizinhos, Constellation/Planets, Hologram/cartas adicionadas, Chips/Mult e outros vínculos declarados. Essas conexões ordenam avaliações e pares candidatos. Não somam bônus artificiais à pontuação.
++
++`Buyer/response.py` consulta o pontuador C em mãos sintéticas do baralho público atual. Reutiliza respostas com os mesmos campos nativos, mantendo dinheiro quando há Bull/Bootstraps e outros efeitos monetários. Compras equivalentes não repetem toda a trajetória de blinds. Uma carta nova é integrada com probabilidade de inclusão `h/(N+1)`, usando estratos de mãos com e sem essa carta.
++
++A prioridade final continua lexicográfica: sobrevivência condicional, utilidade das blinds, ganho de pontos por mão enquanto houver progressão, patrimônio e caixa. Dólares não são convertidos em Chips por um peso arbitrário. O reroll usa todos os slots superiores observados, o orçamento compartilhado e as taxas reais já modificadas por vouchers. Packs e vouchers não são renovados.
++
++A supressão reutiliza entradas nativas e mãos atuais equivalentes. A classificação C permite agrupar seleções com o mesmo tipo, as mesmas cartas pontuadas, o mesmo número de cartas jogadas e as mesmas cartas especiais retidas. Esse agrupamento só é habilitado para uma lista auditada de efeitos; efeitos de cartas retidas e padrões não representados usam todas as seleções. `buyer.selection_suppression=false` fornece o controle sem esse agrupamento; `buyer.batch_transport=false` usa o transporte individual anterior. Uma fronteira de Pareto por tipo de mão é compartilhada apenas na família determinística de Chips/Mult constantes, sem efeitos de carta que somem Mult ou introduzam sorte. Nesse caso, as coordenadas Chips, Mult e dinheiro garantido preservam monotonicidade. Efeitos de cartas na mão, ranks, naipes, cópia e outras dependências avaliam **todas as seleções atuais**. Uma ablação detectou subestimação do Raised Fist na versão preliminar de três ações por tipo; essa redução foi removida. `buyer.response_portfolio=false` desativa a fronteira especializada; `buyer.response_cache=false` desativa a reutilização; `buyer.connection_priority=false` desativa a prioridade das conexões. Não se alega novidade matemática nem alteração do projeto HS independente.
++
++O fluxo rápido usa o pontuador C nas mãos e ações atuais, com validação de IDs, preços e permissões da API antes de executar. O controle opcional `buyer.verify_native=true` confere até três finalistas no avaliador anterior de múltiplas mãos e descartes; ele fica desligado no padrão porque reintroduz o custo das trajetórias. Essa conferência também não prova ótimo global nem valida um resultado futuro do reroll. As escolhas reveladas de pack são avaliadas depois de sua abertura, com alvos visíveis e limites reais. Os contextos de pontuação incluem cartas restantes (`N-h`) e descartes disponíveis, preservando Blue Joker, Banner e Mystic Summit.
++
++## Chance de uma peça favorável
++
++Os relatórios separam a probabilidade de compra na integração das ofertas e `favorable_encounter`, a chance analítica de aparecer ao menos uma variante individual já avaliada como favorável e comprável sem venda. Massa ainda não avaliada continua identificada como não classificada. Esse evento não equivale à chance de ganhar a run; combinações também podem ser boas mesmo quando nenhuma peça é suficiente sozinha.
++
++Para pools uniformes sem reposição de nomes, a chance de nenhum acerto usa médias simétricas elementares das probabilidades de falha por item, combinadas pelas taxas das categorias/raridades. Não se aplica `1-(1-p)^n` a sorteios dependentes. Com Showman, a fórmula independente pode ser usada quando suas hipóteses valem. Pools pequenos com fallback e variantes não modeladas permanecem na integração condicional, sem alegação de exatidão analítica.
++
++As probabilidades de fechar uma blind usam convolução da distribuição empírica de pontos atuais. **Mãos consecutivas são aproximadas como IID**, sem expandir estados sucessores do baralho. Descartes, aproximações por momentos no crescimento/decadência e restrições de bosses não representadas são fontes de erro desse modelo; a conferência nativa opcional dos finalistas usa a política anterior de trajetórias. Intervalos de amostragem não limitam esse erro estrutural. Estratos dependentes com pesos diferentes usam intervalo conservador, sem falsa precisão.
++
++## Mãos restantes e renda
++
++A renda vanilla é `$1 × mãos restantes`, salvo modificadores. O valor observado vem de `shop_analysis.economy.dollars_per_unused_hand`. Tanto o avaliador anterior quanto o novo expõem `expected_unused_hand_income`; o anterior já incluía essa renda no caixa projetado. O novo informa também mãos usadas e restantes esperadas. O pagamento só é projetado em eventos de vitória, nunca vira dinheiro disponível para uma compra atual. Não houve mudança da política de jogadas do C.
++
++## Skips
++
++Comprar/vender Troubadour e Merry Andy atualiza o tamanho da mão e os recursos futuros de mãos/descartes a partir de `human_data/buyer/rules.json`. Um Throwback novo usa o contador público observado de Skips, sem presumir zero; o Throwback já possuído mantém seu xMult observado.
++
++`Buyer/skips.py` compara jogar e obter sua loja com pular e enfrentar a próxima blind antes de voltar à loja. A ponte publica `skip_context` apenas no menu de seleção, lendo as próprias caixas e tags visíveis, sem criar tags, consumir RNG ou consultar escolhas de bosses não exibidas.
++
++São avaliados planos com uma ou duas blinds opcionais visíveis; a execução envia **um Skip anunciado como legal** e reavalia a tela seguinte. Boss não recebe Skip por regra inventada. A confirmação exige mudança da blind oferecida ou entrada no pack de recompensa; mudar apenas a revisão não basta.
++
++Os cálculos incluem pagamentos e renda por mãos perdidos, crescimento declarado, risco para alcançar a próxima loja e a oportunidade de compra da fileira superior. Duas lojas perdidas são aproximadas por fileiras reunidas, com orçamento compartilhado e acesso antecipado às ofertas: é uma aproximação otimista de jogar. Packs/vouchers desconhecidos de lojas futuras não são incluídos. Crescimento entre blinds usa momentos e contadores inteiros aproximados, não observações futuras garantidas.
++
++Há modelos para Economy, Skip, Handy, Garbage, Investment, Orbital, Juggle, Double e os cinco tipos de pack gratuito. Investment é creditado apenas após vitória projetada sobre Boss. Packs extras duplicados não recebem valor adicional nesta versão; isso fica explícito. Tags de criação/modificação de loja, Top-up e recompensas desconhecidas ainda não são precificadas: o agente joga normalmente quando não consegue justificar o Skip. As constantes auditadas estão em `human_data/buyer/skips.json`; propriedades visíveis prevalecem.
++
++The Club/Goad/Window/Head/Plant/Psychic/Manacle/Needle/Water/Wall e Violet Vessel têm regras de projeção suportadas. Outros bosses não recebem uma previsão favorável inventada. O agente pode enfrentá-los normalmente pelo jogador C e pela integração já existente.
++
++## Execução e comparação
++
++Salvar e reabrir o jogo carrega a nova leitura Lua. Depois:
++
++```sh
++python -u -m pairplay --live --auto-buy
++```
++
++Para comparar sem Skips: `--no-skips`. Para usar o avaliador de trajetória anterior: `--buyer-model legacy`. Para uma série nova, sem misturar resultados antigos:
++
++```sh
++python -u -m pairplay.benchmark --output Buyer/results/d0000000-d0000019-connections-v2
++```
++
++O manifesto registra modelo, política de Skip, fontes e parâmetros. Resultados antigos não podem ser retomados como se fossem a mesma versão. Os logs distinguem decisões, projeções e resultados realmente observados. Uma redução de tempo offline não prova compras melhores ou aumento da taxa de vitória.
+--- before/docs/buyer-market.md
++++ after/docs/buyer-market.md
+@@ -1,4 +1,6 @@
+ # Buyer: joint rerolls and booster packs
++
++The active response model and its approximations are documented in [connections-v2](buyer-connections.md). Use `--buyer-model legacy` for the former trajectory estimator.
+ 
+ A reroll pays to reveal the whole upper row. There is no compulsory interest reserve, remaining-shop cash allocation or default two-reroll cap. Observed prices, shared cash/credit, capacity and future interest are evaluated in the resulting configurations. `max_rerolls_per_shop` applies only when explicitly supplied by the user.
+ 
+@@ -34,4 +36,4 @@
+ python -u -m pairplay --live --auto-buy --record Buyer/results/live.jsonl
+ ```
+ 
+-Reopen Balatro to load updated pack targeting and `shop_analysis.market_schema_version=1`. Active I/O stays API-only. Skip remains disabled; its future value must include the forgone shop and survival until the next available shop as well as its visible reward.
++Reopen Balatro to load updated pack targeting and `shop_analysis.market_schema_version=1`. Active I/O stays API-only. The active [Skip evaluator](buyer-connections.md#skips) compares visible rewards with the forgone shop and survival until the next shop; `--no-skips` disables it.
+--- before/docs/buyer-market.pt-BR.md
++++ after/docs/buyer-market.pt-BR.md
+@@ -1,4 +1,6 @@
+ # Buyer: reroll e packs
++
++O modelo ativo de respostas e suas aproximações estão em [connections-v2](buyer-connections.pt-BR.md). Use `--buyer-model legacy` para o avaliador anterior de trajetória.
+ 
+ O reroll é uma opção paga para revelar a fileira superior inteira. Não existe reserva obrigatória de juros, divisão do caixa por lojas restantes nem limite padrão de duas trocas. Preço observado, saldo, crédito, capacidade e interesse futuro entram nas configurações avaliadas. Um limite `max_rerolls_per_shop` só se aplica quando fornecido explicitamente pelo usuário.
+ 
+@@ -36,4 +38,4 @@
+ python -u -m pairplay --live --auto-buy --record Buyer/results/live.jsonl
+ ```
+ 
+-Reabra Balatro após instalar o Lua atualizado para ativar alvos de packs e os metadados de mercado. A API anuncia `shop_analysis.market_schema_version=1`. A entrada e a execução continuam pela API, sem OCR ou mouse. Skip permanece desativado; sua avaliação futura deverá incluir a loja perdida e a sobrevivência até a próxima loja, além da recompensa visível.
++Reabra Balatro após instalar o Lua atualizado para ativar alvos de packs e os metadados de mercado. A API anuncia `shop_analysis.market_schema_version=1`. A entrada e a execução continuam pela API, sem OCR ou mouse. O [avaliador de Skips](buyer-connections.pt-BR.md#skips) compara recompensas visíveis com a loja perdida e a sobrevivência até a próxima loja; `--no-skips` o desativa.
+--- before/docs/pairplay-variables.md
++++ after/docs/pairplay-variables.md
+@@ -279,3 +279,9 @@
+ score_per_remaining_hand, discard_probability_floor e discard_reason.
+ A probabilidade de rank permanece separada da chance de fechar a blind.
+ [Detalhes e limites](integration-math-audit.pt-BR.md).
++
++## Buyer connections-v2 e Skip
++
++`buyer.model`: `connections-v2` (padrão) ou `legacy`. Controles de ablação: `response_cache`, `response_portfolio`, `connection_priority`, `verify_native`, `batch_transport`, `selection_suppression` (booleanos), e `response_samples` (1..4096). `live_execution` identifica os consumíveis executáveis na integração atual. `buyer.skip_policy`: `enabled` ou `disabled`; CLI `--no-skips` desativa Skips.
++
++Novos diagnósticos: `connections`, `suppression`, `favorable_encounter`, `native_finalist_verification`, `prediction.expected_unused_hand_income`, `prediction.expected_hands_used_next_blind`, `prediction.expected_unused_hands_next_blind` e `prediction.horizon_mean_score_per_hand`. A API publica `state.skip_schema_version` e, no menu de blinds, `state.skip_context`. Constantes de tags/bosses em `human_data/buyer/skips.json`; limites de resposta em `human_data/buyer/market.json`. Consulte `buyer-connections.pt-BR.md` para hipóteses e limitações.
+--- before/docs/seed-benchmark.md
++++ after/docs/seed-benchmark.md
+@@ -1,11 +1,13 @@
+ # Red Deck benchmark: D0000000–D0000019
++
++This is **connections-v2**, with Skip enabled. The original series remains in `Buyer/results/d0000000-d0000019`; do not resume or mix it under changed code. The manifest records Buyer and Skip policies. See [model and limitations](buyer-connections.md).
+ 
+ The runner schedules **20 literal seeds**, with decimal suffixes 0000000 through 0000019, Red Deck, stake 1 and the all-unlocked Derisor profile. Dynamic generation restrictions still apply. This records the requested protocol without claiming compliance with unspecified community rules.
+ 
+ From the main menu with the updated Lua bridge loaded:
+ 
+ ```sh
+-python -u -m pairplay.benchmark --output Buyer/results/d0000000-d0000019
++python -u -m pairplay.benchmark --output Buyer/results/d0000000-d0000019-connections-v2
+ ```
+ 
+ Seed entry and deck selection use normal native callbacks. The entered label remains benchmark metadata; no internal RNG/seed or future draw order is exposed to the scorer. Active runs are never replaced. Invoking the benchmark from the menu starts fresh runs and replaces the Derisor profile run save, like the normal New Run button. Subsequent owned attempts may return to the menu after a terminal result or recorded agent failure; abandonment requires the exact run ID started by the runner.
+--- before/docs/seed-benchmark.pt-BR.md
++++ after/docs/seed-benchmark.pt-BR.md
+@@ -1,11 +1,13 @@
+ # Benchmark Red Deck: D0000000–D0000019
++
++Esta é a versão **connections-v2**, com Skip habilitado. A série original permanece em `Buyer/results/d0000000-d0000019`; não retome nem misture seus resultados com código diferente. O manifesto registra modelo e política de Skip. Consulte [modelo e limites](buyer-connections.pt-BR.md).
+ 
+ O script agenda **20 seeds literais**, de D0000000 a D0000019, com sufixos decimais de sete dígitos. Usa Red Deck, stake 1 e perfil Derisor com todos os itens desbloqueados. As regras dinâmicas de elegibilidade continuam sendo as do jogo. Esta é a configuração solicitada, sem alegação de cumprir outros requisitos não informados de benchmarks da comunidade.
+ 
+ Com Balatro no **menu principal**, perfil Derisor selecionado e Lua atualizado:
+ 
+ ```sh
+-python -u -m pairplay.benchmark --output Buyer/results/d0000000-d0000019
++python -u -m pairplay.benchmark --output Buyer/results/d0000000-d0000019-connections-v2
+ ```
+ 
+ O início usa o callback nativo com a seed informada e Red Deck. A seed é entrada do benchmark e rótulo do histórico; ela não é publicada como observação estratégica nem enviada ao pontuador. Não há leitura do RNG, sequência futura ou save para antecipar cartas.
+@@ -24,6 +26,4 @@
+ 
+ O padrão usa a amostragem do Buyer em `human_data/buyer/market.json`. `--buyer-offer-samples 8` reduz o custo de cálculo e aumenta o erro amostral; o valor fica registrado no protocolo. `--timeout SEGUNDOS` é um limite opcional por tentativa; zero, padrão, não impõe limite. Compras complexas podem levar minutos: o replay público completo com 32 amostras foi medido separadamente, sem confundir custo offline com taxa de vitória.
+ 
+-**A série não foi executada durante a preparação do script.** Foram testados a lista de seeds, o transporte do início, os callbacks, a identidade de run, a retomada e a classificação de resultados com API simulada e Lua.
+-
+-Skip permanece desativado. A próxima implementação deverá comparar sua recompensa com a blind e a loja perdidas, crescimento/juros/recompensas omitidos e a chance de vencer a próxima blind antes de acessar outra loja. Boss não recebe Skip por regra inventada; só uma condição efetivamente autorizada pelo jogo poderia permiti-lo.
++**A série não foi executada durante a preparação do script.** Foram testados a lista de seeds, o transporte do início, os callbacks, a identidade de run, a retomada e a classificação de resultados com API simulada e Lua.--- before/human_data/buyer/market.json
++++ after/human_data/buyer/market.json
+@@ -6,7 +6,8 @@
+     "offer_exact_limit": 512,
+     "max_market_native_calls": 80000,
+     "market_seed": 0,
+-    "confidence_alpha": 0.05
++    "confidence_alpha": 0.05,
++    "response_native_calls": 1000000
+   },
+   "packs": {
+     "p_arcana_normal_1": {
+@@ -909,5 +910,6 @@
+     "tag_holo",
+     "tag_polychrome",
+     "tag_coupon"
+-  ]
++  ],
++  "active_model": "connections-v2"
+ }
+--- before/human_data/buyer/rules.json
++++ after/human_data/buyer/rules.json
+@@ -164,6 +164,16 @@
+       "bankruptcy_floor": -20,
+       "source": "installed Balatro card.lua calculate_joker / game.lua",
+       "coverage": "current_scoring_and_declared_events"
++    },
++    "Troubadour": {
++      "fields": {},
++      "source": "installed Balatro add_to_deck/remove_from_deck; hand_size and round_resources tables",
++      "coverage": "current_scoring_and_round_resources"
++    },
++    "Merry Andy": {
++      "fields": {},
++      "source": "installed Balatro add_to_deck/remove_from_deck; hand_size and round_resources tables",
++      "coverage": "current_scoring_and_round_resources"
+     }
+   },
+   "events": {
+@@ -384,5 +394,13 @@
+     "reinvest_surplus": true,
+     "mandatory_interest_reserve": false,
+     "reroll_model": "joint observed slot count; paid feasible purchases; no default count cap"
++  },
++  "round_resources": {
++    "Troubadour": {
++      "hands": -1
++    },
++    "Merry Andy": {
++      "discards": 3
++    }
+   }
+ }
+--- before/human_data/buyer/skips.json
++++ after/human_data/buyer/skips.json
+@@ -0,0 +1,33 @@
++{
++  "schema_version": 1,
++  "source": "Installed Balatro 1.0.1o-FULL tag.lua, game.lua and visible blind menu; dynamic tag fields override these native prototypes",
++  "pack_rewards": {
++    "tag_charm": "p_arcana_mega_1",
++    "tag_meteor": "p_celestial_mega_1",
++    "tag_buffoon": "p_buffoon_mega_1",
++    "tag_ethereal": "p_spectral_normal_1",
++    "tag_standard": "p_standard_mega_1"
++  },
++  "tags": {
++    "tag_economy": {"max": 40},
++    "tag_skip": {"skip_bonus": 5},
++    "tag_handy": {"dollars_per_hand": 1},
++    "tag_garbage": {"dollars_per_discard": 1},
++    "tag_investment": {"dollars": 25},
++    "tag_orbital": {"levels": 3},
++    "tag_juggle": {"h_size": 3}
++  },
++  "boss_rules": {
++    "The Club": {"suit": 1},
++    "The Goad": {"suit": 3},
++    "The Window": {"suit": 2},
++    "The Head": {"suit": 0},
++    "The Plant": {"faces": true},
++    "The Psychic": {"required_play_count": 5},
++    "The Manacle": {"hand_size_delta": -1},
++    "The Needle": {"hands": 1},
++    "The Water": {"discards": 0},
++    "The Wall": {},
++    "Violet Vessel": {}
++  }
++}
+--- before/pairplay/README.md
++++ after/pairplay/README.md
+@@ -1,4 +1,6 @@
+ # Balatro paired play through Derisor Bridge
++
++Padrão: **connections-v2**, com decisão de Skip por recompensas visíveis. Consulte [modelo, controles e limites](../docs/buyer-connections.pt-BR.md). O Buyer anterior está em `legacy/Buyer/2026-10-28-joint-market-v1`. Salve e reabra Balatro para carregar a nova leitura Lua das tags.
+ 
+ The default live path uses the local Derisor Bridge API at `http://127.0.0.1:8765`. Pairplay reads the public game snapshot, requests a decision from the existing C engine through the bridge, and submits only the returned action with its current revision. Shopping, blind selection, pack choices, and cashing out remain manual. The process waits at those states and resumes after the player advances.
+ 
+@@ -99,7 +101,7 @@
+ ../../capangas/derisor-bridge/start.sh && make && venv/bin/python -u -m pairplay --live --auto-buy
+ ```
+ 
+-`--auto-buy` executes Buyer plans, confirms each observed sale/purchase, uses newly purchased Planets and cash Tarots, collects payouts, exits shops and selects the next offered blind. Deferred card Tarots go to the existing C consumable policy. Price/ID/session changes or unsupported baseline states pause execution. It does not buy packs, skip blinds or choose unmodelled items; Hanged Man is excluded because the live C adapter cannot execute it. `--stop-at-shop` is incompatible. `--observe --auto-buy` proposes one action without dispatch. `--max-actions` counts purchases/transitions too and can interrupt a plan; a restart reassesses the current shop rather than replaying old steps. The API/game must be available; the new execution flow was tested with the real Buyer/C and a mocked API, without a live purchase claim.
++`--auto-buy` executes Buyer plans, confirms each observed sale/purchase, uses newly purchased Planets and cash Tarots, collects payouts, exits shops and selects the next offered blind. Deferred card Tarots go to the existing C consumable policy. Price/ID/session changes or unsupported baseline states pause execution. It evaluates rerolls, packs and visible Skip rewards through Buyer; unmodelled items are excluded. Deferred Hanged Man is excluded in the shop because the live C adapter cannot execute it; supported pack choices use the pack API. `--stop-at-shop` is incompatible. `--observe --auto-buy` proposes one action without dispatch. `--max-actions` counts purchases/transitions too and can interrupt a plan; a restart reassesses the current shop rather than replaying old steps. The API/game must be available; the new execution flow was tested with the real Buyer/C and a mocked API, without a live purchase claim.
+ 
+ With `--record PATH`, full public snapshots and complete Buyer reports are saved in the JSONL file. Terminal Buyer output shows the top five plans and their values; it omits the repeated full generation pool. Blind intro `block_play` flags are observed until they clear before requesting a decision. Face-down decisions use the limited visible-card lower-bound path described above; unsupported configurations still pause.
+ 
+@@ -125,4 +127,4 @@
+ 
+ ## Twenty-seed Red Deck benchmark
+ 
+-`python -u -m pairplay.benchmark` schedules D0000000 through D0000019 from the main menu. It records real outcomes and per-run histories; Skip stays disabled. See [protocol, resume and limits](../docs/seed-benchmark.md).
++`python -u -m pairplay.benchmark` schedules D0000000 through D0000019 from the main menu. It records real outcomes and per-run histories; Visible-reward Skip decisions are enabled; use `--no-skips` as a control. See [protocol, resume and limits](../docs/seed-benchmark.md).
+--- before/pairplay/README.pt-BR.md
++++ after/pairplay/README.pt-BR.md
+@@ -1,4 +1,6 @@
+ # Pair play com a Derisor Bridge
++
++Padrão: **connections-v2**, com decisão de Skip por recompensas visíveis. Consulte [modelo, controles e limites](../docs/buyer-connections.pt-BR.md). O Buyer anterior está em `legacy/Buyer/2026-10-28-joint-market-v1`. Salve e reabra Balatro para carregar a nova leitura Lua das tags.
+ 
+ O fluxo ao vivo padrão usa a API local da Derisor Bridge em `http://127.0.0.1:8765`. Pairplay lê o snapshot público, solicita uma decisão ao motor C existente pela ponte e envia somente a ação retornada, junto com a revisão atual. Compras, seleção de blind, pacotes e resgate de recompensas continuam manuais. O processo espera nessas telas e retoma quando você avançar.
+ 
+@@ -106,4 +108,4 @@
+ 
+ ## Benchmark Red Deck com 20 seeds
+ 
+-`python -u -m pairplay.benchmark` agenda D0000000 até D0000019 a partir do menu principal. Registra resultados reais e históricos por run; Skip continua desativado. Consulte [protocolo, retomada e limites](../docs/seed-benchmark.pt-BR.md).
++`python -u -m pairplay.benchmark` agenda D0000000 até D0000019 a partir do menu principal. Registra resultados reais e históricos por run; Skips por recompensas visíveis estão habilitados; use `--no-skips` como controle. Consulte [protocolo, retomada e limites](../docs/seed-benchmark.pt-BR.md).
+--- before/pairplay/__main__.py
++++ after/pairplay/__main__.py
+@@ -38,8 +38,9 @@
+             report=data["report"]
+             def prediction(values):
+                 return {k:values[k] for k in ("mean_round_score","mean_score_per_played_hand","clear_probability_interval",
+-                    "clearance_margin","surplus_reinvestment_gain","terminal_cash","horizon_targets","samples") if k in values}
+-            compact={k:report[k] for k in ("status","reason","recommended","excluded","coverage","reroll","shop_policy") if k in report}
++                    "clearance_margin","surplus_reinvestment_gain","terminal_cash","horizon_targets","samples",
++                    "expected_unused_hand_income","expected_hands_used_next_blind","expected_unused_hands_next_blind") if k in values}
++            compact={k:report[k] for k in ("status","reason","model","recommended","recommended_action","excluded","coverage","reroll","shop_policy","suppression","native_budget") if k in report}
+             if isinstance(report.get("pricing"),dict):
+                 pricing=report["pricing"]
+                 compact["pricing"]={k:pricing[k] for k in ("modifiers","categories","covered_slot_mass",
+@@ -111,7 +112,10 @@
+     shopping = None
+     if getattr(args,"auto_buy",False):
+         from .shopping import AutoBuyer
+-        shopping=AutoBuyer(options={'offer_samples':args.buyer_offer_samples} if getattr(args,'buyer_offer_samples',None) is not None else None)
++        buyer_options={'model':getattr(args,'buyer_model','connections-v2'),
++                       'skip_policy':'disabled' if getattr(args,'no_skips',False) else 'enabled'}
++        if getattr(args,'buyer_offer_samples',None) is not None:buyer_options['offer_samples']=args.buyer_offer_samples
++        shopping=AutoBuyer(options=buyer_options)
+     while True:
+         snapshot = client.state()
+         game = snapshot.get("state")
+@@ -335,6 +339,8 @@
+                         default=Path(__file__).resolve().parents[1]/"Buyer/results/performance.json",
+                         help="Persistent observed hand scores and scoring-version markers")
+     parser.add_argument('--buyer-offer-samples',type=int,help='Override public market forecast sample count (1..4096)')
++    parser.add_argument('--buyer-model',choices=('connections-v2','legacy'),default='connections-v2')
++    parser.add_argument('--no-skips',action='store_true',help='Disable the visible-reward Skip policy for controls')
+     parser.add_argument("--fewest-cards", action="store_true")
+     parser.add_argument("--no-discard", action="store_true")
+     args = parser.parse_args()
+--- before/pairplay/benchmark.py
++++ after/pairplay/benchmark.py
+@@ -1,7 +1,7 @@
+ """Twenty explicit Red Deck seeds, API-only, with one factual record per run.
+ 
+ This module is a lifecycle harness, not a strategy: pairplay/C/Buyer play the
+-run. It does not implement Skip. Entered seed labels never reach the scorer.
++run. Buyer owns the optional Skip policy. Seed labels never reach the scorer.
+ """
+ import argparse
+ from datetime import datetime,timezone
+@@ -40,7 +40,7 @@
+ 
+ def hand_summary(path):
+     """Keep real observed outcomes and counts; no forecast is a game result."""
+-    result={'truncated_records':0,'play_actions':0,'discard_actions':0,'purchases':0,'rerolls':0,'pack_choices':0,
++    result={'truncated_records':0,'play_actions':0,'discard_actions':0,'purchases':0,'rerolls':0,'pack_choices':0,'skips':0,
+             'max_ante_observed':0,'last_observed':None,'pauses':[]}
+     if not path.exists():return result
+     for line in path.open(encoding='utf-8'):
+@@ -54,7 +54,7 @@
+         elif row['kind']=='api_action':
+             kind=(row.get('action') or {}).get('type')
+             field={'play_cards':'play_actions','discard_cards':'discard_actions','buy_item':'purchases',
+-                   'reroll_shop':'rerolls','choose_pack_item':'pack_choices'}.get(kind)
++                   'reroll_shop':'rerolls','choose_pack_item':'pack_choices','skip_blind':'skips'}.get(kind)
+             if field:result[field]+=1
+         elif row['kind']=='paused':result['pauses'].append(row.get('reason'))
+     return result
+@@ -62,9 +62,10 @@
+ 
+ class Runner:
+     def __init__(self,output,*,endpoint='http://127.0.0.1:8765',resume=False,
+-                 offer_samples=None,timeout=0,client=None,play=None):
++                 offer_samples=None,timeout=0,client=None,play=None,model='connections-v2',skips=True):
+         self.output=Path(output);self.endpoint=endpoint;self.resume=resume
+         self.offer_samples=offer_samples;self.timeout=timeout
++        self.model=model;self.skips=skips
+         self.client=client or DerisorBridgeClient(endpoint);self.play=play or self._play
+         self.manifest=None
+ 
+@@ -88,6 +89,8 @@
+                  '--record',str(folder/'events.jsonl'),'--performance-history',str(folder/'performance.json'),
+                  '--hand-history',str(folder/'eye-history.json')]
+         if self.offer_samples is not None:command+=['--buyer-offer-samples',str(self.offer_samples)]
++        command+=['--buyer-model',self.model]
++        if not self.skips:command+=['--no-skips']
+         with (folder/'terminal.jsonl').open('a',encoding='utf-8') as log:
+             result=subprocess.run(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,
+                                   timeout=self.timeout or None,check=False)
+@@ -97,6 +100,8 @@
+         state=self.client.state();game=state['state']
+         if game.get('benchmark_schema_version')!=1:
+             raise RuntimeError('Reopen Balatro with the updated Bridge before running seeded benchmarks')
++        if self.skips and game.get('skip_schema_version')!=1:
++            raise RuntimeError('Reopen Balatro for visible Skip rewards, or explicitly use --no-skips')
+         if game.get('profile_name')!='Derisor':raise RuntimeError('Select the Derisor profile in the main menu before this benchmark')
+         if game.get('profile_all_unlocked') is not True:raise RuntimeError('The benchmark requires all_unlocked in the selected Derisor profile')
+         path=self.output/'manifest.json'
+@@ -105,6 +110,8 @@
+             self.manifest=json.loads(path.read_text())
+             if fingerprints()!=self.manifest['sources']:
+                 raise RuntimeError('Agent code changed; use a new output directory for a comparable benchmark')
++            if self.manifest.get('buyer_model')!=self.model or self.manifest.get('skip_policy')!=('enabled' if self.skips else 'disabled'):
++                raise RuntimeError('Buyer/Skip policy differs; use a new output directory')
+             if self.offer_samples is None:self.offer_samples=self.manifest.get('offer_samples')
+             elif self.offer_samples!=self.manifest.get('offer_samples'):raise RuntimeError('Offer sampling differs from the existing protocol')
+             if (self.manifest.get('seeds')!=list(SEEDS) or self.manifest.get('deck')!='b_red'
+@@ -115,7 +122,7 @@
+             if self.offer_samples is None:
+                 self.offer_samples=json.loads((ROOT/'human_data/buyer/market.json').read_text())['computation']['offer_samples']
+             self.manifest={'schema_version':1,'created_utc':datetime.now(timezone.utc).isoformat(),
+-                'deck':'b_red','stake':1,'seeds':list(SEEDS),'skip_policy':'disabled',
++                'deck':'b_red','stake':1,'seeds':list(SEEDS),'skip_policy':'enabled' if self.skips else 'disabled','buyer_model':self.model,
+                 'profile_id':game.get('profile_id'),'profile_name':game.get('profile_name'),'all_unlocked':True,
+                 'offer_samples':self.offer_samples,'timeout_seconds':self.timeout,
+                 'sources':fingerprints(),
+@@ -168,19 +175,21 @@
+ 
+ def main():
+     parser=argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--output',type=Path,default=ROOT/'Buyer/results/d0000000-d0000019')
++    parser.add_argument('--output',type=Path,default=ROOT/'Buyer/results/d0000000-d0000019-connections-v2')
+     parser.add_argument('--endpoint',default=os.environ.get('DERISOR_BRIDGE_URL','http://127.0.0.1:8765'))
+     parser.add_argument('--resume',action='store_true')
+     parser.add_argument('--buyer-offer-samples',type=int)
++    parser.add_argument('--buyer-model',choices=('connections-v2','legacy'),default='connections-v2')
++    parser.add_argument('--no-skips',action='store_true')
+     parser.add_argument('--timeout',type=float,default=0,help='Per-seed wall-clock limit; 0 is unlimited')
+     parser.add_argument('--dry-run',action='store_true',help='Print the protocol without connecting or starting games')
+     args=parser.parse_args()
+     if not math.isfinite(args.timeout) or args.timeout<0 or (args.buyer_offer_samples is not None and not 1<=args.buyer_offer_samples<=4096):parser.error('invalid timeout/sample count')
+     if args.dry_run:
+-        print(json.dumps({'deck':'b_red','stake':1,'seeds':SEEDS,'skip_policy':'disabled'},indent=2));return
++        print(json.dumps({'deck':'b_red','stake':1,'seeds':SEEDS,'skip_policy':'disabled' if args.no_skips else 'enabled','buyer_model':args.buyer_model},indent=2));return
+     try:
+         Runner(args.output,endpoint=args.endpoint,resume=args.resume,
+-               offer_samples=args.buyer_offer_samples,timeout=args.timeout).run()
++               offer_samples=args.buyer_offer_samples,timeout=args.timeout,model=args.buyer_model,skips=not args.no_skips).run()
+     except (RuntimeError,OSError,ValueError) as error:raise SystemExit(str(error)) from error
+ 
+ 
+--- before/pairplay/shopping.py
++++ after/pairplay/shopping.py
+@@ -26,7 +26,7 @@
+             ids=params.get('id',{}).get('item_ids',[])
+             ids=[r.get('id') if isinstance(r,dict) else r for r in ids]
+             if action['id'] not in ids:continue
+-        if action['type']=='select_blind' and params.get('blind')!=action.get('blind'):continue
++        if action['type'] in ('select_blind','skip_blind') and params.get('blind')!=action.get('blind'):continue
+         return action
+     raise InvalidState(f"Auto-buy action is not advertised as legal by the API: {action}")
+ 
+@@ -49,10 +49,14 @@
+         if snapshot['action_revision']==pending['revision']:return False
+         if kind=='cash_out':return game['phase']!=pending['phase']
+         if kind=='select_blind':return game['phase']!='BLIND_SELECT'
++        if kind=='skip_blind':
++            next_blind=game.get('blind',{}).get('on_deck') if isinstance(game.get('blind'),dict) else None
++            return (game['phase'] in PACK_PHASES or game['phase']=='BLIND_SELECT' and
++                    next_blind in ('Small','Big','Boss') and next_blind!=step['blind'])
+         if kind=='buy_item' and step.get('kind')=='Booster':
+             return game['phase'] in PACK_PHASES and bool(game.get('pack',{}).get('cards'))
+         if kind in ('choose_pack_item','skip_pack'):
+-            if game['phase']=='SHOP':return True
++            if game['phase'] in ('SHOP','BLIND_SELECT'):return True
+             if game['phase']!=pending['phase']:
+                 raise InvalidState('Pack phase changed before selection confirmation')
+             if kind=='skip_pack':return False
+@@ -105,7 +109,10 @@
+             else:
+                 entries=[r for r in snapshot.get('actions_available',[]) if r.get('type')=='select_blind']
+                 if not entries:raise InvalidState('API did not offer the next Blind selection')
+-                step={'type':'select_blind','blind':entries[0].get('parameters',{}).get('blind')}
++                from Buyer.skips import decide_skip
++                report=decide_skip(snapshot,options=self.options)
++                log.event('skip_decision',report=report)
++                step=report['action']
+         elif phase in PACK_PHASES:
+             if self.steps:raise InvalidState('Opened a pack with an unfinished direct purchase plan')
+             from Buyer.market import analyze_pack
+@@ -133,11 +140,13 @@
+                     return True
+                 if 'offers' in raw:raw['offers']=[r for r in raw['offers'] if supported(r)]
+                 else:raw['shop']={area:[r for r in rows if supported(r)] for area,rows in raw.get('shop',{}).items()}
+-                prepared['buyer']={**prepared.get('buyer',{}),**self.options,'rerolls_used':self.rerolls_used,'reroll_spent':self.reroll_spent}
++                prepared['buyer']={**prepared.get('buyer',{}),**self.options,'live_execution':True,'rerolls_used':self.rerolls_used,'reroll_spent':self.reroll_spent}
+                 log.event('buyer_evaluation',renewed_slots=raw.get('shop_analysis',{}).get('generation',{}).get('slots_per_reroll'),
+                           observed_offers=sum(len(rows) for rows in raw.get('shop',{}).values()) if 'shop' in raw else len(raw.get('offers',[])))
++                started=time.perf_counter()
+                 report=analyze_shop({**prepared,'history':list(history)})
+-                log.event('buyer_decision',report=report,execution_excluded_ids=excluded)
++                log.event('buyer_decision',report=report,execution_excluded_ids=excluded,
++                          seconds=time.perf_counter()-started)
+                 if report.get('status')!='evaluated':
+                     raise InvalidState('Auto-buy cannot evaluate this shop: '+report.get('reason',report.get('status','invalid report')))
+                 plan=report['buylist'][0]
+--- before/tests/test_batch_response.py
++++ after/tests/test_batch_response.py
+@@ -0,0 +1,70 @@
++"""Primitive-array FFI transport versus independent scalar C calls."""
++from copy import deepcopy
++from itertools import combinations
++import ctypes as C
++import unittest
++
++import derrisor as d
++from Buyer.evaluate import _native
++from Buyer.model import normalize
++from Buyer.response import ResponseEvaluator
++from tests.test_buyer import state,card,owned
++
++
++class BatchResponseTests(unittest.TestCase):
++    def test_every_batch_column_matches_scalar_native_statistics(self):
++        cards=[card(2,0,enchant='ENCHANT_LUCKY',seal='SEAL_RED'),card(2,1),
++               card(13,2,enchant='ENCHANT_STEEL'),card(14,3,edit='EDIT_HOLOGRAPHIC'),card(7,0)]
++        for jokers in ([],[owned(effect='JOCKER_WEE_CHIPS',chips=10,amount=8)],
++                       [owned(effect='JOCKER_MONEY_MULT',money_step=5,amount=2)]):
++            config=normalize(state(cards,hand_limit=5,jokers=jokers,money=25));native=_native(config,cards,[],1,0,1000)
++            actions=[slots for size in range(1,6) for slots in combinations(range(5),size)]
++            e=ResponseEvaluator();e.budget=[0,10000]
++            with d._snapshot(native) as handle:rows=e._many(handle,actions,config)
++            for slots,actual in zip(actions,rows):
++                try:expected=d.evaluate(native,list(slots))['evaluation']
++                except d.Error:
++                    self.assertIsNone(actual);continue
++                for key in ('hand','hand_id','minimum_score','maximum_score','expected_awarded_score','guaranteed_money','chips','mult'):
++                    self.assertEqual(actual[key],expected[key],(slots,key))
++                self.assertEqual(actual['scored_rank_processings']['2'],expected['scored_rank_processings'].get('2',0))
++
++    def test_invalid_later_record_is_rejected_and_snapshot_can_still_be_used(self):
++        function=d._lib().drs_evaluate_many
++        function.argtypes=[C.c_void_p,C.POINTER(C.c_int),C.c_int,C.POINTER(C.c_double)];function.restype=C.c_int
++        native=d.GameState(100,[d.Card('ace',14,11,0)])
++        records=(C.c_int*12)(1,0,-1,-1,-1,-1,1,99,-1,-1,-1,-1);output=(C.c_double*18)()
++        with d._snapshot(native) as handle:
++            self.assertEqual(function(handle,records,2,output),0)
++            payload=d._lib().drs_evaluate(handle,(C.c_int*1)(0),1,-1,-1,-1,-1,-1,-1,-1)
++            self.assertEqual(d._result(handle,payload)['evaluation']['expected_awarded_score'],16)
++
++    def test_bulk_and_scalar_backends_preserve_the_same_response(self):
++        config=normalize(state([card(2),card(2,1),card(3)],hand_limit=2))
++        a=ResponseEvaluator().evaluate(config,formation=False)
++        config['options']['batch_transport']=False
++        b=ResponseEvaluator().evaluate(config,formation=False)
++        self.assertEqual(a,b)
++
++    def test_classification_suppression_preserves_every_supported_score_and_rejects_held_shortcuts(self):
++        cards=[card(2,0,enchant='ENCHANT_LUCKY',seal='SEAL_RED'),card(2,1),card(13,2,enchant='ENCHANT_STEEL'),
++               card(12,3,enchant='ENCHANT_GOLD'),card(14,0,edit='EDIT_HOLOGRAPHIC'),
++               card(7,1,enchant='ENCHANT_STONE'),card(7,2),card(9,3)]
++        actions=[slots for n in range(1,6) for slots in combinations(range(8),n)]
++        profiles=[[],[owned(effect='JOCKER_RANDOM_MULT',amount=23),owned(effect='JOCKER_SCORED_ODD_CHIPS',amount=31)],
++                  [owned(effect='JOCKER_MONEY_MULT',money_step=5,amount=2)],
++                  [owned(effect='JOCKER_RAISED_FIST')],
++                  [owned(effect='JOCKER_CONTAINS_XMULT',hand='PAIR',xmult=3)]]
++        for jokers in profiles:
++            config=normalize(state(cards,hand_limit=8,jokers=jokers));native=_native(config,cards,[],1,0,10000)
++            e=ResponseEvaluator();e.budget=[0,10000]
++            with d._snapshot(native) as h:a=e._many(h,actions,config,state=native)
++            config['options']['selection_suppression']=False
++            control=ResponseEvaluator();control.budget=[0,10000]
++            with d._snapshot(native) as h:b=control._many(h,actions,config,state=native)
++            self.assertEqual(a,b)
++            if any(j['engine']['effect'] in ('JOCKER_RAISED_FIST','JOCKER_CONTAINS_XMULT') for j in jokers):
++                self.assertEqual(e.suppressed['equivalent_current_selections'],0)
++
++
++if __name__=='__main__':unittest.main()
+--- before/tests/test_connections.py
++++ after/tests/test_connections.py
+@@ -0,0 +1,125 @@
++"""Analytic probabilities and independent native response controls."""
++from copy import deepcopy
++from unittest.mock import patch
++import unittest
++
++from Buyer.connections import favorable_encounter, links
++from Buyer.model import normalize, candidate
++from Buyer.response import ResponseEvaluator, aggregate_round
++from Buyer.purchase import analyze_shop
++from Buyer.evaluate import _native
++from itertools import combinations
++import derrisor as d
++from tests.test_buyer import state,card,owned,offer
++
++
++class ConnectionMathTests(unittest.TestCase):
++    def test_two_draws_without_replacement_are_not_the_iid_formula(self):
++        groups=[{'weight':1,'favorable':[1,0,0,0]}]
++        self.assertEqual(favorable_encounter(groups,2),.5)
++        self.assertEqual(favorable_encounter(groups,2,replacement=True),.4375)
++        mixed=[{'weight':.5,'favorable':[1,0]},{'weight':.5,'favorable':[0,0]}]
++        self.assertEqual(favorable_encounter(mixed,2),.5)
++        self.assertEqual(favorable_encounter([{'weight':1,'favorable':[.5,0]}],2),.5)
++
++    def test_empirical_convolution_and_unused_hand_dollars(self):
++        r=aggregate_round([0,100],2,100)
++        self.assertEqual(r,{'clear':.75,'unused_hands':.5,'hands_used':1.5,'expected_score':75,'capped_utility':.75})
++        self.assertEqual(aggregate_round([60],4,100)['unused_hands'],2)
++        s=state([card()],hands_left=4,target_score=25,economy={'dollars_per_unused_hand':2})
++        s['buyer']['max_rounds']=1
++        r=ResponseEvaluator().evaluate(normalize(s),formation=False)
++        self.assertEqual(r['expected_hands_used_next_blind'],2)
++        self.assertEqual(r['expected_unused_hand_income'],4)
++        s['economy']['dollars_per_unused_hand']=0
++        self.assertEqual(ResponseEvaluator().evaluate(normalize(s),formation=False)['expected_unused_hand_income'],0)
++
++    def test_added_card_inclusion_is_one_in_fifty_three(self):
++        s=state([card(2,i%4) for i in range(52)],target_score=10)
++        s['buyer']['exact_limit']=0
++        c=normalize(s);e=ResponseEvaluator();e.evaluate(c,formation=False)
++        improved=candidate(c,{'id':'ace','name':'Ace','kind':'Playing Card','cost':1,'rank_id':14,'suit':'Hearts'})
++        r=e.evaluate(improved,formation=False)
++        self.assertAlmostEqual(r['model_clear_probability_interval'][0],1/53)
++        self.assertEqual(e.suppressed['added_card_inclusion_strata'],1)
++
++    def test_native_money_sensitivity_and_equivalent_non_money_inputs(self):
++        s=state(jokers=[owned(effect='JOCKER_MONEY_CHIPS',amount=2)],money=10)
++        c=normalize(s);e=ResponseEvaluator();a=e.evaluate(c,formation=False)
++        lower=deepcopy(c);lower['money']=2;b=e.evaluate(lower,formation=False)
++        self.assertEqual(a['mean_score_per_played_hand'],36)
++        self.assertEqual(b['mean_score_per_played_hand'],20)
++        c=normalize(state());e=ResponseEvaluator();a=e.evaluate(c,formation=False)
++        c['money']-=5;b=e.evaluate(c,formation=False)
++        self.assertEqual(a['mean_score_per_played_hand'],b['mean_score_per_played_hand'])
++        self.assertGreater(e.suppressed['equivalent_native_inputs'],0)
++        self.assertNotEqual(a['terminal_cash'],b['terminal_cash'])
++
++    def test_remaining_deck_and_discard_resources_are_not_zeroed_in_c(self):
++        cards=[card(2,i%4) for i in range(52)]
++        for effect,amount,discards,expected in [('JOCKER_DECK_CHIPS',2,3,109),
++                ('JOCKER_DISCARD_CHIPS',30,3,97),('JOCKER_NO_DISCARD_MULT',20,3,7),
++                ('JOCKER_NO_DISCARD_MULT',20,0,147)]:
++            c=normalize(state(cards,jokers=[owned(effect=effect,amount=amount)],discards_left=discards))
++            self.assertEqual(ResponseEvaluator().evaluate(c,formation=False)['mean_score_per_played_hand'],expected)
++
++    def test_legacy_trajectory_verification_is_an_explicit_control(self):
++        s=state(offers=[offer(price=2,mult=4)]);s['buyer']['live_execution']=True
++        fast=analyze_shop(s);self.assertIsNone(fast['native_finalist_verification'])
++        s['buyer']['verify_native']=True;checked=analyze_shop(s)
++        self.assertEqual(fast['recommended'],checked['recommended'])
++        self.assertTrue(checked['native_finalist_verification']['plans'][0]['eligible'])
++
++    def test_fresh_throwback_uses_public_skips_instead_of_assuming_a_new_run(self):
++        from Buyer.model import joker
++        s=state();s['skips']=3;c=normalize(s)
++        changed=candidate(c,{'id':'throw','name':'Throwback','kind':'Joker','cost':2})
++        self.assertEqual(joker(changed['jokers'][0],changed['deck'],changed['raw'],fresh=True).xmult,1.75)
++
++    def test_troubadour_and_merry_andy_change_both_resources_and_card_limit(self):
++        s=state(hands_left=4,discards_left=3,hand_limit=8)
++        s['shop_analysis']={'next_blind':{'base_hands':4,'base_discards':3}}
++        base=normalize(s)
++        for name,hands,discards,size in [('Troubadour',3,3,10),('Merry Andy',4,6,7)]:
++            changed=candidate(base,{'id':'resource','name':name,'kind':'Joker','cost':2,'sell_value':1})
++            self.assertEqual((changed['hands'],changed['discards'],changed['hand_size']),(hands,discards,size))
++            self.assertEqual(changed['analysis']['next_blind']['base_hands'],hands)
++            self.assertEqual(changed['analysis']['next_blind']['base_discards'],discards)
++            sold=candidate(changed,{'id':'plain','name':'Joker','kind':'Joker','cost':2,'sell_value':1},sell='resource')
++            self.assertEqual((sold['hands'],sold['discards'],sold['hand_size']),(4,3,8))
++        self.assertEqual((base['hands'],base['discards'],base['hand_size']),(4,3,8))
++
++    def test_connection_edges_do_not_add_fixed_score_bonuses(self):
++        self.assertIn('BENEFITS_FROM',links({'name':'Baron'},{'name':'Mime'}))
++        self.assertIn('SCALES_WITH',links({'name':'Constellation'},{'name':'Planet'}))
++        s=state(offers=[offer(price=2,mult=4),offer(price=2,xmult=3)])
++        original=deepcopy(s);a=analyze_shop(s)
++        s['buyer']['connection_priority']=False;s['buyer']['response_cache']=False
++        b=analyze_shop(s)
++        self.assertEqual(a['recommended'],b['recommended'])
++        self.assertEqual(a['buylist'][0]['prediction']['mean_score_per_played_hand'],b['buylist'][0]['prediction']['mean_score_per_played_hand'])
++        self.assertEqual(original['money'],s['money'])
++
++    def test_live_forecasts_do_not_value_an_unexecutable_deferred_tarot(self):
++        s=state();s['buyer']['live_execution']=True
++        with self.assertRaisesRegex(ValueError,'not executable'):
++            candidate(normalize(s),{'id':'hanged','name':'The Hanged Man','kind':'Tarot','cost':3})
++
++    def test_declared_decay_is_evaluated_on_the_same_current_deal_distribution(self):
++        s=state([card(14),card(13)],jokers=[{'id':'pop','name':'Popcorn','visible_properties':{'mult':20}}])
++        s['buyer'].update(max_rounds=3,future_targets=[100,100,100])
++        r=ResponseEvaluator().evaluate(normalize(s),formation=False)
++        self.assertEqual(r['horizon_mean_score_per_hand'],[325.5,263.5,201.5])
++
++    def test_raised_fist_keeps_the_exhaustive_held_card_optimum_after_a_flat_baseline(self):
++        s=state([card(rank,i%4) for i,rank in enumerate((2,3,4,5,7,10,13,14))],hand_limit=8)
++        c=normalize(s);e=ResponseEvaluator();e.evaluate(c,formation=False)
++        changed=candidate(c,{'id':'fist','name':'Raised Fist','kind':'Joker','cost':5,'sell_value':2})
++        response=e.evaluate(changed,formation=False)
++        native=_native(changed,changed['deck'],[],1,0,changed['target'])
++        control=max(d.evaluate(native,list(slots))['evaluation']['expected_awarded_score']
++                    for n in range(1,6) for slots in combinations(range(8),n))
++        self.assertEqual(response['mean_score_per_played_hand'],control)
++
++
++if __name__=='__main__':unittest.main()
+--- before/tests/test_seed_benchmark.py
++++ after/tests/test_seed_benchmark.py
+@@ -11,7 +11,7 @@
+ class FakeGame:
+     def __init__(self):
+         self.actions=[];self.revision=1
+-        self.game={'benchmark_schema_version':1,'profile_id':2,'profile_name':'Derisor',
++        self.game={'benchmark_schema_version':1,'skip_schema_version':1,'profile_id':2,'profile_name':'Derisor',
+                    'phase':'MENU','busy':False,'deck_key':'b_red','profile_all_unlocked':True}
+ 
+     def state(self):
+--- before/tests/test_skips.py
++++ after/tests/test_skips.py
+@@ -0,0 +1,93 @@
++"""Skip opportunity costs, payout timing and revision-guarded execution."""
++from copy import deepcopy
++from unittest.mock import Mock,patch
++import unittest
++
++from Buyer.skips import decide_skip,_tag,_config
++from Buyer.model import normalize
++from Buyer.evaluate import _native
++from tests.test_buyer import state as simple_state,card,owned
++from pairplay.shopping import AutoBuyer
++from tests.test_market import state
++
++
++def menu(tag='tag_economy',*,money=25,current='Small'):
++    s=state(money=money,slots=1);g=s['state']
++    g.update(phase='BLIND_SELECT',hands_left=1,hand_limit=1,jokers=[{'id':'strong','name':'Strong','engine':{'mult':99},'sell_value':0}],
++             blind={'on_deck':current},offers=[])
++    g['shop_analysis']['next_blind']={'kind':current,'score':300,'hands':1,'discards':0}
++    g['shop_analysis']['generation'].update(weights={'Planet':1},eligible={'Planet':['Pluto']})
++    g['shop_analysis']['economy']={'reward_by_kind':{'Small':3,'Big':4,'Boss':5},'dollars_per_unused_hand':1}
++    g['skip_context']={'schema_version':1,'skips':0,'hands_played':0,'unused_discards':0,'owned_tags':[],
++       'blinds':[{'kind':kind,'name':name,'score':score,'reward':reward,'current':kind==current,
++                 'tag':{'key':tag if kind==current else 'tag_economy','config':{'max':40}} if kind!='Boss' else None}
++                 for kind,name,score,reward in [('Small','Small Blind',300,3),('Big','Big Blind',450,4),('Boss','The Wall',600,5)]]}
++    s['actions_available']=[{'type':name,'parameters':{'blind':current}} for name in ('select_blind','skip_blind')]
++    return s
++
++
++class SkipTests(unittest.TestCase):
++    def test_profitable_immediate_reward_beats_blind_and_shop_but_empty_reward_does_not(self):
++        s=menu();before=deepcopy(s);r=decide_skip(s)
++        self.assertEqual(r['action'],{'type':'skip_blind','blind':'Small'})
++        self.assertEqual(s,before)
++        r=decide_skip(menu(money=0))
++        self.assertEqual(r['action']['type'],'select_blind')
++        self.assertEqual(r['alternatives'][0]['shops_forgone'],1)
++        self.assertEqual(r['alternatives'][1]['shops_forgone'],2)
++
++    def test_investment_is_paid_only_after_a_boss_victory(self):
++        s=menu('tag_investment',current='Big',money=10);r=decide_skip(s)
++        self.assertEqual(r['action'],{'type':'skip_blind','blind':'Big'})
++        a=r['alternatives'][0]
++        self.assertGreaterEqual(a['skip_prediction']['terminal_cash'],40)
++        c=_config(s,s['state']['skip_context']['blinds'][-1],{})
++        before=c['money'];pending,packs=_tag(c,{'key':'tag_investment','config':{'dollars':25}},s['state']['skip_context'])
++        self.assertEqual(c['money'],before);self.assertEqual(pending,[{'when':'Boss','dollars':25}])
++
++    def test_native_legality_missing_metadata_unknown_tags_and_boss_are_respected(self):
++        s=menu();s['actions_available']=s['actions_available'][:1]
++        self.assertEqual(decide_skip(s)['action']['type'],'select_blind')
++        s=menu();del s['state']['skip_context']
++        self.assertIn('reopen',decide_skip(s)['reason'])
++        s=menu('tag_future_unknown');s['state']['skip_context']['blinds'][1]['tag']=None
++        r=decide_skip(s);self.assertEqual(r['action']['type'],'select_blind')
++        self.assertEqual(r['alternatives'][0]['status'],'unavailable')
++        self.assertEqual(decide_skip(menu(current='Boss'))['action']['type'],'select_blind')
++        self.assertEqual(decide_skip(menu(),options={'skip_policy':'disabled'})['action']['type'],'select_blind')
++
++    def test_visible_boss_constraints_are_marshalled_to_existing_c(self):
++        s=menu();b=s['state']['skip_context']['blinds'][-1]
++        b['name']='The Club';c=_config(s,b,{})
++        self.assertEqual(c['visible_blind_rule'],{'suit':1})
++        b['name']='The Psychic';self.assertEqual(_config(s,b,{})['visible_blind_rule']['required_play_count'],5)
++        b['name']='The House'
++        with self.assertRaisesRegex(ValueError,'does not represent'):_config(s,b,{})
++
++    def test_boss_masks_respect_wild_stone_smeared_and_pareidolia(self):
++        cards=[card(2,0,enchant='ENCHANT_WILD'),card(13,1,enchant='ENCHANT_STONE'),card(4,3)]
++        c=normalize(simple_state(cards,hand_limit=3));c['visible_blind_rule']={'suit':1}
++        native=_native(c,c['deck'],[],1,0,100)
++        flags={x.id:x.debuffed for x in native.cards_in_hand}
++        self.assertTrue(flags[cards[0].id]);self.assertFalse(flags[cards[1].id]);self.assertFalse(flags[cards[2].id])
++        c['jokers']=[owned(effect='JOCKER_SMEARED')]
++        self.assertTrue(next(x for x in _native(c,c['deck'],[],1,0,100).cards_in_hand if x.id==cards[2].id).debuffed)
++        c['visible_blind_rule']={}
++        self.assertFalse(any(x.debuffed for x in _native(c,c['deck'],[],1,0,100).cards_in_hand))
++        c['visible_blind_rule']={'faces':True};c['jokers']=[owned(effect='JOCKER_PAREIDOLIA')]
++        self.assertTrue(all(x.debuffed for x in _native(c,c['deck'],[],1,0,100).cards_in_hand))
++
++    def test_skip_confirmation_requires_next_blind_or_reward_pack_not_merely_revision(self):
++        s=menu();bot=AutoBuyer();log=Mock()
++        self.assertEqual(bot.next_action(s,log)['type'],'skip_blind');bot.sent(s)
++        a=deepcopy(s);a['action_revision']+=1
++        self.assertIsNone(bot.next_action(a,log))
++        a['state']['blind']={}
++        self.assertIsNone(bot.next_action(a,log))
++        a['state']['blind']['on_deck']='Big'
++        a['actions_available']=[{'type':'select_blind','parameters':{'blind':'Big'}}]
++        self.assertEqual(bot.next_action(a,log),{'type':'select_blind','blind':'Big'})
++        self.assertIsNone(bot.pending)
++
++
++if __name__=='__main__':unittest.main()

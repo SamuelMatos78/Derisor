@@ -1,0 +1,18 @@
+{
+  "installed_python_tests": 133,
+  "native_c_tests": "passed",
+  "installed_bridge_tests": 76,
+  "focused_price_tests": 8,
+  "installed_native_price_combinations": 480,
+  "catalog_jokers_verified": 150,
+  "consumables_verified": 52,
+  "price_mismatches": 0,
+  "controlled_scenarios": 5,
+  "archived_public_shop_replays": 1,
+  "live_rerolls": 0,
+  "native_unchanged_sha256": "2c6f046b114fb00ac22584dea56056fdafacc6520ddec6e365ff9453e775b4d1",
+  "reserve_policy_retuned": false,
+  "new_pricing_lua_loaded_in_current_game": false,
+  "current_game_model": "explicit vanilla public-voucher reference; direct modifiers load on next game start",
+  "sanitizer_scope": "native ASan/UBSan and 132 Python/FFI controls; the final additional catalog test passed in 133-test installed suite"
+}

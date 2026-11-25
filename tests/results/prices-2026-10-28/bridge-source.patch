@@ -1,0 +1,30 @@
+--- a/bridge.lua
++++ b/bridge.lua
+@@ -837,6 +837,8 @@
+             special_allowed={['The Soul']=not (game.banned_keys or {}).c_soul and not ((game.used_jokers or {}).c_soul and not showman),
+                 ['Black Hole']=not (game.banned_keys or {}).c_black_hole and not ((game.used_jokers or {}).c_black_hole and not showman)},
+             fallbacks={Joker='Joker',Tarot='Strength',Planet='Pluto',Spectral='Incantation'}},
++        pricing={schema_version=1,discount_percent=safe_number(game.discount_percent),
++            inflation=safe_number(game.inflation),edition_rate=safe_number(game.edition_rate)},
+         economy={interest_cap=safe_number(game.interest_cap),interest_amount=safe_number(game.interest_amount),
+             no_interest=not not modifiers.no_interest,
+             inflation=not not modifiers.inflation,
+--- a/tests/test_visibility.py
++++ b/tests/test_visibility.py
+@@ -39,7 +39,7 @@
+ NOMINAL_FUNCTION
+ SORT_FUNCTION
+ G={STATES={SELECTING_HAND=1},STATE=1,STAGES={RUN=1},STAGE=1,FUNCS={},
+- GAME={round=1,current_round={hands_left=4,discards_left=3},probabilities={normal=2},
++ GAME={round=1,discount_percent=25,inflation=0,edition_rate=2,current_round={hands_left=4,discards_left=3},probabilities={normal=2},
+        hands={['High Card']={level=1}},blind={name='The Mark',chips=300},chips=0},
+  hand=setmetatable({cards={},highlighted={},config={card_limit=8}},{__index=CardArea}),
+  jokers={cards={},config={card_limit=5}},deck={cards={}},discard={cards={}},play={cards={}},
+@@ -66,6 +66,7 @@
+ assert(#first.visibility.known_unavailable==0)
+ assert(first.visibility.hidden_constraints[1].face_only==true)
+ assert(first.visibility.normal_probability==2)
++assert(first.shop_analysis.pricing.discount_percent==25 and first.shop_analysis.pricing.inflation==0 and first.shop_analysis.pricing.edition_rate==2)
+ assert(first.hand[1].rank_id==nil and first.hand[1].suit==nil)
+ local ok=B.test_action({type='sort_hand',mode='rank'})
+ assert(ok and G.hand.config.sort=='desc')

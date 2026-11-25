@@ -1,0 +1,7 @@
+test_seed_validation_and_explicit_ownership_for_abandonment (test_seed_contract.SeedActionContractTests.test_seed_validation_and_explicit_ownership_for_abandonment) ... ok
+test_red_deck_seed_forwarding_terminal_observation_and_owned_concession (test_seed_contract.SeedLuaRoutingTests.test_red_deck_seed_forwarding_terminal_observation_and_owned_concession) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK

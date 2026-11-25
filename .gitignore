@@ -1,0 +1,60 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Native build output
+.build/
+build/
+**/CMakeFiles/
+*.o
+*.so
+
+# Local editor and operating system files
+.vscode/
+.aws/
+.DS_Store
+Thumbs.db
+
+# Generated runtime data
+/Buyer/results/
+/bridge/.api.pid
+/bridge/logs/
+
+# Temporary work files
+/temp/
+*.tmp
+
+# Standalone legacy reference model
+/rep.py
+
+# Archived implementations
+/legacy/
+
+# Keep only current guides referenced by the project READMEs.
+# Series reports, validation evidence, logs, patches, and other docs stay local.
+/docs/*
+!/docs/balatro-profile.pt-BR.md
+!/docs/buyer-audit.pt-BR.md
+!/docs/buyer-connections.md
+!/docs/buyer-connections.pt-BR.md
+!/docs/buyer-fast-graph.md
+!/docs/buyer-fast-graph.pt-BR.md
+!/docs/buyer-graph.md
+!/docs/buyer-graph.pt-BR.md
+!/docs/buyer-market.md
+!/docs/buyer-market.pt-BR.md
+!/docs/buyer-math.md
+!/docs/buyer-math.pt-BR.md
+!/docs/context-graph.md
+!/docs/context-graph.pt-BR.md
+!/docs/hidden-cards-audit.pt-BR.md
+!/docs/hidden-cards.md
+!/docs/hidden-cards.pt-BR.md
+!/docs/integration-math-audit.md
+!/docs/integration-math-audit.pt-BR.md
+!/docs/seed-benchmark.md
+!/docs/seed-benchmark.pt-BR.md
+!/docs/window-leaf.md
+!/docs/window-leaf.pt-BR.md

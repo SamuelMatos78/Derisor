@@ -1,0 +1,51 @@
+./game.lua:114:    boot_timer('savemanager', 'shaders',0.4)
+./game.lua:126:    --Load all shaders from resources
+./game.lua:127:    self.SHADERS = {}
+./game.lua:128:    local shader_files = love.filesystem.getDirectoryItems("resources/shaders")
+./game.lua:133:            self.SHADERS[shader_name] = love.graphics.newShader("resources/shaders/"..filename)
+./game.lua:137:    boot_timer('shaders', 'controllers',0.7)
+./game.lua:1394:            --Prep the splash screen shaders for both the background(colour swirl) and the foreground(white flash), starting at black
+./game.lua:1519:        --Skip the timer to 14 seconds for all shaders that need it
+./game.lua:2742:    love.graphics.setShader()
+./game.lua:2940:        G.SHADERS['CRT']:send('distortion_fac', {1.0 + 0.07*G.SETTINGS.GRAPHICS.crt/100, 1.0 + 0.1*G.SETTINGS.GRAPHICS.crt/100})
+./game.lua:2941:        G.SHADERS['CRT']:send('scale_fac', {1.0 - 0.008*G.SETTINGS.GRAPHICS.crt/100, 1.0 - 0.008*G.SETTINGS.GRAPHICS.crt/100})
+./game.lua:2942:        G.SHADERS['CRT']:send('feather_fac', 0.01)
+./game.lua:2943:        G.SHADERS['CRT']:send('bloom_fac', G.SETTINGS.GRAPHICS.bloom - 1)
+./game.lua:2944:        G.SHADERS['CRT']:send('time',400 + G.TIMERS.REAL)
+./game.lua:2945:        G.SHADERS['CRT']:send('noise_fac',0.001*G.SETTINGS.GRAPHICS.crt/100)
+./game.lua:2946:        G.SHADERS['CRT']:send('crt_intensity', 0.16*G.SETTINGS.GRAPHICS.crt/100)
+./game.lua:2947:        G.SHADERS['CRT']:send('glitch_intensity', 0)--0.1*G.SETTINGS.GRAPHICS.crt/100 + (G.screenwipe_amt) + 1)
+./game.lua:2948:        G.SHADERS['CRT']:send('scanlines', G.CANVAS:getPixelHeight()*0.75/G.CANV_SCALE)
+./game.lua:2949:        G.SHADERS['CRT']:send('mouse_screen_pos', G.video_control and {love.graphics.getWidth( )/2, love.graphics.getHeight( )/2} or {G.ARGS.eased_cursor_pos.sx, G.ARGS.eased_cursor_pos.sy})
+./game.lua:2950:        G.SHADERS['CRT']:send('screen_scale', G.TILESCALE*G.TILESIZE)
+./game.lua:2951:        G.SHADERS['CRT']:send('hovering', 1)
+./game.lua:2952:        love.graphics.setShader( G.SHADERS['CRT'])
+./game.lua:2960:    love.graphics.setShader()
+./card.lua:4348:        self.ARGS.send_to_shader = self.ARGS.send_to_shader or {}
+./card.lua:4349:        self.ARGS.send_to_shader[1] = math.min(self.VT.r*3, 1) + G.TIMERS.REAL/(28) + (self.juice and self.juice.r*20 or 0) + self.tilt_var.amt
+./card.lua:4350:        self.ARGS.send_to_shader[2] = G.TIMERS.REAL
+./card.lua:4413:            love.graphics.setShader()
+./card.lua:4417:                self.children.center:draw_shader('negative', nil, self.ARGS.send_to_shader)
+./card.lua:4419:                    self.children.front:draw_shader('negative', nil, self.ARGS.send_to_shader)
+./card.lua:4440:                self.children.center:draw_shader('voucher', nil, self.ARGS.send_to_shader)
+./card.lua:4447:                    self.children.center:draw_shader('voucher', nil, self.ARGS.send_to_shader)
+./card.lua:4450:                    self.children.center:draw_shader('booster', nil, self.ARGS.send_to_shader)
+./card.lua:4453:                    self.children.center:draw_shader('holo', nil, self.ARGS.send_to_shader)
+./card.lua:4455:                        self.children.front:draw_shader('holo', nil, self.ARGS.send_to_shader)
+./card.lua:4459:                    self.children.center:draw_shader('foil', nil, self.ARGS.send_to_shader)
+./card.lua:4461:                        self.children.front:draw_shader('foil', nil, self.ARGS.send_to_shader)
+./card.lua:4465:                    self.children.center:draw_shader('polychrome', nil, self.ARGS.send_to_shader)
+./card.lua:4467:                        self.children.front:draw_shader('polychrome', nil, self.ARGS.send_to_shader)
+./card.lua:4471:                    self.children.center:draw_shader('negative_shine', nil, self.ARGS.send_to_shader)
+./card.lua:4476:                    if self.seal == 'Gold' then G.shared_seals[self.seal]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center) end
+./card.lua:4481:                    G.shared_sticker_eternal:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4486:                    G.shared_sticker_perishable:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4491:                    G.shared_sticker_rental:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4496:                    G.shared_stickers[self.sticker]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4500:                    G.shared_stickers[self.sticker_run]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4518:                        self.children.floating_sprite:draw_shader('hologram', nil, self.ARGS.send_to_shader, nil, self.children.center, 2*scale_mod, 2*rotate_mod)
+./card.lua:4527:                    self.children.center:draw_shader('debuff', nil, self.ARGS.send_to_shader)
+./card.lua:4529:                        self.children.front:draw_shader('debuff', nil, self.ARGS.send_to_shader)
+./card.lua:4533:                    self.children.center:draw_shader('played', nil, self.ARGS.send_to_shader)
+./card.lua:4535:                        self.children.front:draw_shader('played', nil, self.ARGS.send_to_shader)
+./card.lua:4559:                if self.sticker == 'Gold' then G.shared_stickers[self.sticker]:draw_shader('voucher', nil, self.ARGS.send_to_shader, true, self.children.center) end

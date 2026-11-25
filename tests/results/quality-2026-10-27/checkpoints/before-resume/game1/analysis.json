@@ -1,0 +1,1483 @@
+{
+  "completed_hands": 19,
+  "score_range_mismatches": 0,
+  "scoring": [
+    {
+      "time": "2026-10-27T18:44:31.513664+00:00",
+      "blind": "Big Blind",
+      "ante": 1,
+      "hands_before": 0,
+      "score_before": 0,
+      "target": 450,
+      "evaluation": {
+        "hand": "Flush",
+        "hand_id": 5,
+        "play_slots": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "minimum_score": 228,
+        "maximum_score": 228,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 228,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "6": 1,
+          "7": 1
+        },
+        "scored_card_slots": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "chips": 57,
+        "mult": 4,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 0,
+        "required_hits": 1,
+        "win_probability": 0,
+        "expected_score": 228,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2206",
+        "hand:2201",
+        "hand:2191",
+        "hand:2186",
+        "hand:2181"
+      ],
+      "context": {
+        "hands_remaining": 4,
+        "discards_remaining": 3,
+        "remaining_score": 450,
+        "score_per_remaining_hand": 112.5,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 228,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:44:36.633074+00:00",
+      "blind": "Big Blind",
+      "ante": 1,
+      "hands_before": 1,
+      "score_before": 228,
+      "target": 450,
+      "evaluation": {
+        "hand": "Two Pair",
+        "hand_id": 2,
+        "play_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "minimum_score": 120,
+        "maximum_score": 120,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 120,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "10": 2,
+          "11": 2
+        },
+        "scored_card_slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "chips": 60,
+        "mult": 2,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 4,
+        "held_queens": 0,
+        "required_hits": 1,
+        "win_probability": 0,
+        "expected_score": 120,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2421",
+        "hand:2291",
+        "hand:2241",
+        "hand:2306"
+      ],
+      "context": {
+        "hands_remaining": 3,
+        "discards_remaining": 2,
+        "remaining_score": 222,
+        "score_per_remaining_hand": 74,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 120,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:44:40.418396+00:00",
+      "blind": "Big Blind",
+      "ante": 1,
+      "hands_before": 2,
+      "score_before": 348,
+      "target": 450,
+      "evaluation": {
+        "hand": "Straight",
+        "hand_id": 4,
+        "play_slots": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "minimum_score": 240,
+        "maximum_score": 240,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 240,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1
+        },
+        "scored_card_slots": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "chips": 60,
+        "mult": 4,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 0,
+        "required_hits": 0,
+        "win_probability": 1,
+        "expected_score": 240,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2276",
+        "hand:2401",
+        "hand:2396",
+        "hand:2326",
+        "hand:2321"
+      ],
+      "context": {
+        "hands_remaining": 2,
+        "discards_remaining": 2,
+        "remaining_score": 102,
+        "score_per_remaining_hand": 51,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_play_wins"
+      },
+      "actual_awarded": 240,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:48:02.487706+00:00",
+      "blind": "The Psychic",
+      "ante": 1,
+      "hands_before": 0,
+      "score_before": 0,
+      "target": 600,
+      "evaluation": {
+        "hand": "Flush",
+        "hand_id": 5,
+        "play_slots": [
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "minimum_score": 272,
+        "maximum_score": 272,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 272,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "2": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "10": 1
+        },
+        "scored_card_slots": [
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "chips": 68,
+        "mult": 4,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 0,
+        "required_hits": 1,
+        "win_probability": 0,
+        "expected_score": 272,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2306",
+        "hand:2276",
+        "hand:2271",
+        "hand:2266",
+        "hand:2246"
+      ],
+      "context": {
+        "hands_remaining": 4,
+        "discards_remaining": 4,
+        "remaining_score": 600,
+        "score_per_remaining_hand": 150,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 272,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:48:08.034830+00:00",
+      "blind": "The Psychic",
+      "ante": 1,
+      "hands_before": 1,
+      "score_before": 272,
+      "target": 600,
+      "evaluation": {
+        "hand": "Straight",
+        "hand_id": 4,
+        "play_slots": [
+          0,
+          4,
+          5,
+          6,
+          7
+        ],
+        "minimum_score": 220,
+        "maximum_score": 220,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 220,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "14": 1
+        },
+        "scored_card_slots": [
+          0,
+          4,
+          5,
+          6,
+          7
+        ],
+        "chips": 55,
+        "mult": 4,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 1,
+        "required_hits": 1,
+        "win_probability": 0,
+        "expected_score": 220,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2351",
+        "hand:2391",
+        "hand:2191",
+        "hand:2316",
+        "hand:2376"
+      ],
+      "context": {
+        "hands_remaining": 3,
+        "discards_remaining": 3,
+        "remaining_score": 328,
+        "score_per_remaining_hand": 109.33333333333333,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 220,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:48:11.771433+00:00",
+      "blind": "The Psychic",
+      "ante": 1,
+      "hands_before": 2,
+      "score_before": 492,
+      "target": 600,
+      "evaluation": {
+        "hand": "Two Pair",
+        "hand_id": 2,
+        "play_slots": [
+          0,
+          1,
+          2,
+          5,
+          6
+        ],
+        "minimum_score": 104,
+        "maximum_score": 104,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 104,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "6": 2,
+          "13": 2
+        },
+        "scored_card_slots": [
+          0,
+          1,
+          5,
+          6
+        ],
+        "chips": 52,
+        "mult": 2,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 4,
+        "held_queens": 0,
+        "required_hits": 1,
+        "win_probability": 0,
+        "expected_score": 104,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2231",
+        "hand:2296",
+        "hand:2366",
+        "hand:2331",
+        "hand:2201"
+      ],
+      "context": {
+        "hands_remaining": 2,
+        "discards_remaining": 3,
+        "remaining_score": 108,
+        "score_per_remaining_hand": 54,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 104,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:48:15.699315+00:00",
+      "blind": "The Psychic",
+      "ante": 1,
+      "hands_before": 3,
+      "score_before": 596,
+      "target": 600,
+      "evaluation": {
+        "hand": "Two Pair",
+        "hand_id": 2,
+        "play_slots": [
+          0,
+          2,
+          3,
+          6,
+          7
+        ],
+        "minimum_score": 96,
+        "maximum_score": 96,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 96,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "4": 2,
+          "11": 2
+        },
+        "scored_card_slots": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "chips": 48,
+        "mult": 2,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 4,
+        "held_queens": 0,
+        "required_hits": 0,
+        "win_probability": 1,
+        "expected_score": 96,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2416",
+        "hand:2226",
+        "hand:2291",
+        "hand:2386",
+        "hand:2256"
+      ],
+      "context": {
+        "hands_remaining": 1,
+        "discards_remaining": 3,
+        "remaining_score": 4,
+        "score_per_remaining_hand": 4,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_play_wins"
+      },
+      "actual_awarded": 96,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:48:30.351535+00:00",
+      "blind": "Small Blind",
+      "ante": 2,
+      "hands_before": 0,
+      "score_before": 0,
+      "target": 800,
+      "evaluation": {
+        "hand": "Two Pair",
+        "hand_id": 2,
+        "play_slots": [
+          0,
+          2,
+          3,
+          6,
+          7
+        ],
+        "minimum_score": 782,
+        "maximum_score": 782,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 782,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "3": 2,
+          "10": 2
+        },
+        "scored_card_slots": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "chips": 46,
+        "mult": 17,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 4,
+        "held_queens": 0,
+        "required_hits": 1,
+        "win_probability": 0,
+        "expected_score": 782,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2296",
+        "hand:2241",
+        "hand:2306",
+        "hand:2381",
+        "hand:2316"
+      ],
+      "context": {
+        "hands_remaining": 4,
+        "discards_remaining": 4,
+        "remaining_score": 800,
+        "score_per_remaining_hand": 200,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 782,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:48:34.443738+00:00",
+      "blind": "Small Blind",
+      "ante": 2,
+      "hands_before": 1,
+      "score_before": 782,
+      "target": 800,
+      "evaluation": {
+        "hand": "Pair",
+        "hand_id": 1,
+        "play_slots": [
+          0,
+          1,
+          2
+        ],
+        "minimum_score": 510,
+        "maximum_score": 510,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 510,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "11": 2
+        },
+        "scored_card_slots": [
+          1,
+          2
+        ],
+        "chips": 30,
+        "mult": 17,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 2,
+        "held_queens": 0,
+        "required_hits": 0,
+        "win_probability": 1,
+        "expected_score": 510,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2231",
+        "hand:2356",
+        "hand:2291"
+      ],
+      "context": {
+        "hands_remaining": 3,
+        "discards_remaining": 4,
+        "remaining_score": 18,
+        "score_per_remaining_hand": 6,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_play_wins"
+      },
+      "actual_awarded": 510,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:48:47.899934+00:00",
+      "blind": "Big Blind",
+      "ante": 2,
+      "hands_before": 0,
+      "score_before": 0,
+      "target": 1200,
+      "evaluation": {
+        "hand": "High Card",
+        "hand_id": 0,
+        "play_slots": [
+          0
+        ],
+        "minimum_score": 464,
+        "maximum_score": 464,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 464,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "14": 1
+        },
+        "scored_card_slots": [
+          0
+        ],
+        "chips": 16,
+        "mult": 29,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 1,
+        "held_queens": 1,
+        "required_hits": 3,
+        "win_probability": 0,
+        "expected_score": 464,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2286"
+      ],
+      "context": {
+        "hands_remaining": 4,
+        "discards_remaining": 4,
+        "remaining_score": 1200,
+        "score_per_remaining_hand": 300,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 464,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:48:50.885433+00:00",
+      "blind": "Big Blind",
+      "ante": 2,
+      "hands_before": 1,
+      "score_before": 464,
+      "target": 1200,
+      "evaluation": {
+        "hand": "High Card",
+        "hand_id": 0,
+        "play_slots": [
+          1
+        ],
+        "minimum_score": 435,
+        "maximum_score": 435,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 435,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "11": 1
+        },
+        "scored_card_slots": [
+          1
+        ],
+        "chips": 15,
+        "mult": 29,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 1,
+        "held_queens": 1,
+        "required_hits": 2,
+        "win_probability": 0,
+        "expected_score": 435,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2356"
+      ],
+      "context": {
+        "hands_remaining": 3,
+        "discards_remaining": 4,
+        "remaining_score": 736,
+        "score_per_remaining_hand": 245.33333333333334,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 435,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:48:53.417032+00:00",
+      "blind": "Big Blind",
+      "ante": 2,
+      "hands_before": 2,
+      "score_before": 899,
+      "target": 1200,
+      "evaluation": {
+        "hand": "Straight",
+        "hand_id": 4,
+        "play_slots": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "minimum_score": 2240,
+        "maximum_score": 2240,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 2240,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1
+        },
+        "scored_card_slots": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "chips": 70,
+        "mult": 32,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 1,
+        "required_hits": 0,
+        "win_probability": 1,
+        "expected_score": 2240,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2241",
+        "hand:2216",
+        "hand:2211",
+        "hand:2336",
+        "hand:2331"
+      ],
+      "context": {
+        "hands_remaining": 2,
+        "discards_remaining": 4,
+        "remaining_score": 301,
+        "score_per_remaining_hand": 150.5,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_play_wins"
+      },
+      "actual_awarded": 2240,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:50:21.831529+00:00",
+      "blind": "The Club",
+      "ante": 2,
+      "hands_before": 0,
+      "score_before": 0,
+      "target": 1600,
+      "evaluation": {
+        "hand": "Pair",
+        "hand_id": 1,
+        "play_slots": [
+          0,
+          1,
+          2
+        ],
+        "minimum_score": 510,
+        "maximum_score": 510,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 510,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "13": 2
+        },
+        "scored_card_slots": [
+          1,
+          2
+        ],
+        "chips": 30,
+        "mult": 17,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 2,
+        "held_queens": 1,
+        "required_hits": 2,
+        "win_probability": 0,
+        "expected_score": 510,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2416",
+        "hand:2426",
+        "hand:2296"
+      ],
+      "context": {
+        "hands_remaining": 4,
+        "discards_remaining": 4,
+        "remaining_score": 1600,
+        "score_per_remaining_hand": 400,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 510,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:50:25.225935+00:00",
+      "blind": "The Club",
+      "ante": 2,
+      "hands_before": 1,
+      "score_before": 510,
+      "target": 1600,
+      "evaluation": {
+        "hand": "Three of a Kind",
+        "hand_id": 3,
+        "play_slots": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "minimum_score": 756,
+        "maximum_score": 756,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 756,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "6": 2
+        },
+        "scored_card_slots": [
+          3,
+          4,
+          5
+        ],
+        "chips": 42,
+        "mult": 18,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 2,
+        "held_queens": 0,
+        "required_hits": 1,
+        "win_probability": 0,
+        "expected_score": 756,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2236",
+        "hand:2291",
+        "hand:2396",
+        "hand:2331",
+        "hand:2201"
+      ],
+      "context": {
+        "hands_remaining": 3,
+        "discards_remaining": 4,
+        "remaining_score": 1090,
+        "score_per_remaining_hand": 363.3333333333333,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 756,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:50:29.018141+00:00",
+      "blind": "The Club",
+      "ante": 2,
+      "hands_before": 2,
+      "score_before": 1266,
+      "target": 1600,
+      "evaluation": {
+        "hand": "Two Pair",
+        "hand_id": 2,
+        "play_slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "minimum_score": 748,
+        "maximum_score": 748,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 748,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "7": 2,
+          "10": 1
+        },
+        "scored_card_slots": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "chips": 44,
+        "mult": 17,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 3,
+        "held_queens": 0,
+        "required_hits": 0,
+        "win_probability": 1,
+        "expected_score": 748,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2226",
+        "hand:2436",
+        "hand:2241",
+        "hand:2401",
+        "hand:2336"
+      ],
+      "context": {
+        "hands_remaining": 2,
+        "discards_remaining": 4,
+        "remaining_score": 334,
+        "score_per_remaining_hand": 167,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_play_wins"
+      },
+      "actual_awarded": 748,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:50:44.786334+00:00",
+      "blind": "Small Blind",
+      "ante": 3,
+      "hands_before": 0,
+      "score_before": 0,
+      "target": 2000,
+      "evaluation": {
+        "hand": "Three of a Kind",
+        "hand_id": 3,
+        "play_slots": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "minimum_score": 3304,
+        "maximum_score": 3304,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 3304,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "2": 1,
+          "3": 1,
+          "8": 3
+        },
+        "scored_card_slots": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "chips": 59,
+        "mult": 56,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 1,
+        "required_hits": 0,
+        "win_probability": 1,
+        "expected_score": 3304,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2406",
+        "hand:2341",
+        "hand:2276",
+        "hand:2316",
+        "hand:2181"
+      ],
+      "context": {
+        "hands_remaining": 4,
+        "discards_remaining": 4,
+        "remaining_score": 2000,
+        "score_per_remaining_hand": 500,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_play_wins"
+      },
+      "actual_awarded": 3304,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:50:56.944496+00:00",
+      "blind": "Big Blind",
+      "ante": 3,
+      "hands_before": 0,
+      "score_before": 0,
+      "target": 3000,
+      "evaluation": {
+        "hand": "Pair",
+        "hand_id": 1,
+        "play_slots": [
+          0,
+          1,
+          3,
+          6,
+          7
+        ],
+        "minimum_score": 2585,
+        "maximum_score": 2585,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 2585,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "5": 1,
+          "8": 1,
+          "11": 1,
+          "14": 2
+        },
+        "scored_card_slots": [
+          0,
+          1,
+          3,
+          6,
+          7
+        ],
+        "chips": 55,
+        "mult": 47,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 1,
+        "required_hits": 1,
+        "win_probability": 0,
+        "expected_score": 2585,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2351",
+        "hand:2221",
+        "hand:2356",
+        "hand:2211",
+        "hand:2196"
+      ],
+      "context": {
+        "hands_remaining": 4,
+        "discards_remaining": 4,
+        "remaining_score": 3000,
+        "score_per_remaining_hand": 750,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 2585,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:51:02.259808+00:00",
+      "blind": "Big Blind",
+      "ante": 3,
+      "hands_before": 1,
+      "score_before": 2585,
+      "target": 3000,
+      "evaluation": {
+        "hand": "High Card",
+        "hand_id": 0,
+        "play_slots": [
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "minimum_score": 1591,
+        "maximum_score": 1591,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 1591,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "2": 1,
+          "5": 1,
+          "6": 1,
+          "9": 1,
+          "10": 1
+        },
+        "scored_card_slots": [
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "chips": 37,
+        "mult": 43,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 2,
+        "required_hits": 0,
+        "win_probability": 1,
+        "expected_score": 1591,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2371",
+        "hand:2216",
+        "hand:2201",
+        "hand:2391",
+        "hand:2181"
+      ],
+      "context": {
+        "hands_remaining": 3,
+        "discards_remaining": 4,
+        "remaining_score": 415,
+        "score_per_remaining_hand": 138.33333333333334,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_play_wins"
+      },
+      "actual_awarded": 1591,
+      "within_native_range": true
+    },
+    {
+      "time": "2026-10-27T18:51:20.642481+00:00",
+      "blind": "The Mark",
+      "ante": 3,
+      "hands_before": 0,
+      "score_before": 0,
+      "target": 4000,
+      "evaluation": {
+        "hand": "Pair",
+        "hand_id": 1,
+        "play_slots": [
+          0,
+          1,
+          2,
+          3,
+          7
+        ],
+        "minimum_score": 1274,
+        "maximum_score": 1274,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 1274,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "2": 1,
+          "8": 1,
+          "9": 2,
+          "14": 1
+        },
+        "scored_card_slots": [
+          0,
+          1,
+          2,
+          3,
+          7
+        ],
+        "chips": 49,
+        "mult": 26,
+        "lucky_step": 20,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 0,
+        "required_hits": 3,
+        "win_probability": 0,
+        "expected_score": 1274,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "cards": [
+        "hand:2416",
+        "hand:2411",
+        "hand:2281",
+        "hand:2341",
+        "hand:2181"
+      ],
+      "context": {
+        "hands_remaining": 4,
+        "discards_remaining": 4,
+        "remaining_score": 4000,
+        "score_per_remaining_hand": 1000,
+        "discard_probability_floor": 0.5,
+        "discard_reason": "current_score_meets_per_hand_budget"
+      },
+      "actual_awarded": 1274,
+      "within_native_range": true
+    }
+  ],
+  "blinds_cleared": [
+    {
+      "ante": 1,
+      "blind": "Big Blind",
+      "score": 588,
+      "target": 450,
+      "hands_played": 3
+    },
+    {
+      "ante": 1,
+      "blind": "The Psychic",
+      "score": 692,
+      "target": 600,
+      "hands_played": 4
+    },
+    {
+      "ante": 2,
+      "blind": "Small Blind",
+      "score": 1292,
+      "target": 800,
+      "hands_played": 2
+    },
+    {
+      "ante": 2,
+      "blind": "Big Blind",
+      "score": 3139,
+      "target": 1200,
+      "hands_played": 3
+    },
+    {
+      "ante": 2,
+      "blind": "The Club",
+      "score": 2014,
+      "target": 1600,
+      "hands_played": 3
+    },
+    {
+      "ante": 3,
+      "blind": "Small Blind",
+      "score": 3304,
+      "target": 2000,
+      "hands_played": 1
+    },
+    {
+      "ante": 3,
+      "blind": "Big Blind",
+      "score": 4176,
+      "target": 3000,
+      "hands_played": 2
+    }
+  ],
+  "buyer_decisions": [
+    {
+      "time": "2026-10-27T18:44:49.455846+00:00",
+      "recommendation": "jokers:3108",
+      "items": [
+        {
+          "id": "jokers:3108",
+          "name": "Mystic Summit",
+          "kind": "Joker",
+          "cost": 0
+        }
+      ],
+      "sales": [],
+      "net_cost": 0,
+      "delta_score": 191.25,
+      "baseline_score": 730.5,
+      "predicted_score": 921.75,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:44:50.248222+00:00",
+      "recommendation": "save",
+      "items": [],
+      "sales": [],
+      "net_cost": 0,
+      "delta_score": 0.0,
+      "baseline_score": 921.75,
+      "predicted_score": 921.75,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:48:25.720813+00:00",
+      "recommendation": "pair:jokers:3652:jokers:3647",
+      "items": [
+        {
+          "id": "jokers:3652",
+          "name": "Gros Michel",
+          "kind": "Joker",
+          "cost": 5
+        },
+        {
+          "id": "jokers:3647",
+          "name": "Temperance",
+          "kind": "Tarot",
+          "cost": 3
+        }
+      ],
+      "sales": [],
+      "net_cost": 4,
+      "delta_score": 103.5,
+      "baseline_score": 1214.0,
+      "predicted_score": 1317.5,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:48:28.409004+00:00",
+      "recommendation": "save",
+      "items": [],
+      "sales": [],
+      "net_cost": 0,
+      "delta_score": 0.0,
+      "baseline_score": 1317.5,
+      "predicted_score": 1317.5,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:48:44.063843+00:00",
+      "recommendation": "jokers:4096",
+      "items": [
+        {
+          "id": "jokers:4096",
+          "name": "Shoot the Moon",
+          "kind": "Joker",
+          "cost": 5
+        }
+      ],
+      "sales": [],
+      "net_cost": 5,
+      "delta_score": 428.875,
+      "baseline_score": 1437.125,
+      "predicted_score": 1866.0,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:48:45.957576+00:00",
+      "recommendation": "save",
+      "items": [],
+      "sales": [],
+      "net_cost": 0,
+      "delta_score": 0.0,
+      "baseline_score": 1866.0,
+      "predicted_score": 1866.0,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:49:06.417924+00:00",
+      "recommendation": "save",
+      "items": [],
+      "sales": [],
+      "net_cost": 0,
+      "delta_score": 0.0,
+      "baseline_score": 2113.5,
+      "predicted_score": 2113.5,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:50:41.062919+00:00",
+      "recommendation": "pair:jokers:5065:jokers:5061",
+      "items": [
+        {
+          "id": "jokers:5065",
+          "name": "Splash",
+          "kind": "Joker",
+          "cost": 3
+        },
+        {
+          "id": "jokers:5061",
+          "name": "Fibonacci",
+          "kind": "Joker",
+          "cost": 8
+        }
+      ],
+      "sales": [],
+      "net_cost": 11,
+      "delta_score": 140.875,
+      "baseline_score": 2691.375,
+      "predicted_score": 2832.25,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:50:42.392908+00:00",
+      "recommendation": "save",
+      "items": [],
+      "sales": [],
+      "net_cost": 0,
+      "delta_score": 0.0,
+      "baseline_score": 2832.25,
+      "predicted_score": 2832.25,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:50:54.597533+00:00",
+      "recommendation": "save",
+      "items": [],
+      "sales": [],
+      "net_cost": 0,
+      "delta_score": 0.0,
+      "baseline_score": 3656.625,
+      "predicted_score": 3656.625,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    },
+    {
+      "time": "2026-10-27T18:51:18.293347+00:00",
+      "recommendation": "save",
+      "items": [],
+      "sales": [],
+      "net_cost": 0,
+      "delta_score": 0.0,
+      "baseline_score": 5266.25,
+      "predicted_score": 5266.25,
+      "model_clear_interval": [
+        1.0,
+        1.0
+      ],
+      "samples": 8
+    }
+  ],
+  "gaps": [],
+  "last_state": {
+    "phase": "SELECTING_HAND",
+    "ante": 3,
+    "blind": {
+      "block_play": false,
+      "boss": true,
+      "debuff_text": "All face cards are drawn face down ",
+      "disabled": false,
+      "name": "The Mark",
+      "on_deck": "Boss",
+      "score": 1274,
+      "target_score": 4000
+    }
+  },
+  "stops": [
+    {
+      "time": "2026-10-27T18:44:52.082263+00:00",
+      "kind": "paused",
+      "reason": "Derisor Bridge engine_rejected_snapshot: O motor C n\u00e3o aceitou este snapshot observado.: a blind est\u00e1 bloqueando a jogada atual"
+    },
+    {
+      "time": "2026-10-27T18:49:08.213877+00:00",
+      "kind": "paused",
+      "reason": "Derisor Bridge engine_rejected_snapshot: O motor C n\u00e3o aceitou este snapshot observado.: a blind est\u00e1 bloqueando a jogada atual"
+    },
+    {
+      "time": "2026-10-27T18:51:25.489993+00:00",
+      "kind": "paused",
+      "reason": "Derisor Bridge engine_rejected_snapshot: O motor C n\u00e3o aceitou este snapshot observado.: carta oculta n\u00e3o pode fornecer identidade ao motor C: 'hand:2301'"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "variant": "full",
+    "seconds": 0.20895477299927734,
+    "baseline_points": 80.125,
+    "candidate_points": 672.875,
+    "native_calls": 3488,
+    "suppression": {
+      "portfolio_actions": 1724
+    }
+  },
+  {
+    "variant": "no_cache",
+    "seconds": 0.3540185349993408,
+    "baseline_points": 80.125,
+    "candidate_points": 672.875,
+    "native_calls": 5232,
+    "suppression": {
+      "portfolio_actions": 1724
+    }
+  },
+  {
+    "variant": "all_current_selections",
+    "seconds": 0.21714996900118422,
+    "baseline_points": 80.125,
+    "candidate_points": 672.875,
+    "native_calls": 3488,
+    "suppression": {
+      "portfolio_actions": 0
+    }
+  }
+]

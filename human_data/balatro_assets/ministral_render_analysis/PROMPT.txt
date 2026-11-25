@@ -1,0 +1,188 @@
+Você recebeu um conjunto focado de arquivos extraídos diretamente do Balatro.
+
+O objetivo NÃO é explicar genericamente como shaders ou sprites funcionam.
+
+O objetivo é reconstruir, com evidência do código fornecido, o pipeline visual necessário para implementar um reconhecedor determinístico de cartas/Jokers a partir de screenshots.
+
+Analise os arquivos em conjunto.
+
+Quero que você determine:
+
+1. IDENTIDADE BASE
+
+Trace como um Joker individual é associado ao seu sprite.
+
+Diferencie explicitamente:
+- chave lógica individual, como j_blueprint;
+- name;
+- set;
+- atlas;
+- pos;
+- sprite final.
+
+Não trate set="Joker" como identidade individual.
+
+Mostre, usando Blueprint como exemplo, a cadeia:
+
+j_blueprint
+→ P_CENTER correspondente
+→ set/atlas
+→ pos
+→ célula do atlas
+→ Sprite.
+
+Se alguma etapa não puder ser demonstrada pelos arquivos fornecidos, marque-a como NÃO DETERMINÁVEL.
+
+2. SPRITE:DRAW_SHADER
+
+Analise engine/sprite.lua.
+
+Explique exatamente:
+- qual textura é desenhada;
+- como a célula do atlas é selecionada;
+- quais uniforms são enviados;
+- o conteúdo de texture_details;
+- o conteúdo de image_details;
+- como _send é encaminhado;
+- quando G.SHADERS[_shader] é ativado;
+- quando o shader é desativado.
+
+Separe parâmetros estáticos dos dependentes de tempo, posição, hover, tilt ou estado da carta.
+
+3. EDITIONS
+
+Analise individualmente:
+
+- negative.fs
+- negative_shine.fs
+- foil.fs
+- holo.fs
+- polychrome.fs
+
+Para cada um, determine a transformação visual REAL implementada pelo shader.
+
+Não descreva o efeito pelo nome.
+
+Exemplo: não diga que "negative provavelmente inverte cores" porque o nome é negative. Leia a matemática do shader e descreva somente o que ela demonstra.
+
+Identifique:
+- entrada;
+- uniforms utilizados;
+- dependência temporal;
+- dependência espacial;
+- transformação de cor;
+- transformação de alpha, se houver;
+- uso das coordenadas do atlas;
+- partes animadas;
+- partes invariantes.
+
+4. NEGATIVE
+
+Faça uma análise especial de Negative.
+
+Trace:
+
+Card:draw
+→ negative
+→ Sprite:draw_shader
+→ negative.fs
+
+e depois:
+
+Card:draw
+→ negative_shine
+→ Sprite:draw_shader
+→ negative_shine.fs.
+
+Determine exatamente por que existem duas passagens e o que cada uma acrescenta à imagem final.
+
+5. OUTROS ESTADOS VISUAIS
+
+Analise também, quando relevante:
+
+- dissolve
+- debuff
+- played
+- hologram
+- voucher
+
+Diferencie efeitos que alteram a aparência do sprite base de overlays/sprites adicionais.
+
+Considere também:
+- seal;
+- sticker;
+- eternal;
+- rental;
+- perishable;
+- soul_pos/floating_sprite;
+- debuff;
+- greyed.
+
+6. IMPLICAÇÃO PARA RECONHECIMENTO
+
+Nosso objetivo final é reconhecer visualmente uma carta/Joker a partir de uma screenshot.
+
+Avalie tecnicamente esta representação:
+
+Joker {
+    joker_id,
+    edition,
+    visual_states
+}
+
+Determine quais estados visuais precisam ser detectados separadamente.
+
+Depois responda à questão principal:
+
+É possível identificar deterministicamente o sprite base apesar das editions sem gerar uma cópia de referência para cada frame possível da animação?
+
+Investigue no código se existem características invariantes suficientes para comparar o sprite observado com a célula original do atlas.
+
+Não proponha machine learning, OCR ou LLM.
+
+Estamos procurando uma solução determinística baseada nos assets e no pipeline conhecido do próprio jogo.
+
+7. MODELO FINAL
+
+Finalize com um modelo explícito:
+
+logical_id
+→ center
+→ atlas
+→ pos
+→ base sprite
+→ edition shaders
+→ overlays/states
+→ visible pixels
+
+E depois apresente o problema inverso:
+
+visible pixels
+→ ?
+→ logical_id + edition + visual_states
+
+Indique quais etapas do inverso podem ser resolvidas diretamente e quais exigem uma estratégia de matching.
+
+REGRAS DE EVIDÊNCIA
+
+Para cada afirmação técnica importante, classifique-a como:
+
+[EVIDÊNCIA DIRETA]
+[INFERÊNCIA]
+[NÃO DETERMINÁVEL]
+
+Não invente funções, arquivos, caminhos, APIs, estruturas ou comportamento ausentes.
+
+Não use conhecimento externo sobre Balatro para preencher lacunas.
+
+Não deduza o comportamento de um shader pelo nome. Use exclusivamente sua implementação.
+
+Se uma hipótese parecer plausível mas não estiver demonstrada, marque-a como [INFERÊNCIA].
+
+Se os arquivos forem insuficientes, marque explicitamente [NÃO DETERMINÁVEL].
+
+Ao final, crie uma seção chamada:
+
+DECISÕES PARA IMPLEMENTAÇÃO DO DERRISOR
+
+Nela, liste apenas conclusões suficientemente sustentadas pelo código para serem usadas na implementação.

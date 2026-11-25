@@ -1,0 +1,7 @@
+# Hidden-card integration checkpoint — 2026-10-28
+
+The original scorer and decision body are preserved. A separate C module aggregates each fixed current action over public identity hypotheses, then uses the original comparator. Joint draws are without replacement; private tie breakers are explicitly modelled as exchangeable. Tests preserve an adverse duplicate-sort control (the earlier 1/2 versus correct 1/3 Pair probability).
+
+The same saved live run was restored; Rank/Suit/Rank were confirmed through actual game callbacks without spending resources. The run recorded 16 exact visible-hand predictions and five cleared Blinds. It paused at Ante 2 The Mouth, 920/1600, with no current Two Pair: its public locked type maps to the existing C mask, but the native policy cannot select a redraw when no supported scoring action exists. Earlier stale-revision and unsupported-Mouth stops are retained. No run victory or live hidden-hand result is claimed.
+
+The archived House replay is read-only, with no verified sort; it is not this live run. Its time/RSS and conditional forecast are separate. Hidden discard planning and unknown-target preparations remain unsupported. verification.json separates numeric controls, live sorting, visible scoring and replay. runtime-sources.tar.gz freezes our source before the subsequent price change. Public events are compressed; analyze.py accepts a directory with decompressed events.jsonl. No game sources, assets, opaque save backup, future order or RNG state are included.

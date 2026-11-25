@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-23T03:51:27.899315+00:00",
+  "deck": "b_red",
+  "stake": 1,
+  "seeds": [
+    "D0000000",
+    "D0000001",
+    "D0000002",
+    "D0000003",
+    "D0000004",
+    "D0000005",
+    "D0000006",
+    "D0000007",
+    "D0000008",
+    "D0000009",
+    "D0000010",
+    "D0000011",
+    "D0000012",
+    "D0000013",
+    "D0000014",
+    "D0000015",
+    "D0000016",
+    "D0000017",
+    "D0000018",
+    "D0000019"
+  ],
+  "skip_policy": "enabled",
+  "buyer_model": "graph-v3",
+  "buyer_risk_profile": null,
+  "profile_id": 2,
+  "profile_name": "Derisor",
+  "all_unlocked": true,
+  "offer_samples": 32,
+  "timeout_seconds": 0,
+  "sources": {
+    ".build/libbuyergraph.so": "c0b41b0605704afaafc3151f1db77198e2de638da7d35ced78427dc98dcdd110",
+    ".build/libderrisor.so": "77a147306fad37fd4d397058c65acfd39e3933adf4eeda8c3e4e13505742506a",
+    "Buyer/__init__.py": "132a1aff1cc6cdd46590427a246c957490d18ad47a54da74cc88e7cd09ac0b2d",
+    "Buyer/__main__.py": "4d05f094f2ec922cd3db0cdd2c4f98a72ab8a0ec3d790382fcda7d0ac9c61257",
+    "Buyer/benchmark.py": "2a117ac519cec14f8216ffb1847fe1428394f7f932f08bf4a303a94783be251b",
+    "Buyer/build_graph.py": "852ce98b31d5d5aa4ca75b5b41ba19864dc605bdc7f16954609ea49a4a5ff8a1",
+    "Buyer/connections.py": "bca7376cbedcbd5f828f0d74590c3075b176c29e5f9acb1514f0cba82704b4ca",
+    "Buyer/context_graph.py": "1249e62e8ec0af52826fc727c7b068e9a7efd2e03f1071d867f0652423c15ab7",
+    "Buyer/debug.py": "f5d9d7727a3609686d66ac412473edea9384dc1496cf63e2f25a5a0328b310ca",
+    "Buyer/evaluate.py": "3798b21d048dc00d52cebf20041c124fe1d2328f9abc504de0e753286bfc940d",
+    "Buyer/fast.py": "e87b9a647eb035fa41fc88274ce759a5720544e2d2753d0fa228a9f42fa60ec5",
+    "Buyer/graph.py": "a7b1fe86aee33ae1784ac65ebd27fb2bac44a32faa0d5fb52af4262e9752125e",
+    "Buyer/hand_stats.py": "ac255353011050574135fd08f899b2953d81ef03cfaf2c5095c92e7cf983c085",
+    "Buyer/history.py": "671a8c78fd760d81b90ac6a66e51871a13c09959d6f3cbe137d7e1feebb8d4be",
+    "Buyer/market.py": "9c0d089a66a983c6eee9302be057022a1c26f43bcff4b1a10acaed9f64fb1a5e",
+    "Buyer/model.py": "29c7eb714e37cabd5a715e8efed410111c422cbc04e2f26d9459cae871bd9ba5",
+    "Buyer/native/math_graph.c": "6deaf6e718f2be0ee6ab9b9391f1a57de0adbcbef63f392c44ef52c92935970a",
+    "Buyer/order.py": "d9fa5a2dec4ceb21212ab984be0e1b7154236e6a2b975cc94deba20ac9177a1c",
+    "Buyer/policies.py": "adf7e06d906369bbd121657e0bbde4c93cd76e28ab0b580ed0f00d894ffd1364",
+    "Buyer/pricing.py": "628089862817ed2e28e01a5a62b5dfe743201ce107c3eb86932123fb732f544d",
+    "Buyer/priorities.py": "087f0ed9c31053577f07d769c581eaa783c8a13fc68f1b7e02368edaf6afab8c",
+    "Buyer/probability.py": "7a1a2d68e89dc91734072485008cad7b599ba1ece6ce0c49d17a58331021b621",
+    "Buyer/purchase.py": "a01822c42e5f240efb9257a2e5d583c8181b4917e62b69e16ba1b8adf0c8212d",
+    "Buyer/random_consumables.py": "dca727d875a6d51c67533b4333a399f303482210eadf433880f96e666dd8f024",
+    "Buyer/response.py": "2524419cedbec1de40ff87138b4109edcf6a16798f498235ba75b03c569f9a73",
+    "Buyer/shop_search.py": "06f2dfb45a87d7bad9a940c29b8ae5e09f96ec388c775bb10f63ad0441f7b344",
+    "Buyer/skips.py": "2b9d4809c2d37efa5be1f0eaccbcb51af104c9ee965d9c61a8863f165efb69ce",
+    "Buyer/strategy.py": "808c414cad0c541bf5690319eec2f965a20a932914386b5ece08d1b5853792c8",
+    "Buyer/tarot.py": "39af79dbcddb41a42d52baebcacaf54d055aa6795dc08e44297932b5b6919252",
+    "Buyer/tarot_chain.py": "9de81e3fb05e08894d5a7c55f011c35ee0a4e527551d3e98c65c75da7b17712c",
+    "derrisor.py": "f6f8714de79ab3f44d687748c7ebf63a84adf37521e16fc860d5c94e44c7add3",
+    "human_data/buyer/connection_rules.json": "f1e5fd1b83c279bdfe5c208ef49d852d1ea734bef8dd04304d39ad21f793b99d",
+    "human_data/buyer/coverage.json": "4a6e6279260514e1f5081c76017edf5f733ff1c2c57e3d3b274110d4bf9b8d1d",
+    "human_data/buyer/fast_graph.json": "0d1aa250ec71f1627190733e0bd39a931eabb56ebebcf15148dca20fda3e3895",
+    "human_data/buyer/generated/graph.json": "9bbe384acf4156eb460088dded5e8c8114b211a369840a3a52404079403d7ca3",
+    "human_data/buyer/generated/rounds.h": "6b11dce5cfd4a2be6098d04dc4ab049a2e229eb35f7178133e706285e7710eba",
+    "human_data/buyer/graph_edits.json": "71700e9ee74bb812d2c942871008af346ac03c71bf43d19ee97180afa7cf897d",
+    "human_data/buyer/market.json": "b5eb623e23ca9e3c60e8200d8f68f0b20a6a41228b8654b2fbb921131414da4d",
+    "human_data/buyer/policies.json": "b7b000d25405884bab282f7115399b4b334180afaa4008ee1c02a51a87c6adc0",
+    "human_data/buyer/prices.json": "9fbab16f963040ea632f4aacec62652ee504017613cf640878fab41636240097",
+    "human_data/buyer/rules.json": "db52ef7d308fef34479bb7d3ca5474a87b41a85e7115337ce372fb8272f9ea1f",
+    "human_data/buyer/skips.json": "e0296160e4d6a3462f215c6484bafb95f24d03d05afe0b55a1a92f5e6fb11b17",
+    "human_data/buyer/synergies.json": "f726b31b40b0b096aae35595df25f46fb6a73846c3a14474b5abf0c8eec83224",
+    "human_data/cards/enhancements.json": "ec4834d2ce84f782e10bf9a40c50b76977a045974c28311747721fbef785bc7a",
+    "human_data/consumables/consumables.json": "9f60458929a983d54db94f9ed84d0dd227a3f8309452313b3c04a5f97e67f5ba",
+    "human_data/jokers/jokers.json": "a387e69d96141e93a69d15f1a3c1844ed8facacea7a1631d7dad509a4d1da686",
+    "human_data/visibility/rules.json": "a5728a0448aa42db26fc375223ec0b2d711c4ab49732b8678321607b247ea831",
+    "human_data/vouchers/vouchers.json": "168b9893074d92bbc5946cb7350e9f93fd9bf780bc8c3d54068e5e3d954a367e",
+    "pairplay/__init__.py": "cdc25380846ba9fc5982838d1cc42bc0340bef43f4422df6e2e59135485b385b",
+    "pairplay/__main__.py": "0943774f8d1200b70813b5885398ebb07db10f9d0a198028ebaab0ab4665f9a9",
+    "pairplay/balatrobot.py": "338b037f4b78de7c639a7470c69d261fd6f70395d264903639e8d2f26ebf975d",
+    "pairplay/benchmark.py": "babda0e57abc2dc5e11681b175e30e6080de467e8f6d91b9c19eeb94ece898a6",
+    "pairplay/catalog.py": "0be1b53e7df69e0e09b1822ed430e70bbb80316c79e4bd0ffae8cef03b14f823",
+    "pairplay/derisor_bridge.py": "3761206d6c267190cde0d9ec1ad2cf6e2642812ed83b1c3676cc9cfb58e8815e",
+    "pairplay/eye.py": "6cc54bc22897cf91647ad4b5434e512506d9f595dbb466fb1d94e69699588c0e",
+    "pairplay/hidden.py": "024087ebae0403b4bc2f677a4631913b6df6644a4d85f2426ab1fa5186d1eb79",
+    "pairplay/native_bridge.py": "1747a449ab8c6108cf3699514bcdc26247660f9c5126b21238748b7f7cf1aed5",
+    "pairplay/observer.py": "e6ed010b21430acbe054dcd8307a1980f1044cdd69993aa3c8887d77a344c56d",
+    "pairplay/outcome.py": "650ea9f8ed29ae6b44ab0ee700aeb8e5c6718f19726b0d4c32cc309cc1ae8d4e",
+    "pairplay/session.py": "8e127f096365c5ddc94c001f6432d05be326b3e461758e709d74a8ce1ecc388c",
+    "pairplay/shopping.py": "b3a93bc8ba1d59ae940991af9600e65c3229b08afebb96ad43507d9bf7a3fc21",
+    "pairplay/verify.py": "6171cfea65b17708482318e4ab5aa6d87d9d71c2d5a9495f7633f7f24539b962",
+    "pairplay/vision.py": "ad6547776fc2be2540eef75be274164f4ad3b449aae6ed02c60b094b322f5545"
+  },
+  "runs": [
+    {
+      "seed": "D0000000",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:1",
+      "started_utc": "2026-11-23T03:51:31.251617+00:00",
+      "return_code": 0,
+      "seconds": 664.6032716169993,
+      "finished_utc": "2026-11-23T04:02:35.855377+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 35,
+        "discard_actions": 20,
+        "purchases": 25,
+        "rerolls": 2,
+        "pack_choices": 9,
+        "skips": 4,
+        "max_ante_observed": 7,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 7,
+          "money": 29,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Big Blind",
+            "on_deck": "Big",
+            "score": 47847,
+            "target_score": 52500
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000001",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:2",
+      "started_utc": "2026-11-23T04:02:40.945665+00:00",
+      "return_code": 0,
+      "seconds": 829.7126704309994,
+      "finished_utc": "2026-11-23T04:16:30.658913+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 36,
+        "discard_actions": 18,
+        "purchases": 35,
+        "rerolls": 4,
+        "pack_choices": 19,
+        "skips": 1,
+        "max_ante_observed": 8,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 8,
+          "money": 14,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "",
+            "disabled": true,
+            "name": "Verdant Leaf",
+            "on_deck": "Boss",
+            "score": 33107,
+            "target_score": 100000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000002",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:3",
+      "started_utc": "2026-11-23T04:16:35.775375+00:00",
+      "return_code": 0,
+      "seconds": 564.7228371450001,
+      "finished_utc": "2026-11-23T04:26:00.498723+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 26,
+        "discard_actions": 16,
+        "purchases": 27,
+        "rerolls": 3,
+        "pack_choices": 10,
+        "skips": 2,
+        "max_ante_observed": 6,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 6,
+          "money": 3,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Big Blind",
+            "on_deck": "Big",
+            "score": 25991,
+            "target_score": 30000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000003",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:4",
+      "started_utc": "2026-11-23T04:26:05.737698+00:00",
+      "return_code": 0,
+      "seconds": 1105.5922600279991,
+      "finished_utc": "2026-11-23T04:44:31.330454+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 30,
+        "discard_actions": 15,
+        "purchases": 23,
+        "rerolls": 5,
+        "pack_choices": 9,
+        "skips": 3,
+        "max_ante_observed": 6,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 6,
+          "money": 5,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "All Club cards are debuffed ",
+            "disabled": false,
+            "name": "The Club",
+            "on_deck": "Boss",
+            "score": 19992,
+            "target_score": 40000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000004",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:5",
+      "started_utc": "2026-11-23T04:44:36.330208+00:00",
+      "return_code": 0,
+      "seconds": 808.4126030830012,
+      "finished_utc": "2026-11-23T04:58:04.743278+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 43,
+        "discard_actions": 14,
+        "purchases": 37,
+        "rerolls": 4,
+        "pack_choices": 17,
+        "skips": 0,
+        "max_ante_observed": 8,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 8,
+          "money": 5,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "One random Joker disabled every hand ",
+            "disabled": false,
+            "name": "Crimson Heart",
+            "on_deck": "Boss",
+            "score": 57816,
+            "target_score": 100000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000005",
+      "status": "agent_error",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:6",
+      "started_utc": "2026-11-23T04:58:10.144378+00:00",
+      "return_code": 2,
+      "seconds": 168.99882361399978,
+      "finished_utc": "2026-11-23T05:00:59.143933+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 9,
+        "discard_actions": 13,
+        "purchases": 7,
+        "rerolls": 1,
+        "pack_choices": 5,
+        "skips": 1,
+        "max_ante_observed": 2,
+        "last_observed": {
+          "phase": "SELECTING_HAND",
+          "ante": 2,
+          "money": 1,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "Play only 1 hand type this round  [Four of a Kind]",
+            "disabled": false,
+            "name": "The Mouth",
+            "on_deck": "Boss",
+            "score": 920,
+            "target_score": 1600
+          },
+          "run_outcome": null
+        },
+        "pauses": [
+          "No supported blind action; unresolved or unsupported scoring effect"
+        ]
+      }
+    },
+    {
+      "seed": "D0000006",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:7",
+      "started_utc": "2026-11-23T05:01:04.062595+00:00",
+      "return_code": 0,
+      "seconds": 466.9702890919998,
+      "finished_utc": "2026-11-23T05:08:51.033474+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 24,
+        "discard_actions": 19,
+        "purchases": 21,
+        "rerolls": 0,
+        "pack_choices": 9,
+        "skips": 0,
+        "max_ante_observed": 5,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 5,
+          "money": 5,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "All Club cards are debuffed ",
+            "disabled": false,
+            "name": "The Club",
+            "on_deck": "Boss",
+            "score": 18621,
+            "target_score": 22000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000007",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:8",
+      "started_utc": "2026-11-23T05:08:56.087899+00:00",
+      "return_code": 0,
+      "seconds": 676.7185988950005,
+      "finished_utc": "2026-11-23T05:20:12.807073+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 27,
+        "discard_actions": 19,
+        "purchases": 24,
+        "rerolls": 3,
+        "pack_choices": 13,
+        "skips": 1,
+        "max_ante_observed": 6,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 6,
+          "money": 2,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "All face cards are drawn face down ",
+            "disabled": false,
+            "name": "The Mark",
+            "on_deck": "Boss",
+            "score": 18318,
+            "target_score": 40000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000008",
+      "status": "agent_error",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:9",
+      "started_utc": "2026-11-23T05:20:18.051021+00:00",
+      "return_code": 2,
+      "seconds": 807.1035670830006,
+      "finished_utc": "2026-11-23T05:33:45.155320+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 19,
+        "discard_actions": 21,
+        "purchases": 22,
+        "rerolls": 7,
+        "pack_choices": 13,
+        "skips": 3,
+        "max_ante_observed": 6,
+        "last_observed": {
+          "phase": "SELECTING_HAND",
+          "ante": 6,
+          "money": 8,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "Playing a Two Pair sets money to $0 ",
+            "disabled": false,
+            "name": "The Ox",
+            "on_deck": "Boss",
+            "score": 0,
+            "target_score": 40000
+          },
+          "run_outcome": null
+        },
+        "pauses": [
+          "The Ox: o contrato C ainda não representa zerar dinheiro conforme o histórico de mãos"
+        ]
+      }
+    },
+    {
+      "seed": "D0000009",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:10",
+      "started_utc": "2026-11-23T05:33:50.214139+00:00",
+      "return_code": 0,
+      "seconds": 584.655592477,
+      "finished_utc": "2026-11-23T05:43:34.870592+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 35,
+        "discard_actions": 27,
+        "purchases": 23,
+        "rerolls": 1,
+        "pack_choices": 10,
+        "skips": 3,
+        "max_ante_observed": 6,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 6,
+          "money": 5,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Big Blind",
+            "on_deck": "Big",
+            "score": 23605,
+            "target_score": 30000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000010",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:11",
+      "started_utc": "2026-11-23T05:43:39.849264+00:00",
+      "return_code": 0,
+      "seconds": 645.4071719849999,
+      "finished_utc": "2026-11-23T05:54:25.256978+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 24,
+        "discard_actions": 11,
+        "purchases": 26,
+        "rerolls": 3,
+        "pack_choices": 9,
+        "skips": 1,
+        "max_ante_observed": 6,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 6,
+          "money": 5,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "All face cards are debuffed ",
+            "disabled": false,
+            "name": "The Plant",
+            "on_deck": "Boss",
+            "score": 24783,
+            "target_score": 40000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000011",
+      "status": "agent_error",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:12",
+      "started_utc": "2026-11-23T05:54:30.482126+00:00",
+      "return_code": 2,
+      "seconds": 581.3030816829996,
+      "finished_utc": "2026-11-23T06:04:11.785812+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 18,
+        "discard_actions": 18,
+        "purchases": 24,
+        "rerolls": 5,
+        "pack_choices": 12,
+        "skips": 0,
+        "max_ante_observed": 5,
+        "last_observed": {
+          "phase": "SELECTING_HAND",
+          "ante": 5,
+          "money": 5,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "Discards 2 random cards per hand played ",
+            "disabled": false,
+            "name": "The Hook",
+            "on_deck": "Boss",
+            "score": 0,
+            "target_score": 22000
+          },
+          "run_outcome": null
+        },
+        "pauses": [
+          "The Hook: remoção aleatória antes da pontuação torna os efeitos retidos não suportados"
+        ]
+      }
+    },
+    {
+      "seed": "D0000012",
+      "status": "loss",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:13",
+      "started_utc": "2026-11-23T06:04:17.042331+00:00",
+      "return_code": 0,
+      "seconds": 416.69931693800027,
+      "finished_utc": "2026-11-23T06:11:13.742403+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 22,
+        "discard_actions": 15,
+        "purchases": 15,
+        "rerolls": 1,
+        "pack_choices": 5,
+        "skips": 1,
+        "max_ante_observed": 4,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 4,
+          "money": 6,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "1 in 7 cards get drawn face down ",
+            "disabled": false,
+            "name": "The Wheel",
+            "on_deck": "Boss",
+            "score": 7329,
+            "target_score": 10000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000013",
+      "status": "win",
+      "run_id": "8bdb9892b494545e01231f06c17ce27a:run:14",
+      "started_utc": "2026-11-23T06:11:18.899792+00:00",
+      "return_code": 0,
+      "seconds": 1035.8587275560021,
+      "finished_utc": "2026-11-23T06:28:34.759466+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 36,
+        "discard_actions": 15,
+        "purchases": 42,
+        "rerolls": 12,
+        "pack_choices": 22,
+        "skips": 1,
+        "max_ante_observed": 9,
+        "last_observed": {
+          "phase": "NEW_ROUND",
+          "ante": 9,
+          "money": 3,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "All cards debuffed until 1 Joker sold ",
+            "disabled": false,
+            "name": "Verdant Leaf",
+            "on_deck": "Boss",
+            "score": 100912,
+            "target_score": 100000
+          },
+          "run_outcome": "win"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000014",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000015",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000016",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000017",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000018",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000019",
+      "status": "pending"
+    }
+  ],
+  "summary": {
+    "scheduled": 20,
+    "attempted": 14,
+    "wins": 1,
+    "losses": 10,
+    "agent_failures": 3,
+    "game_win_rate": 0.09090909090909091,
+    "strict_success_rate": 0.07142857142857142,
+    "pending": 6
+  }
+}

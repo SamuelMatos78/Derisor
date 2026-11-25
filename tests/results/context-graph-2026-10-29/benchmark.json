@@ -1,0 +1,88 @@
+{
+  "repeats": 3,
+  "seed": 0,
+  "cards": 52,
+  "hand_size": 8,
+  "horizon": 24,
+  "scope": "Same public deals and native rounding; elapsed time is hardware-dependent, not a game win-rate measurement.",
+  "graph_id": "7bc53c7f528ecb92b8fa774d4c13d34c8b68d7db12f23fee25167851e57b48dc",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "native_sha256": "e43f7f7fd2594a8aa928e4bd5fedc3d3a28003bd9efa68e5b2e8f8dd3d451fde",
+  "exhaustive": {
+    "median_seconds": 0.6131493740012957,
+    "seconds": [
+      0.6131493740012957,
+      0.6172858789996098,
+      0.6100948800012702
+    ],
+    "native_actions": [
+      43776,
+      43776,
+      43776
+    ],
+    "suppression": {
+      "scalar_json_responses_avoided": 41856,
+      "unsupported_current_actions": 0,
+      "portfolio_actions": 0,
+      "compiled_round_evaluations": 27
+    }
+  },
+  "surface": {
+    "median_seconds": 0.2639823940007773,
+    "seconds": [
+      0.2639823940007773,
+      0.26265812999918126,
+      0.27142955099952815
+    ],
+    "native_actions": [
+      8782,
+      8782,
+      8782
+    ],
+    "suppression": {
+      "scalar_json_responses_avoided": 8782,
+      "unsupported_current_actions": 0,
+      "native_response_surfaces_built": 8,
+      "compiled_round_evaluations": 27,
+      "native_actions_reused_by_surface": 33074,
+      "native_response_surface_hits": 184
+    }
+  },
+  "native_prediction_equal": true,
+  "speed_ratio": 2.322690406389338,
+  "prediction": {
+    "horizon_mean_score_per_hand": [
+      441.625,
+      762.625,
+      1082.375,
+      1402.0,
+      1721.75,
+      2041.375,
+      2367.75,
+      2694.625,
+      3026.5,
+      3371.125,
+      3727.625,
+      4098.75,
+      4483.125,
+      4868.625,
+      5283.125,
+      5708.5,
+      6124.25,
+      6550.5,
+      6976.75,
+      7403.0,
+      7829.25,
+      8255.5,
+      8681.75,
+      9108.0
+    ],
+    "discounted_clearance_utility": 15.00401934588733,
+    "terminal_cash": 139.9908275885353,
+    "model_clear_probability_interval": [
+      1.0,
+      1.0
+    ]
+  }
+}

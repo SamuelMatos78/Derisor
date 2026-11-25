@@ -1,0 +1,97 @@
+{
+  "native_before_sha256": "bca818e83cd79b39dbdf1092e39aa10808cb478016b29653f3387df93e66b5bc",
+  "native_after_sha256": "caceb36f930a85dcca856d8bcab142f9f3939b8a7ea62cb5b4072a55603f2142",
+  "source_changes": [
+    {
+      "path": "Buyer/evaluate.py",
+      "sha256": "8a4319791621941c657d8d3be74eca096c1d10acb6abe67f5d0ad5d23e324e87"
+    },
+    {
+      "path": "Buyer/history.py",
+      "sha256": "1595fcc227e2f4ddb3e83451c43be29d6a93779557f2cac32b5965a4880e1197"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "f680cce9e61e1ce0d9c2bf1ce58bdf17275da44a6d78e08207af788d92e934b7"
+    },
+    {
+      "path": "blind.c",
+      "sha256": "2c88a81ad5e679ec2ef515f4c36cb9cbcf167426c5bae208058e0b5253f539da"
+    },
+    {
+      "path": "decision.c",
+      "sha256": "946c8752df03690366e79571a1c641026b2f1380e13b47702633eefbd4d366ea"
+    },
+    {
+      "path": "decision.h",
+      "sha256": "8e340d7d132e4f89d92a199bffeebd2b3589bb179d570426a836bbd87b8ea8ed"
+    },
+    {
+      "path": "derrisor_api.c",
+      "sha256": "47f7a6bedb687cac0180ec72fc21688e2ad253fe320672f49e74e20ba9c9617e"
+    },
+    {
+      "path": "docs/buyer-math.md",
+      "sha256": "1b0af6fa07bb50b6c9c643e311487fc1d0c11060b89c3a44c3655ec0d0ad8fa3"
+    },
+    {
+      "path": "docs/buyer-math.pt-BR.md",
+      "sha256": "dddf0aea0bc9d44cd07abe7d3e023870be214c422d1ad7a0f57a1a51a3475294"
+    },
+    {
+      "path": "docs/integration-math-audit.pt-BR.md",
+      "sha256": "1403bc1b1532b439a665ef697264a21ef0a1e2a9dc0e591662133bbb9d8f738f"
+    },
+    {
+      "path": "pairplay/README.md",
+      "sha256": "8b63af9943de1e74e71a52a5ea600eb699a95480c6a0ab42ae2d1c6e837188aa"
+    },
+    {
+      "path": "pairplay/README.pt-BR.md",
+      "sha256": "9cc5099a86664aaf21f78966fe6d06a684e4e0956b96ae6f90028e2f848e86e3"
+    },
+    {
+      "path": "pairplay/__main__.py",
+      "sha256": "a19d0788c57978001263a303b31ccffd3410ad776cf65a58afcaabdbe1cee093"
+    },
+    {
+      "path": "tests/test_buyer.py",
+      "sha256": "e4a931de6747c4b3a1ccd4082f40cf01500f026a747bed1dd93a481bea962759"
+    },
+    {
+      "path": "tests/test_math_audit.py",
+      "sha256": "5bb5ceebb0f58c7cd0e1819489e7dd832b18e0db5bc31423b9cea6676175a364"
+    },
+    {
+      "path": "tests/test_quality.py",
+      "sha256": "954f6abbcf35e79d8349a22a23044ded854e51cd70db0c298348d6963fb8852e"
+    },
+    {
+      "path": "tests/fixtures/big-blind-discard-api.json",
+      "sha256": "18a92ba5ef8b606f2b653d6f2529d3e56674de9f374d76a101ed069581166d58"
+    }
+  ],
+  "public_information_only": true,
+  "private_save_files_included": false,
+  "original_source_backup": "/tmp/derisor-quality-audit/before",
+  "bridge_source_changes": [
+    {
+      "path": "server.py",
+      "sha256": "7a8b3ee2ab4b301f84dd6ffed21ec4ebe2c33f46b0f21b877a480869bedfc7ce"
+    },
+    {
+      "path": "engine_adapter.py",
+      "sha256": "1bcbc2c6c5f58f52945d869a9b22eeb582877add7e08b798b2becaf8f10b53b1"
+    },
+    {
+      "path": "tests/test_snapshot_retry.py",
+      "sha256": "750fa3aa64addf6bbf2bc8b3a80dfdcba5d7ab4a1edc57e4d84fc0d97e3a5c56"
+    },
+    {
+      "path": "tests/test_known_cards.py",
+      "sha256": "c421eabe03e5dcae351e2f0071082212246bc56867bc5a0d65a4216139ddde1e"
+    }
+  ],
+  "native_current_sha256": "caceb36f930a85dcca856d8bcab142f9f3939b8a7ea62cb5b4072a55603f2142",
+  "resume_only_changed_transport_and_documentation": true
+}

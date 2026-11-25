@@ -1,0 +1,923 @@
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/README.md
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/README.md
+@@ -93,6 +93,8 @@
+ 
+ Edições de cartas e coringas aceitam os nomes públicos `foil`, `holo`, `polychrome` e suas chaves `e_foil`, `e_holo`, `e_polychrome`. Coringas `negative`/`e_negative` usam a capacidade observada, sem bônus de pontuação. Edições desconhecidas continuam sendo rejeitadas. O fixture `tests/fixtures/manacle-foil-api.json` reproduz a Manacle com sete cartas e Swashbuckler Foil; os testes conferem os 50 chips da edição no motor C.
+ 
++Space Joker agora chega ao efeito nativo `JOCKER_SPACE_LEVEL_UP`; o denominador vem de `visible_properties.extra`. O C calcula a distribuição conjunta de chips/Mult por contagem de upgrades antes da pontuação, sem mudar a busca ou suas prioridades. Blueprint/Brainstorm e Oops! All 6s são considerados nessa contagem. Constellation usa o efeito C existente de crescimento por Planeta, lendo `x_mult` e `extra` atuais; upgrades Space não acionam esse crescimento. O fixture `tests/fixtures/space-joker-api.json` reproduz a partida com esses dois coringas e The Hierophant. Níveis realizados são relidos após a ação.
++
+ Verificação, na raiz desta ponte:
+ 
+     DERRISOR_ROOT="/caminho/para/Derisor" python3 -m unittest discover -s tests -v
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_installed_game_rules.py
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_installed_game_rules.py
+@@ -46,6 +46,20 @@
+ assert(stencil:calculate_joker(main).Xmult_mod==3, 'Stencil generic xMult also applies at full slots')
+ G.jokers.cards={stencil}
+ assert(stencil:calculate_joker(main).Xmult_mod==3, 'Stencil stored factor')
++local before={cardarea=G.jokers,before=true,full_hand={},poker_hands={}}
++function pseudorandom(key) assert(key=='space');return 0.249 end
++assert(joker('Space Joker',4):calculate_joker(before).level_up==true, 'Space succeeds below 1/4')
++function pseudorandom(_) return 0.25 end
++assert(joker('Space Joker',4):calculate_joker(before)==nil, 'Space fails at boundary 1/4')
++G.GAME.probabilities.normal=2
++function pseudorandom(_) return 0.499 end
++before.blueprint=true
++assert(joker('Space Joker',4):calculate_joker(before).level_up==true, 'Oops odds and Blueprint Space')
++local constellation=joker('Constellation',0.1)
++constellation.ability.x_mult=1.2
++assert(constellation:calculate_joker(main).Xmult_mod==1.2, 'Constellation current multiplier')
++constellation:calculate_joker(before)
++assert(constellation.ability.x_mult==1.2, 'Space is not a Planet use')
+ """
+         program = harness.replace("SOURCE", function).encode()
+         lua = C.CDLL(LUA)
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_integration_audit.py
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_integration_audit.py
+@@ -27,6 +27,26 @@
+ 
+ 
+ class IntegrationAuditTests(unittest.TestCase):
++    def test_live_space_joker_uses_public_odds_and_reaches_c(self):
++        snap = json.loads((Path(__file__).parent / "fixtures/space-joker-api.json").read_text())
++        _, state, _, _ = _make_state(snap, ROOT)
++        space = next(j for j in state.jockers if j.id == "jokers:135670")
++        self.assertEqual((space.effect, space.amount), ("JOCKER_SPACE_LEVEL_UP", 4))
++        constellation = next(j for j in state.jockers if j.id == "jokers:133067")
++        self.assertAlmostEqual(constellation.xmult, 1.2)
++        self.assertEqual(constellation.amount, .1)
++        result = choose(snap, ROOT)
++        self.assertEqual(result["bridge_action"], {
++            "type": "use_consumable", "id": "consumables:136104",
++            "cards": ["hand:130076", "hand:129946"]})
++        self.assertAlmostEqual(result["evaluation"]["expected_score"], .75 * 5928 + .25 * 6888)
++        self.assertEqual(result["evaluation"]["win_probability"], 1)
++        self.assertEqual(result["evaluation"]["hand_level_upgrade_trials"], 1)
++        self.assertEqual(result["evaluation"]["expected_hand_level_upgrades"], .25)
++        snap["state"]["jokers"][1]["visible_properties"].pop("extra")
++        with self.assertRaisesRegex(SnapshotError, "Space Joker"):
++            _make_state(snap, ROOT)
++
+     def test_live_manacle_foil_snapshot_reaches_c_with_seven_cards(self):
+         snap = json.loads((Path(__file__).parent / "fixtures/manacle-foil-api.json").read_text())
+         _, state, _, _ = _make_state(snap, ROOT)
+--- /home/samuel/Área de trabalho/bots/Derisor/decision.c
++++ /home/samuel/Área de trabalho/bots/Derisor/decision.c
+@@ -476,7 +476,7 @@
+     return true;
+ }
+ 
+-bool evaluate_action(const Stateg *state, Choice *choice) {
++static bool evaluate_at_hand_level_gain(const Stateg *state, Choice *choice, int level_gain) {
+     int count = tam(&choice->selected);
+     if (state->hands <= 0 || count < 1 || count > 5) return false;
+     if (state->required_play_count < 0 || state->required_play_count > 5 ||
+@@ -540,6 +540,7 @@
+             ((jocker->effect == JOCKER_SCORED_RANK_BONUS ||
+               jocker->effect == JOCKER_SCORED_RANK_XMULT) && !jocker->rank_mask) ||
+             (jocker->effect == JOCKER_SCORED_RANK_XMULT && jocker->amount <= 0) ||
++            (jocker->effect == JOCKER_SPACE_LEVEL_UP && jocker->amount < 1) ||
+             (jocker->effect == JOCKER_FIRST_CARD_RETRIGGER &&
+              (jocker->amount < 1 || jocker->amount > 8 || floor(jocker->amount) != jocker->amount)) ||
+             (jocker->effect == JOCKER_GOLD_CARD_MONEY &&
+@@ -568,6 +569,11 @@
+     if (item && ((planet && (item->hand == stats.hand ||
+         (item->hand == STRAIGHT_FLUSH && stats.hand == ROYAL_FLUSH))) || item->effect == ITEM_BLACK_HOLE))
+         values = poker_values(stats.hand, (short)(values.level + 1));
++    if (level_gain > SHRT_MAX - values.level) {
++        clear(&scored);
++        return false;
++    }
++    if (level_gain) values = poker_values(stats.hand, (short)(values.level + level_gain));
+     stats.chips = values.chips_base;
+     stats.mult = values.multi_base;
+     bool seeing_double = has_effect(state, choice, JOCKER_SEEING_DOUBLE_MULT) &&
+@@ -753,6 +759,59 @@
+     return true;
+ }
+ 
++bool evaluate_action(const Stateg *state, Choice *choice) {
++    if (!evaluate_at_hand_level_gain(state, choice, 0)) return false;
++    if (!has_effect(state, choice, JOCKER_SPACE_LEVEL_UP)) return true;
++
++    int size = tam(&state->jockers), trials = 0;
++    double *mass = calloc((size_t)size + 1, sizeof(*mass));
++    if (!mass) return false;
++    mass[0] = 1;
++    double factor = probability_factor(state, choice);
++    for (int i = 0; i < size; i++) {
++        if (i == choice->sell) continue;
++        Jocker value = jocker_value(state, choice, i);
++        if (value.effect != JOCKER_SPACE_LEVEL_UP) continue;
++        double p = fmin(1, factor / value.amount);
++        /* Convolve success COUNTS, not event sequences or future states. */
++        for (int k = ++trials; k >= 0; k--)
++            mass[k] = mass[k] * (1 - p) + (k ? mass[k - 1] * p : 0);
++    }
++
++    Statistics combined = choice->stats;
++    long double score = 0, awarded = 0, win = 0, money = 0, upgrades = 0;
++    bool first = true;
++    for (int k = 0; k <= trials; k++) {
++        if (!mass[k]) continue;
++        if (k && !evaluate_at_hand_level_gain(state, choice, k)) {
++            free(mass);
++            return false;
++        }
++        const Statistics *outcome = &choice->stats;
++        if (first) {
++            combined = *outcome;
++            combined.minimum_hand_level_upgrades = k;
++            first = false;
++        }
++        combined.minimum_score = fmin(combined.minimum_score, outcome->minimum_score);
++        combined.maximum_score = fmax(combined.maximum_score, outcome->maximum_score);
++        score += mass[k] * (long double)outcome->expected_score;
++        awarded += mass[k] * (long double)outcome->expected_awarded_score;
++        win += mass[k] * (long double)outcome->win_probability;
++        money += mass[k] * (long double)outcome->expected_money;
++        upgrades += mass[k] * (long double)k;
++    }
++    free(mass);
++    combined.expected_score = (double)score;
++    combined.expected_awarded_score = (double)awarded;
++    combined.win_probability = (double)fminl(1, fmaxl(0, win));
++    combined.expected_money = (double)money;
++    combined.hand_level_upgrade_trials = trials;
++    combined.expected_hand_level_upgrades = (double)upgrades;
++    choice->stats = combined;
++    return true;
++}
++
+ void print_choice(FILE *out, const char *label, const Choice *choice) {
+     fprintf(out, "%s prep=", label);
+     if (choice->item >= 0 && choice->lucky_first >= 0)
+@@ -774,6 +833,10 @@
+             s->lucky_processings, s->required_hits, s->win_probability,
+             s->expected_score, s->expected_money, s->permanent_mult, s->held_queens);
+     if (s->permanent_xmult != 0) fprintf(out, " xmult_gain=%.3f", s->permanent_xmult);
++    if (s->hand_level_upgrade_trials)
++        fprintf(out, " level_trials=%d E(level_gain)=%.3f components_at_gain=%d",
++                s->hand_level_upgrade_trials, s->expected_hand_level_upgrades,
++                s->minimum_hand_level_upgrades);
+     fputc('\n', out);
+ }
+ 
+@@ -901,6 +964,9 @@
+     if (!evaluate_action(state, choice) || mult_hits < 0 || money_hits < 0 ||
+         mult_hits > choice->stats.lucky_processings ||
+         money_hits > choice->stats.lucky_processings) return NAN;
++    /* This helper receives Lucky outcomes only. The live API re-observes the
++       actual hand levels; never commit an expected Space outcome as fact. */
++    if (choice->stats.hand_level_upgrade_trials) return NAN;
+     if (choice->item >= 0) {
+         const Item *item = get(&state->items, choice->item);
+         if (item->effect == ITEM_LUCKY_TWO) {
+--- /home/samuel/Área de trabalho/bots/Derisor/decision.h
++++ /home/samuel/Área de trabalho/bots/Derisor/decision.h
+@@ -35,7 +35,7 @@
+ 
+ enum { JOCKER_NONE, JOCKER_HAND_GROWTH, JOCKER_MONEY_MULT,
+        JOCKER_HELD_LEVEL_MULT, JOCKER_SCORED_LEVEL_MULT, JOCKER_PLANET_GROWTH,
+-       JOCKER_FLAT_CHIPS, JOCKER_COUNT_MULT, JOCKER_DISCARD_CHIPS, JOCKER_DECK_CHIPS, JOCKER_MONEY_CHIPS, JOCKER_HALF_MULT, JOCKER_NO_DISCARD_MULT, JOCKER_SCORED_EVEN_MULT, JOCKER_SCORED_ODD_CHIPS, JOCKER_SCORED_FACE_CHIPS, JOCKER_SCORED_FACE_MULT, JOCKER_SCORED_SUIT_MULT, JOCKER_CONTAINS_MULT, JOCKER_CONTAINS_CHIPS, JOCKER_HELD_LEVEL_XMULT, JOCKER_HELD_RETRIGGER, JOCKER_LAST_RETRIGGER, JOCKER_LOW_RETRIGGER, JOCKER_FACE_RETRIGGER, JOCKER_FIRST_FACE_XMULT, JOCKER_CONTAINS_XMULT, JOCKER_FINAL_HAND_XMULT, JOCKER_BLACKBOARD_XMULT, JOCKER_SWASHBUCKLER_MULT, JOCKER_RAISED_FIST, JOCKER_SCORED_RANK_BONUS, JOCKER_GOLD_CARD_MONEY, JOCKER_PAREIDOLIA, JOCKER_SEEING_DOUBLE_MULT, JOCKER_SPLASH, JOCKER_STENCIL_MULT, JOCKER_FIRST_CARD_RETRIGGER, JOCKER_OOPS_ALL_6S, JOCKER_FOUR_FINGERS, JOCKER_SHORTCUT, JOCKER_SMEARED, JOCKER_BLUEPRINT, JOCKER_BRAINSTORM, JOCKER_SCORED_RANK_XMULT, JOCKER_WEE_CHIPS, JOCKER_HAND_CHIP_GROWTH, JOCKER_RANDOM_MULT, JOCKER_FACE_MONEY, JOCKER_EFFECT_COUNT };
++       JOCKER_FLAT_CHIPS, JOCKER_COUNT_MULT, JOCKER_DISCARD_CHIPS, JOCKER_DECK_CHIPS, JOCKER_MONEY_CHIPS, JOCKER_HALF_MULT, JOCKER_NO_DISCARD_MULT, JOCKER_SCORED_EVEN_MULT, JOCKER_SCORED_ODD_CHIPS, JOCKER_SCORED_FACE_CHIPS, JOCKER_SCORED_FACE_MULT, JOCKER_SCORED_SUIT_MULT, JOCKER_CONTAINS_MULT, JOCKER_CONTAINS_CHIPS, JOCKER_HELD_LEVEL_XMULT, JOCKER_HELD_RETRIGGER, JOCKER_LAST_RETRIGGER, JOCKER_LOW_RETRIGGER, JOCKER_FACE_RETRIGGER, JOCKER_FIRST_FACE_XMULT, JOCKER_CONTAINS_XMULT, JOCKER_FINAL_HAND_XMULT, JOCKER_BLACKBOARD_XMULT, JOCKER_SWASHBUCKLER_MULT, JOCKER_RAISED_FIST, JOCKER_SCORED_RANK_BONUS, JOCKER_GOLD_CARD_MONEY, JOCKER_PAREIDOLIA, JOCKER_SEEING_DOUBLE_MULT, JOCKER_SPLASH, JOCKER_STENCIL_MULT, JOCKER_FIRST_CARD_RETRIGGER, JOCKER_OOPS_ALL_6S, JOCKER_FOUR_FINGERS, JOCKER_SHORTCUT, JOCKER_SMEARED, JOCKER_BLUEPRINT, JOCKER_BRAINSTORM, JOCKER_SCORED_RANK_XMULT, JOCKER_WEE_CHIPS, JOCKER_HAND_CHIP_GROWTH, JOCKER_RANDOM_MULT, JOCKER_FACE_MONEY, JOCKER_SPACE_LEVEL_UP, JOCKER_EFFECT_COUNT };
+ enum { TARGET_MULT, TARGET_XMULT };
+ typedef struct {
+     int effect;
+@@ -64,6 +64,8 @@
+     double minimum_score, maximum_score, expected_awarded_score;
+     int random_mult_processings;
+     double permanent_xmult; /* Audited separately; tie order is unchanged. */
++    int hand_level_upgrade_trials, minimum_hand_level_upgrades;
++    double expected_hand_level_upgrades;
+ } Statistics;
+ 
+ /* One immediate preparation (or none), followed by a current-card play.
+@@ -95,6 +97,8 @@
+ void print_choice(FILE *out, const char *label, const Choice *choice);
+ 
+ /* Call only with actual Lucky outcomes supplied by the environment.
++   Space-level outcomes are not parameters of this helper; it returns NAN
++   without mutation when they are needed. Live play re-observes the API.
+    This never substitutes expectations for realized score or money. */
+ double apply_choice(Stateg *state, Choice *choice, int mult_hits, int money_hits);
+ 
+--- /home/samuel/Área de trabalho/bots/Derisor/derrisor_api.c
++++ /home/samuel/Área de trabalho/bots/Derisor/derrisor_api.c
+@@ -32,7 +32,7 @@
+     SYMBOL(ITEM_BONUS_TWO); SYMBOL(ITEM_MULT_TWO); SYMBOL(ITEM_WILD); SYMBOL(ITEM_GLASS); SYMBOL(ITEM_STEEL); SYMBOL(ITEM_STONE); SYMBOL(ITEM_GOLD); SYMBOL(ITEM_STRENGTH); SYMBOL(ITEM_DEATH); SYMBOL(ITEM_HEARTS); SYMBOL(ITEM_CLUBS); SYMBOL(ITEM_DIAMONDS); SYMBOL(ITEM_SPADES); SYMBOL(ITEM_RED_SEAL); SYMBOL(ITEM_GOLD_SEAL); SYMBOL(ITEM_BLUE_SEAL); SYMBOL(ITEM_PURPLE_SEAL); SYMBOL(ITEM_BLACK_HOLE); SYMBOL(ITEM_HERMIT); SYMBOL(ITEM_TEMPERANCE);
+     SYMBOL(JOCKER_NONE); SYMBOL(JOCKER_HAND_GROWTH); SYMBOL(JOCKER_MONEY_MULT);
+     SYMBOL(JOCKER_HELD_LEVEL_MULT); SYMBOL(JOCKER_SCORED_LEVEL_MULT);
+-    SYMBOL(JOCKER_PLANET_GROWTH); SYMBOL(JOCKER_FLAT_CHIPS); SYMBOL(JOCKER_COUNT_MULT); SYMBOL(JOCKER_DISCARD_CHIPS); SYMBOL(JOCKER_DECK_CHIPS); SYMBOL(JOCKER_MONEY_CHIPS); SYMBOL(JOCKER_HALF_MULT); SYMBOL(JOCKER_NO_DISCARD_MULT); SYMBOL(JOCKER_SCORED_EVEN_MULT); SYMBOL(JOCKER_SCORED_ODD_CHIPS); SYMBOL(JOCKER_SCORED_FACE_CHIPS); SYMBOL(JOCKER_SCORED_FACE_MULT); SYMBOL(JOCKER_SCORED_SUIT_MULT); SYMBOL(JOCKER_CONTAINS_MULT); SYMBOL(JOCKER_CONTAINS_CHIPS); SYMBOL(JOCKER_HELD_LEVEL_XMULT); SYMBOL(JOCKER_HELD_RETRIGGER); SYMBOL(JOCKER_LAST_RETRIGGER); SYMBOL(JOCKER_LOW_RETRIGGER); SYMBOL(JOCKER_FACE_RETRIGGER); SYMBOL(JOCKER_FIRST_FACE_XMULT); SYMBOL(JOCKER_CONTAINS_XMULT); SYMBOL(JOCKER_FINAL_HAND_XMULT); SYMBOL(JOCKER_BLACKBOARD_XMULT); SYMBOL(JOCKER_SWASHBUCKLER_MULT); SYMBOL(JOCKER_RAISED_FIST); SYMBOL(JOCKER_SCORED_RANK_BONUS); SYMBOL(JOCKER_GOLD_CARD_MONEY); SYMBOL(JOCKER_PAREIDOLIA); SYMBOL(JOCKER_SEEING_DOUBLE_MULT); SYMBOL(JOCKER_SPLASH); SYMBOL(JOCKER_STENCIL_MULT); SYMBOL(JOCKER_FIRST_CARD_RETRIGGER); SYMBOL(JOCKER_OOPS_ALL_6S); SYMBOL(JOCKER_FOUR_FINGERS); SYMBOL(JOCKER_SHORTCUT); SYMBOL(JOCKER_SMEARED); SYMBOL(JOCKER_BLUEPRINT); SYMBOL(JOCKER_BRAINSTORM); SYMBOL(JOCKER_SCORED_RANK_XMULT); SYMBOL(JOCKER_WEE_CHIPS); SYMBOL(JOCKER_HAND_CHIP_GROWTH); SYMBOL(JOCKER_RANDOM_MULT); SYMBOL(JOCKER_FACE_MONEY); SYMBOL(TARGET_MULT); SYMBOL(TARGET_XMULT);
++    SYMBOL(JOCKER_PLANET_GROWTH); SYMBOL(JOCKER_FLAT_CHIPS); SYMBOL(JOCKER_COUNT_MULT); SYMBOL(JOCKER_DISCARD_CHIPS); SYMBOL(JOCKER_DECK_CHIPS); SYMBOL(JOCKER_MONEY_CHIPS); SYMBOL(JOCKER_HALF_MULT); SYMBOL(JOCKER_NO_DISCARD_MULT); SYMBOL(JOCKER_SCORED_EVEN_MULT); SYMBOL(JOCKER_SCORED_ODD_CHIPS); SYMBOL(JOCKER_SCORED_FACE_CHIPS); SYMBOL(JOCKER_SCORED_FACE_MULT); SYMBOL(JOCKER_SCORED_SUIT_MULT); SYMBOL(JOCKER_CONTAINS_MULT); SYMBOL(JOCKER_CONTAINS_CHIPS); SYMBOL(JOCKER_HELD_LEVEL_XMULT); SYMBOL(JOCKER_HELD_RETRIGGER); SYMBOL(JOCKER_LAST_RETRIGGER); SYMBOL(JOCKER_LOW_RETRIGGER); SYMBOL(JOCKER_FACE_RETRIGGER); SYMBOL(JOCKER_FIRST_FACE_XMULT); SYMBOL(JOCKER_CONTAINS_XMULT); SYMBOL(JOCKER_FINAL_HAND_XMULT); SYMBOL(JOCKER_BLACKBOARD_XMULT); SYMBOL(JOCKER_SWASHBUCKLER_MULT); SYMBOL(JOCKER_RAISED_FIST); SYMBOL(JOCKER_SCORED_RANK_BONUS); SYMBOL(JOCKER_GOLD_CARD_MONEY); SYMBOL(JOCKER_PAREIDOLIA); SYMBOL(JOCKER_SEEING_DOUBLE_MULT); SYMBOL(JOCKER_SPLASH); SYMBOL(JOCKER_STENCIL_MULT); SYMBOL(JOCKER_FIRST_CARD_RETRIGGER); SYMBOL(JOCKER_OOPS_ALL_6S); SYMBOL(JOCKER_FOUR_FINGERS); SYMBOL(JOCKER_SHORTCUT); SYMBOL(JOCKER_SMEARED); SYMBOL(JOCKER_BLUEPRINT); SYMBOL(JOCKER_BRAINSTORM); SYMBOL(JOCKER_SCORED_RANK_XMULT); SYMBOL(JOCKER_WEE_CHIPS); SYMBOL(JOCKER_HAND_CHIP_GROWTH); SYMBOL(JOCKER_RANDOM_MULT); SYMBOL(JOCKER_FACE_MONEY); SYMBOL(JOCKER_SPACE_LEVEL_UP); SYMBOL(TARGET_MULT); SYMBOL(TARGET_XMULT);
+     SYMBOL(HIGH_CARD); SYMBOL(PAIR); SYMBOL(TWO_PAIR); SYMBOL(THREE_OF_A_KIND);
+     SYMBOL(STRAIGHT); SYMBOL(FLUSH); SYMBOL(FULL_HOUSE); SYMBOL(FOUR_OF_A_KIND);
+     SYMBOL(STRAIGHT_FLUSH); SYMBOL(ROYAL_FLUSH); SYMBOL(FIVE_OF_A_KIND);
+@@ -133,6 +133,7 @@
+         !isfinite(mult) || !isfinite(amount) || !isfinite(xmult) ||
+         mult < 0 || amount < 0 || xmult < 0 || money_step < 0 ||
+         (effect == JOCKER_MONEY_MULT && money_step == 0) ||
++        (effect == JOCKER_SPACE_LEVEL_UP && amount < 1) ||
+         (effect == JOCKER_SCORED_SUIT_MULT ? (level < 0 || level > 3) :
+          (level != 0 && (level < 2 || level > 14))) || hand < 0 || hand >= POKER_TYPE_COUNT ||
+         edit < EDIT_NONE || edit > EDIT_POLYCHROME || !flag(eternal) ||
+@@ -262,6 +263,12 @@
+     append(out, "],\"minimum_score\":%.17g,\"maximum_score\":%.17g,\"random_mult_processings\":%d,"
+            "\"expected_awarded_score\":%.17g",
+            v->minimum_score, v->maximum_score, v->random_mult_processings, v->expected_awarded_score);
++    if (v->hand_level_upgrade_trials)
++        append(out, ",\"hand_level_upgrade_trials\":%d,\"minimum_hand_level_upgrades\":%d,"
++               "\"expected_hand_level_upgrades\":%.17g,"
++               "\"score_components_scope\":\"conditioned_on_minimum_hand_level_upgrades\"",
++               v->hand_level_upgrade_trials, v->minimum_hand_level_upgrades,
++               v->expected_hand_level_upgrades);
+     append(out, ",\"chips\":%.17g,\"mult\":%.17g,\"lucky_step\":%.17g,"
+            "\"lucky_processings\":%d,\"scored_processings\":%d,\"held_queens\":%d,"
+            "\"required_hits\":%d,\"win_probability\":%.17g,\"expected_score\":%.17g,"
+--- /home/samuel/Área de trabalho/bots/Derisor/docs/pairplay-variables.md
++++ /home/samuel/Área de trabalho/bots/Derisor/docs/pairplay-variables.md
+@@ -1,4 +1,10 @@
+ # Pairplay: variáveis e valores disponíveis
++
++Space Joker usa `JOCKER_SPACE_LEVEL_UP`, com `amount=4` como denominador padrão. A ponte lê o denominador atual em `visible_properties.extra`. O C agrega contagens de ativações, incluindo Blueprint/Brainstorm e Oops! All 6s, antes de pontuar. A atualização de chips e Mult pertence ao mesmo resultado aleatório; a expectativa respeita essa correlação e o arredondamento de cada resultado. As prioridades de seleção permanecem iguais.
++
++Quando esse efeito está ativo, a avaliação acrescenta `hand_level_upgrade_trials`, `minimum_hand_level_upgrades` e `expected_hand_level_upgrades`. `score_components_scope=conditioned_on_minimum_hand_level_upgrades` informa que os componentes chips/Mult e o limiar Lucky `required_hits` são condicionais à menor contagem de upgrades possível. As expectativas e a probabilidade de vitória abrangem a distribuição completa. Os níveis reais são relidos pela API após a jogada; nenhuma expectativa é gravada como nível observado. O auxiliar offline C `apply_choice`, que só recebe resultados Lucky, rejeita efeitos Space ainda não observados sem modificar o estado.
++
++Constellation usa `JOCKER_PLANET_GROWTH`, `target=TARGET_XMULT`: `xmult` vem de `visible_properties.x_mult` e o incremento `amount` vem de `visible_properties.extra`. Aumentos do Space Joker não equivalem a usar um Planeta.
+ 
+ Esta referência descreve as opções de `pairplay/config.example.json`, os campos aceitos nos snapshots e os nomes que `pairplay/catalog.py` reconhece. Nomes, descrições e mapeamentos de uso ficam nos registros de `human_data/consumables/consumables.json` e `human_data/jokers/jokers.json`; `catalog.py` carrega os valores do registro identificado durante a partida. Os enums enviados ao motor C usam os símbolos documentados abaixo.
+ 
+--- /home/samuel/Área de trabalho/bots/Derisor/human_data/jokers/jokers.json
++++ /home/samuel/Área de trabalho/bots/Derisor/human_data/jokers/jokers.json
+@@ -1098,7 +1098,24 @@
+     "rarity": "uncommon",
+     "cost": 6,
+     "description": "This Joker gains 0.1 Mult every time a card is used (Currently Mult)",
+-    "unlock_requirement": "Available from start."
++    "unlock_requirement": "Available from start.",
++    "pairplay": {
++      "jocker": {
++        "effect": "JOCKER_PLANET_GROWTH",
++        "target": "TARGET_XMULT",
++        "xmult": 1,
++        "amount": 0.1
++      },
++      "observation": "Current multiplier and Planet increment are read from visible API values, not inferred from planets used.",
++      "api_fields": {
++        "xmult": [
++          "x_mult"
++        ],
++        "amount": [
++          "extra"
++        ]
++      }
++    }
+   },
+   {
+     "name": "Diet Cola",
+@@ -1587,7 +1604,19 @@
+     "rarity": "uncommon",
+     "cost": 5,
+     "description": "1 in 4 chance to upgrade level of played poker hand",
+-    "unlock_requirement": "Available from start."
++    "unlock_requirement": "Available from start.",
++    "pairplay": {
++      "jocker": {
++        "effect": "JOCKER_SPACE_LEVEL_UP",
++        "amount": 4
++      },
++      "observation": "Upgrade probability uses visible API extra as denominator; current hand levels are re-read after every action.",
++      "api_fields": {
++        "amount": [
++          "extra"
++        ]
++      }
++    }
+   },
+   {
+     "name": "Spare Trousers",
+--- /home/samuel/Área de trabalho/bots/Derisor/pairplay/README.md
++++ /home/samuel/Área de trabalho/bots/Derisor/pairplay/README.md
+@@ -66,3 +66,7 @@
+ The decision record includes decision_context (hands, discards, remaining score, per-hand budget and discard reason). Rank-completion probability is a distinct hypergeometric event, not a probability of winning. The policy requires known counts, protects held-card effects and uses an explicit 0.5 event floor. It does not search future states or guarantee the optimal discard.
+ 
+ expected_score preserves the historical unrounded expectation; expected_awarded_score accounts for the game's per-outcome floor and drives score ties. win_probability only covers closing the blind with the current play. See the audit for exact examples, verified rules, unsupported combinations and mechanical blind/deck limitations.
++
++Space Joker uses the public `visible_properties.extra` denominator (normally 4). C aggregates the distribution of hand-level upgrade counts before scoring, including Blueprint/Brainstorm copies and Oops! All 6s. Each count shares its upgraded chips and Mult; Lucky/Misprint and flooring are evaluated conditionally before averaging. The selection criteria stay unchanged. `hand_level_upgrade_trials`, `expected_hand_level_upgrades` and `minimum_hand_level_upgrades` describe this distribution. `score_components_scope` marks chips/Mult as conditional on the smallest supported upgrade count; their product is not the overall expected score. The next API snapshot supplies the actual levels, never the expected upgrade.
++
++Constellation reads its current `x_mult` and Planet increment `extra` through the catalog. Space upgrades do not count as Planet uses. The offline C `apply_choice` helper has no Space-outcome argument and rejects applying those unresolved outcomes without mutation; live API play re-observes the real result instead.
+--- /home/samuel/Área de trabalho/bots/Derisor/tests/c/extensions_checks.c
++++ /home/samuel/Área de trabalho/bots/Derisor/tests/c/extensions_checks.c
+@@ -239,6 +239,26 @@
+     state_clear(&state);
+ }
+ 
++static void space_checks(void) {
++    Stateg state = {.hands = 1, .target_score = 40};
++    put_card(&state, 14);
++    Jocker space = {.effect = JOCKER_SPACE_LEVEL_UP, .amount = 4};
++    add(&state.jockers, &space, sizeof(space));
++    Choice choice;
++    select_one(&choice, 0);
++    assert(evaluate_action(&state, &choice));
++    close_to(choice.stats.expected_score, 25);
++    close_to(choice.stats.win_probability, .25);
++    assert(isnan(apply_choice(&state, &choice, 0, 0)));
++    assert(state.hands == 1 && tam(&state.cards_in_hand) == 1 && tam(&state.poker_hands) == 0);
++    space.amount = 0;
++    *(Jocker *)get(&state.jockers, 0) = space;
++    assert(!evaluate_action(&state, &choice));
++    choice_clear(&choice);
++    state_clear(&state);
++    puts("CHECK Space: joint level outcomes give score25 and P=.25; unresolved outcomes never mutate state.");
++}
++
+ void extensions_checks(void) {
+     debuff_checks();
+     sale_checks();
+@@ -246,4 +266,5 @@
+     order_checks();
+     middle_multiplier_checks();
+     default_planet_checks();
+-}
++    space_checks();
++}
+--- /home/samuel/Área de trabalho/bots/Derisor/tests/test_math_audit.py
++++ /home/samuel/Área de trabalho/bots/Derisor/tests/test_math_audit.py
+@@ -1,7 +1,7 @@
+ """Independent numeric regressions for current scoring and live policy."""
+-from dataclasses import replace
++from dataclasses import asdict, replace
+ from itertools import count, product
+-from math import comb
++from math import comb, floor
+ import unittest
+ 
+ import derrisor as d
+@@ -200,5 +200,88 @@
+         full = d.GameState(0, [card()], max_jokers=2,
+                            jockers=[j("Joker Stencil"), j("Joker Stencil")])
+         self.assertEqual(self.score(full, [0])["expected_score"], 16 * 2 * 2)
++class SpaceJokerTests(unittest.TestCase):
++    def score(self, state, **kwargs):
++        return d.evaluate(state, [0], **kwargs)["evaluation"]
++
++    def test_space_joint_chips_and_mult_are_not_independent_averages(self):
++        state = d.GameState(40, [card()], jockers=[j("Space Joker")])
++        before = asdict(state)
++        stats = self.score(state)
++        self.assertEqual(stats["expected_score"], .75 * 16 + .25 * 52)
++        self.assertEqual(stats["expected_awarded_score"], 25)
++        self.assertEqual(stats["win_probability"], .25)
++        self.assertEqual((stats["minimum_score"], stats["maximum_score"]), (16, 52))
++        self.assertEqual(stats["hand_level_upgrade_trials"], 1)
++        self.assertEqual(stats["expected_hand_level_upgrades"], .25)
++        self.assertEqual(stats["score_components_scope"], "conditioned_on_minimum_hand_level_upgrades")
++        self.assertEqual(asdict(state), before)
++
++    def test_copied_space_trials_follow_each_current_order(self):
++        state = d.GameState(100, [card()], jockers=[
++            j("Space Joker"), j("Blueprint"), j("Space Joker")])
++        stats = self.score(state)
++        scores = [(16 + 10 * k) * (1 + k) for k in range(4)]
++        weights = [comb(3, k) * .25 ** k * .75 ** (3 - k) for k in range(4)]
++        self.assertEqual(stats["hand_level_upgrade_trials"], 3)
++        self.assertAlmostEqual(stats["expected_score"], sum(p * s for p, s in zip(weights, scores)))
++        self.assertAlmostEqual(stats["win_probability"], sum(p for p, s in zip(weights, scores) if s >= 100))
++        # Blueprint last has no target, so the swap leaves two Space trials.
++        swapped = self.score(state, swap_first=1, swap_second=2)
++        self.assertEqual(swapped["hand_level_upgrade_trials"], 2)
++        brain = replace(state, jockers=[j("Space Joker"), j("Brainstorm")])
++        self.assertEqual(self.score(brain)["hand_level_upgrade_trials"], 2)
++
++    def test_heterogeneous_odds_and_oops_probability_saturation(self):
++        state = d.GameState(100, [card()], jockers=[
++            j("Space Joker", amount=4), j("Space Joker", amount=2)])
++        stats = self.score(state)
++        self.assertEqual(stats["expected_score"], .375 * 16 + .5 * 52 + .125 * 108)
++        self.assertEqual(stats["win_probability"], .125)
++        self.assertEqual(stats["expected_hand_level_upgrades"], .75)
++        half = self.score(replace(state, jockers=state.jockers + [j("Oops! All 6s")]))
++        self.assertEqual(half["win_probability"], .5)
++        self.assertEqual(half["minimum_hand_level_upgrades"], 1)
++        self.assertEqual((half["minimum_score"], half["maximum_score"]), (52, 108))
++        certain = self.score(replace(state, jockers=state.jockers + [j("Oops! All 6s"), j("Oops! All 6s")]))
++        self.assertEqual(certain["expected_score"], 108)
++        self.assertEqual(certain["win_probability"], 1)
++        self.assertEqual(certain["minimum_hand_level_upgrades"], 2)
++
++    def test_space_with_lucky_misprint_rounding_and_held_gold(self):
++        state = d.GameState(200, [card(enchant="ENCHANT_LUCKY", seal="SEAL_RED"),
++                                  card(2, 1, enchant="ENCHANT_GOLD")],
++                            jockers=[j("Space Joker"), j("Misprint", amount=3),
++                                     d.Jocker("factor", xmult=1.5)])
++        outcomes = []
++        for gain, p_gain in ((0, .75), (1, .25)):
++            for misprint, hits in product(range(4), range(3)):
++                weight = p_gain / 4 * comb(2, hits) * .2 ** hits * .8 ** (2 - hits)
++                score = (27 + 10 * gain) * ((1 + gain + misprint) * 1.5 + 30 * hits)
++                outcomes.append((weight, score))
++        stats = self.score(state)
++        self.assertAlmostEqual(stats["expected_score"], sum(p * s for p, s in outcomes))
++        self.assertAlmostEqual(stats["expected_awarded_score"], sum(p * floor(s) for p, s in outcomes))
++        win = sum(p for p, s in outcomes if floor(s) >= 200)
++        self.assertAlmostEqual(stats["win_probability"], win)
++        self.assertAlmostEqual(stats["expected_money"], 2 + 3 * win)
++
++    def test_planet_prep_and_observed_level_stack_without_mutation(self):
++        state = d.GameState(100, [card()], poker_hands={"HIGH_CARD": 2},
++                            jockers=[j("Space Joker"), j("Constellation", xmult=1.2)],
++                            items=[d.Item("pluto", effect="ITEM_PLANET")])
++        stats = self.score(state, item=0)
++        self.assertAlmostEqual(stats["expected_score"], (.75 * 108 + .25 * 184) * 1.3)
++        self.assertEqual(state.poker_hands, {"HIGH_CARD": 2})
++        self.assertEqual(state.jockers[1].xmult, 1.2)
++
++    def test_invalid_denominator_and_level_overflow_fail(self):
++        for amount in (0, .5):
++            with self.subTest(amount=amount), self.assertRaises(d.Error):
++                self.score(d.GameState(1, [card()], jockers=[j("Space Joker", amount=amount)]))
++        with self.assertRaises(d.Error):
++            self.score(d.GameState(1, [card()], poker_hands={"HIGH_CARD": 32767},
++                                   jockers=[j("Space Joker")]))
++
+ IDS = count()
+ 
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/fixtures/space-joker-api.json
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/fixtures/space-joker-api.json
+@@ -0,0 +1,475 @@
++{
++  "schema_version": 1,
++  "state": {
++    "ante": 3,
++    "bankruptcy_floor": 0,
++    "blind": {
++      "block_play": false,
++      "boss": false,
++      "debuff_text": "",
++      "disabled": false,
++      "name": "Small Blind",
++      "on_deck": "Small",
++      "score": 0,
++      "target_score": 2000
++    },
++    "busy": false,
++    "consumable_limit": 2,
++    "consumables": [
++      {
++        "area": "consumables",
++        "center_key": "c_heirophant",
++        "chips": 0,
++        "cost": 2,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "consumables:136104",
++        "index": 0,
++        "name": "The Hierophant",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Tarot",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      }
++    ],
++    "deck_count": 50,
++    "discard_count": 0,
++    "discards_left": 4,
++    "discards_used": 0,
++    "hand": [
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 11,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:130131",
++        "index": 0,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "Ace",
++        "rank_id": 14,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Spades",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 10,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:130076",
++        "index": 1,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "King",
++        "rank_id": 13,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Hearts",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 10,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:129946",
++        "index": 2,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "King",
++        "rank_id": 13,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Clubs",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 10,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:130021",
++        "index": 3,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "10",
++        "rank_id": 10,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Diamonds",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 7,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:129921",
++        "index": 4,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "7",
++        "rank_id": 7,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Clubs",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 6,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:130111",
++        "index": 5,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "6",
++        "rank_id": 6,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Spades",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 5,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:130106",
++        "index": 6,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "5",
++        "rank_id": 5,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Spades",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "m_stone",
++        "chips": 50,
++        "cost": 1,
++        "debuffed": false,
++        "enhancement_key": "m_stone",
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:133289",
++        "index": 7,
++        "name": "Stone Card",
++        "perishable": false,
++        "rank": "5",
++        "rank_id": 5,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Enhanced",
++        "suit": "Hearts",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      }
++    ],
++    "hand_limit": 8,
++    "hand_score": {
++      "chips": 0,
++      "mult": 0,
++      "name": ""
++    },
++    "hands_left": 4,
++    "hands_played": 0,
++    "joker_limit": 5,
++    "jokers": [
++      {
++        "area": "jokers",
++        "center_key": "j_swashbuckler",
++        "chips": 0,
++        "cost": 4,
++        "debuffed": false,
++        "edition_key": "foil",
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:130697",
++        "index": 0,
++        "name": "Swashbuckler",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 2,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 8,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "jokers",
++        "center_key": "j_space",
++        "chips": 0,
++        "cost": 4,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:135670",
++        "index": 1,
++        "name": "Space Joker",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 2,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "extra": 4,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "jokers",
++        "center_key": "j_raised_fist",
++        "chips": 0,
++        "cost": 4,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:135366",
++        "index": 2,
++        "name": "Raised Fist",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 2,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "jokers",
++        "center_key": "j_constellation",
++        "chips": 0,
++        "cost": 4,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:133067",
++        "index": 3,
++        "name": "Constellation",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 2,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "extra": 0.1,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1.2000000000000002
++        }
++      },
++      {
++        "area": "jokers",
++        "center_key": "j_photograph",
++        "chips": 0,
++        "cost": 4,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:134331",
++        "index": 4,
++        "name": "Photograph",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 2,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "extra": 2,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      }
++    ],
++    "modifiers": {
++      "no_blind_reward": {
++        "Small": true
++      }
++    },
++    "money": 11,
++    "pack": {
++      "cards": [],
++      "choices_left": 1
++    },
++    "phase": "SELECTING_HAND",
++    "play_count": 0,
++    "poker_hand_levels": {
++      "Five of a Kind": 1,
++      "Flush": 1,
++      "Flush Five": 1,
++      "Flush House": 1,
++      "Four of a Kind": 2,
++      "Full House": 1,
++      "High Card": 1,
++      "Pair": 1,
++      "Straight": 3,
++      "Straight Flush": 1,
++      "Three of a Kind": 1,
++      "Two Pair": 1
++    },
++    "required_play_count": 0,
++    "selected_cards": [],
++    "shop": {
++      "boosters": [],
++      "consumables": [],
++      "jokers": [],
++      "vouchers": []
++    },
++    "stage": "RUN",
++    "state_complete": true,
++    "tarot_usage": 0,
++    "tutorial_complete": true,
++    "vouchers": [
++      {
++        "id": "v_clearance_sale",
++        "name": "Clearance Sale"
++      }
++    ]
++  }
++}

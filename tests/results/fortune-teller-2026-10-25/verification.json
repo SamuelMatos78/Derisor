@@ -1,0 +1,37 @@
+{
+  "cause": "Fortune Teller was unmapped; Lua read nonexistent round/game tarot_usage instead of consumeable_usage_total.tarot.",
+  "api_fields": {
+    "tarot_usage": "integer run-wide Tarot count",
+    "tarot_usage_scope": "run"
+  },
+  "fixed_value_used": false,
+  "selection_algorithms_changed": false,
+  "checks": {
+    "make check-all": "passed: native checks and 48 Python tests",
+    "make sanitize": "passed: ASan/UBSan native checks and 48 Python tests",
+    "bridge_tests": "43 passed including installed-game Lua and real API snapshots",
+    "legacy_transport_tests": "17 passed; unobserved Tarot total is rejected"
+  },
+  "live": {
+    "ante": 5,
+    "blind": "Big Blind",
+    "counter_before": 5,
+    "counter_after": 6,
+    "counter_scope": "run",
+    "action": {
+      "type": "use_consumable",
+      "name": "Justice",
+      "id": "consumables:353",
+      "cards": [
+        "hand:802"
+      ]
+    },
+    "observed_enhancement": "m_glass",
+    "hands_spent": 0,
+    "discards_spent": 0,
+    "expected_score_before_use": 1496,
+    "recomputed_score_after_use": 1496,
+    "score_was_played": false,
+    "game_reopened_by_user": true
+  }
+}

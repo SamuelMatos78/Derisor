@@ -1,0 +1,9 @@
+test_disabled_boss_and_royal_alias (test_mouth_adapter.MouthAdapterTests.test_disabled_boss_and_royal_alias) ... ok
+test_first_hand_is_unrestricted (test_mouth_adapter.MouthAdapterTests.test_first_hand_is_unrestricted) ... ok
+test_locked_public_type_constrains_native_selection (test_mouth_adapter.MouthAdapterTests.test_locked_public_type_constrains_native_selection) ... ok
+test_missing_localized_or_invalid_labels_stop_without_guessing (test_mouth_adapter.MouthAdapterTests.test_missing_localized_or_invalid_labels_stop_without_guessing) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.036s
+
+OK

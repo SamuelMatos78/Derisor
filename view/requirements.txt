@@ -1,0 +1,8 @@
+numpy>=2,<3
+Pillow>=11,<13
+opencv-python-headless>=4.10,<6
+# OCR additionally requires the system executable: tesseract-ocr (English data).
+# Existing window input (press) additionally uses python-xlib; offline reading does not.
+
+# Live paired-play capture/input; offline reading does not import Xlib.
+python-xlib>=0.33,<1

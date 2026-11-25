@@ -1,0 +1,1949 @@
+{
+  "schema_version": 1,
+  "scope": "Explicit current-score mapping, not complete run simulation. See rules and math audit.",
+  "jokers": [
+    {
+      "name": "8 Ball",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Abstract Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_COUNT_MULT",
+        "amount": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Acrobat",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FINAL_HAND_XMULT",
+        "xmult": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Ancient Joker",
+      "rarity": "rare",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Per-card suit xMult is not yet represented."
+    },
+    {
+      "name": "Arrowhead",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Astronomer",
+      "rarity": "uncommon",
+      "status": "partial_resource_effects",
+      "native_spec": {},
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Declared passive only; no fictitious future shop ownership, deck draw order or extra scoring bonus."
+    },
+    {
+      "name": "Banner",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_DISCARD_CHIPS",
+        "amount": 30
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Baron",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_HELD_LEVEL_XMULT",
+        "level": 13,
+        "amount": 1.5
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Baseball Card",
+      "rarity": "rare",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Cross-Joker rarity multiplier phase is not represented."
+    },
+    {
+      "name": "Blackboard",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_BLACKBOARD_XMULT",
+        "xmult": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Bloodstone",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Correlated random card multipliers are not represented by the C evaluator."
+    },
+    {
+      "name": "Blue Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_DECK_CHIPS",
+        "amount": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Blueprint",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_BLUEPRINT"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Bootstraps",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_MONEY_MULT",
+        "money_step": 5,
+        "amount": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Brainstorm",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_BRAINSTORM"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Bull",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_MONEY_CHIPS",
+        "amount": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Burglar",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Burnt Joker",
+      "rarity": "rare",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Business Card",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FACE_MONEY",
+        "amount": 2,
+        "money_step": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Campfire",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "xmult": 1
+      },
+      "observed_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "projected_events": {
+        "cards_sold": {
+          "field": "xmult",
+          "delta": 0.25
+        }
+      },
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Canio",
+      "rarity": "legendary",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Card Sharp",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Repeated-hand scoring context is not represented by current C scoring."
+    },
+    {
+      "name": "Cartomancer",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Castle",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FLAT_CHIPS",
+        "amount": 0
+      },
+      "observed_fields": {
+        "amount": [
+          "extra",
+          "chips"
+        ]
+      },
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Cavendish",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "xmult": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Ceremonial Dagger",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Certificate",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Chaos the Clown",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Chicot",
+      "rarity": "legendary",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Clever Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "TWO_PAIR",
+        "amount": 80
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Cloud 9",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Constellation",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_PLANET_GROWTH",
+        "target": "TARGET_XMULT",
+        "xmult": 1,
+        "amount": 0.1
+      },
+      "observed_fields": {
+        "xmult": [
+          "x_mult"
+        ],
+        "amount": [
+          "extra"
+        ]
+      },
+      "projected_events": {
+        "planets_used": {
+          "field": "xmult",
+          "delta": 0.1
+        }
+      },
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Crafty Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "FLUSH",
+        "amount": 80
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Crazy Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "STRAIGHT",
+        "amount": 12
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Credit Card",
+      "rarity": "common",
+      "status": "partial_resource_effects",
+      "native_spec": {},
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Declared passive only; no fictitious future shop ownership, deck draw order or extra scoring bonus."
+    },
+    {
+      "name": "DNA",
+      "rarity": "rare",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Delayed Gratification",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Devious Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "STRAIGHT",
+        "amount": 100
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Diet Cola",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Driver's License",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {},
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Droll Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "FLUSH",
+        "amount": 10
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Drunkard",
+      "rarity": "common",
+      "status": "partial_resource_effects",
+      "native_spec": {
+        "effect": "JOCKER_NONE"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Generation/resource benefits omitted; current scoring only."
+    },
+    {
+      "name": "Dusk",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_LAST_RETRIGGER"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Egg",
+      "rarity": "common",
+      "status": "partial_resource_effects",
+      "native_spec": {
+        "effect": "JOCKER_NONE"
+      },
+      "observed_fields": {},
+      "projected_events": {
+        "rounds": {
+          "field": "sell_value",
+          "delta": 3
+        }
+      },
+      "limitation": "Generation/resource benefits omitted; current scoring only."
+    },
+    {
+      "name": "Erosion",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Even Steven",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_EVEN_MULT",
+        "amount": 4
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Faceless Joker",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Fibonacci",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_RANK_BONUS",
+        "ranks": [
+          14,
+          2,
+          3,
+          5,
+          8
+        ],
+        "chips": 0,
+        "amount": 8
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Flash Card",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Flower Pot",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Four-suit scoring conjunction is not represented."
+    },
+    {
+      "name": "Fortune Teller",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_TAROT_MULT",
+        "amount": 1
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Four Fingers",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FOUR_FINGERS"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Gift Card",
+      "rarity": "uncommon",
+      "status": "partial_resource_effects",
+      "native_spec": {
+        "effect": "JOCKER_NONE"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Generation/resource benefits omitted; current scoring only."
+    },
+    {
+      "name": "Glass Joker",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "xmult": 1
+      },
+      "observed_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "projected_events": {
+        "glass_destroyed": {
+          "field": "xmult",
+          "delta": 0.75
+        }
+      },
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Gluttonous Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_SUIT_MULT",
+        "level": 1,
+        "amount": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Golden Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {},
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Golden Ticket",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_GOLD_CARD_MONEY",
+        "amount": 4
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Greedy Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_SUIT_MULT",
+        "level": 2,
+        "amount": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Green Joker",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Gros Michel",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "mult": 15
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Hack",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_LOW_RETRIGGER"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Half Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_HALF_MULT",
+        "amount": 20
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Hallucination",
+      "rarity": "common",
+      "status": "partial_resource_effects",
+      "native_spec": {
+        "effect": "JOCKER_NONE"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Generation/resource benefits omitted; current scoring only."
+    },
+    {
+      "name": "Hanging Chad",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FIRST_CARD_RETRIGGER",
+        "amount": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Hiker",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Hit the Road",
+      "rarity": "rare",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Hologram",
+      "rarity": "uncommon",
+      "status": "partial_resource_effects",
+      "native_spec": {
+        "effect": "JOCKER_NONE"
+      },
+      "observed_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "projected_events": {
+        "cards_added": {
+          "field": "xmult",
+          "delta": 0.25
+        }
+      },
+      "limitation": "Generation/resource benefits omitted; current scoring only."
+    },
+    {
+      "name": "Ice Cream",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FLAT_CHIPS",
+        "amount": 100
+      },
+      "observed_fields": {
+        "amount": [
+          "extra",
+          "chips"
+        ]
+      },
+      "projected_events": {
+        "hands": {
+          "field": "amount",
+          "delta": -5,
+          "destroy_at": 0
+        }
+      },
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Invisible Joker",
+      "rarity": "rare",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "mult": 4
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Joker Stencil",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_STENCIL_MULT",
+        "amount": 1
+      },
+      "observed_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Jolly Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "PAIR",
+        "amount": 8
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Juggler",
+      "rarity": "common",
+      "status": "partial_resource_effects",
+      "native_spec": {},
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Declared passive only; no fictitious future shop ownership, deck draw order or extra scoring bonus."
+    },
+    {
+      "name": "Loyalty Card",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Counter-dependent pre-score activation is not represented."
+    },
+    {
+      "name": "Luchador",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Lucky Cat",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Growth during Lucky resolution is correlated with this hand score."
+    },
+    {
+      "name": "Lusty Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_SUIT_MULT",
+        "level": 0,
+        "amount": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Mad Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "TWO_PAIR",
+        "amount": 10
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Madness",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "xmult": 1
+      },
+      "observed_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Mail-In Rebate",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Marble Joker",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Matador",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Merry Andy",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Midas Mask",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Mime",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_HELD_RETRIGGER"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Misprint",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_RANDOM_MULT",
+        "amount": 23
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Mr. Bones",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Mystic Summit",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_NO_DISCARD_MULT",
+        "amount": 15
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Obelisk",
+      "rarity": "rare",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Depends on/reset by run hand-frequency context before scoring."
+    },
+    {
+      "name": "Odd Todd",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_ODD_CHIPS",
+        "amount": 31
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Onyx Agate",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Oops! All 6s",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_OOPS_ALL_6S"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Pareidolia",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_PAREIDOLIA"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Perkeo",
+      "rarity": "legendary",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Photograph",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FIRST_FACE_XMULT",
+        "amount": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Popcorn",
+      "rarity": "common",
+      "status": "partial_resource_effects",
+      "native_spec": {
+        "effect": "JOCKER_NONE"
+      },
+      "observed_fields": {
+        "mult": [
+          "mult"
+        ]
+      },
+      "projected_events": {
+        "rounds": {
+          "field": "mult",
+          "delta": -4,
+          "destroy_at": 0
+        }
+      },
+      "limitation": "Generation/resource benefits omitted; current scoring only."
+    },
+    {
+      "name": "Raised Fist",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_RAISED_FIST"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Ramen",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "xmult": 2
+      },
+      "observed_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "projected_events": {
+        "discarded_cards": {
+          "field": "xmult",
+          "delta": -0.01,
+          "destroy_at": 1
+        }
+      },
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Red Card",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Reserved Parking",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Ride the Bus",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Riff-raff",
+      "rarity": "common",
+      "status": "partial_resource_effects",
+      "native_spec": {
+        "effect": "JOCKER_NONE"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Generation/resource benefits omitted; current scoring only."
+    },
+    {
+      "name": "Rocket",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Rough Gem",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Runner",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_HAND_CHIP_GROWTH",
+        "hand": "STRAIGHT",
+        "chips": 0,
+        "amount": 15
+      },
+      "observed_fields": {
+        "chips": [
+          "extra",
+          "chips"
+        ],
+        "amount": [
+          "extra",
+          "chip_mod"
+        ]
+      },
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Satellite",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Scary Face",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_FACE_CHIPS",
+        "amount": 30
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Scholar",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_RANK_BONUS",
+        "ranks": [
+          14
+        ],
+        "chips": 20,
+        "amount": 4
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Seance",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Seeing Double",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SEEING_DOUBLE_MULT",
+        "amount": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Seltzer",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Shoot the Moon",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_HELD_LEVEL_MULT",
+        "level": 12,
+        "amount": 13
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Shortcut",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SHORTCUT"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Showman",
+      "rarity": "uncommon",
+      "status": "partial_resource_effects",
+      "native_spec": {},
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Declared passive only; no fictitious future shop ownership, deck draw order or extra scoring bonus."
+    },
+    {
+      "name": "Sixth Sense",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Sly Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "PAIR",
+        "amount": 50
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Smeared Joker",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SMEARED"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Smiley Face",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_FACE_MULT",
+        "amount": 5
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Sock and Buskin",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FACE_RETRIGGER"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Space Joker",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SPACE_LEVEL_UP",
+        "amount": 4
+      },
+      "observed_fields": {
+        "amount": [
+          "extra"
+        ]
+      },
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Spare Trousers",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_HAND_GROWTH",
+        "hand": "TWO_PAIR",
+        "mult": 0,
+        "amount": 2
+      },
+      "observed_fields": {
+        "mult": [
+          "mult"
+        ]
+      },
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Splash",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SPLASH"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Square Joker",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Steel Joker",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {},
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Stone Joker",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FLAT_CHIPS"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Stuntman",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_FLAT_CHIPS",
+        "amount": 250
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Supernova",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Superposition",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Swashbuckler",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SWASHBUCKLER_MULT"
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "The Duo",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "PAIR",
+        "xmult": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "The Family",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "FOUR_OF_A_KIND",
+        "xmult": 4
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "The Idol",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "The rank/suit target and per-card conjunction are not yet represented."
+    },
+    {
+      "name": "The Order",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "STRAIGHT",
+        "xmult": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "The Tribe",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "FLUSH",
+        "xmult": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "The Trio",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "THREE_OF_A_KIND",
+        "xmult": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Throwback",
+      "rarity": "uncommon",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "xmult": 1
+      },
+      "observed_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "projected_events": {
+        "skips": {
+          "field": "xmult",
+          "delta": 0.25
+        }
+      },
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "To Do List",
+      "rarity": "common",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "To the Moon",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Trading Card",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Triboulet",
+      "rarity": "legendary",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_RANK_XMULT",
+        "ranks": [
+          12,
+          13
+        ],
+        "amount": 2
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Troubadour",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Turtle Bean",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Vagabond",
+      "rarity": "rare",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Vampire",
+      "rarity": "uncommon",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Removes enhancements before scoring; a constant multiplier would misprice its effect."
+    },
+    {
+      "name": "Walkie Talkie",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_RANK_BONUS",
+        "ranks": [
+          10,
+          4
+        ],
+        "chips": 10,
+        "amount": 4
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Wee Joker",
+      "rarity": "rare",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_WEE_CHIPS",
+        "chips": 0,
+        "amount": 8
+      },
+      "observed_fields": {
+        "chips": [
+          "extra",
+          "chips"
+        ],
+        "amount": [
+          "extra",
+          "chip_mod"
+        ]
+      },
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Wily Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "THREE_OF_A_KIND",
+        "amount": 100
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Wrathful Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_SCORED_SUIT_MULT",
+        "level": 3,
+        "amount": 3
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    },
+    {
+      "name": "Yorick",
+      "rarity": "legendary",
+      "status": "unsupported",
+      "native_spec": null,
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "No verified native scoring/phase model."
+    },
+    {
+      "name": "Zany Joker",
+      "rarity": "common",
+      "status": "modelled_current_scoring",
+      "native_spec": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "THREE_OF_A_KIND",
+        "amount": 12
+      },
+      "observed_fields": {},
+      "projected_events": {},
+      "limitation": "Other future progression/context changes are frozen; public observed parameters are required."
+    }
+  ],
+  "tarots": [
+    {
+      "name": "The Fool",
+      "eligible_probability_model": true,
+      "marginal_model": null,
+      "limitation": "Generation/random/duplicate effects not valued."
+    },
+    {
+      "name": "The Magician",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "enhance",
+        "value": "ENCHANT_LUCKY",
+        "count": 2
+      },
+      "limitation": null
+    },
+    {
+      "name": "The High Priestess",
+      "eligible_probability_model": true,
+      "marginal_model": null,
+      "limitation": "Generation/random/duplicate effects not valued."
+    },
+    {
+      "name": "The Empress",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "enhance",
+        "value": "ENCHANT_MULT",
+        "count": 2
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Emperor",
+      "eligible_probability_model": true,
+      "marginal_model": null,
+      "limitation": "Generation/random/duplicate effects not valued."
+    },
+    {
+      "name": "The Hierophant",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "enhance",
+        "value": "ENCHANT_BONUS",
+        "count": 2
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Lovers",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "enhance",
+        "value": "ENCHANT_WILD",
+        "count": 1
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Chariot",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "enhance",
+        "value": "ENCHANT_STEEL",
+        "count": 1
+      },
+      "limitation": null
+    },
+    {
+      "name": "Justice",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "enhance",
+        "value": "ENCHANT_GLASS",
+        "count": 1
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Hermit",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "cash_double",
+        "cap": 20
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Wheel of Fortune",
+      "eligible_probability_model": true,
+      "marginal_model": null,
+      "limitation": "Generation/random/duplicate effects not valued."
+    },
+    {
+      "name": "Strength",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "rank_increment",
+        "count": 2
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Hanged Man",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "destroy",
+        "count": 2
+      },
+      "limitation": null
+    },
+    {
+      "name": "Death",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "copy",
+        "count": 2
+      },
+      "limitation": null
+    },
+    {
+      "name": "Temperance",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "sell_total",
+        "cap": 50
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Devil",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "enhance",
+        "value": "ENCHANT_GOLD",
+        "count": 1
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Tower",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "enhance",
+        "value": "ENCHANT_STONE",
+        "count": 1
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Star",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "suit",
+        "value": 2,
+        "count": 3
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Moon",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "suit",
+        "value": 1,
+        "count": 3
+      },
+      "limitation": null
+    },
+    {
+      "name": "The Sun",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "suit",
+        "value": 0,
+        "count": 3
+      },
+      "limitation": null
+    },
+    {
+      "name": "Judgement",
+      "eligible_probability_model": true,
+      "marginal_model": null,
+      "limitation": "Generation/random/duplicate effects not valued."
+    },
+    {
+      "name": "The World",
+      "eligible_probability_model": true,
+      "marginal_model": {
+        "op": "suit",
+        "value": 3,
+        "count": 3
+      },
+      "limitation": null
+    }
+  ]
+}

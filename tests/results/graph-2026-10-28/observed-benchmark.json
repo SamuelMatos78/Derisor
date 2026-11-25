@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-28T22:10:19.279385+00:00",
+  "deck": "b_red",
+  "stake": 1,
+  "seeds": [
+    "D0000000",
+    "D0000001",
+    "D0000002",
+    "D0000003",
+    "D0000004",
+    "D0000005",
+    "D0000006",
+    "D0000007",
+    "D0000008",
+    "D0000009",
+    "D0000010",
+    "D0000011",
+    "D0000012",
+    "D0000013",
+    "D0000014",
+    "D0000015",
+    "D0000016",
+    "D0000017",
+    "D0000018",
+    "D0000019"
+  ],
+  "skip_policy": "enabled",
+  "buyer_model": "connections-v2",
+  "profile_id": 2,
+  "profile_name": "Derisor",
+  "all_unlocked": true,
+  "offer_samples": 32,
+  "timeout_seconds": 0,
+  "sources": {
+    ".build/libderrisor.so": "92172385f108afb5a1b7ea7dcf4bdaea3306844a939266cbbc275406fef9b88a",
+    "Buyer/__init__.py": "132a1aff1cc6cdd46590427a246c957490d18ad47a54da74cc88e7cd09ac0b2d",
+    "Buyer/__main__.py": "3c8ad739520f16b40e11f0f55dab26b265a06fb4ae2d3961b0695ec7d66831b2",
+    "Buyer/benchmark.py": "2a117ac519cec14f8216ffb1847fe1428394f7f932f08bf4a303a94783be251b",
+    "Buyer/connections.py": "9681dc71ea531a5dede0b9b89a6c5c170b3d723e27bcb1ba687a18bed024182e",
+    "Buyer/evaluate.py": "73a0da54d619ed4fcb35494b1c67eb77b9dca53ddf1176494b7763b0672f5d1f",
+    "Buyer/history.py": "671a8c78fd760d81b90ac6a66e51871a13c09959d6f3cbe137d7e1feebb8d4be",
+    "Buyer/market.py": "31944601a0c2f15e56f27f359508a1e2312bf9ed95845d809e745ce74452e6a5",
+    "Buyer/model.py": "23d44c2025216d5571010ffa7390d3b79c882a13b21bbbdde4671cb09b987b9a",
+    "Buyer/pricing.py": "628089862817ed2e28e01a5a62b5dfe743201ce107c3eb86932123fb732f544d",
+    "Buyer/probability.py": "7a1a2d68e89dc91734072485008cad7b599ba1ece6ce0c49d17a58331021b621",
+    "Buyer/purchase.py": "abd2af4a1e6cd665111765aa2ebe72d5786ccb412767647cedc5b9e9712de1a8",
+    "Buyer/response.py": "977c8947ff9592f00bf51e7602d0ee5ed92d13c5681102ffe24d6e66bf6c2b06",
+    "Buyer/shop_search.py": "63a6d581fa22a4feb39aa39de6bc9ac880757eaf7847e025cffd5dfeeeb801b8",
+    "Buyer/skips.py": "efe03a85d0c3020a7a3cc275c150c9d2fd4bdf2c4a1cdaa76bc6c4be7717dc2d",
+    "derrisor.py": "8860d99abcae9879df0b1ffd382daa9819ee5c1638d272e546467786d6d1e520",
+    "human_data/buyer/coverage.json": "4a6e6279260514e1f5081c76017edf5f733ff1c2c57e3d3b274110d4bf9b8d1d",
+    "human_data/buyer/market.json": "0a71c3a82c3f1c93467e387d67cb290a9c9d32d3ae81bffd61a78df3caade918",
+    "human_data/buyer/prices.json": "9fbab16f963040ea632f4aacec62652ee504017613cf640878fab41636240097",
+    "human_data/buyer/rules.json": "1ef6a976ae0d7246b523f0041a112554a6459bf09b2d88496377d441c0b33273",
+    "human_data/buyer/skips.json": "a0ba43140cc0a6966f74501a510f11763c967b605091bc192f09eb80a4f86fe2",
+    "human_data/buyer/synergies.json": "f726b31b40b0b096aae35595df25f46fb6a73846c3a14474b5abf0c8eec83224",
+    "human_data/cards/enhancements.json": "ec4834d2ce84f782e10bf9a40c50b76977a045974c28311747721fbef785bc7a",
+    "human_data/consumables/consumables.json": "afa841b1afb64682bf4861b7f730535cb37a059b20c29ca275982b3b07ea277e",
+    "human_data/jokers/jokers.json": "8b20b951dd91379e333da59cc8213b23adce2e817708d7a58b042857a4930cf8",
+    "human_data/visibility/rules.json": "a5728a0448aa42db26fc375223ec0b2d711c4ab49732b8678321607b247ea831",
+    "human_data/vouchers/vouchers.json": "168b9893074d92bbc5946cb7350e9f93fd9bf780bc8c3d54068e5e3d954a367e",
+    "pairplay/__init__.py": "cdc25380846ba9fc5982838d1cc42bc0340bef43f4422df6e2e59135485b385b",
+    "pairplay/__main__.py": "31a3f2a6b61ed6474c31a36534492ef888b7c01d44a31f216767ed5fe913b3c9",
+    "pairplay/balatrobot.py": "338b037f4b78de7c639a7470c69d261fd6f70395d264903639e8d2f26ebf975d",
+    "pairplay/benchmark.py": "8b12907611019cb906019108c879a8029b09777e6ff6de33df9750970e9b6201",
+    "pairplay/catalog.py": "0be1b53e7df69e0e09b1822ed430e70bbb80316c79e4bd0ffae8cef03b14f823",
+    "pairplay/derisor_bridge.py": "ce1e38d04381b55594b1f692713c214d51a7f0c2df7853a20162ae1dd34417c2",
+    "pairplay/eye.py": "227398b408fe60baaa64819e925e6f6367ac190419c597ec4f1f03cc521d2fc4",
+    "pairplay/hidden.py": "0e4c51abe5b3a65e32100bd9b004a120cd048579a3e6f81cfe362638e932b4aa",
+    "pairplay/observer.py": "e6ed010b21430acbe054dcd8307a1980f1044cdd69993aa3c8887d77a344c56d",
+    "pairplay/session.py": "8e127f096365c5ddc94c001f6432d05be326b3e461758e709d74a8ce1ecc388c",
+    "pairplay/shopping.py": "d85d11a671cfb95d16c7a8dc08226c79345266111183203d11df77cbfff7bc05",
+    "pairplay/verify.py": "6171cfea65b17708482318e4ab5aa6d87d9d71c2d5a9495f7633f7f24539b962",
+    "pairplay/vision.py": "ad6547776fc2be2540eef75be274164f4ad3b449aae6ed02c60b094b322f5545"
+  },
+  "runs": [
+    {
+      "seed": "D0000000",
+      "status": "agent_error",
+      "run_id": "41e84c540c031e87a78c6dcc0bd8c400:run:2",
+      "started_utc": "2026-10-28T22:10:21.981811+00:00",
+      "return_code": 2,
+      "seconds": 138.64997412799858,
+      "finished_utc": "2026-10-28T22:12:40.632521+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 5,
+        "discard_actions": 0,
+        "purchases": 5,
+        "rerolls": 0,
+        "pack_choices": 2,
+        "skips": 1,
+        "max_ante_observed": 2,
+        "last_observed": {
+          "phase": "SHOP",
+          "ante": 2,
+          "money": 0,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "",
+            "on_deck": "Small",
+            "score": 0,
+            "target_score": 0
+          },
+          "run_outcome": null
+        },
+        "pauses": [
+          "Auto-buy action is not advertised as legal by the API: {'type': 'buy_item', 'id': 'boosters:3008'}"
+        ]
+      }
+    },
+    {
+      "seed": "D0000001",
+      "status": "loss",
+      "run_id": "41e84c540c031e87a78c6dcc0bd8c400:run:3",
+      "started_utc": "2026-10-28T22:12:45.503577+00:00",
+      "return_code": 0,
+      "seconds": 1256.8519790449936,
+      "finished_utc": "2026-10-28T22:33:42.356323+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 35,
+        "discard_actions": 7,
+        "purchases": 30,
+        "rerolls": 3,
+        "pack_choices": 15,
+        "skips": 1,
+        "max_ante_observed": 7,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 7,
+          "money": 6,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Big Blind",
+            "on_deck": "Big",
+            "score": 26560,
+            "target_score": 52500
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000002",
+      "status": "loss",
+      "run_id": "41e84c540c031e87a78c6dcc0bd8c400:run:4",
+      "started_utc": "2026-10-28T22:33:47.706088+00:00",
+      "return_code": 0,
+      "seconds": 860.1028124029981,
+      "finished_utc": "2026-10-28T22:48:07.809514+00:00",
+      "history": {
+        "truncated_records": 0,
+        "play_actions": 32,
+        "discard_actions": 6,
+        "purchases": 21,
+        "rerolls": 1,
+        "pack_choices": 7,
+        "skips": 0,
+        "max_ante_observed": 5,
+        "last_observed": {
+          "phase": "GAME_OVER",
+          "ante": 5,
+          "money": 2,
+          "blind": {
+            "block_play": false,
+            "boss": true,
+            "debuff_text": "1 in 7 cards get drawn face down ",
+            "disabled": false,
+            "name": "The Wheel",
+            "on_deck": "Boss",
+            "score": 12271,
+            "target_score": 22000
+          },
+          "run_outcome": "loss"
+        },
+        "pauses": []
+      }
+    },
+    {
+      "seed": "D0000003",
+      "status": "running",
+      "run_id": "41e84c540c031e87a78c6dcc0bd8c400:run:5",
+      "started_utc": "2026-10-28T22:48:12.888094+00:00",
+      "last_interruption_utc": "2026-10-28T22:51:26.038810+00:00"
+    },
+    {
+      "seed": "D0000004",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000005",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000006",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000007",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000008",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000009",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000010",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000011",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000012",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000013",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000014",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000015",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000016",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000017",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000018",
+      "status": "pending"
+    },
+    {
+      "seed": "D0000019",
+      "status": "pending"
+    }
+  ],
+  "summary": {
+    "scheduled": 20,
+    "attempted": 4,
+    "wins": 0,
+    "losses": 2,
+    "agent_failures": 1,
+    "game_win_rate": 0.0,
+    "strict_success_rate": 0.0,
+    "pending": 16
+  }
+}

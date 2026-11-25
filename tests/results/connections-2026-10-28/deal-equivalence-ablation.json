@@ -1,0 +1,31 @@
+[
+  {
+    "cache": true,
+    "seconds": 0.21042064600624144,
+    "native_calls": 3052,
+    "scores": [
+      88.86084905660377,
+      81.38915094339623,
+      94.29481132075472
+    ],
+    "suppression": {
+      "portfolio_actions": 0,
+      "added_card_inclusion_strata": 3,
+      "identical_current_deals": 24
+    }
+  },
+  {
+    "cache": false,
+    "seconds": 0.5682254889979959,
+    "native_calls": 8284,
+    "scores": [
+      88.86084905660377,
+      81.38915094339623,
+      94.29481132075472
+    ],
+    "suppression": {
+      "portfolio_actions": 0,
+      "added_card_inclusion_strata": 3
+    }
+  }
+]

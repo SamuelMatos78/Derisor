@@ -1,0 +1,15 @@
+{
+  "core_python_tests": 112,
+  "native_c_tests": "passed; C unchanged",
+  "bridge_tests": 63,
+  "live_hands_compared": 16,
+  "exact_score_matches": 16,
+  "score_range_mismatches": 0,
+  "blinds_cleared": 8,
+  "live_planet": "Saturn bought for $3, used; observed Straight level 2",
+  "live_rerolls_executed": 0,
+  "reroll_validation": "historical public $81 state recommends $5 reroll; mocked API execution/reobservation tests",
+  "status": "paused at Ante 3 The House; user subsequently requested probabilistic hidden-card support",
+  "complete_run": false,
+  "final_metric_control": "128 points in 2 hands versus a stronger 112-point one-hand win; picks stronger per-hand score"
+}

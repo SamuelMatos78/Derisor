@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "safety": {
+    "minimum_cash": null,
+    "maximum_score_loss": 0.1,
+    "minimum_clear_probability": 0.95,
+    "minimum_clear_probability_per_ante": 0,
+    "maximum_clearance_loss": 0.03,
+    "maximum_clearance_loss_per_ante": 0,
+    "probability_basis": "confidence",
+    "require_absolute_floor": false,
+    "hermit_positive_return": true,
+    "planet_level_gap": 3,
+    "preferred_hands": [
+      "TWO_PAIR",
+      "FULL_HOUSE"
+    ]
+  },
+  "hand_weights": {
+    "TWO_PAIR": 2,
+    "FULL_HOUSE": 2
+  },
+  "growth": {
+    "weight": 1,
+    "horizon_blinds": 3
+  },
+  "valuation": {
+    "synergy_weight": 1,
+    "reinvestment_weight": 1
+  },
+  "packs": {
+    "minimum_net_utility": 0,
+    "essential_utility": 0.2
+  },
+  "skips": {
+    "minimum_net_utility": 0,
+    "shop_opportunity_weight": 1,
+    "growth_loss_weight": 1,
+    "maximum_clearance_loss": 0,
+    "exceptions": {}
+  },
+  "vouchers": {
+    "reserve": true,
+    "defer_when_safe": true,
+    "minimum_priority": 60,
+    "priorities": {
+      "Grabber": 80,
+      "Paint Brush": 80,
+      "Nacho Tong": 80,
+      "Palette": 80,
+      "Seed Money": 40,
+      "Money Tree": 40
+    }
+  },
+  "item_priorities": {
+    "Paint Brush": 1,
+    "Spare Trousers": 1,
+    "Fortune Teller": 1,
+    "Hologram": 2,
+    "Grabber": 1,
+    "Grim": 1,
+    "Clearance Sale": 1
+  },
+  "rules": []
+}

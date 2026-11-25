@@ -1,0 +1,172 @@
+{
+  "enhancements": [
+    {
+      "name": "Bonus",
+      "tier": "B",
+      "type": "Enhancement",
+      "effect": "+30 Chips when this card is scored.",
+      "applied_by": "The Hierophant (Tarot) — enhances 2 cards",
+      "description": "Flat chip filler, cheap to apply two at a time. Flat Chips fall off once you have multiplicative sources."
+    },
+    {
+      "name": "Mult",
+      "tier": "B",
+      "type": "Enhancement",
+      "effect": "+4 Mult when this card is scored.",
+      "applied_by": "The Empress (Tarot) — enhances 2 cards",
+      "description": "Flat Mult. Solid early, outscaled by Glass and X-Mult sources later in a run."
+    },
+    {
+      "name": "Wild",
+      "tier": "A",
+      "type": "Enhancement",
+      "effect": "Counts as every suit at once.",
+      "applied_by": "The Lovers (Tarot) — enhances 1 card",
+      "description": "Fixes Flushes and suit-based jokers without locking your whole deck to one suit."
+    },
+    {
+      "name": "Glass",
+      "tier": "S",
+      "type": "Enhancement",
+      "effect": "X2 Mult, with a 1 in 4 chance to shatter (be destroyed) after scoring.",
+      "applied_by": "Justice (Tarot) — enhances 1 card",
+      "description": "Highest scoring per card. Pairs with Glass Joker, which scales off every shattered card."
+    },
+    {
+      "name": "Steel",
+      "tier": "S",
+      "type": "Enhancement",
+      "effect": "X1.5 Mult while this card is held in hand — it does not need to be played.",
+      "applied_by": "The Chariot (Tarot) — enhances 1 card",
+      "description": "Core of Baron and Mime held-in-hand builds. Safe multiplier — never destroyed."
+    },
+    {
+      "name": "Stone",
+      "tier": "A",
+      "type": "Enhancement",
+      "effect": "+50 Chips. Has no rank or suit and always scores.",
+      "applied_by": "The Tower (Tarot) — enhances 1 card",
+      "description": "Big flat Chips and immune to suit/rank Boss Blinds. Pairs with Stone Joker for scaling."
+    },
+    {
+      "name": "Gold",
+      "tier": "C",
+      "type": "Enhancement",
+      "effect": "+$3 at end of round if this card is held in hand.",
+      "applied_by": "The Devil (Tarot) — enhances 1 card",
+      "description": "Pure economy, no scoring. Niche outside dedicated money builds."
+    },
+    {
+      "name": "Lucky",
+      "tier": "C",
+      "type": "Enhancement",
+      "effect": "1 in 5 chance for +20 Mult; 1 in 15 chance for +$20 when scored.",
+      "applied_by": "The Magician (Tarot) — enhances 2 cards",
+      "description": "Swingy. Best with Lucky Cat (scales on each successful trigger) and retriggers."
+    }
+  ],
+  "editions": [
+    {
+      "name": "Foil",
+      "tier": "B",
+      "type": "Edition",
+      "applies_to": ["card", "joker"],
+      "effect": "+50 Chips.",
+      "applied_by": "Aura (Spectral) on a card; shop rolls and the Hone voucher on Jokers",
+      "description": "Flat Chips. Fine on a Joker you already want; rarely worth chasing on its own."
+    },
+    {
+      "name": "Holographic",
+      "tier": "A",
+      "type": "Edition",
+      "applies_to": ["card", "joker"],
+      "effect": "+10 Mult.",
+      "applied_by": "Aura (Spectral) on a card; shop rolls and the Hone voucher on Jokers",
+      "description": "Flat +10 Mult is strong on a high-value Joker."
+    },
+    {
+      "name": "Polychrome",
+      "tier": "S",
+      "type": "Edition",
+      "applies_to": ["card", "joker"],
+      "effect": "X1.5 Mult.",
+      "applied_by": "Aura (Spectral) on a card; shop rolls and the Glow Up voucher on Jokers",
+      "description": "Multiplicative — one of the best single modifiers in the game on a strong Joker."
+    },
+    {
+      "name": "Negative",
+      "tier": "S",
+      "type": "Edition",
+      "applies_to": ["joker"],
+      "effect": "On a Joker: takes no Joker slot (effectively +1 slot). On a consumable: +1 consumable slot.",
+      "applied_by": "Ectoplasm (Spectral) on a Joker; Perkeo can copy consumables as Negative",
+      "description": "No scoring effect — its value is the free slot. Negative on a strong Joker is a top-tier find."
+    }
+  ],
+  "seals": [
+    {
+      "name": "Gold Seal",
+      "tier": "C",
+      "type": "Seal",
+      "effect": "+$3 when this card is played and scored.",
+      "applied_by": "Talisman (Spectral)",
+      "description": "Economy on every play of the card. Stacks with retriggers."
+    },
+    {
+      "name": "Red Seal",
+      "tier": "S",
+      "type": "Seal",
+      "effect": "Retriggers this card — it scores twice.",
+      "applied_by": "Deja Vu (Spectral)",
+      "description": "Doubles every other modifier on the card. The best seal for scoring."
+    },
+    {
+      "name": "Blue Seal",
+      "tier": "B",
+      "type": "Seal",
+      "effect": "Creates the Planet card for your final played hand, if this card is still held at end of round.",
+      "applied_by": "Trance (Spectral)",
+      "description": "Free hand-leveling. The card must be held, not played, at round end."
+    },
+    {
+      "name": "Purple Seal",
+      "tier": "C",
+      "type": "Seal",
+      "effect": "Creates a Tarot card when this card is discarded.",
+      "applied_by": "Medium (Spectral)",
+      "description": "Consumable generation for discard-heavy decks. Needs free consumable slots."
+    }
+  ],
+  "stacking": {
+    "rules": {
+      "max_enhancements_per_card": 1,
+      "max_editions_per_card": 1,
+      "max_seals_per_card": 1,
+      "can_coexist": true,
+      "description": "A single playing card can carry one enhancement, one edition and one seal at the same time, and they all fire together. The strongest decks chase cards that hold all three."
+    },
+    "examples": [
+      {
+        "name": "Glass + Polychrome + Red Seal",
+        "enhancement": "Glass",
+        "edition": "Polychrome",
+        "seal": "Red Seal",
+        "description": "X2 (Glass) then X1.5 (Polychrome), retriggered by the Red Seal. One card swings a hand hard."
+      },
+      {
+        "name": "Steel + Red Seal",
+        "enhancement": "Steel",
+        "edition": null,
+        "seal": "Red Seal",
+        "description": "X1.5 while held, and in a Baron/Mime build the Red Seal retriggers the held-card effect."
+      },
+      {
+        "name": "Stone + Foil",
+        "enhancement": "Stone",
+        "edition": "Foil",
+        "seal": null,
+        "description": "+50 Chips from Stone, +50 from Foil, with no suit for a Boss Blind to punish."
+      }
+    ]
+  }
+}

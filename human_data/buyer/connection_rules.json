@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "source": "Installed Balatro 1.0.1o card.lua: calculate_joker, use_consumeable and set_cost. Quantities are game rules; scenario rates are labeled assumptions.",
+  "scenario": {
+    "hands_per_round": 4,
+    "upper_slots": 2,
+    "shop_weights": {
+      "Joker": 20,
+      "Tarot": 4,
+      "Planet": 4
+    },
+    "planet_price": 3,
+    "tarot_price": 3,
+    "normalizers": {
+      "xmult": 1,
+      "mult": 4,
+      "chips": 30,
+      "dollars": 5
+    }
+  },
+  "items": {
+    "Vampire": {
+      "uses": [
+        {
+          "channel": "enhancements",
+          "delta": 0.1,
+          "unit": "xmult",
+          "condition": "Scoring non-debuffed enhanced cards are stripped before scoring; producer must precede Vampire."
+        }
+      ],
+      "removes": [
+        "enhancements"
+      ],
+      "native_support": false
+    },
+    "Midas Mask": {
+      "provides": [
+        {
+          "channel": "enhancements",
+          "count": 1,
+          "timing": "hand",
+          "condition": "scored_faces",
+          "order": "producer_before_consumer"
+        }
+      ],
+      "native_support": false
+    },
+    "The Magician": {
+      "provides": [
+        {
+          "channel": "enhancements",
+          "count": 2,
+          "timing": "once"
+        }
+      ]
+    },
+    "The Empress": {
+      "provides": [
+        {
+          "channel": "enhancements",
+          "count": 2,
+          "timing": "once"
+        }
+      ]
+    },
+    "The Hierophant": {
+      "provides": [
+        {
+          "channel": "enhancements",
+          "count": 2,
+          "timing": "once"
+        }
+      ]
+    },
+    "The Lovers": {
+      "provides": [
+        {
+          "channel": "enhancements",
+          "count": 1,
+          "timing": "once"
+        }
+      ]
+    },
+    "The Chariot": {
+      "provides": [
+        {
+          "channel": "enhancements",
+          "count": 1,
+          "timing": "once"
+        },
+        {
+          "channel": "steel_added",
+          "count": 1,
+          "timing": "once"
+        }
+      ]
+    },
+    "Justice": {
+      "provides": [
+        {
+          "channel": "enhancements",
+          "count": 1,
+          "timing": "once"
+        },
+        {
+          "channel": "glass_added",
+          "count": 1,
+          "timing": "once"
+        }
+      ]
+    },
+    "The Devil": {
+      "provides": [
+        {
+          "channel": "enhancements",
+          "count": 1,
+          "timing": "once"
+        }
+      ]
+    },
+    "The Tower": {
+      "provides": [
+        {
+          "channel": "enhancements",
+          "count": 1,
+          "timing": "once"
+        },
+        {
+          "channel": "stone_added",
+          "count": 1,
+          "timing": "once"
+        }
+      ]
+    },
+    "Hologram": {
+      "uses": [
+        {
+          "channel": "cards_added",
+          "delta": 0.25,
+          "unit": "xmult"
+        }
+      ]
+    },
+    "Constellation": {
+      "uses": [
+        {
+          "channel": "planets_used",
+          "delta": 0.1,
+          "unit": "xmult"
+        }
+      ]
+    },
+    "Fortune Teller": {
+      "uses": [
+        {
+          "channel": "tarots_used",
+          "delta": 1,
+          "unit": "mult"
+        }
+      ]
+    },
+    "Astronomer": {
+      "discounts": [
+        {
+          "category": "planet"
+        }
+      ]
+    },
+    "Steel Joker": {
+      "uses": [
+        {
+          "channel": "steel_added",
+          "delta": 0.2,
+          "unit": "xmult"
+        }
+      ],
+      "depends_on": [
+        "enhancements"
+      ]
+    },
+    "Stone Joker": {
+      "uses": [
+        {
+          "channel": "stone_added",
+          "delta": 25,
+          "unit": "chips"
+        }
+      ],
+      "depends_on": [
+        "enhancements"
+      ]
+    },
+    "Glass Joker": {
+      "uses": [
+        {
+          "channel": "glass_destroyed",
+          "delta": 0.75,
+          "unit": "xmult"
+        }
+      ],
+      "depends_on": [
+        "enhancements"
+      ]
+    },
+    "Driver's License": {
+      "uses": [
+        {
+          "channel": "enhancements",
+          "delta": 0.125,
+          "unit": "xmult",
+          "condition": "Requires 16 enhanced cards in the deck; local scheduling potential is not an activation probability."
+        }
+      ],
+      "depends_on": [
+        "enhancements"
+      ]
+    },
+    "Swashbuckler": {
+      "uses": [
+        {
+          "channel": "other_joker_sell_value",
+          "delta": 1,
+          "unit": "mult"
+        }
+      ]
+    },
+    "Egg": {
+      "provides": [
+        {
+          "channel": "other_joker_sell_value",
+          "count": 3,
+          "timing": "round_end"
+        }
+      ],
+      "progression": [
+        {
+          "channel": "sell_value",
+          "count": 1,
+          "timing": "round_end",
+          "delta": 3,
+          "unit": "dollars"
+        }
+      ]
+    },
+    "Gift Card": {
+      "provides": [
+        {
+          "channel": "other_joker_sell_value",
+          "count": 1,
+          "timing": "round_end",
+          "per_other_joker": true
+        }
+      ]
+    },
+    "Marble Joker": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 1,
+          "timing": "round"
+        },
+        {
+          "channel": "stone_added",
+          "count": 1,
+          "timing": "round"
+        },
+        {
+          "channel": "enhancements",
+          "count": 1,
+          "timing": "round"
+        }
+      ],
+      "native_support": false
+    },
+    "Certificate": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 1,
+          "timing": "round"
+        }
+      ],
+      "native_support": false
+    },
+    "DNA": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 1,
+          "timing": "round",
+          "condition": "Only if a first-hand single-card play is actually performed."
+        }
+      ],
+      "native_support": false
+    },
+    "Familiar": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 3,
+          "timing": "once"
+        },
+        {
+          "channel": "enhancements",
+          "count": 3,
+          "timing": "once"
+        }
+      ],
+      "native_support": false
+    },
+    "Grim": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 2,
+          "timing": "once"
+        },
+        {
+          "channel": "enhancements",
+          "count": 2,
+          "timing": "once"
+        }
+      ],
+      "native_support": false
+    },
+    "Incantation": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 4,
+          "timing": "once"
+        },
+        {
+          "channel": "enhancements",
+          "count": 4,
+          "timing": "once"
+        }
+      ],
+      "native_support": false
+    },
+    "Cryptid": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 2,
+          "timing": "once"
+        }
+      ],
+      "native_support": false
+    },
+    "Standard Pack": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 1,
+          "timing": "once"
+        }
+      ]
+    },
+    "Jumbo Standard Pack": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 1,
+          "timing": "once"
+        }
+      ]
+    },
+    "Mega Standard Pack": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 2,
+          "timing": "once"
+        }
+      ]
+    },
+    "Celestial Pack": {
+      "provides": [
+        {
+          "channel": "planets_used",
+          "count": 1,
+          "timing": "once"
+        }
+      ],
+      "price_category": "planet"
+    },
+    "Jumbo Celestial Pack": {
+      "provides": [
+        {
+          "channel": "planets_used",
+          "count": 1,
+          "timing": "once"
+        }
+      ],
+      "price_category": "planet"
+    },
+    "Mega Celestial Pack": {
+      "provides": [
+        {
+          "channel": "planets_used",
+          "count": 2,
+          "timing": "once"
+        }
+      ],
+      "price_category": "planet"
+    },
+    "Arcana Pack": {
+      "provides": [
+        {
+          "channel": "tarots_used",
+          "count": 1,
+          "timing": "once"
+        },
+        {
+          "channel": "enhancements",
+          "count": 1.1344155844155843,
+          "timing": "once",
+          "condition": "Expected best enhancement count over uniform vanilla Tarot choices without replacement; Omen Globe and live exclusions require native pool projection."
+        }
+      ]
+    },
+    "Jumbo Arcana Pack": {
+      "provides": [
+        {
+          "channel": "tarots_used",
+          "count": 1,
+          "timing": "once"
+        },
+        {
+          "channel": "enhancements",
+          "count": 1.4824181666286929,
+          "timing": "once",
+          "condition": "Expected best enhancement count over uniform vanilla Tarot choices without replacement; Omen Globe and live exclusions require native pool projection."
+        }
+      ]
+    },
+    "Mega Arcana Pack": {
+      "provides": [
+        {
+          "channel": "tarots_used",
+          "count": 2,
+          "timing": "once"
+        },
+        {
+          "channel": "enhancements",
+          "count": 2.2191843244474825,
+          "timing": "once",
+          "condition": "Expected best enhancement count over uniform vanilla Tarot choices without replacement; Omen Globe and live exclusions require native pool projection."
+        }
+      ]
+    },
+    "Pareidolia": {
+      "provides": [
+        {
+          "channel": "face_activation",
+          "count": 1,
+          "timing": "once",
+          "condition": "new_faces"
+        }
+      ]
+    },
+    "Photograph": {
+      "uses": [
+        {
+          "channel": "face_activation",
+          "delta": 1,
+          "unit": "xmult",
+          "condition": "Only the native played/held face trigger applies; King/Queen rank tests are unchanged."
+        }
+      ]
+    },
+    "Sock and Buskin": {
+      "uses": [
+        {
+          "channel": "face_activation",
+          "delta": 1,
+          "unit": "xmult",
+          "condition": "Only the native played/held face trigger applies; King/Queen rank tests are unchanged."
+        }
+      ]
+    },
+    "Scary Face": {
+      "uses": [
+        {
+          "channel": "face_activation",
+          "delta": 30,
+          "unit": "chips",
+          "condition": "Only the native played/held face trigger applies; King/Queen rank tests are unchanged."
+        }
+      ]
+    },
+    "Smiley Face": {
+      "uses": [
+        {
+          "channel": "face_activation",
+          "delta": 5,
+          "unit": "mult",
+          "condition": "Only the native played/held face trigger applies; King/Queen rank tests are unchanged."
+        }
+      ]
+    },
+    "Business Card": {
+      "uses": [
+        {
+          "channel": "face_activation",
+          "delta": 1,
+          "unit": "dollars",
+          "condition": "Only the native played/held face trigger applies; King/Queen rank tests are unchanged."
+        }
+      ]
+    },
+    "Reserved Parking": {
+      "uses": [
+        {
+          "channel": "face_activation",
+          "delta": 0.5,
+          "unit": "dollars",
+          "condition": "Only the native played/held face trigger applies; King/Queen rank tests are unchanged."
+        }
+      ]
+    },
+    "Triboulet": {
+      "uses": [
+        {
+          "channel": "face_activation",
+          "delta": 1,
+          "unit": "xmult",
+          "condition": "Only the native played/held face trigger applies; King/Queen rank tests are unchanged."
+        }
+      ]
+    },
+    "Ride the Bus": {
+      "uses": [
+        {
+          "channel": "face_activation",
+          "delta": 1,
+          "unit": "xmult",
+          "polarity": "repel",
+          "condition": "Scored faces reset the consecutive counter."
+        }
+      ]
+    },
+    "Runner": {
+      "progression": [
+        {
+          "channel": "hands",
+          "count": 1,
+          "timing": "hand",
+          "condition": "hand_pattern",
+          "delta": 15,
+          "unit": "chips",
+          "hand": "Straight"
+        }
+      ]
+    },
+    "Spare Trousers": {
+      "progression": [
+        {
+          "channel": "hands",
+          "count": 1,
+          "timing": "hand",
+          "condition": "hand_pattern",
+          "delta": 2,
+          "unit": "mult",
+          "hand": "Two Pair"
+        }
+      ]
+    },
+    "Wee Joker": {
+      "progression": [
+        {
+          "channel": "hands",
+          "count": 1,
+          "timing": "hand",
+          "condition": "scored_twos",
+          "delta": 8,
+          "unit": "chips"
+        }
+      ]
+    },
+    "Green Joker": {
+      "progression": [
+        {
+          "channel": "hands",
+          "count": 1,
+          "timing": "hand",
+          "condition": "no_discards",
+          "delta": 1,
+          "unit": "mult"
+        }
+      ],
+      "native_support": false
+    },
+    "Square Joker": {
+      "progression": [
+        {
+          "channel": "hands",
+          "count": 1,
+          "timing": "hand",
+          "condition": "four_cards",
+          "delta": 4,
+          "unit": "chips"
+        }
+      ],
+      "native_support": false
+    },
+    "Turtle Bean": {
+      "lifetime": {
+        "rounds": 5,
+        "reason": "Hand-size bonus decays each round."
+      }
+    },
+    "Planet Merchant": {
+      "access": [
+        {
+          "category": "Planet",
+          "weight": 9.6,
+          "channel": "planets_used",
+          "price": 3
+        }
+      ]
+    },
+    "Planet Tycoon": {
+      "access": [
+        {
+          "category": "Planet",
+          "weight": 32,
+          "channel": "planets_used",
+          "price": 3
+        }
+      ]
+    },
+    "Tarot Merchant": {
+      "access": [
+        {
+          "category": "Tarot",
+          "weight": 9.6,
+          "channel": "tarots_used",
+          "price": 3
+        }
+      ]
+    },
+    "Tarot Tycoon": {
+      "access": [
+        {
+          "category": "Tarot",
+          "weight": 32,
+          "channel": "tarots_used",
+          "price": 3
+        }
+      ]
+    },
+    "Magic Trick": {
+      "access": [
+        {
+          "category": "Playing Card",
+          "weight": 4,
+          "channel": "cards_added",
+          "price": 1
+        }
+      ]
+    },
+    "Illusion": {
+      "access": [
+        {
+          "category": "Playing Card",
+          "weight": 4,
+          "channel": "cards_added",
+          "price": 1
+        }
+      ]
+    },
+    "Spectral Pack": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 1.2666666666666666,
+          "timing": "once",
+          "condition": "Uniform ordinary Spectral pool, best addition count among revealed choices; card destruction and native coverage still apply."
+        }
+      ]
+    },
+    "Jumbo Spectral Pack": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 2.156043956043956,
+          "timing": "once",
+          "condition": "Uniform ordinary Spectral pool, best addition count among revealed choices; card destruction and native coverage still apply."
+        }
+      ]
+    },
+    "Mega Spectral Pack": {
+      "provides": [
+        {
+          "channel": "cards_added",
+          "count": 2.6950549450549453,
+          "timing": "once",
+          "condition": "Uniform ordinary Spectral pool, best addition count among revealed choices; card destruction and native coverage still apply."
+        }
+      ]
+    }
+  },
+  "native_retriggers": {
+    "JOCKER_HELD_RETRIGGER": {
+      "repeats": 1
+    },
+    "JOCKER_FACE_RETRIGGER": {
+      "repeats": 1
+    },
+    "JOCKER_LOW_RETRIGGER": {
+      "repeats": 1,
+      "max_rank": 5
+    },
+    "JOCKER_LAST_RETRIGGER": {
+      "repeats": 1,
+      "last_hand": true
+    },
+    "JOCKER_FIRST_CARD_RETRIGGER": {
+      "repeats": 2
+    }
+  }
+}

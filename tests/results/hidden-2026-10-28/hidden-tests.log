@@ -1,0 +1,18 @@
+test_actual_hand_type_replaces_an_uncertain_forecast_label (tests.test_hidden.HiddenHistoryTests.test_actual_hand_type_replaces_an_uncertain_forecast_label) ... ok
+test_native_sort_is_confirmed_before_the_c_decision (tests.test_hidden.HiddenOrderingTests.test_native_sort_is_confirmed_before_the_c_decision) ... ok
+test_budget_exhaustion_does_not_return_a_partial_optimum (tests.test_hidden.NativeHiddenTests.test_budget_exhaustion_does_not_return_a_partial_optimum) ... ok
+test_contradictory_order_and_missing_cards_fail_controlled (tests.test_hidden.NativeHiddenTests.test_contradictory_order_and_missing_cards_fail_controlled) ... ok
+test_fixed_action_prevents_clairvoyant_world_local_selection (tests.test_hidden.NativeHiddenTests.test_fixed_action_prevents_clairvoyant_world_local_selection) ... ok
+test_joint_identities_are_drawn_without_replacement (tests.test_hidden.NativeHiddenTests.test_joint_identities_are_drawn_without_replacement) ... ok
+test_mark_faces_exclude_ace_and_stone_without_pareidolia (tests.test_hidden.NativeHiddenTests.test_mark_faces_exclude_ace_and_stone_without_pareidolia) ... ok
+test_monte_carlo_extrema_are_not_guaranteed_bounds (tests.test_hidden.NativeHiddenTests.test_monte_carlo_extrema_are_not_guaranteed_bounds) ... ok
+test_rank_sort_conditions_on_visible_anchors (tests.test_hidden.NativeHiddenTests.test_rank_sort_conditions_on_visible_anchors) ... ok
+test_sorting_duplicate_ranks_does_not_overweight_tied_multisets (tests.test_hidden.NativeHiddenTests.test_sorting_duplicate_ranks_does_not_overweight_tied_multisets) ... ok
+test_suit_sort_uses_the_games_suit_order (tests.test_hidden.NativeHiddenTests.test_suit_sort_uses_the_games_suit_order) ... ok
+test_unobserved_target_preparations_are_not_assumed_known (tests.test_hidden.NativeHiddenTests.test_unobserved_target_preparations_are_not_assumed_known) ... ok
+test_visible_tie_interleaving_is_marginalized_consistently (tests.test_hidden.NativeHiddenTests.test_visible_tie_interleaving_is_marginalized_consistently) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.094s
+
+OK

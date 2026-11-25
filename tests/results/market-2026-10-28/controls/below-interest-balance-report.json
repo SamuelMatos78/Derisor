@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "status": "evaluated",
+  "buylist": [
+    {
+      "plan_id": "save",
+      "action": "save",
+      "items": [],
+      "sell_ids": [],
+      "net_cost": 0,
+      "delta_score": 0.0,
+      "score_gain_ratio": 1.0,
+      "delta_clearance_utility": 0.0,
+      "interest_lost_next_round": 0,
+      "delta_hand_probability": {
+        "HIGH_CARD": 0.0
+      },
+      "prediction": {
+        "mean_round_score": 16.0,
+        "median_round_score": 16.0,
+        "mean_score_per_played_hand": 16.0,
+        "minimum_modelled_round_score": 16.0,
+        "maximum_modelled_round_score": 16.0,
+        "clearance_margin": 0.6000000000000001,
+        "clear_probability_interval": [
+          1,
+          1
+        ],
+        "model_clear_probability_interval": [
+          1,
+          1
+        ],
+        "discounted_clearance_utility": 1.0,
+        "terminal_cash": 24,
+        "terminal_liquidation_wealth": 24,
+        "cash_after_purchase": 20,
+        "next_interest": 4,
+        "hand_formation": {
+          "probabilities": {
+            "HIGH_CARD": 1.0
+          },
+          "samples": 1,
+          "exact": true,
+          "cdf_error": 0,
+          "scope": "selectable_type_after_stated_draw; no discards or survival implied",
+          "method": "exhaustive_combinations",
+          "seed": 0
+        },
+        "played_hand_frequency": {
+          "High Card": 1
+        },
+        "horizon_targets": [
+          10
+        ],
+        "horizon_source": "observed_next_target_then_standard_score_only_scenarios; boss rules unknown",
+        "samples": 1,
+        "exact": true,
+        "sampling_cdf_error": 0,
+        "scenario_seed": 0,
+        "simulation_steps": 1,
+        "assumptions": [],
+        "scope": "conditional public-deck/native-policy model; ranges bound native luck, not unknown bosses",
+        "representative_joker_order": [],
+        "surplus_reinvestment_gain": 0
+      },
+      "dominated": false,
+      "target_policy": null,
+      "coverage": "modelled scoring and declared progression; see report limitations"
+    }
+  ],
+  "recommended": "save",
+  "recommended_action": "reroll_shop",
+  "packs": [],
+  "baseline": {
+    "mean_round_score": 16.0,
+    "median_round_score": 16.0,
+    "mean_score_per_played_hand": 16.0,
+    "minimum_modelled_round_score": 16.0,
+    "maximum_modelled_round_score": 16.0,
+    "clearance_margin": 0.6000000000000001,
+    "clear_probability_interval": [
+      1,
+      1
+    ],
+    "model_clear_probability_interval": [
+      1,
+      1
+    ],
+    "discounted_clearance_utility": 1.0,
+    "terminal_cash": 24,
+    "terminal_liquidation_wealth": 24,
+    "cash_after_purchase": 20,
+    "next_interest": 4,
+    "hand_formation": {
+      "probabilities": {
+        "HIGH_CARD": 1.0
+      },
+      "samples": 1,
+      "exact": true,
+      "cdf_error": 0,
+      "scope": "selectable_type_after_stated_draw; no discards or survival implied",
+      "method": "exhaustive_combinations",
+      "seed": 0
+    },
+    "played_hand_frequency": {
+      "High Card": 1
+    },
+    "horizon_targets": [
+      10
+    ],
+    "horizon_source": "observed_next_target_then_standard_score_only_scenarios; boss rules unknown",
+    "samples": 1,
+    "exact": true,
+    "sampling_cdf_error": 0,
+    "scenario_seed": 0,
+    "simulation_steps": 1,
+    "assumptions": [],
+    "scope": "conditional public-deck/native-policy model; ranges bound native luck, not unknown bosses",
+    "representative_joker_order": []
+  },
+  "pareto_frontier": [
+    "save"
+  ],
+  "excluded": [],
+  "configuration_version": "048aa2edeafa80c9e62e49bcaf7ca262c7e7c525c8487400c1fe9e2f1df034ce",
+  "recent_performance": {
+    "scoring_configuration_version": "048aa2edeafa80c9e62e49bcaf7ca262c7e7c525c8487400c1fe9e2f1df034ce",
+    "samples": 0,
+    "median_hand_score": null,
+    "recent_score_dispersion": null,
+    "frequency": {},
+    "median_by_type": {},
+    "status": "insufficient_history",
+    "estimated_clearance_margin": null
+  },
+  "generation": {
+    "status": "complete",
+    "category": {
+      "Planet": 0.1,
+      "Spectral": 0.9
+    },
+    "joker_rarity": {
+      "common": 0.0,
+      "uncommon": 0.0,
+      "rare": 0.0,
+      "legendary": 0
+    },
+    "individual": {
+      "Pluto": 0.1,
+      "Aura": 0.9
+    },
+    "mechanism": "shop",
+    "pool_sizes": {
+      "Planet": 1,
+      "Spectral": 1
+    }
+  },
+  "pricing": {
+    "modifiers": {
+      "discount_percent": 0,
+      "inflation": 0,
+      "edition_rate": 1,
+      "source": "observed API pricing modifiers",
+      "assumptions": []
+    },
+    "items": [
+      {
+        "name": "Aura",
+        "kind": "Spectral",
+        "probability_per_slot": 0.9,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 4
+      },
+      {
+        "name": "Pluto",
+        "kind": "Planet",
+        "probability_per_slot": 0.1,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      }
+    ],
+    "categories": {
+      "Spectral": {
+        "mass": 0.9,
+        "conditional_mean_price": 4.0
+      },
+      "Planet": {
+        "mass": 0.1,
+        "conditional_mean_price": 3.0000000000000004
+      }
+    },
+    "covered_slot_mass": 1.0,
+    "mean_price_conditional_on_covered_items": 3.9000000000000004,
+    "observed_offers": [],
+    "omitted_items": [],
+    "rental_purchase_price": 1,
+    "coupon_purchase_price": 0,
+    "scope": "ordinary first-slot marginal; Joker editions included; rental/coupon/tag frequencies and packs excluded; no affordability or scoring benefit implied"
+  },
+  "waiting": [],
+  "limitations": [
+    "Future targets after the observed next Blind are standard score-only scenarios, without unknown boss rules.",
+    "Clearance intervals condition on this public-deck/native-discard policy; they are not calibrated run win rates.",
+    "Future expected scoring income is not committed as cash; only guaranteed income is projected.",
+    "Future shop items are not assumed owned or free; encounter estimates do not imply survival or affordability.",
+    "Reordering uses native pair swaps, without a claim of global ordering optimality.",
+    "Tarot targets are currently editable cards or the native policy on simulated future held cards.",
+    "Growth outside the explicitly modelled event rules is frozen at its observed current value.",
+    "Held Gold, Blue/Purple seals, random money/items and future shop benefits are not projected as guaranteed resources."
+  ],
+  "reroll": {
+    "status": "evaluated",
+    "cost": 5,
+    "slots": 2,
+    "choices": null,
+    "prediction": {
+      "mean_round_score": 23.400000000000002,
+      "mean_score_per_played_hand": 23.400000000000002,
+      "discounted_clearance_utility": 1.0,
+      "terminal_cash": 17.200000000000003,
+      "terminal_liquidation_wealth": 17.200000000000003,
+      "cash_after_purchase": 14.4,
+      "next_interest": 2.8000000000000003,
+      "clearance_margin": 1.3400000000000003,
+      "clear_probability_interval": [
+        1.0,
+        1.0
+      ],
+      "model_clear_probability_interval": [
+        1.0,
+        1.0
+      ],
+      "surplus_reinvestment_gain": 7.400000000000002,
+      "offer_distribution_exact": true,
+      "offer_scenarios": 4,
+      "offer_probability_error_95": 0,
+      "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+      "offer_score_standard_error": 0
+    },
+    "selected_items_expected_count": {
+      "Pluto": 0.2
+    },
+    "probability_any_purchase": 0.19,
+    "expected_total_spend": 5.600000000000001,
+    "expected_sale_income": 0.0,
+    "expected_net_spend": 5.600000000000001,
+    "mean_purchase_price": 3.000000000000007,
+    "excluded_choices": {
+      "Aura: purchase type has no verified marginal model": 5,
+      "Incantation: purchase type has no verified marginal model": 1
+    },
+    "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+    "renewed_areas": [
+      "jokers"
+    ],
+    "retained_areas": [
+      "boosters",
+      "vouchers",
+      "consumables"
+    ],
+    "scope": "supported-choice policy; unknown effects may be skipped; no guarantee of run victory",
+    "recommended": true,
+    "reason": "predicted joint-shop benefit after costs",
+    "projected_shop_score_per_hand": 23.400000000000002,
+    "mandatory_interest_reserve": 0
+  },
+  "shop_policy": {
+    "mandatory_interest_reserve": 0,
+    "interest_cap_reference": 25,
+    "reroll_limit": "explicit user option only; no default cap",
+    "priority": "clearance, horizon utility, score growth, terminal wealth/cash; costs and interest projected"
+  },
+  "coverage": {
+    "offers_evaluated": 0,
+    "offers_omitted_by_budget": 0,
+    "two_item_sets_tried": 0,
+    "pair_budget": 0,
+    "native_scenario_calls": 1,
+    "cache_hits": 0
+  },
+  "native_budget": {
+    "used": 1,
+    "limit": 20000,
+    "exhausted": false
+  },
+  "market_native_budget": {
+    "used": 3,
+    "limit": 80000
+  },
+  "rules_source": "human_data/buyer/rules.json + installed Lua; scoring in existing C",
+  "skip_interface": {
+    "forecast": "baseline",
+    "economy": "prediction.terminal_cash",
+    "horizon": "horizon_targets",
+    "implemented_decision": false
+  }
+}

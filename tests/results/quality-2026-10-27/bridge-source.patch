@@ -1,0 +1,205 @@
+--- a/server.py
++++ b/server.py
+@@ -97,7 +97,17 @@
+     def snapshot(self, *, require_fresh: bool = True) -> dict:
+         path = self.ipc_dir / "state.json"
+         try:
+-            data = json.loads(path.read_text(encoding="utf-8"))
++            # Wine may briefly remove the destination before renaming the
++            # fully-written snapshot. Re-read the file, never reuse old state.
++            for attempt in range(3):
++                try:
++                    raw = path.read_text(encoding="utf-8")
++                    break
++                except FileNotFoundError:
++                    if attempt == 2:
++                        raise
++                    time.sleep(0.01)
++            data = json.loads(raw)
+         except FileNotFoundError:
+             raise BridgeError(503, "game_not_connected", "A ponte Lua ainda não publicou estado.")
+         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+--- a/engine_adapter.py
++++ b/engine_adapter.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ import json
++from copy import deepcopy
+ import math
+ from pathlib import Path
+ import sys
+@@ -336,8 +337,42 @@
+ def choose(snapshot: dict, engine_root: Path, *, fewest_cards: bool = False,
+            allow_discard: bool = True) -> dict:
+     state = snapshot.get("state") or {}
+-    drs, game, hand_rows, consumables = _make_state(snapshot, engine_root)
+-    result = drs.decide_blind(game, fewest_cards=fewest_cards, allow_discard=allow_discard)
++    rows = state.get("hand") if isinstance(state, dict) else None
++    valid_rows = isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
++    hidden = [row for row in rows if row.get("face_down") or row.get("hidden")] if valid_rows else []
++    observed = snapshot
++    if hidden:
++        # Execute only native choices among visible cards. Do not correlate
++        # hidden IDs with past observations or subtract a draw-pile histogram.
++        private_fields = ("rank_id","rank","suit","chips","enhancement_key","edition_key","seal","visible_properties")
++        if any(any(row.get(key) is not None for key in private_fields) for row in hidden):
++            raise SnapshotError("carta oculta contém identidade/propriedades que não podem ser usadas")
++        observed = deepcopy(snapshot)
++        observed["state"]["hand"] = [row for row in state.get("hand",[]) if not row.get("face_down") and not row.get("hidden")]
++        observed["state"].pop("remaining_deck_counts",None)
++        if not observed["state"]["hand"]:
++            raise SnapshotError("mão sem cartas visíveis: nenhuma jogada determinada pelo contrato atual")
++    drs, game, hand_rows, consumables = _make_state(observed, engine_root)
++    if hidden:
++        # These effects can get WORSE when an omitted held card is restored.
++        # Other supported held effects must be nonnegative/multipliers >= 1.
++        unsafe = {"JOCKER_RAISED_FIST","JOCKER_BLACKBOARD_XMULT"}
++        if any(j.effect in unsafe or (j.effect == "JOCKER_HELD_LEVEL_MULT" and j.amount < 0)
++                or (j.effect == "JOCKER_HELD_LEVEL_XMULT" and j.amount < 1) for j in game.jockers):
++            raise SnapshotError("carta oculta impede limitar os efeitos das cartas retidas nesta configuração")
++    result = drs.decide_blind(game, fewest_cards=fewest_cards, allow_discard=allow_discard and not hidden)
++    if hidden:
++        stats = result["evaluation"]
++        # Do not spend a hand that fails even the native per-hand score budget.
++        # No hidden identity is assigned to make this check pass.
++        if result["action"]["type"] != "PLAY_CARDS" or math.floor(stats["minimum_score"])*game.hands < game.target_score:
++            raise SnapshotError("cartas visíveis insuficientes para a meta por mão; identidade oculta continua desconhecida")
++        for key in ("expected_score","expected_awarded_score","maximum_score","expected_money","held_queens"):
++            stats["visible_cards_"+key] = stats[key]
++            stats[key] = None
++        stats["score_components_scope"] = "visible_cards_only; minimum_score_is_a_lower_bound"
++        result["evaluation_scope"] = "visible_cards_only_lower_bound"
++        result["win_probability_scope"] = "lower_bound_from_visible_cards"
+     action = result.get("action")
+     if not isinstance(action, dict):
+         raise SnapshotError("o motor C não retornou uma ação imediata")
+@@ -388,6 +423,16 @@
+     else:
+         raise SnapshotError(f"ação do motor C sem tradução segura para a ponte: {kind!r}")
+     _validate_cerulean_bell_selection(state, bridge_action)
++    if hidden:
++        original_slots = {row["id"]:i for i,row in enumerate(state["hand"])}
++        mapping = {i:original_slots[row["id"]] for i,row in enumerate(hand_rows)}
++        for target in result["action"].get("targets",[]):
++            target["slot"] = mapping[target["slot"]]
++        for field in ("play_slots","scored_card_slots"):
++            result["evaluation"][field] = [mapping[i] for i in result["evaluation"].get(field,[])]
++        result["decision_context"]["visible_hand_cards"] = len(hand_rows)
++        result["decision_context"]["hidden_hand_cards"] = len(hidden)
+     return {**result, "bridge_action": bridge_action,
+             "information_boundary": {"draw_pile_cards_read": False, "rng_or_seed_read": False,
+-                "public_deck_histogram_read": state.get("remaining_deck_counts") is not None}}
++                "public_deck_histogram_read": observed["state"].get("remaining_deck_counts") is not None,
++                "hidden_card_identities_read": False, "hidden_cards_withheld": len(hidden)}}
+--- /dev/null
++++ b/tests/test_snapshot_retry.py
+@@ -0,0 +1,42 @@
++"""A transient rename gap is retried; missing/stale/invalid snapshots still fail."""
++import json
++from pathlib import Path
++import sys,tempfile,time,unittest
++from unittest.mock import patch
++
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from server import IPCBridge,BridgeError
++
++
++class SnapshotRetryTests(unittest.TestCase):
++    def setUp(self):
++        self.folder=tempfile.TemporaryDirectory();self.addCleanup(self.folder.cleanup)
++        self.bridge=IPCBridge(Path(self.folder.name))
++        self.good={'schema_version':1,'session_id':self.bridge.session_id,'updated_unix':time.time(),
++                   'state':{'phase':'SHOP'},'action_revision':1}
++
++    def test_single_rename_gap_reads_new_snapshot(self):
++        with patch.object(Path,'read_text',side_effect=[FileNotFoundError(),json.dumps(self.good)]) as read,patch('server.time.sleep') as wait:
++            self.assertEqual(self.bridge.snapshot()['action_revision'],1)
++        self.assertEqual(read.call_count,2);wait.assert_called_once_with(.01)
++
++    def test_persistent_absence_stops_after_three_reads(self):
++        with patch.object(Path,'read_text',side_effect=FileNotFoundError()) as read,patch('server.time.sleep') as wait:
++            with self.assertRaises(BridgeError) as error:self.bridge.snapshot()
++        self.assertEqual(error.exception.code,'game_not_connected')
++        self.assertEqual(read.call_count,3);self.assertEqual(wait.call_count,2)
++
++    def test_invalid_json_is_not_retried_or_replaced_with_cached_state(self):
++        with patch.object(Path,'read_text',return_value='invalid') as read,patch('server.time.sleep') as wait:
++            with self.assertRaises(BridgeError) as error:self.bridge.snapshot()
++        self.assertEqual(error.exception.code,'state_unavailable')
++        self.assertEqual(read.call_count,1);wait.assert_not_called()
++
++    def test_recovered_file_still_has_to_pass_freshness_validation(self):
++        self.good['updated_unix']-=10
++        with patch.object(Path,'read_text',side_effect=[FileNotFoundError(),json.dumps(self.good)]),patch('server.time.sleep'):
++            with self.assertRaises(BridgeError) as error:self.bridge.snapshot()
++        self.assertEqual(error.exception.code,'game_not_connected')
++
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/tests/test_known_cards.py
+@@ -0,0 +1,63 @@
++"""Known-card decisions retain a proved lower bound without identifying a back."""
++from copy import deepcopy
++from pathlib import Path
++import json,os,sys,unittest
++
++STAGE=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(STAGE))
++from engine_adapter import choose,_make_state,SnapshotError
++ENGINE=Path(os.environ.get('DERRISOR_ROOT',Path(__file__).resolve().parents[3]/'bots'/'Derisor'))
++FIXTURE=Path(__file__).parent/'fixtures/wheel-known-cards-api.json'
++
++
++class KnownCardTests(unittest.TestCase):
++    def setUp(self):self.snapshot=json.loads(FIXTURE.read_text())
++
++    def test_real_wheel_uses_only_visible_ids_and_reports_a_lower_bound(self):
++        original=deepcopy(self.snapshot);result=choose(self.snapshot,ENGINE)
++        hidden={c['id'] for c in self.snapshot['state']['hand'] if c.get('face_down')}
++        self.assertTrue(hidden.isdisjoint(result['bridge_action']['cards']))
++        self.assertEqual(result['evaluation']['minimum_score'],2832)
++        self.assertIsNone(result['evaluation']['expected_awarded_score'])
++        self.assertIsNone(result['evaluation']['maximum_score'])
++        self.assertEqual(result['evaluation_scope'],'visible_cards_only_lower_bound')
++        self.assertFalse(result['information_boundary']['hidden_card_identities_read'])
++        for t in result['action']['targets']:self.assertEqual(self.snapshot['state']['hand'][t['slot']]['id'],t['id'])
++        self.assertEqual(self.snapshot,original)
++
++    def test_lower_bound_holds_for_all_52_ranks_suits_and_eight_enhancements(self):
++        result=choose(self.snapshot,ENGINE);ids=set(result['bridge_action']['cards']);bound=result['evaluation']['minimum_score']
++        where=next(i for i,c in enumerate(self.snapshot['state']['hand']) if c.get('face_down'))
++        enhancements=[None,'m_bonus','m_mult','m_wild','m_glass','m_steel','m_stone','m_gold','m_lucky']
++        for rank in range(2,15):
++            for suit in ('Hearts','Clubs','Diamonds','Spades'):
++                for enhancement in enhancements:
++                    world=deepcopy(self.snapshot);identity=world['state']['hand'][where]['id']
++                    world['state']['hand'][where]={'id':identity,'rank_id':rank,'suit':suit,'enhancement_key':enhancement}
++                    drs,game,rows,_=_make_state(world,ENGINE)
++                    slots=[i for i,row in enumerate(rows) if row['id'] in ids]
++                    stats=drs.evaluate(game,slots)['evaluation']
++                    self.assertGreaterEqual(stats['minimum_score'],bound,(rank,suit,enhancement))
++
++    def test_malformed_hand_keeps_the_existing_controlled_validation(self):
++        for hand in (None, {}, [None], [42]):
++            snap=deepcopy(self.snapshot);snap['state']['hand']=hand
++            with self.assertRaises(SnapshotError):choose(snap,ENGINE)
++
++    def test_injected_identity_is_rejected_and_not_used(self):
++        next(c for c in self.snapshot['state']['hand'] if c.get('face_down'))['rank_id']=12
++        with self.assertRaisesRegex(SnapshotError,'oculta'):choose(self.snapshot,ENGINE)
++
++    def test_nonmonotone_held_effects_are_not_misreported_as_lower_bounds(self):
++        for name in ('Blackboard','Raised Fist'):
++            snap=deepcopy(self.snapshot);snap['state']['jokers']=[{'id':'unsafe','name':name,'sell_value':1}]
++            with self.assertRaisesRegex(SnapshotError,'efeitos das cartas retidas'):choose(snap,ENGINE)
++
++    def test_insufficient_known_score_or_fully_hidden_hand_pauses(self):
++        self.snapshot['state']['blind']['target_score']=1000000
++        with self.assertRaisesRegex(SnapshotError,'insuficientes'):choose(self.snapshot,ENGINE)
++        self.snapshot['state']['hand']=[{'id':'back','face_down':True}]
++        with self.assertRaisesRegex(SnapshotError,'sem cartas visíveis'):choose(self.snapshot,ENGINE)
++
++
++if __name__=='__main__':unittest.main()

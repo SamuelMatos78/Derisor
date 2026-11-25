@@ -1,0 +1,4929 @@
+[
+  {
+    "source_line": 2481,
+    "native_state": {
+      "target_score": 40000.0,
+      "cards_in_hand": [
+        {
+          "id": "hand:74804",
+          "level": 13,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_BONUS",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74869",
+          "level": 13,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_LUCKY",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:75004",
+          "level": 12,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74864",
+          "level": 11,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74944",
+          "level": 10,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74914",
+          "level": 8,
+          "chips": 8,
+          "nipe": 0,
+          "enchant": "ENCHANT_BONUS",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74844",
+          "level": 7,
+          "chips": 7,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74824",
+          "level": 3,
+          "chips": 3,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        }
+      ],
+      "money": 2,
+      "hands": 4,
+      "discard": 4,
+      "cards_in_hands_regular": 8,
+      "max_items": 2,
+      "tarot_usage": 4,
+      "deck": [
+        {
+          "id": "public-count-0",
+          "level": 2,
+          "chips": 2,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-1",
+          "level": 2,
+          "chips": 2,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-2",
+          "level": 2,
+          "chips": 2,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-3",
+          "level": 2,
+          "chips": 2,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-4",
+          "level": 3,
+          "chips": 3,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-5",
+          "level": 3,
+          "chips": 3,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-6",
+          "level": 3,
+          "chips": 3,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-7",
+          "level": 4,
+          "chips": 4,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-8",
+          "level": 4,
+          "chips": 4,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-9",
+          "level": 4,
+          "chips": 4,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-10",
+          "level": 4,
+          "chips": 4,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-11",
+          "level": 4,
+          "chips": 4,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-12",
+          "level": 5,
+          "chips": 5,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-13",
+          "level": 5,
+          "chips": 5,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-14",
+          "level": 5,
+          "chips": 5,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-15",
+          "level": 5,
+          "chips": 5,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-16",
+          "level": 6,
+          "chips": 6,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-17",
+          "level": 6,
+          "chips": 6,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-18",
+          "level": 6,
+          "chips": 6,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-19",
+          "level": 6,
+          "chips": 6,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-20",
+          "level": 7,
+          "chips": 7,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-21",
+          "level": 7,
+          "chips": 7,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-22",
+          "level": 8,
+          "chips": 8,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-23",
+          "level": 8,
+          "chips": 8,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-24",
+          "level": 8,
+          "chips": 8,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-25",
+          "level": 9,
+          "chips": 9,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-26",
+          "level": 9,
+          "chips": 9,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-27",
+          "level": 9,
+          "chips": 9,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-28",
+          "level": 9,
+          "chips": 9,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-29",
+          "level": 10,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-30",
+          "level": 10,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-31",
+          "level": 10,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-32",
+          "level": 11,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-33",
+          "level": 11,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-34",
+          "level": 11,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-35",
+          "level": 12,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-36",
+          "level": 12,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-37",
+          "level": 12,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-38",
+          "level": 13,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-39",
+          "level": 13,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-40",
+          "level": 14,
+          "chips": 11,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-41",
+          "level": 14,
+          "chips": 11,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-42",
+          "level": 14,
+          "chips": 11,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-43",
+          "level": 14,
+          "chips": 11,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        }
+      ],
+      "jockers": [
+        {
+          "id": "jokers:75672",
+          "effect": "JOCKER_SPLASH",
+          "sell_value": 1,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:76541",
+          "effect": "JOCKER_NONE",
+          "sell_value": 3,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 1.75,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:79153",
+          "effect": "JOCKER_SCORED_EVEN_MULT",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 4,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:75573",
+          "effect": "JOCKER_RAISED_FIST",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:80245",
+          "effect": "JOCKER_DECK_CHIPS",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 2,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        }
+      ],
+      "items": [],
+      "usage_cards": [],
+      "poker_hands": {
+        "FIVE_OF_A_KIND": 1,
+        "FLUSH": 1,
+        "FLUSH_FIVE": 1,
+        "FLUSH_HOUSE": 1,
+        "FOUR_OF_A_KIND": 1,
+        "FULL_HOUSE": 2,
+        "HIGH_CARD": 2,
+        "PAIR": 4,
+        "STRAIGHT": 2,
+        "STRAIGHT_FLUSH": 1,
+        "THREE_OF_A_KIND": 1,
+        "TWO_PAIR": 3,
+        "ROYAL_FLUSH": 1
+      },
+      "lucky_money_denominator": 15,
+      "hidden": [],
+      "required_play_count": 0,
+      "max_jokers": 5,
+      "forbidden_hands": [],
+      "belief": null,
+      "joker_sale_clears_debuff": false,
+      "hand_type_commitment": false,
+      "halve_hand_base": true,
+      "required_card_slots": [],
+      "random_held_discard_count": 0,
+      "played_card_cost": 0,
+      "expose_activation_counts": false,
+      "forbid_repeat_hand_types": false
+    },
+    "previous": {
+      "action": {
+        "type": "PLAY_CARDS",
+        "targets": [
+          {
+            "slot": 0,
+            "id": "hand:74804"
+          },
+          {
+            "slot": 1,
+            "id": "hand:74869"
+          },
+          {
+            "slot": 5,
+            "id": "hand:74914"
+          },
+          {
+            "slot": 6,
+            "id": "hand:74844"
+          },
+          {
+            "slot": 7,
+            "id": "hand:74824"
+          }
+        ]
+      },
+      "evaluation": {
+        "hand": "Pair",
+        "hand_id": 1,
+        "play_slots": [
+          0,
+          1,
+          5,
+          6,
+          7
+        ],
+        "minimum_score": 10111,
+        "maximum_score": 17601,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 11609,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "3": 1,
+          "7": 1,
+          "8": 1,
+          "13": 2
+        },
+        "scored_card_slots": [
+          0,
+          1,
+          5,
+          6,
+          7
+        ],
+        "chips": 214,
+        "mult": 47.25,
+        "lucky_step": 35,
+        "lucky_processings": 1,
+        "scored_processings": 5,
+        "held_queens": 1,
+        "required_hits": 4,
+        "win_probability": 0,
+        "expected_score": 11609.5,
+        "expected_money": 1.3333333333333333,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "decision_context": {
+        "hands_remaining": 4,
+        "discards_remaining": 4,
+        "remaining_score": 40000,
+        "score_per_remaining_hand": 10000,
+        "discard_probability_floor": null,
+        "discard_reason": "redraw_held_order_not_observed",
+        "discard_pace_target": 10000,
+        "current_play_pace_probability": 1,
+        "redraw_pace_probability_lower_bound": null,
+        "redraw_expected_score_gain_lower_bound": null,
+        "redraw_bound_available": false,
+        "redraw_score_scope": "achievable_native_selection",
+        "redraw_model": "native_single_card_witness_hypergeometric_lower_bound",
+        "redraw_improvement_probability": 0,
+        "redraw_expected_capped_score_lower_bound": 0,
+        "redraw_closure_probability_lower_bound": 0,
+        "redraw_favorable_cards": 0,
+        "hand_type_commitment": false
+      }
+    }
+  },
+  {
+    "source_line": 2489,
+    "native_state": {
+      "target_score": 29889.0,
+      "cards_in_hand": [
+        {
+          "id": "hand:75004",
+          "level": 12,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74864",
+          "level": 11,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74944",
+          "level": 10,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74814",
+          "level": 10,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74984",
+          "level": 9,
+          "chips": 9,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74969",
+          "level": 6,
+          "chips": 6,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74899",
+          "level": 5,
+          "chips": 5,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74894",
+          "level": 4,
+          "chips": 4,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        }
+      ],
+      "money": 2,
+      "hands": 3,
+      "discard": 4,
+      "cards_in_hands_regular": 8,
+      "max_items": 2,
+      "tarot_usage": 4,
+      "deck": [
+        {
+          "id": "public-count-0",
+          "level": 2,
+          "chips": 2,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-1",
+          "level": 2,
+          "chips": 2,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-2",
+          "level": 2,
+          "chips": 2,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-3",
+          "level": 2,
+          "chips": 2,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-4",
+          "level": 3,
+          "chips": 3,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-5",
+          "level": 3,
+          "chips": 3,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-6",
+          "level": 3,
+          "chips": 3,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-7",
+          "level": 4,
+          "chips": 4,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-8",
+          "level": 4,
+          "chips": 4,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-9",
+          "level": 4,
+          "chips": 4,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-10",
+          "level": 4,
+          "chips": 4,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-11",
+          "level": 5,
+          "chips": 5,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-12",
+          "level": 5,
+          "chips": 5,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-13",
+          "level": 5,
+          "chips": 5,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-14",
+          "level": 6,
+          "chips": 6,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-15",
+          "level": 6,
+          "chips": 6,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-16",
+          "level": 6,
+          "chips": 6,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-17",
+          "level": 7,
+          "chips": 7,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-18",
+          "level": 7,
+          "chips": 7,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-19",
+          "level": 8,
+          "chips": 8,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-20",
+          "level": 8,
+          "chips": 8,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-21",
+          "level": 8,
+          "chips": 8,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-22",
+          "level": 9,
+          "chips": 9,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-23",
+          "level": 9,
+          "chips": 9,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-24",
+          "level": 9,
+          "chips": 9,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-25",
+          "level": 10,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-26",
+          "level": 10,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-27",
+          "level": 11,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-28",
+          "level": 11,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-29",
+          "level": 11,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-30",
+          "level": 12,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-31",
+          "level": 12,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-32",
+          "level": 12,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-33",
+          "level": 13,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-34",
+          "level": 13,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-35",
+          "level": 14,
+          "chips": 11,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-36",
+          "level": 14,
+          "chips": 11,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-37",
+          "level": 14,
+          "chips": 11,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-38",
+          "level": 14,
+          "chips": 11,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        }
+      ],
+      "jockers": [
+        {
+          "id": "jokers:75672",
+          "effect": "JOCKER_SPLASH",
+          "sell_value": 1,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:76541",
+          "effect": "JOCKER_NONE",
+          "sell_value": 3,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 1.75,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:79153",
+          "effect": "JOCKER_SCORED_EVEN_MULT",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 4,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:75573",
+          "effect": "JOCKER_RAISED_FIST",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:80245",
+          "effect": "JOCKER_DECK_CHIPS",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 2,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        }
+      ],
+      "items": [],
+      "usage_cards": [],
+      "poker_hands": {
+        "FIVE_OF_A_KIND": 1,
+        "FLUSH": 1,
+        "FLUSH_FIVE": 1,
+        "FLUSH_HOUSE": 1,
+        "FOUR_OF_A_KIND": 1,
+        "FULL_HOUSE": 2,
+        "HIGH_CARD": 2,
+        "PAIR": 4,
+        "STRAIGHT": 2,
+        "STRAIGHT_FLUSH": 1,
+        "THREE_OF_A_KIND": 1,
+        "TWO_PAIR": 3,
+        "ROYAL_FLUSH": 1
+      },
+      "lucky_money_denominator": 15,
+      "hidden": [],
+      "required_play_count": 0,
+      "max_jokers": 5,
+      "forbidden_hands": [],
+      "belief": null,
+      "joker_sale_clears_debuff": false,
+      "hand_type_commitment": false,
+      "halve_hand_base": true,
+      "required_card_slots": [],
+      "random_held_discard_count": 0,
+      "played_card_cost": 0,
+      "expose_activation_counts": false,
+      "forbid_repeat_hand_types": false
+    },
+    "previous": {
+      "action": {
+        "type": "PLAY_CARDS",
+        "targets": [
+          {
+            "slot": 2,
+            "id": "hand:74944"
+          },
+          {
+            "slot": 3,
+            "id": "hand:74814"
+          },
+          {
+            "slot": 5,
+            "id": "hand:74969"
+          },
+          {
+            "slot": 6,
+            "id": "hand:74899"
+          },
+          {
+            "slot": 7,
+            "id": "hand:74894"
+          }
+        ]
+      },
+      "evaluation": {
+        "hand": "Pair",
+        "hand_id": 1,
+        "play_slots": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "minimum_score": 9129,
+        "maximum_score": 9129,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 9129,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "4": 1,
+          "5": 1,
+          "6": 1,
+          "10": 2
+        },
+        "scored_card_slots": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "chips": 141,
+        "mult": 64.75,
+        "lucky_step": 35,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 1,
+        "required_hits": 5,
+        "win_probability": 0,
+        "expected_score": 9129.75,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "decision_context": {
+        "hands_remaining": 3,
+        "discards_remaining": 4,
+        "remaining_score": 29889,
+        "score_per_remaining_hand": 9963,
+        "discard_probability_floor": null,
+        "discard_reason": "redraw_held_order_not_observed",
+        "discard_pace_target": 9963,
+        "current_play_pace_probability": 0,
+        "redraw_pace_probability_lower_bound": null,
+        "redraw_expected_score_gain_lower_bound": null,
+        "redraw_bound_available": false,
+        "redraw_score_scope": "achievable_native_selection",
+        "redraw_model": "native_single_card_witness_hypergeometric_lower_bound",
+        "redraw_improvement_probability": 0,
+        "redraw_expected_capped_score_lower_bound": 0,
+        "redraw_closure_probability_lower_bound": 0,
+        "redraw_favorable_cards": 0,
+        "hand_type_commitment": false
+      }
+    }
+  },
+  {
+    "source_line": 2497,
+    "native_state": {
+      "target_score": 20760.0,
+      "cards_in_hand": [
+        {
+          "id": "hand:75004",
+          "level": 12,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74809",
+          "level": 12,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74864",
+          "level": 11,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74984",
+          "level": 9,
+          "chips": 9,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74849",
+          "level": 8,
+          "chips": 8,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74834",
+          "level": 5,
+          "chips": 5,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74889",
+          "level": 3,
+          "chips": 3,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74754",
+          "level": 2,
+          "chips": 2,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        }
+      ],
+      "money": 2,
+      "hands": 2,
+      "discard": 4,
+      "cards_in_hands_regular": 8,
+      "max_items": 2,
+      "tarot_usage": 4,
+      "deck": [
+        {
+          "id": "public-count-0",
+          "level": 2,
+          "chips": 2,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-1",
+          "level": 2,
+          "chips": 2,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-2",
+          "level": 2,
+          "chips": 2,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-3",
+          "level": 3,
+          "chips": 3,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-4",
+          "level": 3,
+          "chips": 3,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-5",
+          "level": 4,
+          "chips": 4,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-6",
+          "level": 4,
+          "chips": 4,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-7",
+          "level": 4,
+          "chips": 4,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-8",
+          "level": 4,
+          "chips": 4,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-9",
+          "level": 5,
+          "chips": 5,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-10",
+          "level": 5,
+          "chips": 5,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-11",
+          "level": 6,
+          "chips": 6,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-12",
+          "level": 6,
+          "chips": 6,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-13",
+          "level": 6,
+          "chips": 6,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-14",
+          "level": 7,
+          "chips": 7,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-15",
+          "level": 7,
+          "chips": 7,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-16",
+          "level": 8,
+          "chips": 8,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-17",
+          "level": 8,
+          "chips": 8,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-18",
+          "level": 9,
+          "chips": 9,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-19",
+          "level": 9,
+          "chips": 9,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-20",
+          "level": 9,
+          "chips": 9,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-21",
+          "level": 10,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-22",
+          "level": 10,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-23",
+          "level": 11,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-24",
+          "level": 11,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-25",
+          "level": 11,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-26",
+          "level": 12,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-27",
+          "level": 12,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-28",
+          "level": 13,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-29",
+          "level": 13,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-30",
+          "level": 14,
+          "chips": 11,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-31",
+          "level": 14,
+          "chips": 11,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-32",
+          "level": 14,
+          "chips": 11,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-33",
+          "level": 14,
+          "chips": 11,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        }
+      ],
+      "jockers": [
+        {
+          "id": "jokers:75672",
+          "effect": "JOCKER_SPLASH",
+          "sell_value": 1,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:76541",
+          "effect": "JOCKER_NONE",
+          "sell_value": 3,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 1.75,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:79153",
+          "effect": "JOCKER_SCORED_EVEN_MULT",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 4,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:75573",
+          "effect": "JOCKER_RAISED_FIST",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:80245",
+          "effect": "JOCKER_DECK_CHIPS",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 2,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        }
+      ],
+      "items": [],
+      "usage_cards": [],
+      "poker_hands": {
+        "FIVE_OF_A_KIND": 1,
+        "FLUSH": 1,
+        "FLUSH_FIVE": 1,
+        "FLUSH_HOUSE": 1,
+        "FOUR_OF_A_KIND": 1,
+        "FULL_HOUSE": 2,
+        "HIGH_CARD": 2,
+        "PAIR": 4,
+        "STRAIGHT": 2,
+        "STRAIGHT_FLUSH": 1,
+        "THREE_OF_A_KIND": 1,
+        "TWO_PAIR": 3,
+        "ROYAL_FLUSH": 1
+      },
+      "lucky_money_denominator": 15,
+      "hidden": [],
+      "required_play_count": 0,
+      "max_jokers": 5,
+      "forbidden_hands": [],
+      "belief": null,
+      "joker_sale_clears_debuff": false,
+      "hand_type_commitment": false,
+      "halve_hand_base": true,
+      "required_card_slots": [],
+      "random_held_discard_count": 0,
+      "played_card_cost": 0,
+      "expose_activation_counts": false,
+      "forbid_repeat_hand_types": false
+    },
+    "previous": {
+      "action": {
+        "type": "PLAY_CARDS",
+        "targets": [
+          {
+            "slot": 3,
+            "id": "hand:74984"
+          },
+          {
+            "slot": 4,
+            "id": "hand:74849"
+          },
+          {
+            "slot": 5,
+            "id": "hand:74834"
+          },
+          {
+            "slot": 6,
+            "id": "hand:74889"
+          },
+          {
+            "slot": 7,
+            "id": "hand:74754"
+          }
+        ]
+      },
+      "evaluation": {
+        "hand": "High Card",
+        "hand_id": 0,
+        "play_slots": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "minimum_score": 5227,
+        "maximum_score": 5227,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 5227,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "2": 1,
+          "3": 1,
+          "5": 1,
+          "8": 1,
+          "9": 1
+        },
+        "scored_card_slots": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "chips": 103,
+        "mult": 50.75,
+        "lucky_step": 35,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 2,
+        "required_hits": 5,
+        "win_probability": 0,
+        "expected_score": 5227.25,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "decision_context": {
+        "hands_remaining": 2,
+        "discards_remaining": 4,
+        "remaining_score": 20760,
+        "score_per_remaining_hand": 10380,
+        "discard_probability_floor": null,
+        "discard_reason": "redraw_held_order_not_observed",
+        "discard_pace_target": 10380,
+        "current_play_pace_probability": 0,
+        "redraw_pace_probability_lower_bound": null,
+        "redraw_expected_score_gain_lower_bound": null,
+        "redraw_bound_available": false,
+        "redraw_score_scope": "achievable_native_selection",
+        "redraw_model": "native_single_card_witness_hypergeometric_lower_bound",
+        "redraw_improvement_probability": 0,
+        "redraw_expected_capped_score_lower_bound": 0,
+        "redraw_closure_probability_lower_bound": 0,
+        "redraw_favorable_cards": 0,
+        "hand_type_commitment": false
+      }
+    }
+  },
+  {
+    "source_line": 2505,
+    "native_state": {
+      "target_score": 15533.0,
+      "cards_in_hand": [
+        {
+          "id": "hand:75004",
+          "level": 12,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74809",
+          "level": 12,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74864",
+          "level": 11,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74979",
+          "level": 8,
+          "chips": 8,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74779",
+          "level": 7,
+          "chips": 7,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74774",
+          "level": 6,
+          "chips": 6,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74839",
+          "level": 6,
+          "chips": 6,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "hand:74759",
+          "level": 3,
+          "chips": 3,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        }
+      ],
+      "money": 2,
+      "hands": 1,
+      "discard": 4,
+      "cards_in_hands_regular": 8,
+      "max_items": 2,
+      "tarot_usage": 4,
+      "deck": [
+        {
+          "id": "public-count-0",
+          "level": 2,
+          "chips": 2,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-1",
+          "level": 2,
+          "chips": 2,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-2",
+          "level": 2,
+          "chips": 2,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-3",
+          "level": 3,
+          "chips": 3,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-4",
+          "level": 4,
+          "chips": 4,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-5",
+          "level": 4,
+          "chips": 4,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-6",
+          "level": 4,
+          "chips": 4,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-7",
+          "level": 4,
+          "chips": 4,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-8",
+          "level": 5,
+          "chips": 5,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-9",
+          "level": 5,
+          "chips": 5,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-10",
+          "level": 6,
+          "chips": 6,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-11",
+          "level": 7,
+          "chips": 7,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-12",
+          "level": 8,
+          "chips": 8,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-13",
+          "level": 9,
+          "chips": 9,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-14",
+          "level": 9,
+          "chips": 9,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-15",
+          "level": 9,
+          "chips": 9,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-16",
+          "level": 10,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-17",
+          "level": 10,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-18",
+          "level": 11,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-19",
+          "level": 11,
+          "chips": 10,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-20",
+          "level": 11,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-21",
+          "level": 12,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-22",
+          "level": 12,
+          "chips": 10,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-23",
+          "level": 13,
+          "chips": 10,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-24",
+          "level": 13,
+          "chips": 10,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-25",
+          "level": 14,
+          "chips": 11,
+          "nipe": 0,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-26",
+          "level": 14,
+          "chips": 11,
+          "nipe": 1,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-27",
+          "level": 14,
+          "chips": 11,
+          "nipe": 2,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        },
+        {
+          "id": "public-count-28",
+          "level": 14,
+          "chips": 11,
+          "nipe": 3,
+          "enchant": "ENCHANT_NONE",
+          "edit": "EDIT_NONE",
+          "seal": "SEAL_NONE",
+          "royal": false,
+          "scored": false,
+          "debuffed": false
+        }
+      ],
+      "jockers": [
+        {
+          "id": "jokers:75672",
+          "effect": "JOCKER_SPLASH",
+          "sell_value": 1,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:76541",
+          "effect": "JOCKER_NONE",
+          "sell_value": 3,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 1.75,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:79153",
+          "effect": "JOCKER_SCORED_EVEN_MULT",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 4,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:75573",
+          "effect": "JOCKER_RAISED_FIST",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 0,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        },
+        {
+          "id": "jokers:80245",
+          "effect": "JOCKER_DECK_CHIPS",
+          "sell_value": 2,
+          "mult": 0,
+          "amount": 2,
+          "money_step": 0,
+          "level": 0,
+          "hand": "HIGH_CARD",
+          "xmult": 0,
+          "edit": "EDIT_NONE",
+          "eternal": false,
+          "target": "TARGET_MULT",
+          "chips": 0,
+          "rank_mask": 0
+        }
+      ],
+      "items": [],
+      "usage_cards": [],
+      "poker_hands": {
+        "FIVE_OF_A_KIND": 1,
+        "FLUSH": 1,
+        "FLUSH_FIVE": 1,
+        "FLUSH_HOUSE": 1,
+        "FOUR_OF_A_KIND": 1,
+        "FULL_HOUSE": 2,
+        "HIGH_CARD": 2,
+        "PAIR": 4,
+        "STRAIGHT": 2,
+        "STRAIGHT_FLUSH": 1,
+        "THREE_OF_A_KIND": 1,
+        "TWO_PAIR": 3,
+        "ROYAL_FLUSH": 1
+      },
+      "lucky_money_denominator": 15,
+      "hidden": [],
+      "required_play_count": 0,
+      "max_jokers": 5,
+      "forbidden_hands": [],
+      "belief": null,
+      "joker_sale_clears_debuff": false,
+      "hand_type_commitment": false,
+      "halve_hand_base": true,
+      "required_card_slots": [],
+      "random_held_discard_count": 0,
+      "played_card_cost": 0,
+      "expose_activation_counts": false,
+      "forbid_repeat_hand_types": false
+    },
+    "previous": {
+      "action": {
+        "type": "PLAY_CARDS",
+        "targets": [
+          {
+            "slot": 3,
+            "id": "hand:74979"
+          },
+          {
+            "slot": 4,
+            "id": "hand:74779"
+          },
+          {
+            "slot": 5,
+            "id": "hand:74774"
+          },
+          {
+            "slot": 6,
+            "id": "hand:74839"
+          },
+          {
+            "slot": 7,
+            "id": "hand:74759"
+          }
+        ]
+      },
+      "evaluation": {
+        "hand": "Pair",
+        "hand_id": 1,
+        "play_slots": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "minimum_score": 7105,
+        "maximum_score": 7105,
+        "random_mult_processings": 0,
+        "expected_awarded_score": 7105,
+        "guaranteed_money": 0,
+        "scored_rank_processings": {
+          "3": 1,
+          "6": 2,
+          "7": 1,
+          "8": 1
+        },
+        "scored_card_slots": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "chips": 116,
+        "mult": 61.25,
+        "lucky_step": 35,
+        "lucky_processings": 0,
+        "scored_processings": 5,
+        "held_queens": 2,
+        "required_hits": 3,
+        "win_probability": 0,
+        "expected_score": 7105,
+        "expected_money": 0,
+        "permanent_mult": 0,
+        "permanent_xmult": 0
+      },
+      "decision_context": {
+        "hands_remaining": 1,
+        "discards_remaining": 4,
+        "remaining_score": 15533,
+        "score_per_remaining_hand": 15533,
+        "discard_probability_floor": null,
+        "discard_reason": "redraw_held_order_not_observed",
+        "discard_pace_target": 15533,
+        "current_play_pace_probability": 0,
+        "redraw_pace_probability_lower_bound": null,
+        "redraw_expected_score_gain_lower_bound": null,
+        "redraw_bound_available": false,
+        "redraw_score_scope": "achievable_native_selection",
+        "redraw_model": "native_single_card_witness_hypergeometric_lower_bound",
+        "redraw_improvement_probability": 0,
+        "redraw_expected_capped_score_lower_bound": 0,
+        "redraw_closure_probability_lower_bound": 0,
+        "redraw_favorable_cards": 0,
+        "hand_type_commitment": false
+      }
+    },
+    "public_snapshot": {
+      "action_revision": 6824,
+      "actions_available": [
+        {
+          "choices": [],
+          "parameters": {
+            "cards": {
+              "item_ids": [
+                "hand:75004",
+                "hand:74809",
+                "hand:74864",
+                "hand:74979",
+                "hand:74779",
+                "hand:74774",
+                "hand:74839",
+                "hand:74759"
+              ],
+              "maximum": 5,
+              "minimum": 1,
+              "type": "array"
+            }
+          },
+          "preconditions": [
+            "selection is validated with the same game callback used by the Play button"
+          ],
+          "type": "play_cards"
+        },
+        {
+          "choices": [],
+          "parameters": {
+            "cards": {
+              "item_ids": [
+                "hand:75004",
+                "hand:74809",
+                "hand:74864",
+                "hand:74979",
+                "hand:74779",
+                "hand:74774",
+                "hand:74839",
+                "hand:74759"
+              ],
+              "maximum": 8,
+              "minimum": 1,
+              "type": "array"
+            }
+          },
+          "preconditions": [
+            "requires at least one discard and an unused discard"
+          ],
+          "type": "discard_cards"
+        },
+        {
+          "choices": [],
+          "parameters": {
+            "cards": {
+              "item_ids": [
+                "hand:75004",
+                "hand:74809",
+                "hand:74864",
+                "hand:74979",
+                "hand:74779",
+                "hand:74774",
+                "hand:74839",
+                "hand:74759"
+              ],
+              "maximum": 5,
+              "minimum": 0,
+              "type": "array"
+            }
+          },
+          "preconditions": [
+            "changes only the current visible selection"
+          ],
+          "type": "select_cards"
+        },
+        {
+          "choices": [],
+          "parameters": {
+            "mode": {
+              "enum": {},
+              "type": "string"
+            }
+          },
+          "preconditions": [
+            "calls the same native callbacks as the Rank and Suit buttons"
+          ],
+          "type": "sort_hand"
+        },
+        {
+          "choices": [],
+          "parameters": {
+            "area": "hand",
+            "order": [
+              "hand:75004",
+              "hand:74809",
+              "hand:74864",
+              "hand:74979",
+              "hand:74779",
+              "hand:74774",
+              "hand:74839",
+              "hand:74759"
+            ]
+          },
+          "preconditions": [
+            "order is a complete permutation of current hand IDs"
+          ],
+          "type": "reorder_cards"
+        },
+        {
+          "choices": [],
+          "parameters": {
+            "id": {
+              "item_ids": [
+                "jokers:75672",
+                "jokers:76541",
+                "jokers:79153",
+                "jokers:75573",
+                "jokers:80245"
+              ],
+              "type": "string"
+            }
+          },
+          "preconditions": [
+            "Joker passes Card:can_sell_card during hand selection"
+          ],
+          "type": "sell_item"
+        },
+        {
+          "choices": [],
+          "parameters": {
+            "order": [
+              "jokers:75672",
+              "jokers:76541",
+              "jokers:79153",
+              "jokers:75573",
+              "jokers:80245"
+            ]
+          },
+          "preconditions": [
+            "order is a complete permutation of owned jokers"
+          ],
+          "type": "reorder_jokers"
+        }
+      ],
+      "bridge_version": "1.0.0",
+      "connected": true,
+      "diagnostics": {
+        "errors": 0,
+        "loaded": true
+      },
+      "schema_version": 1,
+      "session_id": "9172a2d60f8bb28b852dc49ffd757984",
+      "state": {
+        "ante": 6,
+        "bankruptcy_floor": 0,
+        "benchmark_schema_version": 1,
+        "blind": {
+          "block_play": false,
+          "boss": true,
+          "debuff_text": "Base Chips and Mult are halved ",
+          "disabled": false,
+          "name": "The Flint",
+          "on_deck": "Boss",
+          "score": 24467,
+          "target_score": 40000
+        },
+        "busy": false,
+        "consumable_limit": 2,
+        "consumables": [],
+        "deck_count": 29,
+        "deck_key": "b_red",
+        "deck_name": "Red Deck",
+        "discard_count": 15,
+        "discards_left": 4,
+        "discards_used": 0,
+        "hand": [
+          {
+            "area": "hand",
+            "center_key": "c_base",
+            "chips": 10,
+            "cost": 1,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "hand:75004",
+            "index": 0,
+            "name": "Default Base",
+            "perishable": false,
+            "rank": "Queen",
+            "rank_id": 12,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Default",
+            "suit": "Spades",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "hand",
+            "center_key": "c_base",
+            "chips": 10,
+            "cost": 1,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "hand:74809",
+            "index": 1,
+            "name": "Default Base",
+            "perishable": false,
+            "rank": "Queen",
+            "rank_id": 12,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Default",
+            "suit": "Clubs",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "hand",
+            "center_key": "c_base",
+            "chips": 10,
+            "cost": 1,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "hand:74864",
+            "index": 2,
+            "name": "Default Base",
+            "perishable": false,
+            "rank": "Jack",
+            "rank_id": 11,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Default",
+            "suit": "Diamonds",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "hand",
+            "center_key": "c_base",
+            "chips": 8,
+            "cost": 1,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "hand:74979",
+            "index": 3,
+            "name": "Default Base",
+            "perishable": false,
+            "rank": "8",
+            "rank_id": 8,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Default",
+            "suit": "Spades",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "hand",
+            "center_key": "c_base",
+            "chips": 7,
+            "cost": 1,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "hand:74779",
+            "index": 4,
+            "name": "Default Base",
+            "perishable": false,
+            "rank": "7",
+            "rank_id": 7,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Default",
+            "suit": "Clubs",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "hand",
+            "center_key": "c_base",
+            "chips": 6,
+            "cost": 1,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "hand:74774",
+            "index": 5,
+            "name": "Default Base",
+            "perishable": false,
+            "rank": "6",
+            "rank_id": 6,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Default",
+            "suit": "Clubs",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "hand",
+            "center_key": "c_base",
+            "chips": 6,
+            "cost": 1,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "hand:74839",
+            "index": 6,
+            "name": "Default Base",
+            "perishable": false,
+            "rank": "6",
+            "rank_id": 6,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Default",
+            "suit": "Diamonds",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "hand",
+            "center_key": "c_base",
+            "chips": 3,
+            "cost": 1,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "hand:74759",
+            "index": 7,
+            "name": "Default Base",
+            "perishable": false,
+            "rank": "3",
+            "rank_id": 3,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Default",
+            "suit": "Clubs",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ],
+        "hand_limit": 8,
+        "hand_score": {
+          "chips": 0,
+          "mult": 0,
+          "name": ""
+        },
+        "hands_left": 1,
+        "hands_played": 3,
+        "instant_shop_use_schema_version": 1,
+        "joker_limit": 5,
+        "joker_sale_schema_version": 1,
+        "jokers": [
+          {
+            "area": "jokers",
+            "center_key": "j_splash",
+            "chips": 0,
+            "cost": 3,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "jokers:75672",
+            "index": 0,
+            "name": "Splash",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Joker",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "jokers",
+            "center_key": "j_throwback",
+            "chips": 0,
+            "cost": 6,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "jokers:76541",
+            "index": 1,
+            "name": "Throwback",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 3,
+            "set": "Joker",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 0.25,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1.75
+            }
+          },
+          {
+            "area": "jokers",
+            "center_key": "j_even_steven",
+            "chips": 0,
+            "cost": 4,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "jokers:79153",
+            "index": 2,
+            "name": "Even Steven",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 2,
+            "set": "Joker",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 4,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "jokers",
+            "center_key": "j_raised_fist",
+            "chips": 0,
+            "cost": 5,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "jokers:75573",
+            "index": 3,
+            "name": "Raised Fist",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 2,
+            "set": "Joker",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "jokers",
+            "center_key": "j_blue_joker",
+            "chips": 0,
+            "cost": 5,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "jokers:80245",
+            "index": 4,
+            "name": "Blue Joker",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 2,
+            "set": "Joker",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 2,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ],
+        "last_consumable": {
+          "key": "c_heirophant",
+          "kind": "Tarot",
+          "name": "The Hierophant"
+        },
+        "last_hand_played": "High Card",
+        "modifiers": {},
+        "money": 2,
+        "pack": {
+          "cards": [],
+          "choices_left": 1
+        },
+        "phase": "SELECTING_HAND",
+        "play_count": 0,
+        "play_order_schema_version": 1,
+        "poker_hand_levels": {
+          "Five of a Kind": 1,
+          "Flush": 1,
+          "Flush Five": 1,
+          "Flush House": 1,
+          "Four of a Kind": 1,
+          "Full House": 2,
+          "High Card": 2,
+          "Pair": 4,
+          "Straight": 2,
+          "Straight Flush": 1,
+          "Three of a Kind": 1,
+          "Two Pair": 3
+        },
+        "profile_all_unlocked": true,
+        "profile_id": 2,
+        "profile_name": "Derisor",
+        "remaining_deck_counts": [
+          {
+            "count": 1,
+            "rank_id": 2,
+            "stone_count": 0,
+            "suit": "Hearts"
+          },
+          {
+            "count": 1,
+            "rank_id": 2,
+            "stone_count": 0,
+            "suit": "Diamonds"
+          },
+          {
+            "count": 1,
+            "rank_id": 2,
+            "stone_count": 0,
+            "suit": "Spades"
+          },
+          {
+            "count": 1,
+            "rank_id": 3,
+            "stone_count": 0,
+            "suit": "Spades"
+          },
+          {
+            "count": 1,
+            "rank_id": 4,
+            "stone_count": 0,
+            "suit": "Clubs"
+          },
+          {
+            "count": 1,
+            "rank_id": 4,
+            "stone_count": 0,
+            "suit": "Diamonds"
+          },
+          {
+            "count": 2,
+            "rank_id": 4,
+            "stone_count": 0,
+            "suit": "Spades"
+          },
+          {
+            "count": 1,
+            "rank_id": 5,
+            "stone_count": 0,
+            "suit": "Clubs"
+          },
+          {
+            "count": 1,
+            "rank_id": 5,
+            "stone_count": 0,
+            "suit": "Spades"
+          },
+          {
+            "count": 1,
+            "rank_id": 6,
+            "stone_count": 0,
+            "suit": "Hearts"
+          },
+          {
+            "count": 1,
+            "rank_id": 7,
+            "stone_count": 0,
+            "suit": "Spades"
+          },
+          {
+            "count": 1,
+            "rank_id": 8,
+            "stone_count": 0,
+            "suit": "Clubs"
+          },
+          {
+            "count": 1,
+            "rank_id": 9,
+            "stone_count": 0,
+            "suit": "Hearts"
+          },
+          {
+            "count": 1,
+            "rank_id": 9,
+            "stone_count": 0,
+            "suit": "Clubs"
+          },
+          {
+            "count": 1,
+            "rank_id": 9,
+            "stone_count": 0,
+            "suit": "Diamonds"
+          },
+          {
+            "count": 1,
+            "rank_id": 10,
+            "stone_count": 0,
+            "suit": "Diamonds"
+          },
+          {
+            "count": 1,
+            "rank_id": 10,
+            "stone_count": 0,
+            "suit": "Spades"
+          },
+          {
+            "count": 1,
+            "rank_id": 11,
+            "stone_count": 0,
+            "suit": "Hearts"
+          },
+          {
+            "count": 1,
+            "rank_id": 11,
+            "stone_count": 0,
+            "suit": "Clubs"
+          },
+          {
+            "count": 1,
+            "rank_id": 11,
+            "stone_count": 0,
+            "suit": "Spades"
+          },
+          {
+            "count": 1,
+            "rank_id": 12,
+            "stone_count": 0,
+            "suit": "Hearts"
+          },
+          {
+            "count": 1,
+            "rank_id": 12,
+            "stone_count": 0,
+            "suit": "Diamonds"
+          },
+          {
+            "count": 1,
+            "rank_id": 13,
+            "stone_count": 0,
+            "suit": "Hearts"
+          },
+          {
+            "count": 1,
+            "rank_id": 13,
+            "stone_count": 0,
+            "suit": "Spades"
+          },
+          {
+            "count": 1,
+            "rank_id": 14,
+            "stone_count": 0,
+            "suit": "Hearts"
+          },
+          {
+            "count": 1,
+            "rank_id": 14,
+            "stone_count": 0,
+            "suit": "Clubs"
+          },
+          {
+            "count": 1,
+            "rank_id": 14,
+            "stone_count": 0,
+            "suit": "Diamonds"
+          },
+          {
+            "count": 1,
+            "rank_id": 14,
+            "stone_count": 0,
+            "suit": "Spades"
+          }
+        ],
+        "required_play_count": 0,
+        "run_id": "9172a2d60f8bb28b852dc49ffd757984:run:13",
+        "selected_cards": [],
+        "shop": {
+          "boosters": [],
+          "consumables": [],
+          "jokers": [],
+          "vouchers": []
+        },
+        "shop_analysis": {
+          "available_deck": [
+            {
+              "count": 1,
+              "enhancement_key": "m_lucky",
+              "nominal_chips": 8,
+              "rank_id": 8,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "enhancement_key": "m_steel",
+              "nominal_chips": 11,
+              "rank_id": 14,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 10,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 10,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 11,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 11,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 11,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 12,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 12,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 13,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 13,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 11,
+              "rank_id": 14,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 11,
+              "rank_id": 14,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 11,
+              "rank_id": 14,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 2,
+              "rank_id": 2,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 2,
+              "rank_id": 2,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 2,
+              "rank_id": 2,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 3,
+              "rank_id": 3,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 4,
+              "rank_id": 4,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 4,
+              "rank_id": 4,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 2,
+              "nominal_chips": 4,
+              "rank_id": 4,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 5,
+              "rank_id": 5,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 5,
+              "rank_id": 5,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 6,
+              "rank_id": 6,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 7,
+              "rank_id": 7,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 9,
+              "rank_id": 9,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 9,
+              "rank_id": 9,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 9,
+              "rank_id": 9,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            }
+          ],
+          "bankruptcy_floor": 0,
+          "composition_scope": "unordered public deck viewer; no area-to-instance mapping",
+          "economy": {
+            "dollars_per_unused_discard": 0,
+            "dollars_per_unused_hand": 1,
+            "inflation": false,
+            "interest_amount": 1,
+            "interest_cap": 25,
+            "no_interest": false,
+            "rental_rate": 3,
+            "reward_by_kind": {
+              "Big": 4,
+              "Small": 3
+            }
+          },
+          "full_deck": [
+            {
+              "count": 1,
+              "enhancement_key": "m_bonus",
+              "nominal_chips": 10,
+              "rank_id": 13,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "enhancement_key": "m_bonus",
+              "nominal_chips": 8,
+              "rank_id": 8,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "enhancement_key": "m_lucky",
+              "nominal_chips": 10,
+              "rank_id": 13,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "enhancement_key": "m_lucky",
+              "nominal_chips": 8,
+              "rank_id": 8,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "enhancement_key": "m_steel",
+              "nominal_chips": 11,
+              "rank_id": 14,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 10,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 10,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 10,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 10,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 11,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 11,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 11,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 11,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 12,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 12,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 12,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 12,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 13,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 13,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 11,
+              "rank_id": 14,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 11,
+              "rank_id": 14,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 11,
+              "rank_id": 14,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 2,
+              "rank_id": 2,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 2,
+              "rank_id": 2,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 2,
+              "rank_id": 2,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 2,
+              "rank_id": 2,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 3,
+              "rank_id": 3,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 3,
+              "rank_id": 3,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 3,
+              "rank_id": 3,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 3,
+              "rank_id": 3,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 4,
+              "rank_id": 4,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 4,
+              "rank_id": 4,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 4,
+              "rank_id": 4,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 2,
+              "nominal_chips": 4,
+              "rank_id": 4,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 5,
+              "rank_id": 5,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 5,
+              "rank_id": 5,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 5,
+              "rank_id": 5,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 5,
+              "rank_id": 5,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 6,
+              "rank_id": 6,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 6,
+              "rank_id": 6,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 6,
+              "rank_id": 6,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 6,
+              "rank_id": 6,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 7,
+              "rank_id": 7,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 7,
+              "rank_id": 7,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 7,
+              "rank_id": 7,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 8,
+              "rank_id": 8,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 8,
+              "rank_id": 8,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 9,
+              "rank_id": 9,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 9,
+              "rank_id": 9,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 9,
+              "rank_id": 9,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 9,
+              "rank_id": 9,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            }
+          ],
+          "generation": {
+            "eligible": {
+              "Joker": [
+                "8 Ball",
+                "Abstract Joker",
+                "Acrobat",
+                "Ancient Joker",
+                "Arrowhead",
+                "Astronomer",
+                "Banner",
+                "Baron",
+                "Baseball Card",
+                "Blackboard",
+                "Bloodstone",
+                "Blueprint",
+                "Bootstraps",
+                "Brainstorm",
+                "Bull",
+                "Burglar",
+                "Burnt Joker",
+                "Business Card",
+                "Caino",
+                "Campfire",
+                "Card Sharp",
+                "Cartomancer",
+                "Castle",
+                "Ceremonial Dagger",
+                "Certificate",
+                "Chaos the Clown",
+                "Chicot",
+                "Clever Joker",
+                "Cloud 9",
+                "Constellation",
+                "Crafty Joker",
+                "Crazy Joker",
+                "Credit Card",
+                "DNA",
+                "Delayed Gratification",
+                "Devious Joker",
+                "Diet Cola",
+                "Driver's License",
+                "Droll Joker",
+                "Drunkard",
+                "Dusk",
+                "Egg",
+                "Erosion",
+                "Faceless Joker",
+                "Fibonacci",
+                "Flash Card",
+                "Flower Pot",
+                "Fortune Teller",
+                "Four Fingers",
+                "Gift Card",
+                "Gluttonous Joker",
+                "Golden Joker",
+                "Greedy Joker",
+                "Green Joker",
+                "Gros Michel",
+                "Hack",
+                "Half Joker",
+                "Hallucination",
+                "Hanging Chad",
+                "Hiker",
+                "Hit the Road",
+                "Hologram",
+                "Ice Cream",
+                "Invisible Joker",
+                "Joker",
+                "Joker Stencil",
+                "Jolly Joker",
+                "Juggler",
+                "Loyalty Card",
+                "Luchador",
+                "Lucky Cat",
+                "Lusty Joker",
+                "Mad Joker",
+                "Madness",
+                "Mail-In Rebate",
+                "Marble Joker",
+                "Matador",
+                "Merry Andy",
+                "Midas Mask",
+                "Mime",
+                "Misprint",
+                "Mr. Bones",
+                "Mystic Summit",
+                "Obelisk",
+                "Odd Todd",
+                "Onyx Agate",
+                "Oops! All 6s",
+                "Pareidolia",
+                "Perkeo",
+                "Photograph",
+                "Popcorn",
+                "Ramen",
+                "Red Card",
+                "Reserved Parking",
+                "Ride the Bus",
+                "Riff-raff",
+                "Rocket",
+                "Rough Gem",
+                "Runner",
+                "Satellite",
+                "Scary Face",
+                "Scholar",
+                "Seance",
+                "Seeing Double",
+                "Seltzer",
+                "Shoot the Moon",
+                "Shortcut",
+                "Showman",
+                "Sixth Sense",
+                "Sly Joker",
+                "Smeared Joker",
+                "Smiley Face",
+                "Sock and Buskin",
+                "Space Joker",
+                "Spare Trousers",
+                "Square Joker",
+                "Steel Joker",
+                "Stuntman",
+                "Supernova",
+                "Superposition",
+                "Swashbuckler",
+                "The Duo",
+                "The Family",
+                "The Idol",
+                "The Order",
+                "The Tribe",
+                "The Trio",
+                "To Do List",
+                "To the Moon",
+                "Trading Card",
+                "Triboulet",
+                "Troubadour",
+                "Turtle Bean",
+                "Vagabond",
+                "Vampire",
+                "Walkie Talkie",
+                "Wee Joker",
+                "Wily Joker",
+                "Wrathful Joker",
+                "Yorick",
+                "Zany Joker"
+              ],
+              "Planet": [
+                "Earth",
+                "Jupiter",
+                "Mars",
+                "Mercury",
+                "Neptune",
+                "Pluto",
+                "Saturn",
+                "Uranus",
+                "Venus"
+              ],
+              "Spectral": [
+                "Ankh",
+                "Aura",
+                "Cryptid",
+                "Deja Vu",
+                "Ectoplasm",
+                "Familiar",
+                "Grim",
+                "Hex",
+                "Immolate",
+                "Incantation",
+                "Medium",
+                "Ouija",
+                "Sigil",
+                "Talisman",
+                "Trance",
+                "Wraith"
+              ],
+              "Tarot": [
+                "Death",
+                "Judgement",
+                "Justice",
+                "Strength",
+                "Temperance",
+                "The Chariot",
+                "The Devil",
+                "The Emperor",
+                "The Empress",
+                "The Fool",
+                "The Hanged Man",
+                "The Hermit",
+                "The Hierophant",
+                "The High Priestess",
+                "The Lovers",
+                "The Magician",
+                "The Moon",
+                "The Star",
+                "The Sun",
+                "The Tower",
+                "The Wheel of Fortune",
+                "The World"
+              ]
+            },
+            "fallbacks": {
+              "Joker": "Joker",
+              "Planet": "Pluto",
+              "Spectral": "Incantation",
+              "Tarot": "Strength"
+            },
+            "nonordinary_shop_tags": [],
+            "slots_per_reroll": 2,
+            "special_allowed": {
+              "Black Hole": true,
+              "The Soul": true
+            },
+            "stickers": {
+              "all_eternal": false,
+              "eternal": false,
+              "perishable": false,
+              "rental": false
+            },
+            "weights": {
+              "Joker": 20,
+              "Planet": 4,
+              "Playing Card": 0,
+              "Spectral": 0,
+              "Tarot": 4
+            }
+          },
+          "market_schema_version": 1,
+          "next_blind": {
+            "base_discards": 4,
+            "base_hands": 4,
+            "discards": 4,
+            "hands": 4,
+            "kind": "Boss",
+            "score": 40000,
+            "source": "standard_boss_score_scenario; identity not exposed"
+          },
+          "played_hand_types": [
+            "Full House",
+            "High Card",
+            "Pair",
+            "Straight",
+            "Three of a Kind",
+            "Two Pair"
+          ],
+          "pricing": {
+            "discount_percent": 0,
+            "edition_rate": 1,
+            "inflation": 0,
+            "schema_version": 1
+          },
+          "reroll_cost": 5,
+          "scaling": 1,
+          "schema_version": 1,
+          "score_ante": 6
+        },
+        "skip_schema_version": 1,
+        "skips": 3,
+        "stage": "RUN",
+        "state_complete": true,
+        "tarot_usage": 4,
+        "tarot_usage_scope": "run",
+        "tutorial_complete": true,
+        "visibility": {
+          "hidden_constraints": [],
+          "knowledge_scope": "face-up hand/play observations in current blind; no hidden-ID identity lookup",
+          "known_unavailable": [
+            {
+              "count": 1,
+              "enhancement_key": "m_bonus",
+              "nominal_chips": 10,
+              "rank_id": 13,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "enhancement_key": "m_bonus",
+              "nominal_chips": 8,
+              "rank_id": 8,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "enhancement_key": "m_lucky",
+              "nominal_chips": 10,
+              "rank_id": 13,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 10,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 10,
+              "rank_id": 10,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 2,
+              "rank_id": 2,
+              "suit": "Clubs",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 3,
+              "rank_id": 3,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 3,
+              "rank_id": 3,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 4,
+              "rank_id": 4,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 5,
+              "rank_id": 5,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 5,
+              "rank_id": 5,
+              "suit": "Hearts",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 6,
+              "rank_id": 6,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 7,
+              "rank_id": 7,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 8,
+              "rank_id": 8,
+              "suit": "Diamonds",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            },
+            {
+              "count": 1,
+              "nominal_chips": 9,
+              "rank_id": 9,
+              "suit": "Spades",
+              "visible_properties": {
+                "perma_bonus": 0
+              }
+            }
+          ],
+          "normal_probability": 1,
+          "ordering": {
+            "mode": "none",
+            "verified": false
+          },
+          "schema_version": 1
+        },
+        "vouchers": [],
+        "win_confirmed": false
+      },
+      "state_revision": 10132,
+      "updated_at": "2026-11-08T01:45:50Z",
+      "updated_unix": 1794102350
+    }
+  }
+]

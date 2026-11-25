@@ -1,0 +1,9 @@
+test_bulk_and_scalar_backends_preserve_the_same_response (tests.test_batch_response.BatchResponseTests.test_bulk_and_scalar_backends_preserve_the_same_response) ... ok
+test_classification_suppression_preserves_every_supported_score_and_rejects_held_shortcuts (tests.test_batch_response.BatchResponseTests.test_classification_suppression_preserves_every_supported_score_and_rejects_held_shortcuts) ... ok
+test_every_batch_column_matches_scalar_native_statistics (tests.test_batch_response.BatchResponseTests.test_every_batch_column_matches_scalar_native_statistics) ... ok
+test_invalid_later_record_is_rejected_and_snapshot_can_still_be_used (tests.test_batch_response.BatchResponseTests.test_invalid_later_record_is_rejected_and_snapshot_can_still_be_used) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.051s
+
+OK

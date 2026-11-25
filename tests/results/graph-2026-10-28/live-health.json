@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "api_version": "1.0.0",
+  "server": {
+    "status": "running",
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "balatro": {
+    "connection": "connected",
+    "last_heartbeat_age_seconds": 0.235,
+    "phase": "MENU",
+    "bridge_version": "1.0.0",
+    "session_match": true
+  },
+  "diagnostics": {
+    "ipc_directory": "/home/samuel/.local/share/Steam/steamapps/compatdata/2379780/pfx/drive_c/users/steamuser/AppData/Roaming/Balatro/derisor_bridge",
+    "proton_version": "1791989105 experimental-11.0-20261014-x86_64",
+    "requests_seen": 0,
+    "actions_dispatched": 0,
+    "pending_action_id": null,
+    "last_action_at": null,
+    "last_error": null
+  }
+}

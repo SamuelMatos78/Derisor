@@ -1,0 +1,776 @@
+mkdir -p .build
+cc -I. -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer tests/c/test.c tests/c/poker_checks.c tests/c/extensions_checks.c decision.c blind.c uncertainty.c poker.c util.c -lm -o .build/test-sanitize
+ASAN_OPTIONS=detect_leaks=0 ./.build/test-sanitize
+Poker checks: all 13 types/base values/upgrades, scoring order, Ace-low and unknown suits passed.
+CHECK debuff: Pair still classified; debuffed Lucky+holo+red and held Steel+red trigger nothing; score100 vs held Queen restored875.
+CHECK eternal/sale: protected Joker and consumable cannot sell; enabling either $20 sale changes score16 ->528; observed item sale applied.
+CHECK Planet prep=Planet(item=0) play=[0] High Card chips=36.000 mult=27.200 lucky_step=32.000 n=0 need=0 P(win)=1.000000 E(score)=979.200 E(money_delta)=0.000 gain=2.000 heldQ=0 xmult_gain=0.100
+CHECK Planet observation: hand level2->3, current mult12->14, xmult1.5->1.6; item consumed only by apply_choice.
+CHECK ordered Jokers prep=swap_jockers(0,1) play=[0] High Card chips=16.000 mult=10.000 lucky_step=40.000 n=0 need=0 P(win)=1.000000 E(score)=160.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CHECK order/editions: x2 then+4 score96; swap score160; Holographic480, Foil660, Polychrome240; observed order applied.
+CHECK swap completeness: additive endpoints across x2 are evaluated (score112); swapping x2 last is better (score128); multiple preparations rejected.
+CHECK defaults: absent hand value starts at level1; neutral xmult0 means x1; Planet produces level2 and x1.1, score57.2.
+CHECK Space: joint level outcomes give score25 and P=.25; unresolved outcomes never mutate state.
+CHECK counts: exact2=1/52; any2=4/52; two draws=1-C(48,2)/C(52,2); after removal=3/51; expanded deck=33/81.
+CHECK full Red resolution: normal chips=95 mult=4; red chips=185 mult=7; red Lucky+holo mult=27 n=2 E($)=2; held red Queen score=556.
+CHECK inference: ambiguity stays hidden; empty compatible domain fails; suit ordering respects suit boundaries; same-suit bounds deduce 4.
+CHECK scope: cash floors 4/5/19/20 -> scores16/144/400/528; unsupported effects, unresolved ranks and joint random-income model rejected; dynamic capacities preserved.
+
+SCENARIO 1: Lucky + Red Seal target=3000 money=0 hands=1 discard=0 items=1 jockers=0
+INPUT card[0] level=11 nipe=0 chips=10 enchant=0 edit=0 seal=1
+INPUT card[1] level=11 nipe=1 chips=10 enchant=0 edit=0 seal=0
+INPUT card[2] level=14 nipe=2 chips=11 enchant=0 edit=0 seal=1
+INPUT card[3] level=14 nipe=3 chips=11 enchant=0 edit=0 seal=0
+Lucky each processing: P(+20 Mult)=1/5, P(+$20)=1/20, independent trials.
+ORDER: P(win), permanent_mult, E(money_delta), E(score)
+CANDIDATE prep=none play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=25.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=0 need=2 P(win)=0.000000 E(score)=166.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=15.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=225.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=400.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=400.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=2 need=2 P(win)=0.040000 E(score)=830.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=400.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=15.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,-1) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=225.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=3 need=4 P(win)=0.000000 E(score)=560.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=3 need=4 P(win)=0.000000 E(score)=560.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=3 need=2 P(win)=0.104000 E(score)=1162.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=3 need=4 P(win)=0.000000 E(score)=560.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=75.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,1) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=225.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=400.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=400.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=4 need=2 P(win)=0.180800 E(score)=1494.000 E(money_delta)=4.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=400.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=430.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=15.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=430.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=430.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,2) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=225.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=400.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=400.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=3 need=2 P(win)=0.104000 E(score)=1162.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=400.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=258.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=15.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=258.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=258.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=0,3) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=25.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=240.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=240.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=1 need=2 P(win)=0.000000 E(score)=498.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=240.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=75.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=86.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,-1) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=25.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=240.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=240.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=3 need=2 P(win)=0.104000 E(score)=1162.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=240.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=430.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=75.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=430.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=430.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,2) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=25.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=240.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=240.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=2 need=2 P(win)=0.040000 E(score)=830.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=240.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=258.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=75.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=258.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=258.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=1,3) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=25.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=2 need=2 P(win)=0.040000 E(score)=830.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=430.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=15.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=430.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=2 need=4 P(win)=0.000000 E(score)=430.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,-1) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=25.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=3 need=2 P(win)=0.104000 E(score)=1162.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=3 need=4 P(win)=0.000000 E(score)=602.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=15.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=3 need=4 P(win)=0.000000 E(score)=602.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=2 need=6 P(win)=0.000000 E(score)=243.000 E(money_delta)=2.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=3 need=4 P(win)=0.000000 E(score)=602.000 E(money_delta)=3.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=2,3) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[0] High Card chips=25.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=25.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[0,1] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[0,1,2] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=1 need=2 P(win)=0.000000 E(score)=498.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[0,1,3] Pair chips=40.000 mult=2.000 lucky_step=20.000 n=0 need=4 P(win)=0.000000 E(score)=80.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[0,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[0,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=258.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[0,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[1] High Card chips=15.000 mult=1.000 lucky_step=20.000 n=0 need=10 P(win)=0.000000 E(score)=15.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[1,2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[1,2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=258.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[1,3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[2] High Card chips=27.000 mult=1.000 lucky_step=20.000 n=0 need=6 P(win)=0.000000 E(score)=27.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[2,3] Pair chips=43.000 mult=2.000 lucky_step=20.000 n=1 need=4 P(win)=0.000000 E(score)=258.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+CANDIDATE prep=Lucky(item=0,cards=3,-1) play=[3] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=1 need=10 P(win)=0.000000 E(score)=80.000 E(money_delta)=1.000 gain=0.000 heldQ=0
+SELECTED prep=Lucky(item=0,cards=0,2) play=[0,1,2,3] Two Pair chips=83.000 mult=2.000 lucky_step=20.000 n=4 need=2 P(win)=0.180800 E(score)=1494.000 E(money_delta)=4.000 gain=0.000 heldQ=0
+SUMMARY 1: normal/normal n=2 P=0.040000; red/normal n=3 P=0.104000; red/red n=4 P=0.180800; selected Lucky[0,2] + Two Pair.
+OBSERVED fixture: mult_hits=2 money_hits=1 actual_score=3486 money=20 item_consumed=1
+
+SCENARIO 2: Two Pair vs Straight target=100 money=0 hands=1 discard=0 items=0 jockers=1
+INPUT card[0] level=2 nipe=0 chips=2 enchant=0 edit=0 seal=0
+INPUT card[1] level=2 nipe=1 chips=2 enchant=0 edit=0 seal=0
+INPUT card[2] level=3 nipe=2 chips=3 enchant=0 edit=0 seal=0
+INPUT card[3] level=3 nipe=3 chips=3 enchant=0 edit=0 seal=0
+INPUT card[4] level=4 nipe=0 chips=4 enchant=0 edit=0 seal=0
+INPUT card[5] level=5 nipe=1 chips=5 enchant=0 edit=0 seal=0
+INPUT card[6] level=6 nipe=2 chips=6 enchant=0 edit=0 seal=0
+INPUT jocker[0] effect=1 sell=0 mult=0 amount=2 step=0 level=0 hand=Two Pair
+Growth is applied on this play: matching hand gives permanent +2 Mult.
+ORDER: P(win), permanent_mult, E(money_delta), E(score)
+CANDIDATE prep=none play=[0] High Card chips=7.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=7.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,3] Two Pair chips=30.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=120.000 E(money_delta)=0.000 gain=2.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,3,4] Two Pair chips=30.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=120.000 E(money_delta)=0.000 gain=2.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,3,5] Two Pair chips=30.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=120.000 E(money_delta)=0.000 gain=2.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,3,6] Two Pair chips=30.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=120.000 E(money_delta)=0.000 gain=2.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,4] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,4,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,4,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,5,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3,4] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3,4,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3,4,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3,5,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,4] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,4,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,4,5,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,4,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,5,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3,4] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3,4,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3,4,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3,5,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,4,5,6] Straight chips=50.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=200.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3,4,5,6] Straight chips=50.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=200.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1] High Card chips=7.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=7.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3,4] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3,4,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3,4,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3,5,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,4,5,6] Straight chips=50.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=200.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3,4,5,6] Straight chips=50.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=200.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3,4] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3,4,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3,4,5,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3,4,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3,5,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3,4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0] High Card chips=7.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=7.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,3] Two Pair chips=30.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=60.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,3,4] Two Pair chips=30.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=60.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,3,5] Two Pair chips=30.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=60.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,3,6] Two Pair chips=30.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=60.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,4] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,4,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,4,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,5,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,3] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,3,4] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,3,4,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,3,4,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,3,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,3,5,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,3,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,4] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,4,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,4,5,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,4,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,5] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,5,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,6] Pair chips=14.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=28.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,3] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,3,4] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,3,4,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,3,4,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,3,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,3,5,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,3,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,4,5,6] Straight chips=50.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=200.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,2,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,3] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,3,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,3,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,3,4,5,6] Straight chips=50.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=200.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,3,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,3,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,3,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,3,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1] High Card chips=7.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=7.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,3] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,3,4] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,3,4,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,3,4,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,3,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,3,5,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,3,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,4,5,6] Straight chips=50.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=200.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,2,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,3] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,3,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,3,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,3,4,5,6] Straight chips=50.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=200.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,3,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,3,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,3,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,3,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[1,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,3] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,3,4] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,3,4,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,3,4,5,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,3,4,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,3,5] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,3,5,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,3,6] Pair chips=16.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=32.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[2,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[3] High Card chips=8.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=8.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[3,4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[3,4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[3,4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[3,4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[3,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[3,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[3,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[4] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[4,5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[4,5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[4,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[5] High Card chips=10.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=10.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[5,6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[6] High Card chips=11.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=11.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+SELECTED prep=none play=[0,1,2,3] Two Pair chips=30.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=120.000 E(money_delta)=0.000 gain=2.000 heldQ=0
+SUMMARY 2: Two Pair score=120 P=1 gain=+2; Straight score=200 P=1 gain=0; selected Two Pair; actual jocker_mult=2.
+
+SCENARIO 3: sell A to enable B target=500 money=0 hands=1 discard=0 items=0 jockers=2
+INPUT card[0] level=14 nipe=0 chips=11 enchant=0 edit=0 seal=0
+INPUT jocker[0] effect=0 sell=20 mult=0 amount=0 step=0 level=0 hand=High Card
+INPUT jocker[1] effect=2 sell=0 mult=0 amount=8 step=5 level=0 hand=High Card
+Jocker B: bonus_mult=floor(money/5)*8. A sells for 20.
+ORDER: P(win), permanent_mult, E(money_delta), E(score)
+CANDIDATE prep=none play=[0] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=2 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0] High Card chips=16.000 mult=33.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=528.000 E(money_delta)=20.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(1) play=[0] High Card chips=16.000 mult=1.000 lucky_step=20.000 n=0 need=2 P(win)=0.000000 E(score)=16.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+SELECTED prep=sell(0) play=[0] High Card chips=16.000 mult=33.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=528.000 E(money_delta)=20.000 gain=0.000 heldQ=0
+SUMMARY 3: no sale score=16 P=0; sell A money=20 bonus_mult=32 score=528 P=1; selected sell A.
+
+SCENARIO 4: keep Steel Queens target=900 money=0 hands=1 discard=0 items=0 jockers=1
+INPUT card[0] level=12 nipe=0 chips=10 enchant=5 edit=0 seal=0
+INPUT card[1] level=12 nipe=1 chips=10 enchant=5 edit=0 seal=0
+INPUT card[2] level=12 nipe=2 chips=10 enchant=5 edit=0 seal=0
+INPUT card[3] level=14 nipe=3 chips=11 enchant=0 edit=0 seal=0
+INPUT jocker[0] effect=3 sell=0 mult=0 amount=13 step=0 level=12 hand=High Card
+Each held Queen: Steel x1.5, then jocker +13; hand order. Mult: 1 -> 14.5 -> 34.75 -> 65.125.
+ORDER: P(win), permanent_mult, E(money_delta), E(score)
+CANDIDATE prep=none play=[0] High Card chips=15.000 mult=34.750 lucky_step=45.000 n=0 need=1 P(win)=0.000000 E(score)=521.250 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=none play=[0,1] Pair chips=30.000 mult=16.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=480.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=none play=[0,1,2] Three of a Kind chips=60.000 mult=3.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=180.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,3] Three of a Kind chips=60.000 mult=3.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=180.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3] Pair chips=30.000 mult=16.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=480.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=none play=[0,2] Pair chips=30.000 mult=16.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=480.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=none play=[0,2,3] Pair chips=30.000 mult=16.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=480.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=none play=[0,3] High Card chips=16.000 mult=34.750 lucky_step=45.000 n=0 need=1 P(win)=0.000000 E(score)=556.000 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=none play=[1] High Card chips=15.000 mult=34.750 lucky_step=45.000 n=0 need=1 P(win)=0.000000 E(score)=521.250 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=none play=[1,2] Pair chips=30.000 mult=16.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=480.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=none play=[1,2,3] Pair chips=30.000 mult=16.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=480.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=none play=[1,3] High Card chips=16.000 mult=34.750 lucky_step=45.000 n=0 need=1 P(win)=0.000000 E(score)=556.000 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=none play=[2] High Card chips=15.000 mult=34.750 lucky_step=45.000 n=0 need=1 P(win)=0.000000 E(score)=521.250 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=none play=[2,3] High Card chips=16.000 mult=34.750 lucky_step=45.000 n=0 need=1 P(win)=0.000000 E(score)=556.000 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=none play=[3] High Card chips=16.000 mult=65.125 lucky_step=67.500 n=0 need=0 P(win)=1.000000 E(score)=1042.000 E(money_delta)=0.000 gain=0.000 heldQ=3
+CANDIDATE prep=sell(0) play=[0] High Card chips=15.000 mult=2.250 lucky_step=45.000 n=0 need=2 P(win)=0.000000 E(score)=33.750 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=sell(0) play=[0,1] Pair chips=30.000 mult=3.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=90.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=sell(0) play=[0,1,2] Three of a Kind chips=60.000 mult=3.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=180.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,2,3] Three of a Kind chips=60.000 mult=3.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=180.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=sell(0) play=[0,1,3] Pair chips=30.000 mult=3.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=90.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=sell(0) play=[0,2] Pair chips=30.000 mult=3.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=90.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=sell(0) play=[0,2,3] Pair chips=30.000 mult=3.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=90.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=sell(0) play=[0,3] High Card chips=16.000 mult=2.250 lucky_step=45.000 n=0 need=2 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=sell(0) play=[1] High Card chips=15.000 mult=2.250 lucky_step=45.000 n=0 need=2 P(win)=0.000000 E(score)=33.750 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=sell(0) play=[1,2] Pair chips=30.000 mult=3.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=90.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=sell(0) play=[1,2,3] Pair chips=30.000 mult=3.000 lucky_step=30.000 n=0 need=1 P(win)=0.000000 E(score)=90.000 E(money_delta)=0.000 gain=0.000 heldQ=1
+CANDIDATE prep=sell(0) play=[1,3] High Card chips=16.000 mult=2.250 lucky_step=45.000 n=0 need=2 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=sell(0) play=[2] High Card chips=15.000 mult=2.250 lucky_step=45.000 n=0 need=2 P(win)=0.000000 E(score)=33.750 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=sell(0) play=[2,3] High Card chips=16.000 mult=2.250 lucky_step=45.000 n=0 need=2 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=2
+CANDIDATE prep=sell(0) play=[3] High Card chips=16.000 mult=3.375 lucky_step=67.500 n=0 need=1 P(win)=0.000000 E(score)=54.000 E(money_delta)=0.000 gain=0.000 heldQ=3
+SELECTED prep=none play=[3] High Card chips=16.000 mult=65.125 lucky_step=67.500 n=0 need=0 P(win)=1.000000 E(score)=1042.000 E(money_delta)=0.000 gain=0.000 heldQ=3
+SUMMARY 4: hold 3 Queens + play Ace score=1042 P=1; play Ace+Queen score=556 P=0; selected Ace only.
+
+SCENARIO 5: hidden card in rank order target=250 money=0 hands=1 discard=0 items=0 jockers=0
+INPUT card[0] level=4 nipe=0 chips=4 enchant=0 edit=0 seal=0
+INPUT card[1] level=0 nipe=255 chips=0 enchant=0 edit=0 seal=0
+INPUT card[2] level=4 nipe=3 chips=4 enchant=0 edit=0 seal=0
+INPUT card[3] level=7 nipe=0 chips=7 enchant=0 edit=0 seal=0
+INPUT card[4] level=7 nipe=1 chips=7 enchant=0 edit=0 seal=0
+Known possible CURRENT identities: (3,1),(4,1),(5,1),(4,2). Sorted neighbors: 4 <= hidden <= 4.
+IDENTITY level=3 nipe=1 compatible=0
+IDENTITY level=4 nipe=1 compatible=1
+IDENTITY level=5 nipe=1 compatible=0
+IDENTITY level=4 nipe=2 compatible=1
+INFERENCE feasible=2 P(hidden level=4)=1 nipe=unknown
+ORDER: P(win), permanent_mult, E(money_delta), E(score)
+CANDIDATE prep=none play=[0] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=2 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1] Pair chips=18.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2] Three of a Kind chips=42.000 mult=3.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=126.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,3] Three of a Kind chips=42.000 mult=3.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=126.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,3,4] Full House chips=66.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=264.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,2,4] Three of a Kind chips=42.000 mult=3.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=126.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3] Pair chips=18.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,3,4] Two Pair chips=42.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=84.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,1,4] Pair chips=18.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2] Pair chips=18.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3] Pair chips=18.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,3,4] Two Pair chips=42.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=84.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,2,4] Pair chips=18.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3] High Card chips=12.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=12.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,3,4] Pair chips=24.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=48.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[0,4] High Card chips=12.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=12.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=2 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2] Pair chips=18.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3] Pair chips=18.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,3,4] Two Pair chips=42.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=84.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,2,4] Pair chips=18.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=36.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3] High Card chips=12.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=12.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,3,4] Pair chips=24.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=48.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[1,4] High Card chips=12.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=12.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2] High Card chips=9.000 mult=1.000 lucky_step=20.000 n=0 need=2 P(win)=0.000000 E(score)=9.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3] High Card chips=12.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=12.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,3,4] Pair chips=24.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=48.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[2,4] High Card chips=12.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=12.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3] High Card chips=12.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=12.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[3,4] Pair chips=24.000 mult=2.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=48.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+CANDIDATE prep=none play=[4] High Card chips=12.000 mult=1.000 lucky_step=20.000 n=0 need=1 P(win)=0.000000 E(score)=12.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+SELECTED prep=none play=[0,1,2,3,4] Full House chips=66.000 mult=4.000 lucky_step=20.000 n=0 need=0 P(win)=1.000000 E(score)=264.000 E(money_delta)=0.000 gain=0.000 heldQ=0
+SUMMARY 5: P(hidden rank=4)=1; suit still unknown; Full House chips=66 mult=4 score=264 P=1; selected Full House.
+
+PASS: five scenarios + classification, statistics, full retriggers, state updates and inference checks.
+No future-state search, rollouts, Monte Carlo, MCTS, minimax, pruning, or future branch enumeration.
+cc -I. -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer tests/c/api_checks.c derrisor_api.c decision.c blind.c uncertainty.c poker.c util.c -lm -o .build/api-sanitize
+ASAN_OPTIONS=detect_leaks=0 ./.build/api-sanitize
+API checks: scalar ABI, validation, identity escaping, repeated snapshots and ownership passed.
+cc -I. -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer tests/c/graph_checks.c Buyer/native/math_graph.c -lm -o .build/graph-sanitize
+ASAN_OPTIONS=detect_leaks=0 ./.build/graph-sanitize
+Compiled probability graph: all 60 dimensions and invalid inputs passed.
+cc -I. -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=undefined -fno-sanitize-recover=all -fPIC -shared derrisor_api.c decision.c blind.c uncertainty.c poker.c util.c -lm -o .build/libderrisor-ubsan.so
+DERRISOR_LIBRARY="/tmp/derisor-ante-graph/work/.build/libderrisor-ubsan.so" python3 -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden tests.test_pricing tests.test_market tests.test_seed_benchmark tests.test_connections tests.test_skips tests.test_batch_response tests.test_order_graph
+test_cash_boundaries_and_unsupported_joint_income (tests.test_python.IntegrationTests.test_cash_boundaries_and_unsupported_joint_income) ... ok
+test_classification_all_thirteen_types_and_levels (tests.test_python.IntegrationTests.test_classification_all_thirteen_types_and_levels) ... ok
+test_deck_counts_removal_and_dynamic_collections (tests.test_python.IntegrationTests.test_deck_counts_removal_and_dynamic_collections) ... ok
+test_ffi_rejects_invalid_values_without_truncation (tests.test_python.IntegrationTests.test_ffi_rejects_invalid_values_without_truncation) ... ok
+test_five_original_scenarios_match_real_c_baseline (tests.test_python.IntegrationTests.test_five_original_scenarios_match_real_c_baseline) ... ok
+test_full_red_processing_and_non_scoring_cards (tests.test_python.IntegrationTests.test_full_red_processing_and_non_scoring_cards) ... ok
+test_inference_ambiguity_contradiction_and_suit_boundaries (tests.test_python.IntegrationTests.test_inference_ambiguity_contradiction_and_suit_boundaries) ... ok
+test_item_sale_eternal_flags_and_jocker_editions (tests.test_python.IntegrationTests.test_item_sale_eternal_flags_and_jocker_editions) ... ok
+test_original_alternatives_and_observed_snapshots (tests.test_python.IntegrationTests.test_original_alternatives_and_observed_snapshots) ... ok
+test_real_bonus_foil_red_debuff_and_eternal_joker (tests.test_python.IntegrationTests.test_real_bonus_foil_red_debuff_and_eternal_joker) ... ok
+test_real_constellation_pluto_and_observed_reordering (tests.test_python.IntegrationTests.test_real_constellation_pluto_and_observed_reordering) ... ok
+test_current_run_count_and_blueprint_copy_the_same_bonus (tests.test_math_audit.FortuneTellerTests.test_current_run_count_and_blueprint_copy_the_same_bonus) ... ok
+test_lucky_tarot_and_copies_use_the_updated_count_in_each_outcome (tests.test_math_audit.FortuneTellerTests.test_lucky_tarot_and_copies_use_the_updated_count_in_each_outcome) ... ok
+test_tarot_prep_increments_before_score_and_planets_spectrals_do_not (tests.test_math_audit.FortuneTellerTests.test_tarot_prep_increments_before_score_and_planets_spectrals_do_not) ... ok
+test_awarded_score_rounds_each_outcome_before_taking_expectation (tests.test_math_audit.MathAuditTests.test_awarded_score_rounds_each_outcome_before_taking_expectation) ... ok
+test_blueprint_retargets_after_a_native_live_reorder (tests.test_math_audit.MathAuditTests.test_blueprint_retargets_after_a_native_live_reorder) ... ok
+test_business_card_expected_income_and_money_dependent_rejection (tests.test_math_audit.MathAuditTests.test_business_card_expected_income_and_money_dependent_rejection) ... ok
+test_copy_chains_cycles_and_physical_editions (tests.test_math_audit.MathAuditTests.test_copy_chains_cycles_and_physical_editions) ... ok
+test_discard_uses_hands_budget_and_known_probability (tests.test_math_audit.MathAuditTests.test_discard_uses_hands_budget_and_known_probability) ... ok
+test_fewest_cards_does_not_choose_high_card_when_no_play_wins (tests.test_math_audit.MathAuditTests.test_fewest_cards_does_not_choose_high_card_when_no_play_wins) ... ok
+test_four_fingers_straight_flush_uses_union_of_different_subsets (tests.test_math_audit.MathAuditTests.test_four_fingers_straight_flush_uses_union_of_different_subsets) ... ok
+test_hypergeometric_probability_matches_combinations_and_unknown_is_not_zero (tests.test_math_audit.MathAuditTests.test_hypergeometric_probability_matches_combinations_and_unknown_is_not_zero) ... ok
+test_last_hand_counters_control_dusk_and_acrobat (tests.test_math_audit.MathAuditTests.test_last_hand_counters_control_dusk_and_acrobat) ... ok
+test_misprint_exact_distribution_and_order_match_independent_outcome_oracle (tests.test_math_audit.MathAuditTests.test_misprint_exact_distribution_and_order_match_independent_outcome_oracle) ... ok
+test_multiple_oops_stack_and_blueprint_does_not_copy_passive_probability (tests.test_math_audit.MathAuditTests.test_multiple_oops_stack_and_blueprint_does_not_copy_passive_probability) ... ok
+test_permanent_chips_survive_stone_and_strength (tests.test_math_audit.MathAuditTests.test_permanent_chips_survive_stone_and_strength) ... ok
+test_raised_fist_uses_nominal_chips_and_held_order_retriggers (tests.test_math_audit.MathAuditTests.test_raised_fist_uses_nominal_chips_and_held_order_retriggers) ... ok
+test_rank_groups_can_coexist_with_flush_or_four_fingers_straight (tests.test_math_audit.MathAuditTests.test_rank_groups_can_coexist_with_flush_or_four_fingers_straight) ... ok
+test_runner_keeps_accumulated_chips_on_non_straights (tests.test_math_audit.MathAuditTests.test_runner_keeps_accumulated_chips_on_non_straights) ... ok
+test_seeing_double_and_triboulet_are_multiplicative (tests.test_math_audit.MathAuditTests.test_seeing_double_and_triboulet_are_multiplicative) ... ok
+test_stencil_multiplies_and_physical_stencils_count_as_empty (tests.test_math_audit.MathAuditTests.test_stencil_multiplies_and_physical_stencils_count_as_empty) ... ok
+test_wee_is_global_accumulated_chips_with_per_scoring_growth (tests.test_math_audit.MathAuditTests.test_wee_is_global_accumulated_chips_with_per_scoring_growth) ... ok
+test_copied_space_trials_follow_each_current_order (tests.test_math_audit.SpaceJokerTests.test_copied_space_trials_follow_each_current_order) ... ok
+test_heterogeneous_odds_and_oops_probability_saturation (tests.test_math_audit.SpaceJokerTests.test_heterogeneous_odds_and_oops_probability_saturation) ... ok
+test_invalid_denominator_and_level_overflow_fail (tests.test_math_audit.SpaceJokerTests.test_invalid_denominator_and_level_overflow_fail) ... ok
+test_planet_prep_and_observed_level_stack_without_mutation (tests.test_math_audit.SpaceJokerTests.test_planet_prep_and_observed_level_stack_without_mutation) ... ok
+test_space_joint_chips_and_mult_are_not_independent_averages (tests.test_math_audit.SpaceJokerTests.test_space_joint_chips_and_mult_are_not_independent_averages) ... ok
+test_space_with_lucky_misprint_rounding_and_held_gold (tests.test_math_audit.SpaceJokerTests.test_space_with_lucky_misprint_rounding_and_held_gold) ... ok
+test_acknowledged_play_is_committed_after_counter_advances_and_survives_restart (tests.test_eye.EyeHistoryTests.test_acknowledged_play_is_committed_after_counter_advances_and_survives_restart) ... ok
+test_boss_reward_ante_change_confirms_the_last_play_in_the_original_scope (tests.test_eye.EyeHistoryTests.test_boss_reward_ante_change_confirms_the_last_play_in_the_original_scope) ... ok
+test_missing_history_manual_play_and_unacknowledged_play_are_not_guessed (tests.test_eye.EyeHistoryTests.test_missing_history_manual_play_and_unacknowledged_play_are_not_guessed) ... ok
+test_exact_hand_restriction_leaves_other_contains_pair_types_legal (tests.test_eye.EyeNativeTests.test_exact_hand_restriction_leaves_other_contains_pair_types_legal) ... ok
+test_no_legal_current_action_fails_and_empty_constraint_preserves_baseline (tests.test_eye.EyeNativeTests.test_no_legal_current_action_fails_and_empty_constraint_preserves_baseline) ... ok
+test_preparations_cannot_produce_a_forbidden_hand (tests.test_eye.EyeNativeTests.test_preparations_cannot_produce_a_forbidden_hand) ... ok
+test_royal_flush_and_straight_flush_share_the_eye_category (tests.test_eye.EyeNativeTests.test_royal_flush_and_straight_flush_share_the_eye_category) ... ok
+test_bounded_live_run_persists_pending_before_exit_and_resumes_without_decision_rpc (tests.test_eye.EyeOrchestratorTests.test_bounded_live_run_persists_pending_before_exit_and_resumes_without_decision_rpc) ... skipped 'existing Bridge converter unavailable'
+test_live_fixture_uses_c_constraints_without_changing_the_public_snapshot (tests.test_eye.EyeOrchestratorTests.test_live_fixture_uses_c_constraints_without_changing_the_public_snapshot) ... skipped 'existing Bridge converter unavailable'
+test_restart_at_busy_reward_finalizes_without_any_new_action (tests.test_eye.EyeOrchestratorTests.test_restart_at_busy_reward_finalizes_without_any_new_action) ... skipped 'existing Bridge converter unavailable'
+test_budget_exhaustion_and_bad_options_are_explicit (tests.test_buyer.BuyerBoundaryTests.test_budget_exhaustion_and_bad_options_are_explicit) ... ok
+test_interest_is_before_reward_and_rental_and_green_deck_are_dollars (tests.test_buyer.BuyerBoundaryTests.test_interest_is_before_reward_and_rental_and_green_deck_are_dollars) ... ok
+test_madness_nonboss_eternal_protection_and_campfire_reset (tests.test_buyer.BuyerBoundaryTests.test_madness_nonboss_eternal_protection_and_campfire_reset) ... ok
+test_native_metadata_identifies_only_scored_glass_cards (tests.test_buyer.BuyerBoundaryTests.test_native_metadata_identifies_only_scored_glass_cards) ... ok
+test_next_resources_replace_previous_leftovers_and_credit_card_is_legal (tests.test_buyer.BuyerBoundaryTests.test_next_resources_replace_previous_leftovers_and_credit_card_is_legal) ... ok
+test_pack_effect_sources_fallback_and_telescope_are_distinct (tests.test_buyer.BuyerBoundaryTests.test_pack_effect_sources_fallback_and_telescope_are_distinct) ... ok
+test_ramen_uses_discarded_cards_and_egg_uses_rounds (tests.test_buyer.BuyerBoundaryTests.test_ramen_uses_discarded_cards_and_egg_uses_rounds) ... ok
+test_sale_removes_hand_size_and_astronomer_discount_before_purchase (tests.test_buyer.BuyerBoundaryTests.test_sale_removes_hand_size_and_astronomer_discount_before_purchase) ... ok
+test_correlated_four_kind_jokers_are_not_independent_activation_means (tests.test_buyer.BuyerExactMathTests.test_correlated_four_kind_jokers_are_not_independent_activation_means) ... ok
+test_marginal_chips_mult_and_xmult_match_manual_products (tests.test_buyer.BuyerExactMathTests.test_marginal_chips_mult_and_xmult_match_manual_products) ... ok
+test_money_joker_loses_chips_when_the_purchase_spends_cash (tests.test_buyer.BuyerExactMathTests.test_money_joker_loses_chips_when_the_purchase_spends_cash) ... ok
+test_order_optimization_blueprint_and_multiplication_are_native (tests.test_buyer.BuyerExactMathTests.test_order_optimization_blueprint_and_multiplication_are_native) ... ok
+test_planet_gain_uses_native_hand_level_and_all_multipliers (tests.test_buyer.BuyerExactMathTests.test_planet_gain_uses_native_hand_level_and_all_multipliers) ... ok
+test_plus_mult_can_outperform_xmult_and_reverse_with_large_mult (tests.test_buyer.BuyerExactMathTests.test_plus_mult_can_outperform_xmult_and_reverse_with_large_mult) ... ok
+test_purchase_deck_card_drivers_license_and_steel_count (tests.test_buyer.BuyerExactMathTests.test_purchase_deck_card_drivers_license_and_steel_count) ... ok
+test_median_mad_and_upgrade_do_not_erase_global_history (tests.test_buyer.BuyerHistoryTests.test_median_mad_and_upgrade_do_not_erase_global_history) ... ok
+test_observer_confirms_real_score_delta_after_restart_and_rejects_aggregate (tests.test_buyer.BuyerHistoryTests.test_observer_confirms_real_score_delta_after_restart_and_rejects_aggregate) ... ok
+test_ready_shop_logs_advice_without_dispatch (tests.test_buyer.BuyerOrchestratorTests.test_ready_shop_logs_advice_without_dispatch) ... ok
+test_real_score_history_survives_bounded_live_exit (tests.test_buyer.BuyerOrchestratorTests.test_real_score_history_survives_bounded_live_exit) ... ok
+test_input_immutability_repeatability_and_cache_invalidation (tests.test_buyer.BuyerPolicyTests.test_input_immutability_repeatability_and_cache_invalidation) ... ok
+test_interest_is_projected_without_mandatory_savings (tests.test_buyer.BuyerPolicyTests.test_interest_is_projected_without_mandatory_savings) ... ok
+test_no_money_zero_slots_eternal_replacement_and_negative_slots (tests.test_buyer.BuyerPolicyTests.test_no_money_zero_slots_eternal_replacement_and_negative_slots) ... ok
+test_pair_synergy_and_ordered_astronomer_price_effect (tests.test_buyer.BuyerPolicyTests.test_pair_synergy_and_ordered_astronomer_price_effect) ... ok
+test_partial_sampling_declares_uncertainty_and_no_future_item_is_free (tests.test_buyer.BuyerPolicyTests.test_partial_sampling_declares_uncertainty_and_no_future_item_is_free) ... ok
+test_progression_degradation_and_early_late_horizons (tests.test_buyer.BuyerPolicyTests.test_progression_degradation_and_early_late_horizons) ... ok
+test_unknowns_invalid_data_and_zero_after_destruction (tests.test_buyer.BuyerPolicyTests.test_unknowns_invalid_data_and_zero_after_destruction) ... ok
+test_available_pool_is_distinct_from_held_cards (tests.test_buyer.BuyerProbabilityTests.test_available_pool_is_distinct_from_held_cards) ... ok
+test_four_eight_duplicate_ranks_and_missing_rank (tests.test_buyer.BuyerProbabilityTests.test_four_eight_duplicate_ranks_and_missing_rank) ... ok
+test_four_fingers_shortcut_and_stone_use_native_rules (tests.test_buyer.BuyerProbabilityTests.test_four_fingers_shortcut_and_stone_use_native_rules) ... ok
+test_full_house_is_selectable_from_eight_cards_and_wild_suits_work (tests.test_buyer.BuyerProbabilityTests.test_full_house_is_selectable_from_eight_cards_and_wild_suits_work) ... ok
+test_hypergeometric_and_encounter_formula (tests.test_buyer.BuyerProbabilityTests.test_hypergeometric_and_encounter_formula) ... ok
+test_no_pool_or_unobserved_modifier_is_not_fabricated (tests.test_buyer.BuyerProbabilityTests.test_no_pool_or_unobserved_modifier_is_not_fabricated) ... ok
+test_real_catalog_rarity_counts_specific_joker_and_modifiers (tests.test_buyer.BuyerProbabilityTests.test_real_catalog_rarity_counts_specific_joker_and_modifiers) ... ok
+test_showman_and_secret_planets_observe_eligibility (tests.test_buyer.BuyerProbabilityTests.test_showman_and_secret_planets_observe_eligibility) ... ok
+test_tarot_copy_can_improve_pair_and_damage_straight_probability (tests.test_buyer.BuyerProbabilityTests.test_tarot_copy_can_improve_pair_and_damage_straight_probability) ... ok
+test_attached_joker_does_not_confirm_before_the_queued_cash_debit (tests.test_shopping.ShoppingExecutionTests.test_attached_joker_does_not_confirm_before_the_queued_cash_debit) ... ok
+test_missing_mutation_times_out_without_repeating_the_action (tests.test_shopping.ShoppingExecutionTests.test_missing_mutation_times_out_without_repeating_the_action) ... ok
+test_offline_only_hanged_man_is_not_bought_for_live_blind_adapter (tests.test_shopping.ShoppingExecutionTests.test_offline_only_hanged_man_is_not_bought_for_live_blind_adapter) ... ok
+test_planet_is_used_with_its_new_observed_id_before_next_purchase (tests.test_shopping.ShoppingExecutionTests.test_planet_is_used_with_its_new_observed_id_before_next_purchase) ... ok
+test_real_buyer_purchase_then_save_and_no_duplicate_on_same_revision (tests.test_shopping.ShoppingExecutionTests.test_real_buyer_purchase_then_save_and_no_duplicate_on_same_revision) ... ok
+test_recorded_first_seed_throwback_waits_for_its_six_dollar_debit (tests.test_shopping.ShoppingExecutionTests.test_recorded_first_seed_throwback_waits_for_its_six_dollar_debit) ... ok
+test_removed_joker_does_not_confirm_before_the_sale_credit (tests.test_shopping.ShoppingExecutionTests.test_removed_joker_does_not_confirm_before_the_sale_credit) ... ok
+test_replacement_sale_is_confirmed_before_purchase_and_price_is_rechecked (tests.test_shopping.ShoppingExecutionTests.test_replacement_sale_is_confirmed_before_purchase_and_price_is_rechecked) ... ok
+test_transition_actions_follow_actual_api_parameters (tests.test_shopping.ShoppingExecutionTests.test_transition_actions_follow_actual_api_parameters) ... ok
+test_unadvertised_id_or_session_change_never_executes_an_alternative (tests.test_shopping.ShoppingExecutionTests.test_unadvertised_id_or_session_change_never_executes_an_alternative) ... ok
+test_unknown_baseline_stops_instead_of_spending_or_leaving (tests.test_shopping.ShoppingExecutionTests.test_unknown_baseline_stops_instead_of_spending_or_leaving) ... ok
+test_observe_mode_proposes_buy_without_dispatch (tests.test_shopping.ShoppingOrchestratorTests.test_observe_mode_proposes_buy_without_dispatch) ... ok
+test_one_process_buys_leaves_selects_blind_and_plays (tests.test_shopping.ShoppingOrchestratorTests.test_one_process_buys_leaves_selects_blind_and_plays) ... ok
+test_price_change_during_evaluation_stops_before_any_dispatch (tests.test_shopping.ShoppingOrchestratorTests.test_price_change_during_evaluation_stops_before_any_dispatch) ... ok
+test_budget_limit_and_missing_pool_are_explicit (tests.test_shopping.SurplusShoppingTests.test_budget_limit_and_missing_pool_are_explicit) ... ok
+test_money_sensitive_reroll_is_not_valued_as_free (tests.test_shopping.SurplusShoppingTests.test_money_sensitive_reroll_is_not_valued_as_free) ... ok
+test_no_reroll_without_legality_but_no_automatic_interest_floor (tests.test_shopping.SurplusShoppingTests.test_no_reroll_without_legality_but_no_automatic_interest_floor) ... ok
+test_real_81_dollar_shop_includes_observed_packs_and_both_reroll_slots (tests.test_shopping.SurplusShoppingTests.test_real_81_dollar_shop_includes_observed_packs_and_both_reroll_slots) ... ok
+test_reinvestment_does_not_reward_extra_hands_and_overkill (tests.test_shopping.SurplusShoppingTests.test_reinvestment_does_not_reward_extra_hands_and_overkill) ... ok
+test_reroll_charge_mismatch_stops (tests.test_shopping.SurplusShoppingTests.test_reroll_charge_mismatch_stops) ... ok
+test_reroll_is_confirmed_once_then_new_offer_is_reassessed (tests.test_shopping.SurplusShoppingTests.test_reroll_is_confirmed_once_then_new_offer_is_reassessed) ... ok
+test_surplus_buys_and_uses_a_useful_planet_even_when_short_horizon_clears (tests.test_shopping.SurplusShoppingTests.test_surplus_buys_and_uses_a_useful_planet_even_when_short_horizon_clears) ... ok
+test_terminal_boss_has_no_surplus_overkill_purchase (tests.test_shopping.SurplusShoppingTests.test_terminal_boss_has_no_surplus_overkill_purchase) ... ok
+test_transient_block_waits_before_asking_c_to_play_five_cards (tests.test_quality.BlindIntroTests.test_transient_block_waits_before_asking_c_to_play_five_cards) ... ok
+test_final_hand_certain_loss_uses_even_one_low_probability_discard (tests.test_quality.DiscardQualityTests.test_final_hand_certain_loss_uses_even_one_low_probability_discard) ... ok
+test_real_public_big_blind_does_not_spend_high_card_with_four_discards (tests.test_quality.DiscardQualityTests.test_real_public_big_blind_does_not_spend_high_card_with_four_discards) ... ok
+test_two_pair_at_reported_pace_uses_remaining_charges (tests.test_quality.DiscardQualityTests.test_two_pair_at_reported_pace_uses_remaining_charges) ... ok
+test_winning_current_play_still_conserves_discards (tests.test_quality.DiscardQualityTests.test_winning_current_play_still_conserves_discards) ... ok
+test_counter_advancing_during_animation_is_not_a_zero_score_sample (tests.test_quality.ForecastAndTraceTests.test_counter_advancing_during_animation_is_not_a_zero_score_sample) ... ok
+test_game_over_busy_still_records_last_real_hand (tests.test_quality.ForecastAndTraceTests.test_game_over_busy_still_records_last_real_hand) ... ok
+test_no_growth_or_rental_charges_in_rounds_after_game_over (tests.test_quality.ForecastAndTraceTests.test_no_growth_or_rental_charges_in_rounds_after_game_over) ... ok
+test_record_keeps_full_public_inputs_and_reports_while_stdout_is_compact (tests.test_quality.ForecastAndTraceTests.test_record_keeps_full_public_inputs_and_reports_while_stdout_is_compact) ... ok
+test_actual_hand_type_replaces_an_uncertain_forecast_label (tests.test_hidden.HiddenHistoryTests.test_actual_hand_type_replaces_an_uncertain_forecast_label) ... ok
+test_native_sort_is_confirmed_before_the_c_decision (tests.test_hidden.HiddenOrderingTests.test_native_sort_is_confirmed_before_the_c_decision) ... ok
+test_budget_exhaustion_does_not_return_a_partial_optimum (tests.test_hidden.NativeHiddenTests.test_budget_exhaustion_does_not_return_a_partial_optimum) ... ok
+test_contradictory_order_and_missing_cards_fail_controlled (tests.test_hidden.NativeHiddenTests.test_contradictory_order_and_missing_cards_fail_controlled) ... ok
+test_fixed_action_prevents_clairvoyant_world_local_selection (tests.test_hidden.NativeHiddenTests.test_fixed_action_prevents_clairvoyant_world_local_selection) ... ok
+test_joint_identities_are_drawn_without_replacement (tests.test_hidden.NativeHiddenTests.test_joint_identities_are_drawn_without_replacement) ... ok
+test_mark_faces_exclude_ace_and_stone_without_pareidolia (tests.test_hidden.NativeHiddenTests.test_mark_faces_exclude_ace_and_stone_without_pareidolia) ... ok
+test_monte_carlo_extrema_are_not_guaranteed_bounds (tests.test_hidden.NativeHiddenTests.test_monte_carlo_extrema_are_not_guaranteed_bounds) ... ok
+test_rank_sort_conditions_on_visible_anchors (tests.test_hidden.NativeHiddenTests.test_rank_sort_conditions_on_visible_anchors) ... ok
+test_sorting_duplicate_ranks_does_not_overweight_tied_multisets (tests.test_hidden.NativeHiddenTests.test_sorting_duplicate_ranks_does_not_overweight_tied_multisets) ... ok
+test_suit_sort_uses_the_games_suit_order (tests.test_hidden.NativeHiddenTests.test_suit_sort_uses_the_games_suit_order) ... ok
+test_unobserved_target_preparations_are_not_assumed_known (tests.test_hidden.NativeHiddenTests.test_unobserved_target_preparations_are_not_assumed_known) ... ok
+test_visible_tie_interleaving_is_marginalized_consistently (tests.test_hidden.NativeHiddenTests.test_visible_tie_interleaving_is_marginalized_consistently) ... ok
+test_all_joker_catalog_base_prices_match_installed_game (tests.test_pricing.InstalledPriceFormulaControl.test_all_joker_catalog_base_prices_match_installed_game) ... ok
+test_price_table_matches_actual_installed_set_cost (tests.test_pricing.InstalledPriceFormulaControl.test_price_table_matches_actual_installed_set_cost) ... ok
+test_edition_mass_is_disjoint_and_normalized (tests.test_pricing.PriceControls.test_edition_mass_is_disjoint_and_normalized) ... ok
+test_exact_discount_rounding_and_overrides (tests.test_pricing.PriceControls.test_exact_discount_rounding_and_overrides) ... ok
+test_known_prices_have_no_artificial_reserve_gate (tests.test_pricing.PriceControls.test_known_prices_have_no_artificial_reserve_gate) ... ok
+test_observed_context_overrides_reference_and_malformed_data_reject (tests.test_pricing.PriceControls.test_observed_context_overrides_reference_and_malformed_data_reject) ... ok
+test_reroll_pays_the_discounted_target_and_reports_its_price (tests.test_pricing.PriceControls.test_reroll_pays_the_discounted_target_and_reports_its_price) ... ok
+test_table_uses_category_probabilities_and_distinct_prices (tests.test_pricing.PriceControls.test_table_uses_category_probabilities_and_distinct_prices) ... ok
+test_all_pack_shapes_and_base_costs_match_installed_game (tests.test_market.InstalledPackCatalogTests.test_all_pack_shapes_and_base_costs_match_installed_game) ... ok
+test_duplicate_exclusion_changes_joint_mass_and_showman_restores_duplicates (tests.test_market.JointRerollTests.test_duplicate_exclusion_changes_joint_mass_and_showman_restores_duplicates) ... ok
+test_equal_observed_two_card_plan_is_bought_instead_of_rolling_again (tests.test_market.JointRerollTests.test_equal_observed_two_card_plan_is_bought_instead_of_rolling_again) ... ok
+test_explicit_user_disable_and_missing_slots_are_reported (tests.test_market.JointRerollTests.test_explicit_user_disable_and_missing_slots_are_reported) ... ok
+test_generated_growth_jokers_start_with_their_actual_fresh_values (tests.test_market.JointRerollTests.test_generated_growth_jokers_start_with_their_actual_fresh_values) ... ok
+test_illusion_playing_card_prices_are_part_of_the_weighted_table (tests.test_market.JointRerollTests.test_illusion_playing_card_prices_are_part_of_the_weighted_table) ... ok
+test_joint_plan_cannot_pay_for_each_slot_from_the_same_money (tests.test_market.JointRerollTests.test_joint_plan_cannot_pay_for_each_slot_from_the_same_money) ... ok
+test_no_compulsory_interest_balance_or_default_two_reroll_cap (tests.test_market.JointRerollTests.test_no_compulsory_interest_balance_or_default_two_reroll_cap) ... ok
+test_one_two_and_three_slots_are_distinct (tests.test_market.JointRerollTests.test_one_two_and_three_slots_are_distinct) ... ok
+test_reroll_does_not_restore_or_generate_pack_and_voucher_offers (tests.test_market.JointRerollTests.test_reroll_does_not_restore_or_generate_pack_and_voucher_offers) ... ok
+test_supported_joker_purchase_can_make_search_worthwhile (tests.test_market.JointRerollTests.test_supported_joker_purchase_can_make_search_worthwhile) ... ok
+test_two_slots_value_shared_affordable_purchases_and_exact_probability (tests.test_market.JointRerollTests.test_two_slots_value_shared_affordable_purchases_and_exact_probability) ... ok
+test_two_target_tarots_use_the_native_policy_sequentially (tests.test_market.JointRerollTests.test_two_target_tarots_use_the_native_policy_sequentially) ... ok
+test_voucher_modified_rates_and_card_generation_are_used_once (tests.test_market.JointRerollTests.test_voucher_modified_rates_and_card_generation_are_used_once) ... ok
+test_weighted_pack_hand_strata_do_not_claim_iid_score_precision (tests.test_market.JointRerollTests.test_weighted_pack_hand_strata_do_not_claim_iid_score_precision) ... ok
+test_pack_purchase_waits_for_revealed_contents_before_choice (tests.test_market.MarketExecutionTests.test_pack_purchase_waits_for_revealed_contents_before_choice) ... ok
+test_reroll_confirmation_checks_that_pack_ids_were_retained (tests.test_market.MarketExecutionTests.test_reroll_confirmation_checks_that_pack_ids_were_retained) ... ok
+test_buffoon_and_standard_pack_generation_have_separate_models (tests.test_market.PackValuationTests.test_buffoon_and_standard_pack_generation_have_separate_models) ... ok
+test_pack_cost_is_paid_once_and_only_allowed_choices_are_used (tests.test_market.PackValuationTests.test_pack_cost_is_paid_once_and_only_allowed_choices_are_used) ... ok
+test_pack_plan_can_beat_an_observed_single_planet (tests.test_market.PackValuationTests.test_pack_plan_can_beat_an_observed_single_planet) ... ok
+test_pack_tarot_targets_are_visible_cards_and_native_selected (tests.test_market.PackValuationTests.test_pack_tarot_targets_are_visible_cards_and_native_selected) ... ok
+test_public_booster_catalog_has_real_buffoon_and_mega_shapes (tests.test_market.PackValuationTests.test_public_booster_catalog_has_real_buffoon_and_mega_shapes) ... ok
+test_revealed_planet_bypasses_storage_capacity_and_second_charge (tests.test_market.PackValuationTests.test_revealed_planet_bypasses_storage_capacity_and_second_charge) ... ok
+test_spectral_black_hole_applies_three_levels_without_inventory_space (tests.test_market.PackValuationTests.test_spectral_black_hole_applies_three_levels_without_inventory_space) ... ok
+test_telescope_guarantees_only_first_slot_and_omen_requires_ownership (tests.test_market.PackValuationTests.test_telescope_guarantees_only_first_slot_and_omen_requires_ownership) ... ok
+test_unknown_effect_is_a_skippable_choice_with_explicit_coverage (tests.test_market.PackValuationTests.test_unknown_effect_is_a_skippable_choice_with_explicit_coverage) ... ok
+test_active_human_run_and_old_bridge_are_untouched (tests.test_seed_benchmark.SeedBenchmarkTests.test_active_human_run_and_old_bridge_are_untouched) ... ok
+test_changed_run_identity_never_gets_an_abandon_action (tests.test_seed_benchmark.SeedBenchmarkTests.test_changed_run_identity_never_gets_an_abandon_action) ... FFI scenario 1: USE_CONSUMABLE; P(win)=0.180800; E(score)=1494.000; matches original C baseline
+FFI scenario 2: PLAY_CARDS; P(win)=1.000000; E(score)=120.000; matches original C baseline
+FFI scenario 3: SELL_JOKER; P(win)=1.000000; E(score)=528.000; matches original C baseline
+FFI scenario 4: PLAY_CARDS; P(win)=1.000000; E(score)=1042.000; matches original C baseline
+FFI scenario 5: PLAY_CARDS; P(win)=1.000000; E(score)=264.000; matches original C baseline
+FFI real A: Bonus+Foil+Red; debuffed Ace still makes Pair; 1152 vs active Ace alone 935; eternal sale rejected by C
+FFI real B: observed T0 -> USE_PLANET (171.6); observed T1 -> REORDER_JOKERS (202.8); observed T2 -> PLAY_CARDS (202.8)
+{"kind": "benchmark_run", "seed": "D0000000", "run_id": "owned:D0000000", "terminal_log": "/tmp/tmpk4iptkad/D0000000/terminal.jsonl"}
+ok
+test_interrupted_json_line_is_recorded_without_inventing_actions (tests.test_seed_benchmark.SeedBenchmarkTests.test_interrupted_json_line_is_recorded_without_inventing_actions) ... /tmp/derisor-ante-graph/work/pairplay/benchmark.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl1map7y4/events.jsonl' mode='r' encoding='utf-8'>
+  for line in path.open(encoding='utf-8'):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_only_owned_failed_attempt_is_abandoned_and_not_counted_as_game_loss (tests.test_seed_benchmark.SeedBenchmarkTests.test_only_owned_failed_attempt_is_abandoned_and_not_counted_as_game_loss) ... {"kind": "benchmark_run", "seed": "D0000000", "run_id": "owned:D0000000", "terminal_log": "/tmp/tmpig9kwvho/D0000000/terminal.jsonl"}
+{"seed": "D0000000", "status": "win", "summary": {"scheduled": 2, "attempted": 1, "wins": 1, "losses": 0, "agent_failures": 0, "game_win_rate": 1.0, "strict_success_rate": 1.0, "pending": 1}}
+{"kind": "benchmark_run", "seed": "D0000001", "run_id": "owned:D0000001", "terminal_log": "/tmp/tmpig9kwvho/D0000001/terminal.jsonl"}
+{"seed": "D0000001", "status": "agent_error", "summary": {"scheduled": 2, "attempted": 2, "wins": 1, "losses": 0, "agent_failures": 1, "game_win_rate": 1.0, "strict_success_rate": 0.5, "pending": 0}}
+ok
+test_resume_preserves_finished_results_and_rejects_new_sampling_policy (tests.test_seed_benchmark.SeedBenchmarkTests.test_resume_preserves_finished_results_and_rejects_new_sampling_policy) ... {"kind": "benchmark_run", "seed": "D0000000", "run_id": "owned:D0000000", "terminal_log": "/tmp/tmpcng4xd07/D0000000/terminal.jsonl"}
+{"seed": "D0000000", "status": "loss", "summary": {"scheduled": 1, "attempted": 1, "wins": 0, "losses": 1, "agent_failures": 0, "game_win_rate": 0.0, "strict_success_rate": 0.0, "pending": 0}}
+ok
+test_twenty_literal_decimal_labels_and_distinct_failure_metrics (tests.test_seed_benchmark.SeedBenchmarkTests.test_twenty_literal_decimal_labels_and_distinct_failure_metrics) ... ok
+test_added_card_inclusion_is_one_in_fifty_three (tests.test_connections.ConnectionMathTests.test_added_card_inclusion_is_one_in_fifty_three) ... ok
+test_connection_edges_do_not_add_fixed_score_bonuses (tests.test_connections.ConnectionMathTests.test_connection_edges_do_not_add_fixed_score_bonuses) ... ok
+test_declared_decay_is_evaluated_on_the_same_current_deal_distribution (tests.test_connections.ConnectionMathTests.test_declared_decay_is_evaluated_on_the_same_current_deal_distribution) ... ok
+test_empirical_convolution_and_unused_hand_dollars (tests.test_connections.ConnectionMathTests.test_empirical_convolution_and_unused_hand_dollars) ... ok
+test_fresh_throwback_uses_public_skips_instead_of_assuming_a_new_run (tests.test_connections.ConnectionMathTests.test_fresh_throwback_uses_public_skips_instead_of_assuming_a_new_run) ... ok
+test_legacy_trajectory_verification_is_an_explicit_control (tests.test_connections.ConnectionMathTests.test_legacy_trajectory_verification_is_an_explicit_control) ... ok
+test_live_forecasts_do_not_value_an_unexecutable_deferred_tarot (tests.test_connections.ConnectionMathTests.test_live_forecasts_do_not_value_an_unexecutable_deferred_tarot) ... ok
+test_native_money_sensitivity_and_equivalent_non_money_inputs (tests.test_connections.ConnectionMathTests.test_native_money_sensitivity_and_equivalent_non_money_inputs) ... ok
+test_raised_fist_keeps_the_exhaustive_held_card_optimum_after_a_flat_baseline (tests.test_connections.ConnectionMathTests.test_raised_fist_keeps_the_exhaustive_held_card_optimum_after_a_flat_baseline) ... ok
+test_remaining_deck_and_discard_resources_are_not_zeroed_in_c (tests.test_connections.ConnectionMathTests.test_remaining_deck_and_discard_resources_are_not_zeroed_in_c) ... ok
+test_troubadour_and_merry_andy_change_both_resources_and_card_limit (tests.test_connections.ConnectionMathTests.test_troubadour_and_merry_andy_change_both_resources_and_card_limit) ... ok
+test_two_draws_without_replacement_are_not_the_iid_formula (tests.test_connections.ConnectionMathTests.test_two_draws_without_replacement_are_not_the_iid_formula) ... ok
+test_boss_masks_respect_wild_stone_smeared_and_pareidolia (tests.test_skips.SkipTests.test_boss_masks_respect_wild_stone_smeared_and_pareidolia) ... ok
+test_investment_is_paid_only_after_a_boss_victory (tests.test_skips.SkipTests.test_investment_is_paid_only_after_a_boss_victory) ... ok
+test_native_legality_missing_metadata_unknown_tags_and_boss_are_respected (tests.test_skips.SkipTests.test_native_legality_missing_metadata_unknown_tags_and_boss_are_respected) ... ok
+test_profitable_immediate_reward_beats_blind_and_shop_but_empty_reward_does_not (tests.test_skips.SkipTests.test_profitable_immediate_reward_beats_blind_and_shop_but_empty_reward_does_not) ... ok
+test_skip_confirmation_requires_next_blind_or_reward_pack_not_merely_revision (tests.test_skips.SkipTests.test_skip_confirmation_requires_next_blind_or_reward_pack_not_merely_revision) ... ok
+test_visible_boss_constraints_are_marshalled_to_existing_c (tests.test_skips.SkipTests.test_visible_boss_constraints_are_marshalled_to_existing_c) ... ok
+test_bulk_and_scalar_backends_preserve_the_same_response (tests.test_batch_response.BatchResponseTests.test_bulk_and_scalar_backends_preserve_the_same_response) ... ok
+test_classification_suppression_preserves_every_supported_score_and_rejects_held_shortcuts (tests.test_batch_response.BatchResponseTests.test_classification_suppression_preserves_every_supported_score_and_rejects_held_shortcuts) ... ok
+test_every_batch_column_matches_scalar_native_statistics (tests.test_batch_response.BatchResponseTests.test_every_batch_column_matches_scalar_native_statistics) ... ok
+test_invalid_later_record_is_rejected_and_snapshot_can_still_be_used (tests.test_batch_response.BatchResponseTests.test_invalid_later_record_is_rejected_and_snapshot_can_still_be_used) ... ok
+test_affine_suppression_and_photograph_match_exhaustive_current_orders (tests.test_order_graph.CardOrderTests.test_affine_suppression_and_photograph_match_exhaustive_current_orders) ... ok
+test_hanging_chad_can_change_first_card_without_losing_a_straight (tests.test_order_graph.CardOrderTests.test_hanging_chad_can_change_first_card_without_losing_a_straight) ... ok
+test_optional_best_batch_preserves_the_old_ordered_query (tests.test_order_graph.CardOrderTests.test_optional_best_batch_preserves_the_old_ordered_query) ... ok
+test_unsorted_straight_classification_and_best_scoring_permutation (tests.test_order_graph.CardOrderTests.test_unsorted_straight_classification_and_best_scoring_permutation) ... ok
+test_compiled_dependencies_equal_the_dataset_rules (tests.test_order_graph.CompiledGraphTests.test_compiled_dependencies_equal_the_dataset_rules) ... ok
+test_count_polynomial_matches_independent_weighted_stopping_paths (tests.test_order_graph.CompiledGraphTests.test_count_polynomial_matches_independent_weighted_stopping_paths) ... ok
+test_graph_matches_prior_convolution_and_retains_explicit_large_case_fallback (tests.test_order_graph.CompiledGraphTests.test_graph_matches_prior_convolution_and_retains_explicit_large_case_fallback) ... ok
+test_graph_substitutes_ante_and_public_skip_inputs_without_strength_weights (tests.test_order_graph.CompiledGraphTests.test_graph_substitutes_ante_and_public_skip_inputs_without_strength_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 198 tests in 7.881s
+
+OK (skipped=3)

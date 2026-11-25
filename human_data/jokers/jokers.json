@@ -1,0 +1,2177 @@
+[
+  {
+    "name": "8 Ball",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "1 in 4 chance for each played 8s to create a tarot card when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Tarot creation does not change current scoring. Only publicly observed generated consumables are executed. Conditional future source opportunities are traced separately."
+    }
+  },
+  {
+    "name": "Abstract Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+3 Mult for each Joker card",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_COUNT_MULT",
+        "amount": 3
+      }
+    }
+  },
+  {
+    "name": "Banner",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "+30 Chips for each remaining discard (Currently + Chips)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_DISCARD_CHIPS",
+        "amount": 30
+      }
+    }
+  },
+  {
+    "name": "Blue Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "+2 Chips for each remaining card in Deck (Currently + Chips)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_DECK_CHIPS",
+        "amount": 2
+      }
+    }
+  },
+  {
+    "name": "Business Card",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Played Face cards have a 1 in 2 chance to give $2 when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_FACE_MONEY",
+        "amount": 2,
+        "money_step": 2
+      },
+      "observation": "Expected face-card scoring income is aggregated in C; money-dependent score combinations remain explicitly unsupported."
+    }
+  },
+  {
+    "name": "Cavendish",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "3 Mult 1 in 1000 chance this card is destroy at end of round",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "xmult": 3
+      }
+    }
+  },
+  {
+    "name": "Chaos the Clown",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "1 free Reroll per shop",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Clever Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+80 Chips if played hand contains a Two Pair",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "TWO_PAIR",
+        "amount": 80
+      }
+    }
+  },
+  {
+    "name": "Crafty Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+80 Chips if played hand contains a Flush",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "FLUSH",
+        "amount": 80
+      }
+    }
+  },
+  {
+    "name": "Crazy Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+12 Mult if played hand contains a Straight",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "STRAIGHT",
+        "amount": 12
+      }
+    }
+  },
+  {
+    "name": "Credit Card",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 1,
+    "description": "Go up to -$20 in debt",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Delayed Gratification",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Earn $2 per discard if no discards are used by end of the round",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Devious Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+100 Chips if played hand contains a Straight",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "STRAIGHT",
+        "amount": 100
+      }
+    }
+  },
+  {
+    "name": "Droll Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+10 Mult if played hand contains a Flush",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "FLUSH",
+        "amount": 10
+      }
+    }
+  },
+  {
+    "name": "Drunkard",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+1 discard",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Extra discards are already included in the observed HUD counter."
+    }
+  },
+  {
+    "name": "Egg",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Gains $3 of sell value at end of round",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Sell value grows at round end; no current scoring effect. Sales are disabled."
+    }
+  },
+  {
+    "name": "Even Steven",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Played cards with even rank give +4 Mult when scored (10, 8, 6, 4, 2)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_EVEN_MULT",
+        "amount": 4
+      }
+    }
+  },
+  {
+    "name": "Faceless Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Earn $5 if 3 or more face cards are discarded at the same time",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Fortune Teller",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 6,
+    "description": "+1 Mult per card used this run (Currently )",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_TAROT_MULT",
+        "amount": 1
+      },
+      "api_required_state": {
+        "tarot_usage_scope": "run"
+      },
+      "observation": "Uses the public run-wide Tarot usage count, including Tarots used before acquiring this Joker. Tarot preparation increments it before scoring; Planets and Spectrals do not."
+    }
+  },
+  {
+    "name": "Gluttonous Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "Played cards with suit give +3 Mult when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_SUIT_MULT",
+        "level": 1,
+        "amount": 3
+      }
+    }
+  },
+  {
+    "name": "Golden Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 6,
+    "description": "Earn $4 at end of round",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Golden Ticket",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "Played Gold cards earn $4 when scored",
+    "unlock_requirement": "Play a 5 card hand that contains only Gold cards",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_GOLD_CARD_MONEY",
+        "amount": 4
+      }
+    }
+  },
+  {
+    "name": "Greedy Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "Played cards with suit give +3 Mult when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_SUIT_MULT",
+        "level": 2,
+        "amount": 3
+      }
+    }
+  },
+  {
+    "name": "Green Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "This Joker gains +1 Mult per hand played and -1 Mult per discard",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Gros Michel",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "+15 Mult 1 in 6 chance this card is destroyed at the end of the round",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "mult": 15
+      }
+    }
+  },
+  {
+    "name": "Half Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "+20 Mult if played hand contains 3 or fewer cards",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_HALF_MULT",
+        "amount": 20
+      }
+    }
+  },
+  {
+    "name": "Hallucination",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "1 in 2 chance to create a card when any Booster Pack is opened",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Creates a Tarot when a Booster Pack opens. This trigger is outside SELECTING_HAND scoring; any generated Tarot is read from a later public snapshot."
+    }
+  },
+  {
+    "name": "Hanging Chad",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Retrigger first played card used in scoring 2 additional times",
+    "unlock_requirement": "Beat a Boss Blind with a High Card",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_FIRST_CARD_RETRIGGER",
+        "amount": 2
+      }
+    }
+  },
+  {
+    "name": "Ice Cream",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "+100 Chips, -5 Chips for every hand played",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_FLAT_CHIPS",
+        "amount": 100
+      },
+      "observation": "Current values are read from the public API properties described by api_fields.",
+      "api_fields": {
+        "amount": [
+          "extra",
+          "chips"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 2,
+    "description": "+4 Mult",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "mult": 4
+      }
+    }
+  },
+  {
+    "name": "Jolly Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 3,
+    "description": "+8 Mult if played hand contains a Pair",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "PAIR",
+        "amount": 8
+      }
+    }
+  },
+  {
+    "name": "Juggler",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+1 hand size",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Lusty Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "Played cards with suit give +3 Mult when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_SUIT_MULT",
+        "level": 0,
+        "amount": 3
+      }
+    }
+  },
+  {
+    "name": "Mad Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+10 Mult if played hand contains a Two Pair",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "TWO_PAIR",
+        "amount": 10
+      }
+    }
+  },
+  {
+    "name": "Mail-In Rebate",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Earn $5 for each discarded , rank changes every round",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Misprint",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+0 - +23 Mult",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_RANDOM_MULT",
+        "amount": 23
+      },
+      "observation": "Independent uniform +0..23 Mult is convolved in C, at its real position in Joker order."
+    }
+  },
+  {
+    "name": "Mystic Summit",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "+15 Mult when 0 discards remaining",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NO_DISCARD_MULT",
+        "amount": 15
+      }
+    }
+  },
+  {
+    "name": "Odd Todd",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Played cards with odd rank give +31 Chips when scored (A, 9, 7, 5, 3)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_ODD_CHIPS",
+        "amount": 31
+      }
+    }
+  },
+  {
+    "name": "Photograph",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "First played face card gives 2 Mult when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_FIRST_FACE_XMULT",
+        "amount": 2
+      }
+    }
+  },
+  {
+    "name": "Popcorn",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "+20 Mult, -4 Mult per round played",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Current values are read from the public API properties described by api_fields.",
+      "api_fields": {
+        "mult": [
+          "mult"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Raised Fist",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "Adds double the rank of lowest card held in hand to Mult",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_RAISED_FIST"
+      }
+    }
+  },
+  {
+    "name": "Red Card",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "This Joker gains +3 Mult when any Booster Pack is skipped (Currently + Mult)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Reserved Parking",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 6,
+    "description": "Each face card held in hand has a 1 in 2 chance to give $1",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Ride the Bus",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 6,
+    "description": "This Joker gains +1 Mult per consecutive hand played without a scoring face card (Currently +)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Riff-raff",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 6,
+    "description": "When Blind is selected, create 2 Jokers",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Creation occurs when selecting the blind; current inventory is read afterwards."
+    }
+  },
+  {
+    "name": "Runner",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "Gains +15 Chips if played hand contains a Straight (Currently + Chips)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_HAND_CHIP_GROWTH",
+        "hand": "STRAIGHT",
+        "chips": 0,
+        "amount": 15
+      },
+      "api_fields": {
+        "chips": [
+          "extra",
+          "chips"
+        ],
+        "amount": [
+          "extra",
+          "chip_mod"
+        ]
+      },
+      "observation": "Current values are read from the public API properties described by api_fields."
+    }
+  },
+  {
+    "name": "Scary Face",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Played face cards give +30 Chips when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_FACE_CHIPS",
+        "amount": 30
+      }
+    }
+  },
+  {
+    "name": "Scholar",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Played Aces give +20 Chips and +4 Mult when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_RANK_BONUS",
+        "ranks": [
+          14
+        ],
+        "chips": 20,
+        "amount": 4
+      }
+    }
+  },
+  {
+    "name": "Shoot the Moon",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "+13 Mult for each Queen held in hand",
+    "unlock_requirement": "Play every Heart card in your deck in one round.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_HELD_LEVEL_MULT",
+        "level": 12,
+        "amount": 13
+      }
+    }
+  },
+  {
+    "name": "Sly Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 3,
+    "description": "+50 Chips if played hand contains a Pair",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "PAIR",
+        "amount": 50
+      }
+    }
+  },
+  {
+    "name": "Smiley Face",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Played face cards give +5 Mult when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_FACE_MULT",
+        "amount": 5
+      }
+    }
+  },
+  {
+    "name": "Splash",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 3,
+    "description": "Every played card counts in scoring",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SPLASH"
+      }
+    }
+  },
+  {
+    "name": "Square Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "This Joker gains +4 Chips if played hand has exactly 4 cards (Currently + Chips)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Supernova",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "Adds the number of times poker hand has been played to Mult",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Superposition",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Create a card if poker hand contains an Ace and a Straight",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Tarot creation does not change current scoring. Only publicly observed generated consumables are executed. Conditional future source opportunities are traced separately."
+    }
+  },
+  {
+    "name": "Swashbuckler",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Adds the sell value of all other owned Jokers to Mult",
+    "unlock_requirement": "Sell a total of 20 Joker cards",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SWASHBUCKLER_MULT"
+      }
+    }
+  },
+  {
+    "name": "To Do List",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Earn $4 if poker hand is a , poker hand changes at end of round",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Walkie Talkie",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "Each played 10 or 4 gives +10 Chips and +4 Mult when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_RANK_BONUS",
+        "ranks": [
+          10,
+          4
+        ],
+        "chips": 10,
+        "amount": 4
+      }
+    }
+  },
+  {
+    "name": "Wily Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+100 Chips if played hand contains a Three of a Kind",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_CHIPS",
+        "hand": "THREE_OF_A_KIND",
+        "amount": 100
+      }
+    }
+  },
+  {
+    "name": "Wrathful Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "common",
+    "cost": 5,
+    "description": "Played cards with suit give +3 Mult when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_SUIT_MULT",
+        "level": 3,
+        "amount": 3
+      }
+    }
+  },
+  {
+    "name": "Zany Joker",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "common",
+    "cost": 4,
+    "description": "+12 Mult if played hand contains a Three of a Kind",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_MULT",
+        "hand": "THREE_OF_A_KIND",
+        "amount": 12
+      }
+    }
+  },
+  {
+    "name": "Acrobat",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "X3 Mult on the final hand of the round",
+    "unlock_requirement": "Play 200 hands",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_FINAL_HAND_XMULT",
+        "xmult": 3
+      }
+    }
+  },
+  {
+    "name": "Arrowhead",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "Played cards with suit give +50 Chips when scored",
+    "unlock_requirement": "Have at least 30 cards with Spade suit in your deck"
+  },
+  {
+    "name": "Astronomer",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 8,
+    "description": "All cards and in the shop are free",
+    "unlock_requirement": "Discover every Planet card"
+  },
+  {
+    "name": "Blackboard",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "3 Mult if all cards held in hand are or",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_BLACKBOARD_XMULT",
+        "xmult": 3
+      }
+    }
+  },
+  {
+    "name": "Bloodstone",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "1 in 2 chance for played cards with Heart suit to give X1.5 Mult when scored",
+    "unlock_requirement": "Have at least 30 cards with Heart suit in your deck",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_BLOODSTONE",
+        "amount": 1.5,
+        "money_step": 2
+      },
+      "api_fields": {
+        "amount": [
+          "extra",
+          "Xmult"
+        ],
+        "money_step": [
+          "extra",
+          "odds"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Bootstraps",
+    "tags": [
+      "guide",
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "+2 Mult for every $5 you have (Currently + Mult)",
+    "unlock_requirement": "Have at least 2 Polychrome Jokers at the same time.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_MONEY_MULT",
+        "money_step": 5,
+        "amount": 2
+      }
+    }
+  },
+  {
+    "name": "Bull",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "+2 Chips for each dollar you have (Currently + Chips)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_MONEY_CHIPS",
+        "amount": 2
+      }
+    }
+  },
+  {
+    "name": "Burglar",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "When Blind is selected, gain +3 Hands and lose all discards",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Card Sharp",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "3 Mult if played poker hand has already been played this round",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Cartomancer",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Create a card when Blind is selected",
+    "unlock_requirement": "Discover every Tarot card.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Tarot creation does not change current scoring. Only publicly observed generated consumables are executed. Conditional future source opportunities are traced separately."
+    }
+  },
+  {
+    "name": "Castle",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "This Joker gains +3 Chips per discarded card, suit changes every round (Currently + Chips)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_FLAT_CHIPS",
+        "amount": 0
+      },
+      "observation": "Current accumulated Chips are read from visible_properties.extra.chips, including zero. Discard growth is re-observed after the action; no target suit or future Chips are inferred.",
+      "api_fields": {
+        "amount": [
+          "extra",
+          "chips"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Ceremonial Dagger",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "When Blind is selected, destroy Joker to the right and permanently add double its sell value to this Mult (Currently + Mult)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Certificate",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "When round begins, add a random playing card with a random seal to your hand",
+    "unlock_requirement": "Have a Gold playing card with a Gold Seal"
+  },
+  {
+    "name": "Cloud 9",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "Earn $1 for each 9 in your full deck at end of round (Currently $)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Constellation",
+    "tags": [
+      "guide",
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "This Joker gains 0.1 Mult every time a card is used (Currently Mult)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_PLANET_GROWTH",
+        "target": "TARGET_XMULT",
+        "xmult": 1,
+        "amount": 0.1
+      },
+      "observation": "Current multiplier and Planet increment are read from visible API values, not inferred from planets used.",
+      "api_fields": {
+        "xmult": [
+          "x_mult"
+        ],
+        "amount": [
+          "extra"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Diet Cola",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Sell this card to create a free Double Tag",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Dusk",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "Retrigger all played cards in the final hand of the round",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_LAST_RETRIGGER"
+      }
+    }
+  },
+  {
+    "name": "Erosion",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "+4 Mult for each card below 52 cards in your full deck",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Fibonacci",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 8,
+    "description": "Each plaed Ace, 2, 3, 5, or 8 gives +8 Mult when scored",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_RANK_BONUS",
+        "ranks": [
+          14,
+          2,
+          3,
+          5,
+          8
+        ],
+        "chips": 0,
+        "amount": 8
+      }
+    }
+  },
+  {
+    "name": "Flash Card",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "This Joker gains +2 Mult per reroll in the shop (Currently + Mult)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Flower Pot",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "3 Mult if poker hand contains a card, card, card, and card",
+    "unlock_requirement": "Reach Ante level 8"
+  },
+  {
+    "name": "Four Fingers",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "All Flushes and Straights can be made with 4 cards",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_FOUR_FINGERS"
+      }
+    }
+  },
+  {
+    "name": "Gift Card",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Add $1 of sell value to every Joker and Consumable card at end of round",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Gift Card adds sell value to Jokers and consumables at round end but has no direct hand-scoring effect. Current sell values are read from the API snapshot and remain available to modeled effects such as Swashbuckler."
+    }
+  },
+  {
+    "name": "Glass Joker",
+    "tags": [
+      "guide",
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "This Joker gains 0.75 Mult for every Glass Card that is destroyed (Currently Mult)",
+    "unlock_requirement": "Have at least 5 Glass Cards in your deck"
+  },
+  {
+    "name": "Hack",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Retrigger each played 2, 3, 4, or 5",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_LOW_RETRIGGER"
+      }
+    }
+  },
+  {
+    "name": "Hiker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "Every played card permanently gains +5 Chips when scored",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Hologram",
+    "tags": [
+      "guide",
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "This Joker gains 0.25 Mult every time a playing card is added to your deck (Currently Mult)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Current values are read from the public API properties described by api_fields.",
+      "api_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Joker Stencil",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 8,
+    "description": "1 Mult for each empty Joker slot Joker stencil included (Currently )",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_STENCIL_MULT",
+        "amount": 1
+      },
+      "api_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Loyalty Card",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "4 Mult every 6 hands played ( remaining)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Luchador",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "Sell this card to disable the current Boss Blind",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Lucky Cat",
+    "tags": [
+      "guide",
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "This Joker gains 0.25 Mult every time a Lucky card successfully triggers (Currently Mult)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Madness",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "When Small Blind or Big Blind is selected, gain 0.5 Mult and destroy a random Joker (Currently )",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Marble Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Adds one Stone card to deck when Blind is selected",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Matador",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "Earn $8 if played hand triggers the Boss Blind ability",
+    "unlock_requirement": "Defeat a Boss Blind in 1 hand without using any discards"
+  },
+  {
+    "name": "Merry Andy",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "+3 discards, -1 hand size",
+    "unlock_requirement": "Win a run in 12 or fewer rounds"
+  },
+  {
+    "name": "Midas Mask",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "All played face cards become Gold cards when scored",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Mime",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "Retrigger all card held in hand abilities",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_HELD_RETRIGGER"
+      }
+    }
+  },
+  {
+    "name": "Mr. Bones",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "Prevents Death if chips scored are at least 25% of required chips self destructs",
+    "unlock_requirement": "Lose 5 runs"
+  },
+  {
+    "name": "Onyx Agate",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "Played cards with suit give +7 Mult when scored",
+    "unlock_requirement": "Have at least 30 cards with Club suit in your deck"
+  },
+  {
+    "name": "Oops! All 6s",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 4,
+    "description": "Double all listed probabilities (ex: 1 in 3 -> 2 in 3)",
+    "unlock_requirement": "In one hand, earn at least 10,000 chips",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_OOPS_ALL_6S"
+      }
+    }
+  },
+  {
+    "name": "Pareidolia",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "All cards are considered Face cards",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_PAREIDOLIA"
+      }
+    }
+  },
+  {
+    "name": "Ramen",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Mult, loses 0.01 Mult per card discarded",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_DISCARD_DECAY_XMULT",
+        "xmult": 2,
+        "amount": 0.01
+      },
+      "api_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "observation": "Current XMult is observed from x_mult; native redraw evaluation applies the declared 0.01 decay per discarded card."
+    }
+  },
+  {
+    "name": "Rocket",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Earn $ at end of round. Gains $2 when Boss Blind is defeated",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Rough Gem",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "Played cards with suit earn $1 when scored",
+    "unlock_requirement": "Have at least 30 cards with Diamond suit in your deck"
+  },
+  {
+    "name": "Satellite",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Earn $1 at the end of round per unique card used this run (Currently $)",
+    "unlock_requirement": "Have at least $400."
+  },
+  {
+    "name": "Seance",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "If played poker hand is a Straight Flush, create a random Spectral card (must have room)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Seeing Double",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "2 Mult if played hand has a scoring Club card and a scoring card of any other suit",
+    "unlock_requirement": "Play a hand that contains four 7 of Clubs",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SEEING_DOUBLE_MULT",
+        "amount": 2
+      }
+    }
+  },
+  {
+    "name": "Seltzer",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Retrigger all cards played for the next hands",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Shortcut",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "Allows Straights to be made with gaps of 1 rank (ex: 10 8 6 5 3)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SHORTCUT"
+      }
+    }
+  },
+  {
+    "name": "Showman",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "Joker, , , and cards may appear multiple times",
+    "unlock_requirement": "Reach Ante level 4"
+  },
+  {
+    "name": "Sixth Sense",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "If first hand of round is a single 6, destroy it and create a card",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Smeared Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "and count as the same suit, and count as the same suit",
+    "unlock_requirement": "Have at least 3 Wild Card in your deck",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SMEARED"
+      }
+    }
+  },
+  {
+    "name": "Sock and Buskin",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Retrigger all played face cards",
+    "unlock_requirement": "Play a total of 300 face cards",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_FACE_RETRIGGER"
+      }
+    }
+  },
+  {
+    "name": "Space Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "1 in 4 chance to upgrade level of played poker hand",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SPACE_LEVEL_UP",
+        "amount": 4
+      },
+      "observation": "Upgrade probability uses visible API extra as denominator; current hand levels are re-read after every action.",
+      "api_fields": {
+        "amount": [
+          "extra"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Spare Trousers",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "This Joker gains +2 Mult if played hand contains a Two Pair (Currently + Mult)",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_HAND_GROWTH",
+        "hand": "TWO_PAIR",
+        "mult": 0,
+        "amount": 2
+      },
+      "observation": "Current values are read from the public API properties described by api_fields.",
+      "api_fields": {
+        "mult": [
+          "mult"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Steel Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "This Joker gains 0.2 Mult for each Steel Card in your full deck (Currently Mult)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Stone Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "This Joker gains +25 Chips for each Stone Card in your full deck (Currently + Chips)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "The Idol",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "Each played target rank and suit gives 2 Mult when scored; target changes every round",
+    "unlock_requirement": "In one hand, earn at least 1,000,000 chips",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_IDOL"
+      },
+      "observation": "C matches the publicly displayed current-round target rank and suit exactly; it does not inspect RNG or future targets.",
+      "api_fields": {
+        "amount": ["extra"],
+        "level": ["idol_target_rank_id"],
+        "target": ["idol_target_suit_id"]
+      }
+    }
+  },
+  {
+    "name": "Throwback",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "0.25 Mult for each Blind skipped this run (Currently Mult)",
+    "unlock_requirement": "Continue a saved run from the main menu"
+  },
+  {
+    "name": "To the Moon",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 5,
+    "description": "Earn an extra $1 of interest for every $5 you have at end of round",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Trading Card",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "If first discard of round has only 1 card, destroy it and earn $3",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Troubadour",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "+2 hand size, -1 hands per round",
+    "unlock_requirement": "Win 5 consecutive rounds by playing only 1 hand"
+  },
+  {
+    "name": "Turtle Bean",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "uncommon",
+    "cost": 6,
+    "description": "+5 hand size, reduces by 1 each round",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Vampire",
+    "tags": [
+      "guide",
+      "auto"
+    ],
+    "rarity": "uncommon",
+    "cost": 7,
+    "description": "This Joker gains 0.1 Mult per scoring Enhanced card played, removes card Enhancement (Currently Mult)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Ancient Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "Each played card with suit gives 1.5 Mult when scored suit changes at end of round",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Baron",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "Each King held in hand gives 1.5 Mult",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_HELD_LEVEL_XMULT",
+        "level": 13,
+        "amount": 1.5
+      }
+    }
+  },
+  {
+    "name": "Baseball Card",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "Uncommon Jokers each give 1.5 Mult",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Blueprint",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 10,
+    "description": "Copies ability of Joker to the right",
+    "unlock_requirement": "Win a run",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_BLUEPRINT"
+      }
+    }
+  },
+  {
+    "name": "Brainstorm",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 10,
+    "description": "Copies the ability of the leftmost Joker",
+    "unlock_requirement": "Discard a Royal Flush.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_BRAINSTORM"
+      }
+    }
+  },
+  {
+    "name": "Burnt Joker",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "Upgrade the level of the first discarded poker hand each round",
+    "unlock_requirement": "Sell 50 cards."
+  },
+  {
+    "name": "Campfire",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 9,
+    "description": "This Joker gains 0.25 Mult for each card sold, resets when Boss Blind is defeated (Currently Mult)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "DNA",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "If first hand of round has only 1 card, add a permanent copy to deck and draw it to hand",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Driver's License",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 7,
+    "description": "X3 Mult if you have at least 16 Enhanced cards in your full deck",
+    "unlock_requirement": "Enhance 16 cards in your deck"
+  },
+  {
+    "name": "Hit the Road",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "This Joker gains 0.5 Mult for every Jack discarded this round (Currently )",
+    "unlock_requirement": "Discard 5 Jacks at the same time."
+  },
+  {
+    "name": "Invisible Joker",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "After 2 rounds, sell this card to duplicate a random Joker (Currently /2)",
+    "unlock_requirement": "Win a run without ever having more than 4 Jokers"
+  },
+  {
+    "name": "Obelisk",
+    "tags": [
+      "guide",
+      "auto"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "This Joker gains 0.2 Mult per consecutive hand played without playing your most played poker hand (Currently Mult)",
+    "unlock_requirement": "Available from start."
+  },
+  {
+    "name": "Stuntman",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 7,
+    "description": "+250 Chips, -2 hand size",
+    "unlock_requirement": "Earn at least 100 million (100,000,000) Chips in a single hand.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_FLAT_CHIPS",
+        "amount": 250
+      }
+    }
+  },
+  {
+    "name": "The Duo",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "2 Mult if played hand contains a Pair",
+    "unlock_requirement": "Win a run without playing a Pair.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "PAIR",
+        "xmult": 2
+      }
+    }
+  },
+  {
+    "name": "The Family",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "4 Mult if played hand contains a Four of a Kind",
+    "unlock_requirement": "Win a run without playing a Four of a Kind.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "FOUR_OF_A_KIND",
+        "xmult": 4
+      }
+    }
+  },
+  {
+    "name": "The Order",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "3 Mult if played hand contains a Straight",
+    "unlock_requirement": "Win a run without playing a Straight.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "STRAIGHT",
+        "xmult": 3
+      }
+    }
+  },
+  {
+    "name": "The Tribe",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "2 Mult if played hand contains a Flush",
+    "unlock_requirement": "Win a run without playing a Flush.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "FLUSH",
+        "xmult": 2
+      }
+    }
+  },
+  {
+    "name": "The Trio",
+    "tags": [
+      "auto"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "3 Mult if played hand contains a Three of a Kind",
+    "unlock_requirement": "Win a run without playing a Three of a Kind.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_CONTAINS_XMULT",
+        "hand": "THREE_OF_A_KIND",
+        "xmult": 3
+      }
+    }
+  },
+  {
+    "name": "Vagabond",
+    "tags": [
+      "manual"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "Create a card if hand is played with $4 or less",
+    "unlock_requirement": "Available from start.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_NONE"
+      },
+      "observation": "Tarot creation does not change current scoring. Only publicly observed generated consumables are executed. Conditional future source opportunities are traced separately."
+    }
+  },
+  {
+    "name": "Wee Joker",
+    "tags": [
+      "guide",
+      "auto"
+    ],
+    "rarity": "rare",
+    "cost": 8,
+    "description": "This Joker gains +8 Chips when each played 2 is scored (Currently + Chips)",
+    "unlock_requirement": "Win a run in 18 or fewer rounds",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_WEE_CHIPS",
+        "chips": 0,
+        "amount": 8
+      },
+      "observation": "Current values are read from the public API properties described by api_fields.",
+      "api_fields": {
+        "chips": [
+          "extra",
+          "chips"
+        ],
+        "amount": [
+          "extra",
+          "chip_mod"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Canio",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "legendary",
+    "cost": 20,
+    "description": "This Joker gains 1 Mult when a face card is destroyed (Currently Mult)",
+    "unlock_requirement": "Find this Joker from the Soul card."
+  },
+  {
+    "name": "Chicot",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "legendary",
+    "cost": 20,
+    "description": "Disables effect of every Boss Blind",
+    "unlock_requirement": "Find this Joker from the Soul card."
+  },
+  {
+    "name": "Perkeo",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "legendary",
+    "cost": 20,
+    "description": "Creates a copy of 1 random consumable card in your possession at the end of the shop",
+    "unlock_requirement": "Find this Joker from the Soul card."
+  },
+  {
+    "name": "Triboulet",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "legendary",
+    "cost": 20,
+    "description": "Played Kings and Queens each give 2 Mult when scored",
+    "unlock_requirement": "Find this Joker from the Soul card.",
+    "pairplay": {
+      "jocker": {
+        "effect": "JOCKER_SCORED_RANK_XMULT",
+        "ranks": [
+          12,
+          13
+        ],
+        "amount": 2
+      }
+    }
+  },
+  {
+    "name": "Yorick",
+    "tags": [
+      "guide",
+      "manual"
+    ],
+    "rarity": "legendary",
+    "cost": 20,
+    "description": "This Joker gains 1 Mult every 23 [23] cards discarded (Currently Mult)",
+    "unlock_requirement": "Find this Joker from the Soul card."
+  }
+]

@@ -1,0 +1,1055 @@
+{
+  "schema_version": 1,
+  "source": "Installed Balatro 1.0.1o-FULL; create_card_for_shop, Card.open, get_current_pool, create_card, Card.set_cost; no RNG or future offers inspected",
+  "computation": {
+    "offer_samples": 32,
+    "offer_exact_limit": 512,
+    "max_market_native_calls": 80000,
+    "market_seed": 0,
+    "confidence_alpha": 0.05,
+    "response_native_calls": 1000000
+  },
+  "packs": {
+    "p_arcana_normal_1": {
+      "name": "Arcana Pack",
+      "kind": "Arcana",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_arcana_normal_2": {
+      "name": "Arcana Pack",
+      "kind": "Arcana",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_arcana_normal_3": {
+      "name": "Arcana Pack",
+      "kind": "Arcana",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_arcana_normal_4": {
+      "name": "Arcana Pack",
+      "kind": "Arcana",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_arcana_jumbo_1": {
+      "name": "Jumbo Arcana Pack",
+      "kind": "Arcana",
+      "size": 5,
+      "choose": 1,
+      "base_cost": 6,
+      "weight": 1.0
+    },
+    "p_arcana_jumbo_2": {
+      "name": "Jumbo Arcana Pack",
+      "kind": "Arcana",
+      "size": 5,
+      "choose": 1,
+      "base_cost": 6,
+      "weight": 1.0
+    },
+    "p_arcana_mega_1": {
+      "name": "Mega Arcana Pack",
+      "kind": "Arcana",
+      "size": 5,
+      "choose": 2,
+      "base_cost": 8,
+      "weight": 0.25
+    },
+    "p_arcana_mega_2": {
+      "name": "Mega Arcana Pack",
+      "kind": "Arcana",
+      "size": 5,
+      "choose": 2,
+      "base_cost": 8,
+      "weight": 0.25
+    },
+    "p_celestial_normal_1": {
+      "name": "Celestial Pack",
+      "kind": "Celestial",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_celestial_normal_2": {
+      "name": "Celestial Pack",
+      "kind": "Celestial",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_celestial_normal_3": {
+      "name": "Celestial Pack",
+      "kind": "Celestial",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_celestial_normal_4": {
+      "name": "Celestial Pack",
+      "kind": "Celestial",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_celestial_jumbo_1": {
+      "name": "Jumbo Celestial Pack",
+      "kind": "Celestial",
+      "size": 5,
+      "choose": 1,
+      "base_cost": 6,
+      "weight": 1.0
+    },
+    "p_celestial_jumbo_2": {
+      "name": "Jumbo Celestial Pack",
+      "kind": "Celestial",
+      "size": 5,
+      "choose": 1,
+      "base_cost": 6,
+      "weight": 1.0
+    },
+    "p_celestial_mega_1": {
+      "name": "Mega Celestial Pack",
+      "kind": "Celestial",
+      "size": 5,
+      "choose": 2,
+      "base_cost": 8,
+      "weight": 0.25
+    },
+    "p_celestial_mega_2": {
+      "name": "Mega Celestial Pack",
+      "kind": "Celestial",
+      "size": 5,
+      "choose": 2,
+      "base_cost": 8,
+      "weight": 0.25
+    },
+    "p_spectral_normal_1": {
+      "name": "Spectral Pack",
+      "kind": "Spectral",
+      "size": 2,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 0.3
+    },
+    "p_spectral_normal_2": {
+      "name": "Spectral Pack",
+      "kind": "Spectral",
+      "size": 2,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 0.3
+    },
+    "p_spectral_jumbo_1": {
+      "name": "Jumbo Spectral Pack",
+      "kind": "Spectral",
+      "size": 4,
+      "choose": 1,
+      "base_cost": 6,
+      "weight": 0.3
+    },
+    "p_spectral_mega_1": {
+      "name": "Mega Spectral Pack",
+      "kind": "Spectral",
+      "size": 4,
+      "choose": 2,
+      "base_cost": 8,
+      "weight": 0.07
+    },
+    "p_standard_normal_1": {
+      "name": "Standard Pack",
+      "kind": "Standard",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_standard_normal_2": {
+      "name": "Standard Pack",
+      "kind": "Standard",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_standard_normal_3": {
+      "name": "Standard Pack",
+      "kind": "Standard",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_standard_normal_4": {
+      "name": "Standard Pack",
+      "kind": "Standard",
+      "size": 3,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 1.0
+    },
+    "p_standard_jumbo_1": {
+      "name": "Jumbo Standard Pack",
+      "kind": "Standard",
+      "size": 5,
+      "choose": 1,
+      "base_cost": 6,
+      "weight": 1.0
+    },
+    "p_standard_jumbo_2": {
+      "name": "Jumbo Standard Pack",
+      "kind": "Standard",
+      "size": 5,
+      "choose": 1,
+      "base_cost": 6,
+      "weight": 1.0
+    },
+    "p_standard_mega_1": {
+      "name": "Mega Standard Pack",
+      "kind": "Standard",
+      "size": 5,
+      "choose": 2,
+      "base_cost": 8,
+      "weight": 0.25
+    },
+    "p_standard_mega_2": {
+      "name": "Mega Standard Pack",
+      "kind": "Standard",
+      "size": 5,
+      "choose": 2,
+      "base_cost": 8,
+      "weight": 0.25
+    },
+    "p_buffoon_normal_1": {
+      "name": "Buffoon Pack",
+      "kind": "Buffoon",
+      "size": 2,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 0.6
+    },
+    "p_buffoon_normal_2": {
+      "name": "Buffoon Pack",
+      "kind": "Buffoon",
+      "size": 2,
+      "choose": 1,
+      "base_cost": 4,
+      "weight": 0.6
+    },
+    "p_buffoon_jumbo_1": {
+      "name": "Jumbo Buffoon Pack",
+      "kind": "Buffoon",
+      "size": 4,
+      "choose": 1,
+      "base_cost": 6,
+      "weight": 0.6
+    },
+    "p_buffoon_mega_1": {
+      "name": "Mega Buffoon Pack",
+      "kind": "Buffoon",
+      "size": 4,
+      "choose": 2,
+      "base_cost": 8,
+      "weight": 0.15
+    }
+  },
+  "joker_compatibility": {
+    "Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Greedy Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Lusty Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Wrathful Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Gluttonous Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Jolly Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Zany Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Mad Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Crazy Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Droll Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Sly Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Wily Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Clever Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Devious Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Crafty Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Half Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Joker Stencil": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Four Fingers": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Mime": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Credit Card": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Ceremonial Dagger": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Banner": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Mystic Summit": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Marble Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Loyalty Card": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "8 Ball": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Misprint": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Dusk": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Raised Fist": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Chaos the Clown": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Fibonacci": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Steel Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Scary Face": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Abstract Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Delayed Gratification": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Hack": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Pareidolia": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Gros Michel": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Even Steven": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Odd Todd": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Scholar": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Business Card": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Supernova": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Ride the Bus": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Space Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Egg": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Burglar": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Blackboard": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Runner": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Ice Cream": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "DNA": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Splash": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Blue Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Sixth Sense": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Constellation": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Hiker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Faceless Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Green Joker": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Superposition": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "To Do List": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Cavendish": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Card Sharp": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Red Card": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Madness": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Square Joker": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Seance": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Riff-raff": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Vampire": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Shortcut": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Hologram": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Vagabond": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Baron": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Cloud 9": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Rocket": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Obelisk": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Midas Mask": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Luchador": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Photograph": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Gift Card": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Turtle Bean": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Erosion": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Reserved Parking": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Mail-In Rebate": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "To the Moon": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Hallucination": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Fortune Teller": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Juggler": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Drunkard": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Stone Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Golden Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Lucky Cat": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Baseball Card": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Bull": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Diet Cola": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Trading Card": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Flash Card": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Popcorn": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Spare Trousers": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Ancient Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Ramen": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Walkie Talkie": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Seltzer": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Castle": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Smiley Face": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Campfire": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Golden Ticket": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Mr. Bones": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Acrobat": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Sock and Buskin": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Swashbuckler": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Troubadour": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Certificate": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Smeared Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Throwback": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Hanging Chad": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Rough Gem": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Bloodstone": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Arrowhead": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Onyx Agate": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Glass Joker": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Showman": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Flower Pot": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Blueprint": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Wee Joker": {
+      "eternal_compat": true,
+      "perishable_compat": false
+    },
+    "Merry Andy": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Oops! All 6s": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "The Idol": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Seeing Double": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Matador": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Hit the Road": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "The Duo": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "The Trio": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "The Family": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "The Order": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "The Tribe": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Stuntman": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Invisible Joker": {
+      "eternal_compat": false,
+      "perishable_compat": true
+    },
+    "Brainstorm": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Satellite": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Shoot the Moon": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Driver's License": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Cartomancer": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Astronomer": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Burnt Joker": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Bootstraps": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Canio": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Triboulet": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Yorick": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Chicot": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    },
+    "Perkeo": {
+      "eternal_compat": true,
+      "perishable_compat": true
+    }
+  },
+  "playing_cards": {
+    "enhanced_probability": 0.4,
+    "illusion_edition_probability": 0.2,
+    "illusion_edition_weights": {
+      "foil": 0.5,
+      "holo": 0.35,
+      "polychrome": 0.15
+    },
+    "standard_edition_modifier": 2,
+    "standard_seal_probability": 0.2,
+    "seals": [
+      "Red",
+      "Blue",
+      "Gold",
+      "Purple"
+    ],
+    "enhancements": [
+      "m_bonus",
+      "m_mult",
+      "m_wild",
+      "m_glass",
+      "m_steel",
+      "m_stone",
+      "m_gold",
+      "m_lucky"
+    ]
+  },
+  "sticker_probabilities": {
+    "eternal": 0.3,
+    "perishable": 0.3,
+    "rental": 0.3
+  },
+  "omen_globe_spectral_probability": 0.2,
+  "pack_direct_effects": {
+    "Black Hole": {
+      "op": "all_planets",
+      "levels": 1
+    },
+    "Talisman": {
+      "op": "seal",
+      "value": "SEAL_GOLD",
+      "count": 1
+    },
+    "Deja Vu": {
+      "op": "seal",
+      "value": "SEAL_RED",
+      "count": 1
+    },
+    "Trance": {
+      "op": "seal",
+      "value": "SEAL_BLUE",
+      "count": 1
+    },
+    "Medium": {
+      "op": "seal",
+      "value": "SEAL_PURPLE",
+      "count": 1
+    },
+    "Familiar": {
+      "op": "random_deck_addition",
+      "destroy": 1,
+      "count": 3,
+      "ranks": [
+        11,
+        12,
+        13
+      ],
+      "enhancements": {
+        "ENCHANT_BONUS": 0.14285714285714285,
+        "ENCHANT_MULT": 0.14285714285714285,
+        "ENCHANT_WILD": 0.14285714285714285,
+        "ENCHANT_GLASS": 0.14285714285714285,
+        "ENCHANT_STEEL": 0.14285714285714285,
+        "ENCHANT_GOLD": 0.14285714285714285,
+        "ENCHANT_LUCKY": 0.14285714285714285
+      },
+      "suits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "Grim": {
+      "op": "random_deck_addition",
+      "destroy": 1,
+      "count": 2,
+      "ranks": [
+        14
+      ],
+      "enhancements": {
+        "ENCHANT_BONUS": 0.14285714285714285,
+        "ENCHANT_MULT": 0.14285714285714285,
+        "ENCHANT_WILD": 0.14285714285714285,
+        "ENCHANT_GLASS": 0.14285714285714285,
+        "ENCHANT_STEEL": 0.14285714285714285,
+        "ENCHANT_GOLD": 0.14285714285714285,
+        "ENCHANT_LUCKY": 0.14285714285714285
+      },
+      "suits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "Incantation": {
+      "op": "random_deck_addition",
+      "destroy": 1,
+      "count": 4,
+      "ranks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "enhancements": {
+        "ENCHANT_BONUS": 0.14285714285714285,
+        "ENCHANT_MULT": 0.14285714285714285,
+        "ENCHANT_WILD": 0.14285714285714285,
+        "ENCHANT_GLASS": 0.14285714285714285,
+        "ENCHANT_STEEL": 0.14285714285714285,
+        "ENCHANT_GOLD": 0.14285714285714285,
+        "ENCHANT_LUCKY": 0.14285714285714285
+      },
+      "suits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "fallbacks": {
+    "Joker": "Joker",
+    "Tarot": "Strength",
+    "Planet": "Pluto",
+    "Spectral": "Incantation"
+  },
+  "ordinary_generation_excludes_tags": [
+    "tag_uncommon",
+    "tag_rare",
+    "tag_negative",
+    "tag_foil",
+    "tag_holo",
+    "tag_polychrome",
+    "tag_coupon"
+  ],
+  "active_model": "graph-v3",
+  "enhancement_components": {
+    "ENCHANT_NONE": {},
+    "ENCHANT_BONUS": {
+      "chips": 30
+    },
+    "ENCHANT_MULT": {
+      "mult": 4
+    },
+    "ENCHANT_WILD": {
+      "wild": 1
+    },
+    "ENCHANT_GLASS": {
+      "xmult": 2
+    },
+    "ENCHANT_STEEL": {
+      "held_xmult": 1.5
+    },
+    "ENCHANT_GOLD": {
+      "held_dollars": 3
+    },
+    "ENCHANT_LUCKY": {
+      "mult": 4.0
+    }
+  },
+  "pack_weight_source": {
+    "source": "installed vanilla game.lua G.P_CENTERS.p_*",
+    "sha256": "bbc67bd3fbadd1ea3f3f0aba07ef8596118d89ff1e9758718f9e17c07a96e912",
+    "scope": "ordinary pack weights; first-shop forced Buffoon and tags are separate rules"
+  }
+}

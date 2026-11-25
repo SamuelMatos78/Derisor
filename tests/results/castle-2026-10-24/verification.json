@@ -1,0 +1,22 @@
+{
+  "cause": "Missing Castle catalog mapping; existing JOCKER_FLAT_CHIPS is sufficient.",
+  "c_engine_modified": false,
+  "api_restarted": false,
+  "game_actions_executed": 0,
+  "checks": {
+    "bridge_tests": "40 passed",
+    "make check-all": "passed (native C and 35 Python tests)",
+    "pairplay --observe --stop-at-shop": "passed against the open game"
+  },
+  "live": {
+    "castle_chips": 0,
+    "predicted_score": 144,
+    "hands_before": 6,
+    "hands_after": 6,
+    "discards_before": 3,
+    "discards_after": 3,
+    "api_connected": true,
+    "last_error": null
+  },
+  "limitation": "Current API snapshot does not expose Castle target suit; discard growth is re-observed, not optimized or inferred."
+}

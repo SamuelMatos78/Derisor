@@ -1,0 +1,1 @@
+{"seconds": 33.359034604989574, "rss_kib": 29224, "status": "evaluated", "recommended": "open_pack", "reroll": {"status": "evaluated", "recommended": false, "reason": "observed plan is at least as good after costs", "slots": 2}, "packs": 2, "native": {"used": 7992, "limit": 80000}}

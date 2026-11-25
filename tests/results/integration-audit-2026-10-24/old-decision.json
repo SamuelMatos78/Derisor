@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "state_revision": 5168,
+  "action_revision": 3744,
+  "decision": {
+    "protocol_version": 1,
+    "action": {
+      "type": "DISCARD_CARDS",
+      "targets": [
+        {
+          "slot": 4,
+          "id": "hand:129901"
+        },
+        {
+          "slot": 5,
+          "id": "hand:129966"
+        },
+        {
+          "slot": 7,
+          "id": "hand:129896"
+        }
+      ]
+    },
+    "evaluation": {
+      "hand": "Straight",
+      "hand_id": 4,
+      "play_slots": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "chips": 55,
+      "mult": 4,
+      "lucky_step": 20,
+      "lucky_processings": 0,
+      "scored_processings": 5,
+      "held_queens": 0,
+      "required_hits": 1,
+      "win_probability": 0,
+      "expected_score": 220,
+      "expected_money": 0,
+      "permanent_mult": 0,
+      "permanent_xmult": 0
+    },
+    "inferences": [],
+    "bridge_action": {
+      "type": "discard_cards",
+      "cards": [
+        "hand:129901",
+        "hand:129966",
+        "hand:129896"
+      ]
+    },
+    "information_boundary": {
+      "draw_pile_cards_read": false,
+      "rng_or_seed_read": false
+    }
+  }
+}

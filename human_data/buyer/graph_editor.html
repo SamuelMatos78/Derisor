@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buyer · Raio X do grafo</title>
+  <link rel="stylesheet" href="/graph_editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">B</div>
+    <div class="brand-copy"><div class="eyebrow">DERISOR · HUMAN DATA</div><h1>Buyer <span>raio X</span></h1></div>
+    <div class="top-stats"><span id="item-count">… itens</span><i></i><span id="edge-count">… ligações</span><i></i><span class="status-dot"></span><span>motor C</span></div>
+    <button id="save-all" class="primary">Salvar e ativar <kbd>Ctrl S</kbd></button>
+  </header>
+  <nav class="tabs" aria-label="Visões do grafo">
+    <button class="tab active" data-view="items"><span class="tab-icon">⌘</span> Rede de itens</button>
+    <button class="tab" data-view="skip"><span class="tab-icon">⇢</span> Decisão de Skip</button>
+    <button class="tab" data-view="policy">Perfis e políticas</button>
+    <button class="tab" data-view="learning">Partidas</button>
+    <span class="tab-note">Potencial por mecanismo · build, Ante e dinheiro · compra confirmada pelo C.</span>
+  </nav>
+  <main>
+    <section id="items-view" class="workspace">
+      <aside class="left-rail">
+        <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Buscar coringa ou carta"></label>
+        <details class="category-details"><summary>TIPO DE ITEM</summary><div id="kind-filters" class="kind-filters"></div></details>
+        <div class="filter-title context-heading">CONTEXTO DO GRAFO</div>
+        <label class="range-control"><span>Ante <b id="ante-value">1</b></span><input id="ante" type="range" min="1" max="24" value="1"></label>
+        <label class="range-control"><span>Dinheiro <b>$<span id="money-value">20</span></b></span><input id="money" type="range" min="0" max="100" value="20"></label>
+        <section class="build-panel">
+          <div class="filter-title">AJUSTE COMUM (OPCIONAL)</div>
+          <p class="hint">Ajuste comum a todos os itens. Positivo incentiva compras; negativo exige mais benefício.</p>
+          <div class="formula-grid base-grid">
+            <label>Base na Ante 1<input id="global-base" class="base-input" type="number" min="-10000" max="10000" step="any" value="0" required></label>
+            <label>Variação por Ante<input id="global-per-ante" class="base-input" type="number" min="-10000" max="10000" step="any" value="0" required></label>
+          </div>
+          <p class="equation">valor = base + variação × (Ante − 1)</p>
+          <div class="formula-preview"><span>No contexto atual</span><b id="global-value-preview">0.00</b></div>
+        </section>
+        <section class="build-panel">
+          <div class="section-head"><span>MINHA BUILD</span><button id="clear-build" class="text-button">Limpar</button></div>
+          <div id="build-selected" class="build-selected"></div>
+          <label>Ante final <input id="final-ante" type="number" min="1" max="24" value="8"></label>
+          <label>Mãos por blind <input id="build-hands" type="number" min="1" max="16" value="4"></label>
+          <p class="hint">Shift + clique adiciona à build. A ordem escolhida é exibida nas condições de ativação. Cenário: baralho padrão, sem renda futura presumida.</p>
+          <div id="build-context" class="hint"></div>
+          <div id="build-ranking-title" class="filter-title">POTENCIAL NO CONTEXTO</div><div id="build-ranking"></div>
+        </section>
+        <div class="legend">
+          <div><i class="line attract"></i><span>Atração</span></div>
+          <div><i class="line repel"></i><span>Repulsão</span></div>
+          <div><i class="line edited"></i><span>Regra editada</span></div>
+        </div>
+        <p class="hint">Selecione um item para abrir suas ligações. Arraste os cartões para reorganizar a tela.</p>
+      </aside>
+      <section class="canvas-wrap">
+        <div class="canvas-head"><div><span class="live-pill">GRAFO COMPILADO</span><span id="context-caption">Ante 1 · $20</span></div><div class="canvas-actions"><button id="fit" class="icon-button" title="Enquadrar">⤢</button></div></div>
+        <canvas id="graph" aria-label="Grafo de conexões dos itens do Buyer"></canvas>
+        <div class="canvas-foot"><span>Relações derivadas de human_data e conexões editadas</span><span id="edge-meter">Clique em um cartão para ver relações</span></div>
+      </section>
+      <aside class="inspector">
+        <div id="empty-inspector" class="empty-inspector"><div class="empty-orbit">◎</div><h2>Escolha um item</h2><p>Veja imagens, relações, dependências e como a Ante e o dinheiro alteram as conexões.</p></div>
+        <div id="node-inspector" hidden>
+          <div class="inspector-top"><div id="node-art" class="node-art"></div><button id="close-node" class="icon-button">×</button></div>
+          <button id="toggle-build" class="primary full">Adicionar à build</button><p id="native-coverage" class="hint"></p><label>Prioridade deste item <input id="item-priority" type="number" min="-10000" max="10000" value="0"></label><div id="node-kind" class="eyebrow"></div><h2 id="node-name"></h2><p id="node-desc" class="node-desc"></p>
+          <section class="build-panel">
+            <div class="filter-title">VALOR-BASE DO ITEM</div>
+            <p class="hint">Independe das sinergias da build. Valores negativos incentivam a troca deste item. A segurança nativa continua prevalecendo.</p>
+            <div class="formula-grid base-grid">
+              <label>Base na Ante 1<input id="item-base" class="base-input" type="number" min="-10000" max="10000" step="any" value="0" required></label>
+              <label>Variação por Ante<input id="item-per-ante" class="base-input" type="number" min="-10000" max="10000" step="any" value="0" required></label>
+            </div>
+            <div class="formula-preview"><span>Global + item nesta Ante</span><b id="item-value-preview">0.00</b></div>
+          </section>
+          <div class="section-head"><span>LIGAÇÕES</span><button id="add-edge" class="text-button">＋ Nova ligação</button></div>
+          <div id="node-edges" class="node-edges"></div>
+          <div id="edge-editor" class="edge-editor" hidden>
+            <div class="section-head"><span>EDITAR RELAÇÃO</span><button id="cancel-edge" class="text-button">Cancelar</button></div>
+            <label>Item conectado<select id="edge-target"></select></label>
+            <label>Relação<select id="edge-polarity"><option value="attract">Atrai</option><option value="repel">Repele</option></select></label>
+            <label>Por quê?<input id="edge-reason" maxlength="160" placeholder="Ex.: ambos aproveitam cartas de Pedra"></label>
+            <div class="formula-title">FÓRMULA DE INTENSIDADE</div>
+            <div class="equation">força = limitar(base + passo × (Ante − 1) + taxa × ($ / 100), 0, 5)</div>
+            <div class="formula-grid">
+              <label>Base<input id="edge-base" type="number" min="0" max="5" step=".1" value="1"></label>
+              <label>Por Ante<input id="edge-ante" type="number" min="-5" max="5" step=".05" value="0"></label>
+              <label>Por $100<input id="edge-money" type="number" min="-5" max="5" step=".05" value="0"></label>
+            </div>
+            <label>Condições opcionais (JSON)<textarea id="edge-conditions" rows="3" spellcheck="false">[]</textarea></label>
+            <div class="formula-preview"><span>Força no contexto atual</span><b id="edge-preview">1.00</b></div>
+            <button id="apply-edge" class="primary full">Aplicar ligação</button>
+          </div>
+          <div class="resource-box"><div class="resource-icon">$</div><div><b id="money-dependency">Pontuação nativa calculada pelo C</b><span id="resource-note">Atrações e repulsões editadas podem variar com Ante e dinheiro. As relações públicas não editadas têm peso unitário.</span></div></div>
+          <div id="growth-box" class="growth-box"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="skip-view" class="skip-workspace" hidden>
+      <div class="skip-intro">
+        <div><span class="live-pill">SEGUNDA REDE · SKIP</span><h2>Pular uma Blind troca loja por recompensa</h2><p>O grafo compara as duas rotas no mesmo ponto: sobreviver primeiro, avaliar a utilidade e o dinheiro depois.</p></div>
+        <div class="skip-context"><label>Ante <input id="skip-ante" type="number" min="1" max="8" value="1"></label><label>Dinheiro <input id="skip-money" type="number" min="0" max="1000" value="20"></label></div>
+      </div>
+      <div id="skip-flow" class="skip-flow"></div>
+      <div class="skip-bottom">
+        <section class="formula-card"><span class="eyebrow">ORDEM DE DECISÃO</span><h3>Prioridade do Buyer</h3><div class="lex-row"><b>1</b><div><strong>Sobrevivência</strong><span>P(ganhar ao pular) contra P(ganhar jogando)</span></div></div><div class="lex-row"><b>2</b><div><strong>Utilidade acumulada</strong><span>Inclui os efeitos esperados das recompensas</span></div></div><div class="lex-row"><b>3</b><div><strong>Dinheiro e loja</strong><span>Recompensa contra pagamento e oportunidade perdida</span></div></div><p>As probabilidades usam o estado público e a distribuição atual de respostas C. Não usam a seed, a ordem de compra nem uma previsão do RNG.</p></section>
+        <section class="tag-card"><div class="section-head"><div><span class="eyebrow">HUMAN_DATA · SKIPS.JSON</span><h3>Parâmetros das recompensas</h3></div><select id="tag-select"></select></div><div id="tag-editor"></div><div id="tag-formula" class="equation tag-equation"></div></section>
+      </div>
+    </section>
+    <section id="policy-view" class="policy-workspace" hidden>
+      <div class="skip-intro"><div><span class="live-pill">POLÍTICAS EM TEMPO DE DECISÃO</span><h2>Estratégia editável</h2>
+      <p>Edite o risco por Ante, os pesos do grafo e as regras de compra. As edições salvas se aplicam à próxima decisão.</p></div></div>
+      <section class="tag-card profile-bar">
+        <label>Perfil em edição<select id="profile-select"></select></label>
+        <label>Novo perfil<input id="profile-name" maxlength="48" placeholder="Nome da cópia"></label>
+        <button id="profile-copy" type="button">Criar cópia</button>
+        <span id="profile-revision" class="hint"></span>
+        <label>Histórico<select id="profile-history"></select></label>
+        <button id="profile-restore" type="button">Restaurar</button>
+        <button id="profile-export" type="button">Exportar</button>
+        <label>Importar arquivo<input type="file" id="profile-import" accept=".json,application/json"></label>
+      </section>
+      <div id="policy-controls" class="policy-controls"></div>
+      <section class="tag-card">
+        <h3>Fórmulas</h3>
+        <div class="rule-form">
+          <label>Nome<input id="formula-name" maxlength="64"></label>
+          <label>Operação<select id="formula-op"><option>+</option><option>-</option><option>*</option><option>/</option><option>min</option><option>max</option><option>clamp</option><option>&lt;</option><option>&gt;</option><option>&lt;=</option><option>&gt;=</option><option>==</option><option value="if">Se</option></select></label>
+          <div id="formula-operands"></div>
+          <button id="formula-add" type="button">Salvar fórmula no rascunho</button>
+          <label>Fórmula para avaliar o skip<select id="skip-formula"></select></label>
+        </div>
+        <div id="formula-list"></div>
+      </section>
+      <section class="tag-card">
+        <h3>Regras de skip</h3>
+        <div class="rule-form">
+          <label>Tag<select id="skip-rule-tag"></select></label>
+          <label>Blind<select id="skip-rule-blind"><option value="">Qualquer</option><option>Small</option><option>Big</option><option>Boss</option></select></label>
+          <label>Coringa na build<input id="skip-rule-owned" list="items-list"></label>
+          <label>Ante inicial<input id="skip-rule-min" type="number" min="1"></label>
+          <label>Ante final<input id="skip-rule-max" type="number" min="1"></label>
+          <label>Caixa mínimo<input id="skip-rule-cash" type="number"></label>
+          <label>Ajuste de utilidade<input id="skip-rule-bias" type="number" min="-100" max="100" step="any" value="0"></label>
+          <label><input id="skip-rule-veto" type="checkbox">Bloquear skip</label>
+          <button id="skip-rule-add" type="button">Adicionar regra</button>
+        </div>
+        <div id="skip-rule-list"></div>
+      </section>
+      <section class="tag-card">
+        <h3>Ajustes de conexões por efeito</h3>
+        <div class="rule-form">
+          <label>Produtor<input id="channel-source" list="items-list" placeholder="Qualquer"></label>
+          <label>Consumidor<input id="channel-target" list="items-list" placeholder="Qualquer"></label>
+          <label>Canal<input id="channel-name" list="channels-list" placeholder="Qualquer"></label>
+          <label>Ante inicial<input id="channel-min" type="number" min="1"></label>
+          <label>Ante final<input id="channel-max" type="number" min="1"></label>
+          <label>Ajuste do multiplicador<input id="channel-weight" type="number" min="-5" max="5" step="any" value="0.25"></label>
+          <button id="channel-add" type="button">Adicionar ajuste</button>
+        </div>
+        <datalist id="items-list"></datalist>
+        <datalist id="channels-list"></datalist>
+        <div id="channel-list"></div>
+      </section>
+      <section class="tag-card">
+        <h3>Simular uma decisão</h3>
+        <label>Estado salvo (opcional)<input type="file" id="preview-file" accept=".json,application/json"></label>
+        <button id="preview-decision" type="button">Comparar perfil ativo e rascunho</button>
+        <p id="preview-status" role="status"></p>
+        <pre id="preview-results" class="analysis-detail"></pre>
+      </section>
+      <div class="policy-grid"><section class="formula-card"><h3>Nova regra de compra</h3>
+      <p>Crie preferências condicionais sem editar JSON. Regras BUY continuam sujeitas à segurança e às opções válidas do jogo.</p>
+      <div class="rule-form"><label>Item<select id="rule-item"></select></label><label>Decisão<select id="rule-decision"><option value="buy">Preferir compra</option><option value="reject">Rejeitar item</option></select></label><label>Prioridade<input id="rule-priority" type="number" value="100" min="-10000" max="10000"></label><label>Quando o fato<select id="rule-field"></select></label><label>Comparação<select id="rule-op"><option>&gt;</option><option>&gt;=</option><option>==</option><option>&lt;=</option><option>&lt;</option><option>!=</option></select></label><label>Valor<input id="rule-value" type="number" value="0" step="any"></label><button id="rule-add" type="button">Adicionar regra</button></div>
+      <label>Fórmula de utilidade da nova regra<select id="rule-formula"></select></label>
+      <div class="rule-form">
+        <button id="condition-add" type="button">Adicionar condição ao grupo</button>
+        <label>Condições do grupo<select id="condition-mode"><option value="all">Todas</option><option value="any">Qualquer</option></select></label>
+        <label><input id="condition-negate" type="checkbox">Negar grupo</label>
+      </div>
+      <div id="condition-list"></div>
+      <div id="rule-list"></div></section><section class="formula-card"><h3>Regras avançadas</h3>
+      <button id="aggressive-profile" type="button">Preencher perfil agressivo (70%)</button>
+      <textarea id="policy-json" rows="32" spellcheck="false" aria-label="Políticas do Buyer em JSON"></textarea>
+      <p id="policy-status" role="status"></p></section>
+      <section class="tag-card"><h3>Adicionar uma prioridade</h3><p>Use o nome ou ID do item. A ordem é determinada por <code>priority</code>. A compra precisa continuar válida e segura.</p>
+      <pre>{"id":"hermit-profitable", "item":"The Hermit",
+ "priority":200, "decision":"buy",
+ "conditions":[{"field":"hermit_return",
+                "op":">", "value":0}]}</pre>
+      <p><code>safety</code> define o piso de vitória e a perda máxima contra SAVE. Os campos <code>_per_ante</code> somam ou subtraem risco por Ante após a primeira. Um valor de <code>0.05</code> equivale a 5 pontos percentuais.</p>
+      <p><code>valuation.synergy_weight</code> multiplica as conexões do grafo. <code>growth.weight</code> pesa o crescimento dos itens. O valor-base global e por item fica na aba do grafo.</p>
+      <p>Condições aceitam dinheiro, preço, Ante, mãos, descartes, espaço para Coringas e retorno do Eremita. <code>other_field</code>, <code>scale</code> e <code>offset</code> permitem comparar recursos.</p>
+      </section></div>
+    </section>
+    <section id="learning-view" class="policy-workspace" hidden>
+      <h2>Partidas observadas</h2>
+      <div class="profile-bar">
+        <button id="capture-toggle" type="button">Ativar captura</button>
+        <button id="runs-refresh" type="button">Atualizar partidas</button>
+        <label>Partida<select id="run-select"></select></label>
+        <button id="run-review" type="button">Analisar</button>
+        <button id="run-export" type="button">Exportar eventos</button>
+        <button id="run-discard" type="button">Descartar</button>
+      </div>
+      <p id="learning-status" role="status"></p>
+      <div id="learning-report"></div>
+    </section>
+  </main>
+  <footer><span>Dados locais · sem dependências externas · <code>human_data/buyer</code></span><span id="graph-id"></span></footer>
+  <div id="toast" role="status"></div>
+  <script src="/graph_editor.js"></script>
+  <script src="/learning_editor.js"></script>
+</body>
+</html>

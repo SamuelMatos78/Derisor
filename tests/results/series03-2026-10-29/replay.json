@@ -1,0 +1,956 @@
+{
+  "skips": {
+    "tag_investment": {
+      "seconds": 2.0748358890004965,
+      "report": {
+        "policy": "compiled-visible-reward-and-lost-shop-v3",
+        "action": {
+          "type": "select_blind",
+          "blind": "Big"
+        },
+        "alternatives": [
+          {
+            "skipped": [
+              "Big"
+            ],
+            "next_blind": "The Goad",
+            "shops_forgone": 1,
+            "blind_rewards_forgone": 4,
+            "shop_opportunity_model": "pooled upper rows with shared money and advance access to all rows; optimistic PLAY approximation",
+            "deferred_reward_values": [
+              {
+                "when": "Boss",
+                "dollars": 25,
+                "model_payment_probability": 0.0,
+                "expected_dollars": 0.0
+              }
+            ],
+            "status": "evaluated",
+            "skip_prediction": {
+              "mean_round_score": 292.0,
+              "median_round_score": 304.0,
+              "mean_score_per_played_hand": 73.0,
+              "minimum_modelled_round_score": 60.0,
+              "maximum_modelled_round_score": 468.0,
+              "clearance_margin": -0.5133333333333333,
+              "clear_probability_interval": [
+                0,
+                1
+              ],
+              "model_clear_probability_interval": [
+                0.0,
+                0.0
+              ],
+              "discounted_clearance_utility": 0.48666666666666686,
+              "terminal_cash": 4.0,
+              "terminal_liquidation_wealth": 4.0,
+              "cash_after_purchase": 4,
+              "next_interest": 0,
+              "expected_unused_hand_income": 0.0,
+              "expected_unused_hands_next_blind": 0.0,
+              "expected_hands_used_next_blind": 4.0,
+              "round_income_projection": [
+                0.0
+              ],
+              "horizon_mean_score_per_hand": [
+                73.0
+              ],
+              "horizon_available_hands": [
+                4
+              ],
+              "hand_formation": null,
+              "played_hand_frequency": {
+                "Three of a Kind": 1,
+                "High Card": 1,
+                "Two Pair": 4,
+                "Pair": 2
+              },
+              "horizon_targets": [
+                600
+              ],
+              "horizon_source": "observed_next_target_then_standard_score_only_scenarios; boss rules unknown",
+              "samples": 8,
+              "exact": false,
+              "sampling_cdf_error": 1,
+              "scenario_seed": 0,
+              "simulation_steps": 0,
+              "representative_joker_order": [],
+              "assumptions": [
+                "Repeated-hand score convolution assumes IID current-deal responses; no future card states are expanded.",
+                "Discards and unknown boss rules are not simulated; declared growth/decay use aggregate event moments on current deals.",
+                "Pareto action suppression is restricted to the deterministic constant Chips/Mult family; other effects evaluate all current selections.",
+                "Joker order is checked with one native pair swap on the best retained selection."
+              ],
+              "scope": "conditional current-deal C response model; not calibrated full-run survival",
+              "model": "connections-v2"
+            },
+            "play_prediction": {
+              "mean_round_score": 586.3959579467773,
+              "mean_score_per_played_hand": 267.43359375,
+              "discounted_clearance_utility": 0.7613983154296876,
+              "terminal_cash": 10.871139526367188,
+              "terminal_liquidation_wealth": 12.183639526367188,
+              "cash_after_purchase": 7.21875,
+              "next_interest": 1.125,
+              "clearance_margin": 0.6990364583333334,
+              "expected_unused_hand_income": 0.89300537109375,
+              "expected_hands_used_next_blind": 3.10699462890625,
+              "expected_unused_hands_next_blind": 0.89300537109375,
+              "clear_probability_interval": [
+                0.0,
+                1.0
+              ],
+              "model_clear_probability_interval": [
+                0.4595947265625,
+                0.4908447265625
+              ],
+              "surplus_reinvestment_gain": 194.43359375,
+              "offer_distribution_exact": false,
+              "offer_scenarios": 32,
+              "offer_effective_sample_size": 32.0,
+              "offer_probability_error": 0.24008069782998018,
+              "offer_confidence_level": 0.95,
+              "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+              "offer_score_standard_error": 43.55135236828555
+            },
+            "play_reach_probability": 0.010986328125,
+            "skip_clear_probability": 0.0,
+            "play_clear_probability": 0.005220919847488403,
+            "lost_payout_projection": 0.0439453125,
+            "unused_hand_payout_forgone_upper": 3.0,
+            "future_shop": {
+              "status": "evaluated",
+              "cost": 0,
+              "slots": 2,
+              "choices": null,
+              "prediction": {
+                "mean_round_score": 586.3959579467773,
+                "mean_score_per_played_hand": 267.43359375,
+                "discounted_clearance_utility": 0.7613983154296876,
+                "terminal_cash": 10.871139526367188,
+                "terminal_liquidation_wealth": 12.183639526367188,
+                "cash_after_purchase": 7.21875,
+                "next_interest": 1.125,
+                "clearance_margin": 0.6990364583333334,
+                "expected_unused_hand_income": 0.89300537109375,
+                "expected_hands_used_next_blind": 3.10699462890625,
+                "expected_unused_hands_next_blind": 0.89300537109375,
+                "clear_probability_interval": [
+                  0.0,
+                  1.0
+                ],
+                "model_clear_probability_interval": [
+                  0.4595947265625,
+                  0.4908447265625
+                ],
+                "surplus_reinvestment_gain": 194.43359375,
+                "offer_distribution_exact": false,
+                "offer_scenarios": 32,
+                "offer_effective_sample_size": 32.0,
+                "offer_probability_error": 0.24008069782998018,
+                "offer_confidence_level": 0.95,
+                "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+                "offer_score_standard_error": 43.55135236828555
+              },
+              "favorable_encounter": {
+                "probability": 0.3460630184146497,
+                "favorable_first_slot_mass": 0.19048915303152592,
+                "evaluated_first_slot_mass": 0.3008815026781129,
+                "unclassified_first_slot_mass": 0.6991184973218871,
+                "exact_for_classified_event": true,
+                "scope": "at least one classified favorable affordable singleton; no sale; other outcomes remain unclassified; not the probability of a winning run"
+              },
+              "selected_items_expected_count": {
+                "Venus": 0.03125,
+                "Splash": 0.03125,
+                "Lusty Joker": 0.0625,
+                "Blackboard": 0.03125,
+                "Sly Joker": 0.0625,
+                "Odd Todd": 0.03125,
+                "Wily Joker": 0.0625,
+                "Misprint": 0.03125,
+                "Ramen": 0.03125,
+                "Juggler": 0.03125,
+                "The Empress": 0.0625,
+                "The Tower": 0.03125,
+                "Photograph": 0.03125,
+                "Walkie Talkie": 0.03125,
+                "The Star": 0.0625,
+                "Pluto": 0.0625,
+                "Dusk": 0.03125,
+                "Abstract Joker": 0.03125,
+                "Zany Joker": 0.03125,
+                "Jolly Joker": 0.0625,
+                "Raised Fist": 0.0625,
+                "Justice": 0.03125,
+                "Gros Michel": 0.03125,
+                "The Hermit": 0.03125,
+                "The Moon": 0.03125
+              },
+              "probability_any_purchase": 0.75,
+              "expected_total_spend": 4.03125,
+              "expected_sale_income": 0.0,
+              "expected_net_spend": 4.03125,
+              "mean_purchase_price": 3.909090909090909,
+              "excluded_choices": {
+                "Luchador: unaffordable": 1,
+                "Luchador: Luchador: no verified native scoring model": 1,
+                "The Emperor: Tarot generation/random outcomes not yet valued": 1,
+                "Arrowhead: Arrowhead: no verified native scoring model": 1,
+                "Blueprint: unaffordable": 2,
+                "Supernova: Supernova: no verified native scoring model": 2,
+                "Judgement: Tarot generation/random outcomes not yet valued": 4,
+                "Trading Card: Trading Card: no verified native scoring model": 2,
+                "8 Ball: 8 Ball: no verified native scoring model": 2,
+                "Superposition: Superposition: no verified native scoring model": 2,
+                "Erosion: Erosion: no verified native scoring model": 2,
+                "Diet Cola: unaffordable": 1,
+                "Diet Cola: Diet Cola: no verified native scoring model": 1,
+                "Cloud 9: Cloud 9: no verified native scoring model": 2
+              },
+              "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+              "reward_tags_applied_expected_count": {},
+              "reward_tags_pending_expected_count": {},
+              "reveal_kind": "reroll",
+              "renewed_areas": [
+                "jokers"
+              ],
+              "retained_areas": [
+                "boosters",
+                "vouchers",
+                "consumables"
+              ],
+              "scope": "one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped"
+            },
+            "preferred": false,
+            "comparable_endpoint": "Boss"
+          }
+        ],
+        "limitations": [
+          "Conditional public-deck forecasts are not calibrated run win rates.",
+          "Unseen future packs/vouchers are omitted from the shop opportunity; the upper row is explicitly priced.",
+          "Two foregone shops are approximated by pooled upper rows, with advance access to both and shared money.",
+          "Special boss rules beyond the native score scenario are not resolved by this projection.",
+          "Shop tags are marginal one-row continuation values after surviving the endpoint; they add no pre-Blind strength.",
+          "Foregone-blind clearance uses the same current-score IID graph; no explicit discard trajectory is simulated."
+        ],
+        "model": "graph-v3",
+        "graph_id": "f44cc91899c1a7420180c44f13f33dfe38f568da484f7804a06cd5625bb0303f",
+        "reason": "no supported Skip plan beats playing and keeping shop access"
+      }
+    },
+    "tag_negative": {
+      "seconds": 9.210106761999668,
+      "report": {
+        "policy": "compiled-visible-reward-and-lost-shop-v3",
+        "action": {
+          "type": "select_blind",
+          "blind": "Small"
+        },
+        "alternatives": [
+          {
+            "skipped": [
+              "Small"
+            ],
+            "next_blind": "Big Blind",
+            "shops_forgone": 1,
+            "blind_rewards_forgone": 3,
+            "shop_opportunity_model": "pooled upper rows with shared money and advance access to all rows; optimistic PLAY approximation",
+            "reward_shop": {
+              "tags": [
+                "tag_negative"
+              ],
+              "ordinary": {
+                "status": "evaluated",
+                "cost": 0,
+                "slots": 2,
+                "choices": null,
+                "prediction": {
+                  "mean_round_score": 2160.0574111938477,
+                  "mean_score_per_played_hand": 967.96875,
+                  "discounted_clearance_utility": 0.995584602355957,
+                  "terminal_cash": 3.5118408203125,
+                  "terminal_liquidation_wealth": 8.6993408203125,
+                  "cash_after_purchase": 1.78125,
+                  "next_interest": 0.21875,
+                  "clearance_margin": 1.419921875,
+                  "expected_unused_hand_income": 1.531494140625,
+                  "expected_hands_used_next_blind": 2.468505859375,
+                  "expected_unused_hands_next_blind": 1.531494140625,
+                  "clear_probability_interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "model_clear_probability_interval": [
+                    0.971954345703125,
+                    0.971954345703125
+                  ],
+                  "surplus_reinvestment_gain": 354.09375,
+                  "offer_distribution_exact": false,
+                  "offer_scenarios": 32,
+                  "offer_effective_sample_size": 32.0,
+                  "offer_probability_error": 0.24008069782998018,
+                  "offer_confidence_level": 0.95,
+                  "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+                  "offer_score_standard_error": 82.66867608133278
+                },
+                "favorable_encounter": null,
+                "selected_items_expected_count": {
+                  "Venus": 0.03125,
+                  "Splash": 0.03125,
+                  "Smiley Face": 0.03125,
+                  "Photograph": 0.03125,
+                  "Wily Joker": 0.0625,
+                  "Mystic Summit": 0.03125,
+                  "Lusty Joker": 0.03125,
+                  "The Tower": 0.03125,
+                  "Popcorn": 0.03125,
+                  "Walkie Talkie": 0.03125,
+                  "Oops! All 6s": 0.03125,
+                  "The Star": 0.0625,
+                  "Mad Joker": 0.03125,
+                  "Banner": 0.03125,
+                  "Sly Joker": 0.03125,
+                  "Zany Joker": 0.03125,
+                  "Juggler": 0.0625,
+                  "Justice": 0.03125,
+                  "Half Joker": 0.03125,
+                  "Swashbuckler": 0.03125,
+                  "Raised Fist": 0.03125,
+                  "Drunkard": 0.03125,
+                  "Mime": 0.03125
+                },
+                "probability_any_purchase": 0.78125,
+                "expected_total_spend": 3.28125,
+                "expected_sale_income": 0.0625,
+                "expected_net_spend": 3.21875,
+                "mean_purchase_price": 4.038461538461538,
+                "excluded_choices": {
+                  "Mars: unaffordable": 4,
+                  "Venus: unaffordable": 1,
+                  "Lusty Joker: unaffordable": 9,
+                  "Splash: unaffordable": 5,
+                  "Blackboard: unaffordable": 8,
+                  "Smiley Face: unaffordable": 4,
+                  "Photograph: unaffordable": 3,
+                  "Neptune: unaffordable": 3,
+                  "Luchador: unaffordable": 10,
+                  "The Emperor: Tarot generation/random outcomes not yet valued": 1,
+                  "Arrowhead: unaffordable": 1,
+                  "Arrowhead: Arrowhead: no verified native scoring model": 2,
+                  "Mystic Summit: unaffordable": 3,
+                  "Ramen: unaffordable": 8,
+                  "The Tower: unaffordable": 1,
+                  "The Empress: unaffordable": 2,
+                  "The Devil: unaffordable": 1,
+                  "Saturn: unaffordable": 1,
+                  "Earth: unaffordable": 4,
+                  "Popcorn: unaffordable": 3,
+                  "Blueprint: unaffordable": 6,
+                  "Droll Joker: unaffordable": 5,
+                  "Walkie Talkie: unaffordable": 5,
+                  "Supernova: Supernova: no verified native scoring model": 5,
+                  "Supernova: unaffordable": 5,
+                  "The Star: unaffordable": 2,
+                  "Judgement: unaffordable": 2,
+                  "Judgement: Tarot generation/random outcomes not yet valued": 6,
+                  "Pluto: unaffordable": 2,
+                  "Mad Joker: unaffordable": 1,
+                  "Banner: unaffordable": 7,
+                  "Dusk: unaffordable": 7,
+                  "Sly Joker: unaffordable": 1,
+                  "Trading Card: unaffordable": 4,
+                  "Trading Card: Trading Card: no verified native scoring model": 2,
+                  "8 Ball: 8 Ball: no verified native scoring model": 5,
+                  "8 Ball: unaffordable": 5,
+                  "Red Card: Red Card: no verified native scoring model": 3,
+                  "Red Card: unaffordable": 3,
+                  "Gift Card: unaffordable": 8,
+                  "Half Joker: unaffordable": 4,
+                  "Juggler: unaffordable": 1,
+                  "Swashbuckler: unaffordable": 1,
+                  "Delayed Gratification: Delayed Gratification: no verified native scoring model": 5,
+                  "Delayed Gratification: unaffordable": 5,
+                  "Astronomer: unaffordable": 6,
+                  "Erosion: unaffordable": 8,
+                  "Erosion: Erosion: no verified native scoring model": 2,
+                  "The Order: unaffordable": 3,
+                  "Diet Cola: unaffordable": 1,
+                  "Diet Cola: Diet Cola: no verified native scoring model": 2,
+                  "Cloud 9: unaffordable": 4,
+                  "Cloud 9: Cloud 9: no verified native scoring model": 2,
+                  "Mime: unaffordable": 3,
+                  "The Moon: unaffordable": 3
+                },
+                "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+                "reward_tags_applied_expected_count": {},
+                "reward_tags_pending_expected_count": {},
+                "reveal_kind": "next_shop",
+                "renewed_areas": [
+                  "jokers"
+                ],
+                "retained_areas": [
+                  "boosters",
+                  "vouchers",
+                  "consumables"
+                ],
+                "scope": "one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped"
+              },
+              "tagged": {
+                "status": "evaluated",
+                "cost": 0,
+                "slots": 2,
+                "choices": null,
+                "prediction": {
+                  "mean_round_score": 2234.977409362793,
+                  "mean_score_per_played_hand": 1103.88671875,
+                  "discounted_clearance_utility": 0.9964407730102539,
+                  "terminal_cash": 5.287223815917969,
+                  "terminal_liquidation_wealth": 12.662223815917969,
+                  "cash_after_purchase": 3.125,
+                  "next_interest": 0.5,
+                  "clearance_margin": 1.759716796875,
+                  "expected_unused_hand_income": 1.680908203125,
+                  "expected_hands_used_next_blind": 2.319091796875,
+                  "expected_unused_hands_next_blind": 1.680908203125,
+                  "clear_probability_interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "model_clear_probability_interval": [
+                    0.9772567749023438,
+                    0.9772567749023438
+                  ],
+                  "surplus_reinvestment_gain": 490.01171875,
+                  "offer_distribution_exact": false,
+                  "offer_scenarios": 32,
+                  "offer_effective_sample_size": 32.0,
+                  "offer_probability_error": 0.24008069782998018,
+                  "offer_confidence_level": 0.95,
+                  "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+                  "offer_score_standard_error": 106.08760261172696
+                },
+                "favorable_encounter": null,
+                "selected_items_expected_count": {
+                  "Venus": 0.03125,
+                  "Splash": 0.03125,
+                  "Lusty Joker": 0.0625,
+                  "Blackboard": 0.03125,
+                  "Smiley Face": 0.03125,
+                  "Photograph": 0.03125,
+                  "Wily Joker": 0.0625,
+                  "Mystic Summit": 0.03125,
+                  "Ramen": 0.03125,
+                  "The Tower": 0.03125,
+                  "Popcorn": 0.03125,
+                  "Walkie Talkie": 0.03125,
+                  "Droll Joker": 0.03125,
+                  "Oops! All 6s": 0.03125,
+                  "The Star": 0.0625,
+                  "Mad Joker": 0.03125,
+                  "Pluto": 0.0625,
+                  "Dusk": 0.03125,
+                  "Banner": 0.03125,
+                  "Sly Joker": 0.03125,
+                  "Zany Joker": 0.03125,
+                  "Juggler": 0.0625,
+                  "Justice": 0.03125,
+                  "Half Joker": 0.03125,
+                  "Swashbuckler": 0.03125,
+                  "Raised Fist": 0.03125,
+                  "Astronomer": 0.03125,
+                  "Drunkard": 0.03125,
+                  "The Order": 0.03125,
+                  "The Moon": 0.03125,
+                  "Mime": 0.03125
+                },
+                "probability_any_purchase": 0.84375,
+                "expected_total_spend": 1.875,
+                "expected_sale_income": 0.0,
+                "expected_net_spend": 1.875,
+                "mean_purchase_price": 1.6666666666666667,
+                "excluded_choices": {
+                  "Mars: unaffordable": 1,
+                  "Venus: unaffordable": 1,
+                  "Luchador: unaffordable": 8,
+                  "Luchador: Luchador: no verified native scoring model": 2,
+                  "The Emperor: Tarot generation/random outcomes not yet valued": 1,
+                  "Arrowhead: Arrowhead: no verified native scoring model": 3,
+                  "The Tower: unaffordable": 1,
+                  "The Empress: unaffordable": 2,
+                  "The Devil: unaffordable": 1,
+                  "Saturn: unaffordable": 1,
+                  "Blueprint: unaffordable": 6,
+                  "Supernova: Supernova: no verified native scoring model": 10,
+                  "The Star: unaffordable": 1,
+                  "Judgement: Tarot generation/random outcomes not yet valued": 8,
+                  "Trading Card: Trading Card: no verified native scoring model": 6,
+                  "8 Ball: 8 Ball: no verified native scoring model": 10,
+                  "Red Card: Red Card: no verified native scoring model": 6,
+                  "Gift Card: unaffordable": 2,
+                  "Delayed Gratification: Delayed Gratification: no verified native scoring model": 10,
+                  "Erosion: unaffordable": 2,
+                  "Erosion: Erosion: no verified native scoring model": 8,
+                  "Diet Cola: unaffordable": 2,
+                  "Diet Cola: Diet Cola: no verified native scoring model": 8,
+                  "Cloud 9: Cloud 9: no verified native scoring model": 6
+                },
+                "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+                "reward_tags_applied_expected_count": {
+                  "tag_negative": 0.84375
+                },
+                "reward_tags_pending_expected_count": {
+                  "tag_negative": 0.15625
+                },
+                "reveal_kind": "next_shop",
+                "renewed_areas": [
+                  "jokers"
+                ],
+                "retained_areas": [
+                  "boosters",
+                  "vouchers",
+                  "consumables"
+                ],
+                "scope": "one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped"
+              },
+              "conditional_on_clear_probability": 0.982177734375,
+              "wealth_delta": 3.8922554422169924,
+              "scope": "one post-victory upper row; later pending triggers and free packs/vouchers uncredited"
+            },
+            "status": "evaluated",
+            "skip_prediction": {
+              "mean_round_score": 1593.437255859375,
+              "median_round_score": 1279.681640625,
+              "mean_score_per_played_hand": 613.875,
+              "minimum_modelled_round_score": 484.0,
+              "maximum_modelled_round_score": 4608.0,
+              "clearance_margin": 1.0462500000000001,
+              "clear_probability_interval": [
+                0,
+                1
+              ],
+              "model_clear_probability_interval": [
+                0.982177734375,
+                0.982177734375
+              ],
+              "discounted_clearance_utility": 0.9971956380208334,
+              "terminal_cash": 5.3330078125,
+              "terminal_liquidation_wealth": 13.225263254716992,
+              "cash_after_purchase": 0,
+              "next_interest": 0,
+              "expected_unused_hand_income": 1.404296875,
+              "expected_unused_hands_next_blind": 1.404296875,
+              "expected_hands_used_next_blind": 2.595703125,
+              "round_income_projection": [
+                5.3330078125
+              ],
+              "horizon_mean_score_per_hand": [
+                613.875
+              ],
+              "horizon_available_hands": [
+                4
+              ],
+              "hand_formation": null,
+              "played_hand_frequency": {
+                "Three of a Kind": 1,
+                "High Card": 1,
+                "Pair": 3,
+                "Two Pair": 3
+              },
+              "horizon_targets": [
+                1200
+              ],
+              "horizon_source": "observed_next_target_then_standard_score_only_scenarios; boss rules unknown",
+              "samples": 8,
+              "exact": false,
+              "sampling_cdf_error": 1,
+              "scenario_seed": 0,
+              "simulation_steps": 0,
+              "representative_joker_order": [
+                "jokers:23626",
+                "jokers:24114"
+              ],
+              "assumptions": [
+                "Repeated-hand score convolution assumes IID current-deal responses; no future card states are expanded.",
+                "Discards and unknown boss rules are not simulated; declared growth/decay use aggregate event moments on current deals.",
+                "Pareto action suppression is restricted to the deterministic constant Chips/Mult family; other effects evaluate all current selections.",
+                "Joker order is checked with one native pair swap on the best retained selection."
+              ],
+              "scope": "conditional current-deal C response model; not calibrated full-run survival",
+              "model": "connections-v2"
+            },
+            "play_prediction": {
+              "mean_round_score": 1787.181884765625,
+              "mean_score_per_played_hand": 1012.984375,
+              "discounted_clearance_utility": 0.9991740163167318,
+              "terminal_cash": 8.863716125488281,
+              "terminal_liquidation_wealth": 14.019966125488281,
+              "cash_after_purchase": 2.65625,
+              "next_interest": 0.21875,
+              "clearance_margin": 2.376614583333333,
+              "expected_unused_hand_income": 2.01336669921875,
+              "expected_hands_used_next_blind": 1.98663330078125,
+              "expected_unused_hands_next_blind": 2.01336669921875,
+              "clear_probability_interval": [
+                0.0,
+                1.0
+              ],
+              "model_clear_probability_interval": [
+                0.99481201171875,
+                0.99481201171875
+              ],
+              "surplus_reinvestment_gain": 399.109375,
+              "offer_distribution_exact": false,
+              "offer_scenarios": 32,
+              "offer_effective_sample_size": 32.0,
+              "offer_probability_error": 0.24008069782998018,
+              "offer_confidence_level": 0.95,
+              "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+              "offer_score_standard_error": 91.38865279847417
+            },
+            "play_reach_probability": 0.997802734375,
+            "skip_clear_probability": 0.982177734375,
+            "play_clear_probability": 0.9926261454820633,
+            "lost_payout_projection": 5.161376953125,
+            "unused_hand_payout_forgone_upper": 3.0,
+            "future_shop": {
+              "status": "evaluated",
+              "cost": 0,
+              "slots": 2,
+              "choices": null,
+              "prediction": {
+                "mean_round_score": 1787.181884765625,
+                "mean_score_per_played_hand": 1012.984375,
+                "discounted_clearance_utility": 0.9991740163167318,
+                "terminal_cash": 8.863716125488281,
+                "terminal_liquidation_wealth": 14.019966125488281,
+                "cash_after_purchase": 2.65625,
+                "next_interest": 0.21875,
+                "clearance_margin": 2.376614583333333,
+                "expected_unused_hand_income": 2.01336669921875,
+                "expected_hands_used_next_blind": 1.98663330078125,
+                "expected_unused_hands_next_blind": 2.01336669921875,
+                "clear_probability_interval": [
+                  0.0,
+                  1.0
+                ],
+                "model_clear_probability_interval": [
+                  0.99481201171875,
+                  0.99481201171875
+                ],
+                "surplus_reinvestment_gain": 399.109375,
+                "offer_distribution_exact": false,
+                "offer_scenarios": 32,
+                "offer_effective_sample_size": 32.0,
+                "offer_probability_error": 0.24008069782998018,
+                "offer_confidence_level": 0.95,
+                "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+                "offer_score_standard_error": 91.38865279847417
+              },
+              "favorable_encounter": {
+                "probability": 0.4131572269667705,
+                "favorable_first_slot_mass": 0.23293536872484238,
+                "evaluated_first_slot_mass": 0.30941444520391886,
+                "unclassified_first_slot_mass": 0.6905855547960811,
+                "exact_for_classified_event": true,
+                "scope": "at least one classified favorable affordable singleton; no sale; other outcomes remain unclassified; not the probability of a winning run"
+              },
+              "selected_items_expected_count": {
+                "Venus": 0.03125,
+                "Splash": 0.03125,
+                "Smiley Face": 0.03125,
+                "Photograph": 0.03125,
+                "Wily Joker": 0.0625,
+                "Mystic Summit": 0.03125,
+                "Ramen": 0.03125,
+                "The Tower": 0.03125,
+                "The Empress": 0.0625,
+                "Popcorn": 0.03125,
+                "Walkie Talkie": 0.03125,
+                "Oops! All 6s": 0.03125,
+                "The Star": 0.0625,
+                "Pluto": 0.03125,
+                "Banner": 0.03125,
+                "Sly Joker": 0.03125,
+                "Zany Joker": 0.03125,
+                "Juggler": 0.03125,
+                "Justice": 0.03125,
+                "Half Joker": 0.03125,
+                "Swashbuckler": 0.03125,
+                "Raised Fist": 0.03125,
+                "Drunkard": 0.03125,
+                "Mime": 0.03125
+              },
+              "probability_any_purchase": 0.78125,
+              "expected_total_spend": 3.34375,
+              "expected_sale_income": 0.0,
+              "expected_net_spend": 3.34375,
+              "mean_purchase_price": 3.962962962962963,
+              "excluded_choices": {
+                "Lusty Joker: unaffordable": 8,
+                "Splash: unaffordable": 1,
+                "Smiley Face: unaffordable": 5,
+                "Blackboard: unaffordable": 5,
+                "Photograph: unaffordable": 1,
+                "Neptune: unaffordable": 1,
+                "Luchador: unaffordable": 8,
+                "Luchador: Luchador: no verified native scoring model": 2,
+                "The Emperor: Tarot generation/random outcomes not yet valued": 1,
+                "Arrowhead: unaffordable": 1,
+                "Arrowhead: Arrowhead: no verified native scoring model": 2,
+                "Mars: unaffordable": 1,
+                "Mystic Summit: unaffordable": 1,
+                "Ramen: unaffordable": 7,
+                "Earth: unaffordable": 1,
+                "Popcorn: unaffordable": 1,
+                "Blueprint: unaffordable": 6,
+                "Droll Joker: unaffordable": 1,
+                "Walkie Talkie: unaffordable": 1,
+                "Supernova: Supernova: no verified native scoring model": 5,
+                "Supernova: unaffordable": 5,
+                "Judgement: unaffordable": 2,
+                "Judgement: Tarot generation/random outcomes not yet valued": 6,
+                "Pluto: unaffordable": 2,
+                "Mad Joker: unaffordable": 1,
+                "Banner: unaffordable": 5,
+                "Dusk: unaffordable": 5,
+                "Trading Card: unaffordable": 3,
+                "Trading Card: Trading Card: no verified native scoring model": 3,
+                "8 Ball: 8 Ball: no verified native scoring model": 5,
+                "8 Ball: unaffordable": 5,
+                "Red Card: Red Card: no verified native scoring model": 5,
+                "Red Card: unaffordable": 1,
+                "Gift Card: unaffordable": 7,
+                "Half Joker: unaffordable": 7,
+                "The Star: unaffordable": 1,
+                "Juggler: unaffordable": 1,
+                "Swashbuckler: unaffordable": 1,
+                "Delayed Gratification: Delayed Gratification: no verified native scoring model": 5,
+                "Delayed Gratification: unaffordable": 5,
+                "Astronomer: unaffordable": 2,
+                "The Hermit: unaffordable": 2,
+                "Erosion: unaffordable": 5,
+                "Erosion: Erosion: no verified native scoring model": 5,
+                "The Order: unaffordable": 1,
+                "Diet Cola: unaffordable": 4,
+                "Diet Cola: Diet Cola: no verified native scoring model": 3,
+                "Cloud 9: unaffordable": 4,
+                "Cloud 9: Cloud 9: no verified native scoring model": 2,
+                "Mime: unaffordable": 1,
+                "The Moon: unaffordable": 1
+              },
+              "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+              "reward_tags_applied_expected_count": {},
+              "reward_tags_pending_expected_count": {},
+              "reveal_kind": "reroll",
+              "renewed_areas": [
+                "jokers"
+              ],
+              "retained_areas": [
+                "boosters",
+                "vouchers",
+                "consumables"
+              ],
+              "scope": "one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped"
+            },
+            "preferred": false,
+            "comparable_endpoint": "Big"
+          },
+          {
+            "skipped": [
+              "Small",
+              "Big"
+            ],
+            "next_blind": "The Mark",
+            "shops_forgone": 2,
+            "blind_rewards_forgone": 7,
+            "status": "unavailable",
+            "reason": "Skip projection does not represent visible boss rule: The Mark"
+          }
+        ],
+        "limitations": [
+          "Conditional public-deck forecasts are not calibrated run win rates.",
+          "Unseen future packs/vouchers are omitted from the shop opportunity; the upper row is explicitly priced.",
+          "Two foregone shops are approximated by pooled upper rows, with advance access to both and shared money.",
+          "Special boss rules beyond the native score scenario are not resolved by this projection.",
+          "Shop tags are marginal one-row continuation values after surviving the endpoint; they add no pre-Blind strength.",
+          "Foregone-blind clearance uses the same current-score IID graph; no explicit discard trajectory is simulated."
+        ],
+        "model": "graph-v3",
+        "graph_id": "f44cc91899c1a7420180c44f13f33dfe38f568da484f7804a06cd5625bb0303f",
+        "reason": "no supported Skip plan beats playing and keeping shop access"
+      }
+    }
+  },
+  "tarot_pack": {
+    "status": "evaluated",
+    "action": {
+      "type": "choose_pack_item",
+      "id": "pack:12764",
+      "cards": [
+        "hand:9725"
+      ]
+    },
+    "choices_left": 1,
+    "baseline": {
+      "mean_round_score": 4737.375,
+      "median_round_score": 4212.0,
+      "mean_score_per_played_hand": 4211.0,
+      "minimum_modelled_round_score": 7776.0,
+      "maximum_modelled_round_score": 34944.0,
+      "clearance_margin": 7.422000000000001,
+      "clear_probability_interval": [
+        0,
+        1
+      ],
+      "model_clear_probability_interval": [
+        1.0,
+        1.0
+      ],
+      "discounted_clearance_utility": 4.0,
+      "terminal_cash": 30.745849609375,
+      "terminal_liquidation_wealth": 40.745849609375,
+      "cash_after_purchase": 1,
+      "next_interest": 0,
+      "expected_unused_hand_income": 9.193359375,
+      "expected_unused_hands_next_blind": 2.875,
+      "expected_hands_used_next_blind": 1.125,
+      "round_income_projection": [
+        6.296875,
+        8.140625,
+        5.80859375,
+        9.499755859375
+      ],
+      "horizon_mean_score_per_hand": [
+        4211.0,
+        3573.0,
+        2935.0,
+        2727.75
+      ],
+      "horizon_available_hands": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "hand_formation": null,
+      "played_hand_frequency": {
+        "Two Pair": 3,
+        "High Card": 1,
+        "Pair": 2,
+        "Three of a Kind": 1,
+        "Straight": 1
+      },
+      "horizon_targets": [
+        2000,
+        3000.0,
+        4000,
+        5000
+      ],
+      "horizon_source": "observed_next_target_then_standard_score_only_scenarios; boss rules unknown",
+      "samples": 8,
+      "exact": false,
+      "sampling_cdf_error": 1,
+      "scenario_seed": 0,
+      "simulation_steps": 0,
+      "representative_joker_order": [
+        "jokers:11295",
+        "jokers:11775",
+        "jokers:11291",
+        "jokers:10447"
+      ],
+      "assumptions": [
+        "Repeated-hand score convolution assumes IID current-deal responses; no future card states are expanded.",
+        "Discards and unknown boss rules are not simulated; declared growth/decay use aggregate event moments on current deals.",
+        "Pareto action suppression is restricted to the deterministic constant Chips/Mult family; other effects evaluate all current selections.",
+        "Joker order is checked with one native pair swap on the best retained selection."
+      ],
+      "scope": "conditional current-deal C response model; not calibrated full-run survival",
+      "model": "connections-v2"
+    },
+    "prediction": {
+      "mean_round_score": 6229.125,
+      "median_round_score": 4374.0,
+      "mean_score_per_played_hand": 5537.0,
+      "minimum_modelled_round_score": 7776.0,
+      "maximum_modelled_round_score": 49088.0,
+      "clearance_margin": 10.074,
+      "clear_probability_interval": [
+        0,
+        1
+      ],
+      "model_clear_probability_interval": [
+        1.0,
+        1.0
+      ],
+      "discounted_clearance_utility": 4.0,
+      "terminal_cash": 31.163330078125,
+      "terminal_liquidation_wealth": 41.163330078125,
+      "cash_after_purchase": 1,
+      "next_interest": 0,
+      "expected_unused_hand_income": 9.861328125,
+      "expected_unused_hands_next_blind": 2.875,
+      "expected_hands_used_next_blind": 1.125,
+      "round_income_projection": [
+        6.296875,
+        8.21875,
+        5.935546875,
+        9.712158203125
+      ],
+      "horizon_mean_score_per_hand": [
+        5537.0,
+        4695.0,
+        3853.0,
+        3569.25
+      ],
+      "horizon_available_hands": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "hand_formation": null,
+      "played_hand_frequency": {
+        "Pair": 4,
+        "High Card": 1,
+        "Three of a Kind": 1,
+        "Straight": 1,
+        "Two Pair": 1
+      },
+      "horizon_targets": [
+        2000,
+        3000.0,
+        4000,
+        5000
+      ],
+      "horizon_source": "observed_next_target_then_standard_score_only_scenarios; boss rules unknown",
+      "samples": 8,
+      "exact": false,
+      "sampling_cdf_error": 1,
+      "scenario_seed": 0,
+      "simulation_steps": 0,
+      "representative_joker_order": [
+        "jokers:11295",
+        "jokers:11775",
+        "jokers:11291",
+        "jokers:10447"
+      ],
+      "assumptions": [
+        "Repeated-hand score convolution assumes IID current-deal responses; no future card states are expanded.",
+        "Discards and unknown boss rules are not simulated; declared growth/decay use aggregate event moments on current deals.",
+        "Pareto action suppression is restricted to the deterministic constant Chips/Mult family; other effects evaluate all current selections.",
+        "Joker order is checked with one native pair swap on the best retained selection."
+      ],
+      "scope": "conditional current-deal C response model; not calibrated full-run survival",
+      "model": "connections-v2"
+    },
+    "excluded_choices": {},
+    "pack_cost_already_paid": true
+  },
+  "winning_run": {
+    "native_decisions": 54,
+    "differences": []
+  },
+  "seconds": 12.486159328999747,
+  "peak_rss_kib": 52388
+}

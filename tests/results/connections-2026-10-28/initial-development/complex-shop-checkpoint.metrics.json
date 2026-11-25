@@ -1,0 +1,23 @@
+{
+  "seconds": 25.388580905011622,
+  "peak_rss_kib": 36624,
+  "mode": "offline public snapshot, fast default; no trajectory verification or game actions",
+  "status": "evaluated",
+  "action": "open_pack",
+  "plan": "boosters:13419",
+  "budget": {
+    "used": 148110,
+    "limit": 1000000,
+    "exhausted": false
+  },
+  "suppression": {
+    "equivalent_current_selections": 182298,
+    "native_classifications": 216672,
+    "scalar_json_responses_avoided": 139014,
+    "unsupported_current_actions": 0,
+    "portfolio_actions": 0,
+    "equivalent_native_inputs": 748,
+    "added_card_inclusion_strata": 85,
+    "identical_current_deals": 678
+  }
+}

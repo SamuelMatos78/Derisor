@@ -1,0 +1,1186 @@
+--- /home/samuel/Área de trabalho/bots/Derisor/Makefile
++++ /home/samuel/Área de trabalho/bots/Derisor/Makefile
+@@ -29,7 +29,7 @@
+ 	./.build/api-checks
+ 
+ check-python: all
+-	$(PYTHON) -m unittest -v tests.test_python tests.test_math_audit
++	$(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye
+ 
+ # Visual integration is separate so the C/FFI baseline needs no OpenCV/Tesseract.
+ check-pair: all
+@@ -44,7 +44,7 @@
+ 	$(CC) $(CPPFLAGS) -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer $(API_CHECKS) derrisor_api.c $(CORE) $(LDLIBS) -o .build/api-sanitize
+ 	ASAN_OPTIONS=detect_leaks=0 ./.build/api-sanitize
+ 	$(CC) $(CPPFLAGS) -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=undefined -fno-sanitize-recover=all -fPIC -shared derrisor_api.c $(CORE) $(LDLIBS) -o .build/libderrisor-ubsan.so
+-	DERRISOR_LIBRARY="$(CURDIR)/.build/libderrisor-ubsan.so" $(PYTHON) -m unittest -v tests.test_python tests.test_math_audit
++	DERRISOR_LIBRARY="$(CURDIR)/.build/libderrisor-ubsan.so" $(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye
+ 
+ clean:
+ 	rm -rf .build
+--- /home/samuel/Área de trabalho/bots/Derisor/decision.c
++++ /home/samuel/Área de trabalho/bots/Derisor/decision.c
+@@ -477,6 +477,7 @@
+ }
+ 
+ static bool evaluate_at_hand_level_gain(const Stateg *state, Choice *choice, int level_gain) {
++    if (state->forbidden_hand_types >> POKER_TYPE_COUNT) return false;
+     int count = tam(&choice->selected);
+     if (state->hands <= 0 || count < 1 || count > 5) return false;
+     if (state->required_play_count < 0 || state->required_play_count > 5 ||
+@@ -565,6 +566,16 @@
+     Statistics stats = { .lucky_step = 20 };
+     Projection projection = { state, choice };
+     stats.hand = classify_choice(state, choice, &scored);
++    if ((unsigned)stats.hand >= POKER_TYPE_COUNT) {
++        clear(&scored);
++        return false;
++    }
++    unsigned int type_mask = (stats.hand == ROYAL_FLUSH || stats.hand == STRAIGHT_FLUSH)
++        ? (1u << ROYAL_FLUSH) | (1u << STRAIGHT_FLUSH) : 1u << stats.hand;
++    if (state->forbidden_hand_types & type_mask) {
++        clear(&scored);
++        return false;
++    }
+     Poker_hands values = current_values(state, stats.hand);
+     if (item && ((planet && (item->hand == stats.hand ||
+         (item->hand == STRAIGHT_FLUSH && stats.hand == ROYAL_FLUSH))) || item->effect == ITEM_BLACK_HOLE))
+--- /home/samuel/Área de trabalho/bots/Derisor/decision.h
++++ /home/samuel/Área de trabalho/bots/Derisor/decision.h
+@@ -24,6 +24,7 @@
+     int lucky_money_denominator; /* Zero preserves the historical 1/20 baseline. */
+     List poker_hands; /* Poker_hands; missing types default to level 1. */
+     short max_jokers; /* Joker slot capacity; defaulted by the API to five. */
++    unsigned int forbidden_hand_types; /* Exact classified types; zero allows all. */
+ } Stateg;
+ 
+ enum { ITEM_LUCKY_TWO, ITEM_PLANET, ITEM_BONUS_TWO, ITEM_MULT_TWO,
+--- /home/samuel/Área de trabalho/bots/Derisor/derrisor.py
++++ /home/samuel/Área de trabalho/bots/Derisor/derrisor.py
+@@ -81,6 +81,7 @@
+     hidden: list[Hidden] = field(default_factory=list)
+     required_play_count: int = 0
+     max_jokers: int = 5
++    forbidden_hands: list[str] = field(default_factory=list)
+ 
+ 
+ class Error(RuntimeError):
+@@ -104,6 +105,7 @@
+             "drs_new": ([integer] * 6 + [number], ptr),
+             "drs_free": ([ptr], None),
+             "drs_required_play_count": ([ptr, integer], integer),
++            "drs_forbidden_hand_types": ([ptr, integer], integer),
+             "drs_lucky_money_denominator": ([ptr, integer], integer),
+             "drs_max_jokers": ([ptr, integer], integer),
+             "drs_error": ([ptr], string),
+@@ -219,6 +221,15 @@
+         raise _error(None)
+     try:
+         _check(handle, lib.drs_required_play_count(handle, _int(state.required_play_count, "required_play_count")))
++        if not isinstance(state.forbidden_hands, (list, tuple)):
++            raise TypeError("forbidden_hands must be a list of PokerType names")
++        mask = 0
++        for hand in state.forbidden_hands:
++            symbol = _hand_symbol(hand)
++            if not 0 <= symbol < _lib().drs_symbol(b"POKER_TYPE_COUNT"):
++                raise ValueError("forbidden_hands contains an invalid PokerType")
++            mask |= 1 << symbol
++        _check(handle, lib.drs_forbidden_hand_types(handle, mask))
+         _check(handle, lib.drs_lucky_money_denominator(handle, _int(state.lucky_money_denominator, "lucky_money_denominator")))
+         _check(handle, lib.drs_max_jokers(handle, _int(state.max_jokers, "max_jokers")))
+         for name, symbol in (("cards_in_hand", "DRS_HAND"), ("deck", "DRS_DECK")):
+--- /home/samuel/Área de trabalho/bots/Derisor/derrisor_api.c
++++ /home/samuel/Área de trabalho/bots/Derisor/derrisor_api.c
+@@ -75,6 +75,12 @@
+     s->state.required_play_count = count;
+     return 1;
+ }
++int drs_forbidden_hand_types(DerrisorSnapshot *s, int mask) {
++    if (!s || mask < 0 || ((unsigned int)mask >> POKER_TYPE_COUNT))
++        return fail(s, "Invalid forbidden hand types");
++    s->state.forbidden_hand_types = (unsigned int)mask;
++    return 1;
++}
+ int drs_lucky_money_denominator(DerrisorSnapshot *s, int denominator) {
+     if (!s || denominator < 1) return fail(s, "Invalid Lucky money denominator");
+     s->state.lucky_money_denominator = denominator;
+--- /home/samuel/Área de trabalho/bots/Derisor/derrisor_api.h
++++ /home/samuel/Área de trabalho/bots/Derisor/derrisor_api.h
+@@ -8,6 +8,7 @@
+ DerrisorSnapshot *drs_new(int money, int hands, int discard, int regular,
+                          int max_items, int tarot_usage, double target);
+ int drs_required_play_count(DerrisorSnapshot *s, int count);
++int drs_forbidden_hand_types(DerrisorSnapshot *s, int mask);
+ int drs_lucky_money_denominator(DerrisorSnapshot *s, int denominator);
+ int drs_max_jokers(DerrisorSnapshot *s, int slots);
+ void drs_free(DerrisorSnapshot *s);
+--- /home/samuel/Área de trabalho/bots/Derisor/docs/pairplay-variables.md
++++ /home/samuel/Área de trabalho/bots/Derisor/docs/pairplay-variables.md
+@@ -1,4 +1,10 @@
+ # Pairplay: variáveis e valores disponíveis
++
++Para The Eye, `GameState.forbidden_hands` é uma lista de símbolos de mãos, por exemplo `["PAIR", "TWO_PAIR"]`. O C aplica a proibição ao tipo exato classificado antes da comparação existente; Pair não bloqueia Full House. Royal Flush e Straight Flush compartilham a categoria Straight Flush da regra do jogo. A máscara C correspondente é `Stateg.forbidden_hand_types`; `drs_forbidden_hand_types` a valida na FFI.
++
++O histórico temporário pertence ao orquestrador em `.build/pairplay-hand-history.json`; `--hand-history ARQUIVO` troca o caminho. O registro contém contexto da sessão/ante/blind, contagem confirmada, tipos usados e uma jogada pendente. A confirmação depende do reconhecimento da API e do avanço de `hands_played`, inclusive após reiniciar o Pairplay. Descartes, consumíveis, trocas de coringas e ações rejeitadas não adicionam tipos. A API e o módulo Lua não são alterados. Apenas The Eye usa o conversor local já instalado e a decisão C com a restrição; `DERISOR_BRIDGE_PROJECT` informa outro caminho para esse projeto.
++
++Inicie o bot antes da primeira mão da Eye e preserve o arquivo durante a blind. Jogadas manuais fora do registro, histórico ausente após a primeira mão ou resultados ambíguos causam pausa; o orquestrador não reconstrói tipos por suposição. Não há novo planejamento de mãos futuras ou descarte alternativo quando o C não encontra uma ação legal.
+ 
+ Castle usa o efeito existente `JOCKER_FLAT_CHIPS`: `amount` recebe o acumulado em `visible_properties.extra.chips`, inclusive zero. `extra.chip_mod=3` é o incremento por descarte elegível, não o bônus atual. O crescimento é reconhecido ao reler o estado depois do descarte. O snapshot atual não expõe o naipe-alvo do Castle; a política não escolhe descartes para cultivar esse bônus nem inventa o naipe. Blueprint copia o bônus corrente de chips, e um Castle debuffado não fornece bônus. O espaço ocupado pelo Castle é preservado, inclusive para Joker Stencil.
+ 
+--- /home/samuel/Área de trabalho/bots/Derisor/pairplay/README.md
++++ /home/samuel/Área de trabalho/bots/Derisor/pairplay/README.md
+@@ -72,3 +72,11 @@
+ Constellation reads its current `x_mult` and Planet increment `extra` through the catalog. Space upgrades do not count as Planet uses. The offline C `apply_choice` helper has no Space-outcome argument and rejects applying those unresolved outcomes without mutation; live API play re-observes the real result instead.
+ 
+ Castle maps its current `visible_properties.extra.chips` to the existing C flat-chip effect, including zero. `extra.chip_mod` is the discard increment and is not substituted for the accumulated bonus. The next snapshot supplies any actual growth. The current API snapshot does not expose Castle's target suit; the policy does not optimize discards for Castle growth or infer that suit. Blueprint can copy the current chip bonus; debuffs and occupied Joker slots retain their existing handling.
++
++## Temporary The Eye history in the orchestrator
++
++The Eye uses a local record at `.build/pairplay-hand-history.json` (override with `--hand-history PATH`). It records types for the current blind, scoped by endpoint, API session and ante. Start Pairplay before playing the first hand of this boss. It writes a pending type before dispatch, marks the API acknowledgement, and confirms the type when public `hands_played` advances. A bounded run or process restart can resume that pending confirmation. Rejected actions, discards, consumables, and Joker swaps do not add played types.
++
++Only this boss uses local C decisions instead of the API's `/decision`: the orchestrator reuses the installed Bridge Python converter read-only, then passes `GameState.forbidden_hands` to C. C excludes exact classified types before the existing comparison; a used Pair does not exclude Two Pair or Full House. Royal Flush and Straight Flush share the game's Straight Flush category. The API, its Lua module, and the game remain unchanged; no restart is required. `DERISOR_BRIDGE_PROJECT` can override the local Bridge project path, otherwise it uses the sibling `capangas/derisor-bridge` project. The converter's old Eye guard is bypassed only during local conversion because its rule is enforced in C; actual snapshots and the boss remain intact.
++
++Keep the history file during the blind. Missing history after hands were played, unrecorded manual plays, ambiguous dispatches, or no legal current C action pause execution. This temporary path does not optimize future distinct-hand schedules or add a discard strategy when every current type is forbidden. API `health.diagnostics.last_error` may retain its earlier `/decision` rejection while this local path runs; `eye_history` and `orchestrator_rules` in the terminal identify the active path. Other blinds continue using `/decision` normally. `make check-all` and `make sanitize` include the Eye regressions.
+--- /home/samuel/Área de trabalho/bots/Derisor/pairplay/__main__.py
++++ /home/samuel/Área de trabalho/bots/Derisor/pairplay/__main__.py
+@@ -12,7 +12,8 @@
+ from .balatrobot import (AdapterError, BalatroBotClient, InvalidState,
+                         to_engine_state, translate_action)
+ from .catalog import state_from_dict
+-from .derisor_bridge import DerisorBridgeClient
++from .derisor_bridge import BridgeAPIError, DerisorBridgeClient
++from . import eye
+ 
+ 
+ class EventLog:
+@@ -79,6 +80,7 @@
+ 
+     actions = plays = 0
+     last_state = None
++    eye_history = None
+     while True:
+         snapshot = client.state()
+         game = snapshot.get("state")
+@@ -96,6 +98,23 @@
+                       target_score=blind.get("target_score"))
+             last_state = phase
+ 
++        eye_active = eye.active(snapshot) and phase not in ("ROUND_EVAL", "SHOP", "GAME_OVER")
++        if eye_history is None and (eye_active or
++                (phase in ("ROUND_EVAL", "SHOP") and args.hand_history.exists())):
++            eye_history = eye.EyeHistory(args.hand_history, args.endpoint)
++            log.event("eye_history", path=str(args.hand_history), scope="current_blind",
++                      decision_source="local C; API unchanged")
++        if (eye_history is not None and (not game["busy"] or phase == "ROUND_EVAL")
++                and (eye_active or (eye_history.data or {}).get("pending"))
++                and phase in ("SELECTING_HAND", "ROUND_EVAL", "SHOP")):
++            ready = eye_history.observe(snapshot)
++            if eye_active and not ready:
++                if args.observe:
++                    log.event("waiting", reason="The Eye play is awaiting hands_played confirmation")
++                    break
++                time.sleep(args.poll_interval)
++                continue
++
+         if phase == "GAME_OVER":
+             log.event("stopped", reason="game over")
+             break
+@@ -108,7 +127,8 @@
+             time.sleep(args.poll_interval)
+             continue
+ 
+-        response = client.decision(policy)
++        response = (eye.decision(snapshot, eye_history, policy) if eye_active
++                    else client.decision(policy))
+         if response.get("action_revision") != snapshot["action_revision"]:
+             log.event("state_changed", reason="action revision changed while computing decision",
+                       before=snapshot["action_revision"], after=response.get("action_revision"))
+@@ -141,10 +161,21 @@
+                   decision_context=decision.get("decision_context"),
+                   win_probability_scope=decision.get("win_probability_scope"),
+                   evaluation_scope=decision.get("evaluation_scope"),
++                  orchestrator_rules=decision.get("orchestrator_rules"),
+                   discard_rank_completion_probability=decision.get("discard_rank_completion_probability"))
+         if args.observe:
+             break
+-        result = client.dispatch(action, snapshot["action_revision"])
++        eye_play = eye_active and kind == "play_cards"
++        if eye_play:
++            eye_history.prepare(decision)
++        try:
++            result = client.dispatch(action, snapshot["action_revision"])
++        except BridgeAPIError:
++            if eye_play:
++                eye_history.cancel_rejected()
++            raise
++        if eye_play:
++            eye_history.acknowledge()
+         ack_state = result.get("game_state")
+         if isinstance(ack_state, dict):
+             blind = ack_state.get("blind") if isinstance(ack_state.get("blind"), dict) else {}
+@@ -174,6 +205,8 @@
+     mode.add_argument("--state", type=Path, help="Decide from a supplied GameState JSON")
+     parser.add_argument("--config", type=Path)
+     parser.add_argument("--record", type=Path, help="Optional JSONL file or directory for filtered decision records")
++    parser.add_argument("--hand-history", type=Path, default=eye.DEFAULT_HISTORY,
++                        help="Temporary local Eye history (default: .build/pairplay-hand-history.json)")
+     parser.add_argument("--transport", choices=("derisor-bridge", "balatrobot"),
+                         default=os.environ.get("PAIRPLAY_TRANSPORT", "derisor-bridge"),
+                         help="Live API transport (default: Derisor Bridge)")
+--- /home/samuel/Área de trabalho/bots/Derisor/tests/c/api_checks.c
++++ /home/samuel/Área de trabalho/bots/Derisor/tests/c/api_checks.c
+@@ -12,11 +12,14 @@
+     assert(drs_symbol("UNKNOWN") == -1);
+     assert(drs_new(0, 1, 0, 8, 2, 0, NAN) == NULL);
+     assert(drs_decide(NULL, 0) == NULL);
++    assert(!drs_forbidden_hand_types(NULL,0));
+     for (int i = 0; i < 100; i++) {
+         DerrisorSnapshot *s = drs_new(0, 1, 0, 8, 2, 0, 170);
+         assert(s);
+         assert(drs_card(s, DRS_HAND, "ace\"\\\n", 14, 11, ENCHANT_NONE,
+                         EDIT_NONE, SEAL_NONE, 0, 0, 0, 0));
++        assert(!drs_forbidden_hand_types(s,-1));
++        assert(!drs_forbidden_hand_types(s,1 << POKER_TYPE_COUNT));
+         assert(!drs_card(s, DRS_HAND, "ace\"\\\n", 14, 11, ENCHANT_NONE,
+                          EDIT_NONE, SEAL_NONE, 0, 0, 0, 0));
+         assert(strstr(drs_error(s), "Duplicate"));
+@@ -35,6 +38,10 @@
+         assert(json && strstr(json, "USE_PLANET"));
+         json = drs_evaluate(s, &slot, 1, -1, -1, -1, -1, -1, -1, -1);
+         assert(json && strstr(json, "PLAY_CARDS") && strstr(json, "\\u000a"));
++        assert(drs_forbidden_hand_types(s,1 << HIGH_CARD));
++        assert(!drs_evaluate(s,&slot,1,-1,-1,-1,-1,-1,-1,-1));
++        assert(drs_forbidden_hand_types(s,0));
++        assert(drs_evaluate(s,&slot,1,-1,-1,-1,-1,-1,-1,-1));
+         drs_free(s);
+     }
+     DerrisorSnapshot *s = drs_new(0, 1, 0, 8, 2, 0, 0);
+--- /home/samuel/Área de trabalho/bots/Derisor/pairplay/eye.py
++++ /home/samuel/Área de trabalho/bots/Derisor/pairplay/eye.py
+@@ -0,0 +1,185 @@
++"""Temporary local Eye history and C legality constraint; API stays unchanged."""
++import copy
++import importlib.util
++import json
++import os
++from pathlib import Path
++import time
++
++import derrisor as drs
++from .balatrobot import InvalidState
++
++ROOT = Path(__file__).resolve().parents[1]
++DEFAULT_HISTORY = ROOT / ".build/pairplay-hand-history.json"
++
++
++def active(snapshot):
++    blind = snapshot.get("state", {}).get("blind", {})
++    return isinstance(blind, dict) and blind.get("name") == "The Eye" and not blind.get("disabled")
++
++
++def canonical(name):
++    return "Straight Flush" if name == "Royal Flush" else name
++
++
++class EyeHistory:
++    def __init__(self, path, endpoint):
++        self.path = Path(path)
++        self.endpoint = endpoint.rstrip("/")
++        try:
++            self.data = json.loads(self.path.read_text()) if self.path.exists() else None
++        except (OSError, json.JSONDecodeError) as error:
++            raise InvalidState(f"Cannot read Eye history {self.path}: {error}") from error
++        if self.data is not None and (not isinstance(self.data, dict) or self.data.get("schema_version") != 1):
++            raise InvalidState(f"Invalid Eye history file: {self.path}")
++
++    def _save(self):
++        try:
++            self.path.parent.mkdir(parents=True, exist_ok=True)
++            temporary = self.path.with_suffix(self.path.suffix + ".tmp")
++            temporary.write_text(json.dumps(self.data, ensure_ascii=False, indent=2) + "\n")
++            os.replace(temporary, self.path)
++        except OSError as error:
++            raise InvalidState(f"Cannot save Eye history {self.path}: {error}") from error
++
++    def observe(self, snapshot):
++        state = snapshot["state"]
++        count = state.get("hands_played")
++        if type(count) is not int or count < 0:
++            raise InvalidState("The Eye requires a valid public hands_played counter")
++        context = [self.endpoint, snapshot.get("session_id"), state.get("ante"), "The Eye"]
++        if not isinstance(context[1], str) or type(context[2]) is not int:
++            raise InvalidState("The Eye requires the current API session and ante")
++        # The boss reward advances the ante before the last acknowledged play
++        # is necessarily polled. Finalize it under the original blind scope.
++        previous = (self.data or {}).get("context")
++        if (state.get("phase") in ("ROUND_EVAL", "SHOP") and (self.data or {}).get("pending")
++                and isinstance(previous, list) and len(previous) == 4
++                and previous[:2] == context[:2] and type(previous[2]) is int
++                and context[2] in (previous[2], previous[2] + 1)):
++            context = previous
++        hand_ids = sorted(row["id"] for row in state.get("hand", []))
++        if (self.data is None or self.data.get("context") != context or
++                (count == 0 and (self.data.get("confirmed_count", 0) > 0 or
++                                self.data.get("initial_hand_ids") != hand_ids))):
++            if count:
++                raise InvalidState("The Eye history is missing for hands already played; cannot reconstruct it safely")
++            self.data = {"schema_version": 1, "context": context, "confirmed_count": 0,
++                         "initial_hand_ids": hand_ids, "hands": [], "pending": None}
++            self._save()
++        data = self.data
++        if (type(data.get("confirmed_count")) is not int or not isinstance(data.get("hands"), list)
++                or len(data["hands"]) != data["confirmed_count"]
++                or any(not isinstance(name, str) for name in data["hands"])):
++            raise InvalidState("The Eye history is incomplete or incompatible")
++        pending = data.get("pending")
++        if pending is not None:
++            if (not isinstance(pending, dict) or not isinstance(pending.get("hand"), str)
++                    or type(pending.get("acknowledged")) is not bool
++                    or type(pending.get("created")) not in (int, float)):
++                raise InvalidState("The Eye pending play is invalid")
++            if count == data["confirmed_count"] + 1:
++                if not pending["acknowledged"]:
++                    raise InvalidState("The Eye play outcome is ambiguous: no API acknowledgement was recorded")
++                score = state.get("hand_score") or {}
++                if not isinstance(score, dict):
++                    raise InvalidState("The Eye observed hand score is invalid")
++                actual = score.get("name")
++                if actual and canonical(actual) != pending["hand"]:
++                    raise InvalidState("The Eye observed hand differs from the C decision; history not guessed")
++                data["hands"].append(pending["hand"])
++                data["confirmed_count"] = count
++                data["pending"] = None
++                self._save()
++            elif count == data["confirmed_count"]:
++                if not pending["acknowledged"]:
++                    raise InvalidState("The Eye has an unacknowledged pending play; inspect the history before resuming")
++                if time.time() - pending["created"] > 30 and not state.get("busy"):
++                    raise InvalidState("The Eye acknowledged play did not advance hands_played")
++                return False
++        if count != data["confirmed_count"]:
++            raise InvalidState("The Eye hands_played changed outside the recorded actions; history not guessed")
++        return True
++
++    @property
++    def hands(self):
++        return list(dict.fromkeys(self.data["hands"]))
++
++    def prepare(self, decision):
++        name = canonical(decision["evaluation"]["hand"])
++        if name in self.hands:
++            raise InvalidState("The Eye: C selected a previously played hand")
++        self.data["pending"] = {"hand": name, "acknowledged": False, "created": time.time()}
++        self._save()
++
++    def acknowledge(self):
++        self.data["pending"]["acknowledged"] = True
++        self._save()
++
++    def cancel_rejected(self):
++        self.data["pending"] = None
++        self._save()
++
++
++def _targets(rows, targets):
++    if not isinstance(targets, list):
++        raise InvalidState("C action has no target list")
++    ids = []
++    for row in targets:
++        slot = row.get("slot") if isinstance(row, dict) else None
++        if (type(slot) is not int or not 0 <= slot < len(rows)
++                or row.get("id") != rows[slot].get("id") or row["id"] in ids):
++            raise InvalidState("C action has an invalid, duplicate or stale target")
++        ids.append(row["id"])
++    return ids
++
++
++def decide(snapshot, history):
++    """Reuse the installed public-data converter, then apply Eye legality in C."""
++    if not active(snapshot):
++        raise InvalidState("Local Eye handling requires an active The Eye blind")
++    project = Path(os.environ.get("DERISOR_BRIDGE_PROJECT",
++                                 ROOT.parent.parent / "capangas/derisor-bridge"))
++    path = project / "engine_adapter.py"
++    if not path.is_file():
++        raise InvalidState("Local Eye conversion needs DERISOR_BRIDGE_PROJECT/engine_adapter.py")
++    spec = importlib.util.spec_from_file_location("pairplay._eye_converter", path)
++    adapter = importlib.util.module_from_spec(spec)
++    # Compile in memory so reusing the converter writes no API bytecode files.
++    exec(compile(path.read_bytes(), str(path), "exec"), adapter.__dict__)
++    converted = copy.deepcopy(snapshot)
++    # The adapter's old Eye guard is handled here by native forbidden_hands.
++    # Only its already-handled blind rule is disabled during conversion; the
++    # actual public snapshot and the game's boss remain untouched.
++    converted["state"]["blind"]["disabled"] = True
++    _, game, hand, items = adapter._make_state(converted, ROOT)
++    game.forbidden_hands = [adapter.POKER_HAND_SYMBOLS[name] for name in history.hands]
++    return game, hand, items
++
++
++def decision(snapshot, history, policy):
++    game, hand, items = decide(snapshot, history)
++    result = drs.decide_blind(game, **policy)
++    action = result["action"]
++    kind = action["type"]
++    if kind in ("PLAY_CARDS", "DISCARD_CARDS"):
++        ids = _targets(hand, action.get("targets"))
++        if not ids:
++            raise InvalidState("C action has no cards")
++        mapped = {"type": "play_cards" if kind == "PLAY_CARDS" else "discard_cards", "cards": ids}
++    elif kind in ("USE_CONSUMABLE", "USE_PLANET"):
++        ids = _targets(items, [{"slot": action.get("slot"), "id": action.get("id")}])
++        mapped = {"type": "use_consumable", "id": ids[0], "cards": _targets(hand, action.get("targets", []))}
++    elif kind == "REORDER_JOKERS":
++        rows = snapshot["state"].get("jokers", [])
++        ids = _targets(rows, action.get("order"))
++        if len(ids) != len(rows):
++            raise InvalidState("C returned an incomplete Joker order")
++        mapped = {"type": "reorder_jokers", "order": ids}
++    else:
++        raise InvalidState(f"Unsupported Eye C action: {kind}")
++    return {"action_revision": snapshot["action_revision"], "decision": {
++        **result, "bridge_action": mapped,
++        "orchestrator_rules": {"blind": "The Eye", "played_hand_types": history.hands},
++        "information_boundary": {"draw_pile_cards_read": False, "rng_or_seed_read": False,
++                                 "public_deck_histogram_read": bool(snapshot["state"].get("remaining_deck_counts"))}}}
+--- /home/samuel/Área de trabalho/bots/Derisor/tests/test_eye.py
++++ /home/samuel/Área de trabalho/bots/Derisor/tests/test_eye.py
+@@ -0,0 +1,188 @@
++"""Native Eye legality and temporary orchestrator history regressions."""
++from copy import deepcopy
++from dataclasses import replace
++import json
++import os
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++import unittest
++from unittest.mock import Mock, patch
++
++import derrisor as d
++from pairplay import eye
++from pairplay.__main__ import _run_bridge
++from pairplay.balatrobot import InvalidState
++
++ROOT = Path(__file__).resolve().parents[1]
++BRIDGE = Path(os.environ.get("DERISOR_BRIDGE_PROJECT", ROOT.parent.parent / "capangas/derisor-bridge"))
++
++
++def snapshot():
++    return json.loads((ROOT / "tests/fixtures/eye-api.json").read_text())
++
++
++class EyeNativeTests(unittest.TestCase):
++    def test_exact_hand_restriction_leaves_other_contains_pair_types_legal(self):
++        cards = [d.Card("a",14,11,0), d.Card("b",14,11,1),
++                 d.Card("c",2,2,2), d.Card("d",2,2,3)]
++        state = d.GameState(1000, cards, forbidden_hands=["PAIR"])
++        with self.assertRaises(d.Error):
++            d.evaluate(state, [0,1])
++        self.assertEqual(d.evaluate(state, [0,1,2,3])["evaluation"]["hand"], "Two Pair")
++        self.assertEqual(d.decide_blind(state)["evaluation"]["hand"], "Two Pair")
++        blocked_two = replace(state, forbidden_hands=["TWO_PAIR"])
++        self.assertEqual(d.evaluate(blocked_two, [0,1])["evaluation"]["hand"], "Pair")
++
++    def test_royal_flush_and_straight_flush_share_the_eye_category(self):
++        for ranks, forbidden in ((range(10,15), "STRAIGHT_FLUSH"), (range(2,7), "ROYAL_FLUSH")):
++            state = d.GameState(1000, [d.Card(str(r),r,min(r,10),0) for r in ranks],
++                                forbidden_hands=[forbidden])
++            with self.subTest(forbidden=forbidden), self.assertRaises(d.Error):
++                d.evaluate(state, list(range(5)))
++
++    def test_preparations_cannot_produce_a_forbidden_hand(self):
++        state = d.GameState(1000, [d.Card("a",14,11,0), d.Card("b",2,2,1)],
++                            items=[d.Item("death", effect="ITEM_DEATH")], forbidden_hands=["PAIR"])
++        with self.assertRaises(d.Error):
++            d.evaluate(state, [0,1], item=0, lucky_first=0, lucky_second=1)
++
++    def test_no_legal_current_action_fails_and_empty_constraint_preserves_baseline(self):
++        base = d.GameState(100, [d.Card("a",14,11,0)])
++        self.assertEqual(d.evaluate(base,[0])["evaluation"]["expected_score"],16)
++        with self.assertRaises(d.Error):
++            d.decide_blind(replace(base, forbidden_hands=["HIGH_CARD"]))
++        with self.assertRaises(ValueError):
++            d.decide_blind(replace(base, forbidden_hands=["POKER_TYPE_COUNT"]))
++
++
++class EyeHistoryTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = TemporaryDirectory()
++        self.addCleanup(self.temp.cleanup)
++        self.path = Path(self.temp.name) / "history.json"
++        self.history = eye.EyeHistory(self.path, "http://127.0.0.1:8765")
++        self.snap = snapshot()
++
++    def test_acknowledged_play_is_committed_after_counter_advances_and_survives_restart(self):
++        self.assertTrue(self.history.observe(self.snap))
++        self.history.prepare({"evaluation":{"hand":"Pair"}})
++        self.history.acknowledge()
++        self.assertFalse(self.history.observe(self.snap))
++        self.assertEqual(self.history.hands, [])
++        after = deepcopy(self.snap)
++        after["state"]["hands_played"] = 1
++        after["state"]["hand_score"]["name"] = "Pair"
++        resumed = eye.EyeHistory(self.path, "http://127.0.0.1:8765")
++        self.assertTrue(resumed.observe(after))
++        self.assertEqual(resumed.hands, ["Pair"])
++        with self.assertRaisesRegex(InvalidState, "previously"):
++            resumed.prepare({"evaluation":{"hand":"Pair"}})
++        next_blind = deepcopy(self.snap)
++        next_blind["state"]["ante"] += 1
++        self.assertTrue(resumed.observe(next_blind))
++        self.assertEqual(resumed.hands, [])
++
++    def test_missing_history_manual_play_and_unacknowledged_play_are_not_guessed(self):
++        missing = deepcopy(self.snap)
++        missing["state"]["hands_played"] = 1
++        with self.assertRaisesRegex(InvalidState, "missing"):
++            self.history.observe(missing)
++        self.history.observe(self.snap)
++        with self.assertRaisesRegex(InvalidState, "outside"):
++            self.history.observe(missing)
++        self.history.prepare({"evaluation":{"hand":"Pair"}})
++        with self.assertRaisesRegex(InvalidState, "acknowledgement"):
++            self.history.observe(missing)
++        self.history.cancel_rejected()
++        self.assertEqual(self.history.hands, [])
++
++    def test_boss_reward_ante_change_confirms_the_last_play_in_the_original_scope(self):
++        self.history.observe(self.snap)
++        self.history.prepare({"evaluation":{"hand":"Two Pair"}})
++        self.history.acknowledge()
++        after = deepcopy(self.snap)
++        after["state"]["hands_played"] = 1
++        self.history.observe(after)
++        self.history.prepare({"evaluation":{"hand":"Full House"}})
++        self.history.acknowledge()
++        after["state"].update(ante=4,phase="ROUND_EVAL",hands_played=2)
++        after["state"]["blind"]["name"] = ""
++        resumed = eye.EyeHistory(self.path,"http://127.0.0.1:8765")
++        self.assertTrue(resumed.observe(after))
++        self.assertEqual(resumed.hands,["Two Pair","Full House"])
++        self.assertEqual(resumed.data["context"][2],3)
++        self.assertIsNone(resumed.data["pending"])
++
++
++@unittest.skipUnless((BRIDGE / "engine_adapter.py").is_file(), "existing Bridge converter unavailable")
++class EyeOrchestratorTests(unittest.TestCase):
++    def setUp(self):
++        EyeHistoryTests.setUp(self)
++        patcher = patch.dict(os.environ, {"DERISOR_BRIDGE_PROJECT": str(BRIDGE)})
++        patcher.start()
++        self.addCleanup(patcher.stop)
++
++    def test_restart_at_busy_reward_finalizes_without_any_new_action(self):
++        self.history.observe(self.snap)
++        self.history.prepare({"evaluation":{"hand":"Two Pair"}})
++        self.history.acknowledge()
++        after=deepcopy(self.snap)
++        after["state"]["hands_played"]=1
++        self.history.observe(after)
++        self.history.prepare({"evaluation":{"hand":"Full House"}})
++        self.history.acknowledge()
++        after["state"].update(ante=4,phase="ROUND_EVAL",hands_played=2,busy=True)
++        after["state"]["blind"]["name"]=""
++        client=Mock()
++        client.health.return_value={"server":{"status":"running"},
++            "balatro":{"connection":"connected","session_match":True}}
++        client.state.return_value=after
++        args=SimpleNamespace(endpoint="http://127.0.0.1:8765",hand_history=self.path,
++            stop_at_shop=True,observe=True,poll_interval=.01,max_plays=0,max_actions=0)
++        with patch("pairplay.__main__.DerisorBridgeClient",return_value=client):
++            _run_bridge(args,{}, {"fewest_cards":False,"allow_discard":True},Mock())
++        data=json.loads(self.path.read_text())
++        self.assertEqual(data["hands"],["Two Pair","Full House"])
++        self.assertIsNone(data["pending"])
++        client.dispatch.assert_not_called()
++        client.decision.assert_not_called()
++
++    def test_live_fixture_uses_c_constraints_without_changing_the_public_snapshot(self):
++        self.history.observe(self.snap)
++        before = deepcopy(self.snap)
++        policy = {"fewest_cards":False,"allow_discard":False}
++        first = eye.decision(self.snap,self.history,policy)["decision"]
++        self.assertEqual(first["evaluation"]["hand"],"Two Pair")
++        self.history.prepare(first)
++        self.history.acknowledge()
++        self.snap["state"]["hands_played"] = 1
++        self.history.observe(self.snap)
++        next_play = eye.decision(self.snap,self.history,policy)["decision"]
++        self.assertEqual(next_play["evaluation"]["hand"],"Pair")
++        self.assertEqual(next_play["orchestrator_rules"]["played_hand_types"],["Two Pair"])
++        self.snap["state"]["hands_played"] = 0
++        self.assertEqual(self.snap,before)
++
++    def test_bounded_live_run_persists_pending_before_exit_and_resumes_without_decision_rpc(self):
++        args = SimpleNamespace(endpoint="http://127.0.0.1:8765", hand_history=self.path,
++                               stop_at_shop=True,observe=False,poll_interval=.01,max_plays=1,max_actions=0)
++        policy = {"fewest_cards":False,"allow_discard":False}
++        client = Mock()
++        client.health.return_value = {"server":{"status":"running"},
++            "balatro":{"connection":"connected","session_match":True}}
++        client.state.return_value = self.snap
++        client.dispatch.return_value = {"action":{"type":"play_cards"},"message":"accepted"}
++        with patch("pairplay.__main__.DerisorBridgeClient",return_value=client):
++            _run_bridge(args,{},policy,Mock())
++        data=json.loads(self.path.read_text())
++        self.assertTrue(data["pending"]["acknowledged"])
++        self.assertEqual(data["hands"],[])
++        client.state.return_value=deepcopy(self.snap)
++        client.state.return_value["state"]["hands_played"]=1
++        args.observe=True
++        with patch("pairplay.__main__.DerisorBridgeClient",return_value=client):
++            _run_bridge(args,{},policy,Mock())
++        self.assertEqual(json.loads(self.path.read_text())["hands"],["Two Pair"])
++        client.decision.assert_not_called()
++        self.assertEqual(client.dispatch.call_count,1)
+--- /home/samuel/Área de trabalho/bots/Derisor/tests/fixtures/eye-api.json
++++ /home/samuel/Área de trabalho/bots/Derisor/tests/fixtures/eye-api.json
+@@ -0,0 +1,547 @@
++{
++  "action_revision": 5461,
++  "actions_available": [
++    {
++      "choices": [],
++      "parameters": {
++        "cards": {
++          "item_ids": [
++            "hand:176273",
++            "hand:176093",
++            "hand:180578",
++            "hand:176083",
++            "hand:176263",
++            "hand:176063",
++            "hand:176128",
++            "hand:176233",
++            "hand:176168"
++          ],
++          "maximum": 5,
++          "minimum": 1,
++          "type": "array"
++        }
++      },
++      "preconditions": [
++        "selection is validated with the same game callback used by the Play button"
++      ],
++      "type": "play_cards"
++    },
++    {
++      "choices": [],
++      "parameters": {
++        "cards": {
++          "item_ids": [
++            "hand:176273",
++            "hand:176093",
++            "hand:180578",
++            "hand:176083",
++            "hand:176263",
++            "hand:176063",
++            "hand:176128",
++            "hand:176233",
++            "hand:176168"
++          ],
++          "maximum": 9,
++          "minimum": 1,
++          "type": "array"
++        }
++      },
++      "preconditions": [
++        "requires at least one discard and an unused discard"
++      ],
++      "type": "discard_cards"
++    },
++    {
++      "choices": [],
++      "parameters": {
++        "cards": {
++          "item_ids": [
++            "hand:176273",
++            "hand:176093",
++            "hand:180578",
++            "hand:176083",
++            "hand:176263",
++            "hand:176063",
++            "hand:176128",
++            "hand:176233",
++            "hand:176168"
++          ],
++          "maximum": 5,
++          "minimum": 0,
++          "type": "array"
++        }
++      },
++      "preconditions": [
++        "changes only the current visible selection"
++      ],
++      "type": "select_cards"
++    },
++    {
++      "choices": [],
++      "parameters": {
++        "area": "hand",
++        "order": [
++          "hand:176273",
++          "hand:176093",
++          "hand:180578",
++          "hand:176083",
++          "hand:176263",
++          "hand:176063",
++          "hand:176128",
++          "hand:176233",
++          "hand:176168"
++        ]
++      },
++      "preconditions": [
++        "order is a complete permutation of current hand IDs"
++      ],
++      "type": "reorder_cards"
++    },
++    {
++      "choices": [],
++      "parameters": {
++        "order": [
++          "jokers:181085",
++          "jokers:179779",
++          "jokers:177210"
++        ]
++      },
++      "preconditions": [
++        "order is a complete permutation of owned jokers"
++      ],
++      "type": "reorder_jokers"
++    }
++  ],
++  "bridge_version": "1.0.0",
++  "connected": true,
++  "diagnostics": {
++    "errors": 0,
++    "loaded": true
++  },
++  "schema_version": 1,
++  "session_id": "9d33fb3264b4dfdefe5b862729e4dbe0",
++  "state": {
++    "ante": 3,
++    "bankruptcy_floor": 0,
++    "blind": {
++      "block_play": false,
++      "boss": true,
++      "debuff_text": "No repeat hand types this round ",
++      "disabled": false,
++      "name": "The Eye",
++      "on_deck": "Boss",
++      "score": 0,
++      "target_score": 4000
++    },
++    "busy": false,
++    "consumable_limit": 2,
++    "consumables": [],
++    "deck_count": 45,
++    "discard_count": 0,
++    "discards_left": 3,
++    "discards_used": 0,
++    "hand": [
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 11,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176273",
++        "index": 0,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "Ace",
++        "rank_id": 14,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Spades",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 10,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176093",
++        "index": 1,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "Queen",
++        "rank_id": 12,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Clubs",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 10,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:180578",
++        "index": 2,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "Jack",
++        "rank_id": 11,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Hearts",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 10,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176083",
++        "index": 3,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "Jack",
++        "rank_id": 11,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Clubs",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 8,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176263",
++        "index": 4,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "8",
++        "rank_id": 8,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Spades",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 7,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176063",
++        "index": 5,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "7",
++        "rank_id": 7,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Clubs",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 7,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176128",
++        "index": 6,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "7",
++        "rank_id": 7,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Diamonds",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 2,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176233",
++        "index": 7,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "2",
++        "rank_id": 2,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Spades",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 2,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176168",
++        "index": 8,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "2",
++        "rank_id": 2,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Hearts",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      }
++    ],
++    "hand_limit": 9,
++    "hand_score": {
++      "chips": 0,
++      "mult": 0,
++      "name": ""
++    },
++    "hands_left": 6,
++    "hands_played": 0,
++    "joker_limit": 5,
++    "jokers": [
++      {
++        "area": "jokers",
++        "center_key": "j_swashbuckler",
++        "chips": 0,
++        "cost": 4,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:181085",
++        "index": 0,
++        "name": "Swashbuckler",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 2,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 7,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "jokers",
++        "center_key": "j_castle",
++        "chips": 0,
++        "cost": 0,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:179779",
++        "index": 1,
++        "name": "Castle",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 3,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "extra": {
++            "chip_mod": 3,
++            "chips": 0
++          },
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "jokers",
++        "center_key": "j_stencil",
++        "chips": 0,
++        "cost": 8,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:177210",
++        "index": 2,
++        "name": "Joker Stencil",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 4,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 3
++        }
++      }
++    ],
++    "modifiers": {},
++    "money": 19,
++    "pack": {
++      "cards": [],
++      "choices_left": 1
++    },
++    "phase": "SELECTING_HAND",
++    "play_count": 0,
++    "poker_hand_levels": {
++      "Five of a Kind": 1,
++      "Flush": 1,
++      "Flush Five": 1,
++      "Flush House": 1,
++      "Four of a Kind": 1,
++      "Full House": 1,
++      "High Card": 1,
++      "Pair": 1,
++      "Straight": 1,
++      "Straight Flush": 1,
++      "Three of a Kind": 1,
++      "Two Pair": 2
++    },
++    "required_play_count": 0,
++    "selected_cards": [],
++    "shop": {
++      "boosters": [],
++      "consumables": [],
++      "jokers": [],
++      "vouchers": []
++    },
++    "stage": "RUN",
++    "state_complete": true,
++    "tarot_usage": 0,
++    "tutorial_complete": true,
++    "vouchers": [
++      {
++        "id": "v_grabber",
++        "name": "Grabber"
++      },
++      {
++        "id": "v_paint_brush",
++        "name": "Paint Brush"
++      }
++    ]
++  },
++  "state_revision": 7609,
++  "updated_at": "2026-10-25T02:59:03Z",
++  "updated_unix": 1792897143
++}

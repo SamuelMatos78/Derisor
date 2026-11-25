@@ -1,0 +1,36 @@
+{
+  "seed": "D0000001",
+  "status": "win",
+  "run_id": "8a53ef0eca26e408ae68c26fbe4eb7f0:run:2",
+  "started_utc": "2026-10-30T22:42:50.542379+00:00",
+  "return_code": 0,
+  "seconds": 845.5039970270009,
+  "finished_utc": "2026-10-30T22:56:56.047124+00:00",
+  "history": {
+    "truncated_records": 0,
+    "play_actions": 29,
+    "discard_actions": 23,
+    "purchases": 36,
+    "rerolls": 8,
+    "pack_choices": 20,
+    "skips": 3,
+    "max_ante_observed": 9,
+    "last_observed": {
+      "phase": "ROUND_EVAL",
+      "ante": 9,
+      "money": 8,
+      "blind": {
+        "block_play": false,
+        "boss": true,
+        "debuff_text": "",
+        "disabled": true,
+        "name": "Verdant Leaf",
+        "on_deck": "Boss",
+        "score": 109192,
+        "target_score": 100000
+      },
+      "run_outcome": "win"
+    },
+    "pauses": []
+  }
+}

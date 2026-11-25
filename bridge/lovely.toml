@@ -1,0 +1,9 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+
+[[patches]]
+[patches.copy]
+target = "main.lua"
+position = "append"
+sources = ["bootstrap.lua"]

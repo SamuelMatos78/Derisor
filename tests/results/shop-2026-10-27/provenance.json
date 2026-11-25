@@ -1,0 +1,85 @@
+{
+  "timestamp_utc": "2026-10-27T20:40:56.887008+00:00",
+  "sources": [
+    {
+      "path": "Buyer/evaluate.py",
+      "sha256": "c828ba7d32509281eaf057c6afe1c76bb5d7c797cc0211dd840548c9621f6651"
+    },
+    {
+      "path": "Buyer/purchase.py",
+      "sha256": "d6b7add31623a84dae47abb7cc2455e6b6df082df68e08dddfb43e3c4d27b299"
+    },
+    {
+      "path": "Buyer/model.py",
+      "sha256": "02939e6433b65de21f884d7e72d124360ee38fa3faa99e3302c766fd297d8f52"
+    },
+    {
+      "path": "Buyer/shop_search.py",
+      "sha256": "b41f57b5bc549d1acd834b4f5d35ac75f45281284d40f1e0bd3074026f4cd01b"
+    },
+    {
+      "path": "pairplay/shopping.py",
+      "sha256": "4e77e44e34c4bdf1391380d23a1157ad0afcb8f29e9dbff8cc12adcd0737b990"
+    },
+    {
+      "path": "pairplay/__main__.py",
+      "sha256": "3e5ced557b95554e936fff73b596bd73a87898f48010dbe8947f61647ac8071c"
+    },
+    {
+      "path": "human_data/buyer/rules.json",
+      "sha256": "89c93c57ca87d9760caef1ef65db5e8d19399240b3ff2d72b476584c54ca2333"
+    },
+    {
+      "path": "tests/test_shopping.py",
+      "sha256": "caee75e11663f1e88c06b31c7be308e5342e7b125bce5566a5e5c5c6c886e38e"
+    },
+    {
+      "path": "tests/fixtures/surplus-shop-api.json",
+      "sha256": "bcdc1728b333e4db62703912ac881b48e1fab61849d8a9660248796cfafc10ae"
+    },
+    {
+      "path": "Buyer/README.md",
+      "sha256": "e46f0562d373659a40d3593a3edc47737c49581e18352c7ffa8906752303d65a"
+    },
+    {
+      "path": "Buyer/README.pt-BR.md",
+      "sha256": "fd62a8d1c117d2bcb3913dbc885d4565cc5c64f60d41eeb39a9932385d4a0176"
+    },
+    {
+      "path": "docs/buyer-math.md",
+      "sha256": "6e31ce859772ac035144fb1dfbfb2c99004db787e1145f246757225fe1d48cd9"
+    },
+    {
+      "path": "docs/buyer-math.pt-BR.md",
+      "sha256": "b07a31dbe4e5a0731ce5171dab4b4f8d4237827a1d9b1472bcc1378be54704fe"
+    },
+    {
+      "path": "pairplay/README.md",
+      "sha256": "99480a0fa8fca1e6e33ed321378eb1b0050f305dca8f5e45a81cffb1188630b2"
+    },
+    {
+      "path": "pairplay/README.pt-BR.md",
+      "sha256": "70413c0928350e1ca9f561f91cfd404d8ac0f7d358ce555da6be373c37acbb93"
+    },
+    {
+      "project": "bridge",
+      "path": "engine_adapter.py",
+      "sha256": "e62a75cac9a22e276a38b527eeb1555b6125f7100e83dd00bf5ce812cc7f8cdd"
+    },
+    {
+      "project": "bridge",
+      "path": "tests/test_arm.py",
+      "sha256": "ec2a07fe044d07d5e626cfcde4a1fc42f6ad230ed400bb8a93d1513e52a0f23a"
+    },
+    {
+      "project": "bridge",
+      "path": "README.md",
+      "sha256": "ba70233299d5ef113102976763c61567ec8724805efe7ca90e1ec236baf722ee"
+    }
+  ],
+  "native_unchanged_sha256": "caceb36f930a85dcca856d8bcab142f9f3939b8a7ea62cb5b4072a55603f2142",
+  "live_buyer_version": "runtime-v1-sources; round-score reinvestment",
+  "final_buyer_version": "source.patch; per-played-hand reinvestment",
+  "public_information_only": true,
+  "proprietary_game_sources_included": false
+}

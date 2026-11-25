@@ -1,0 +1,21 @@
+test_active_human_run_and_old_bridge_are_untouched (tests.test_seed_benchmark.SeedBenchmarkTests.test_active_human_run_and_old_bridge_are_untouched) ... ok
+test_changed_run_identity_never_gets_an_abandon_action (tests.test_seed_benchmark.SeedBenchmarkTests.test_changed_run_identity_never_gets_an_abandon_action) ... {"kind": "benchmark_run", "seed": "D0000000", "run_id": "owned:D0000000", "terminal_log": "/tmp/tmp0981iz3z/D0000000/terminal.jsonl"}
+ok
+test_interrupted_json_line_is_recorded_without_inventing_actions (tests.test_seed_benchmark.SeedBenchmarkTests.test_interrupted_json_line_is_recorded_without_inventing_actions) ... /tmp/derisor-market-audit/work/pairplay/benchmark.py:46: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpzejwrji4/events.jsonl' mode='r' encoding='utf-8'>
+  for line in path.open(encoding='utf-8'):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_only_owned_failed_attempt_is_abandoned_and_not_counted_as_game_loss (tests.test_seed_benchmark.SeedBenchmarkTests.test_only_owned_failed_attempt_is_abandoned_and_not_counted_as_game_loss) ... {"kind": "benchmark_run", "seed": "D0000000", "run_id": "owned:D0000000", "terminal_log": "/tmp/tmpmql2c7nz/D0000000/terminal.jsonl"}
+{"seed": "D0000000", "status": "win", "summary": {"scheduled": 2, "attempted": 1, "wins": 1, "losses": 0, "agent_failures": 0, "game_win_rate": 1.0, "strict_success_rate": 1.0, "pending": 1}}
+{"kind": "benchmark_run", "seed": "D0000001", "run_id": "owned:D0000001", "terminal_log": "/tmp/tmpmql2c7nz/D0000001/terminal.jsonl"}
+{"seed": "D0000001", "status": "agent_error", "summary": {"scheduled": 2, "attempted": 2, "wins": 1, "losses": 0, "agent_failures": 1, "game_win_rate": 1.0, "strict_success_rate": 0.5, "pending": 0}}
+ok
+test_resume_preserves_finished_results_and_rejects_new_sampling_policy (tests.test_seed_benchmark.SeedBenchmarkTests.test_resume_preserves_finished_results_and_rejects_new_sampling_policy) ... {"kind": "benchmark_run", "seed": "D0000000", "run_id": "owned:D0000000", "terminal_log": "/tmp/tmpr6xpas1o/D0000000/terminal.jsonl"}
+{"seed": "D0000000", "status": "loss", "summary": {"scheduled": 1, "attempted": 1, "wins": 0, "losses": 1, "agent_failures": 0, "game_win_rate": 0.0, "strict_success_rate": 0.0, "pending": 0}}
+ok
+test_twenty_literal_decimal_labels_and_distinct_failure_metrics (tests.test_seed_benchmark.SeedBenchmarkTests.test_twenty_literal_decimal_labels_and_distinct_failure_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.048s
+
+OK

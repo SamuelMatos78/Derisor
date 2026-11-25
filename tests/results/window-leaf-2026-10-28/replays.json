@@ -1,0 +1,55 @@
+{
+  "window": {
+    "action": {
+      "type": "DISCARD_CARDS",
+      "targets": [
+        {
+          "slot": 4,
+          "id": "hand:187"
+        },
+        {
+          "slot": 6,
+          "id": "hand:172"
+        }
+      ]
+    },
+    "points_before_discard_or_after_preparation": 1998,
+    "scope": "best_current_play_before_discard",
+    "context": {
+      "hands_remaining": 1,
+      "discards_remaining": 1,
+      "remaining_score": 2134,
+      "score_per_remaining_hand": 2134,
+      "discard_probability_floor": 0.5,
+      "discard_reason": "last_hand_guaranteed_loss_without_discard"
+    }
+  },
+  "leaf": {
+    "action": {
+      "type": "SELL_JOKER",
+      "slot": 1,
+      "id": "jokers:14042"
+    },
+    "points_before_discard_or_after_preparation": 11890,
+    "scope": "post_sale_current_play_projection",
+    "context": {
+      "hands_remaining": 4,
+      "discards_remaining": 4,
+      "remaining_score": 100000,
+      "score_per_remaining_hand": 25000,
+      "discard_probability_floor": 0.5,
+      "discard_reason": "sell_joker_to_clear_debuff_then_observe"
+    }
+  },
+  "public_one_redraw_diagnostic": {
+    "pairs": 351,
+    "certain_winning_pairs": 337,
+    "conditional_win_probability": 0.9601139601139601,
+    "mean_points": 2689.880341880342,
+    "max_points": 4080,
+    "assumptions": "uniform pairs without replacement from the recorded public histogram; native scoring model",
+    "scope": "possible consequences of this one action, not the real hidden draw order or an observed run win"
+  },
+  "seconds": 10.10785772401141,
+  "peak_rss_kib": 18288
+}

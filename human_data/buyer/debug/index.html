@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101412"><title>Buyer · Decisões</title>
+<link rel="stylesheet" href="/debug.css"><script defer src="/debug.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">D</span><div><b>BUYER <em>/ DEBUG</em></b><small>Visão ao vivo do processo de decisão</small></div></div>
+  <div class="connection"><i id="light"></i><span id="connection">Conectando…</span><span id="mode" class="pill"></span></div>
+</header>
+<main>
+  <section class="context" id="context">
+    <div><small>Ante</small><strong id="ante">—</strong></div>
+    <div><small>Dinheiro observado</small><strong id="money">—</strong></div>
+    <div><small>Blind / fase</small><strong id="phase">—</strong></div>
+    <div><small>Mãos / descartes</small><strong id="resources">—</strong></div>
+  </section>
+
+  <section class="headline">
+    <div><div class="eyebrow">ACOMPANHAMENTO DA AVALIAÇÃO</div><h1 id="status">Aguardando Buyer</h1><p id="checking">O monitor acompanha os eventos reais do avaliador.</p></div>
+    <div class="clock"><strong id="elapsed">—</strong><small id="count">0 planos avaliados</small></div>
+  </section>
+
+  <section class="thinking panel" aria-label="Visualização do raciocínio do Buyer">
+    <div class="thinking-head">
+      <div><div class="eyebrow">MAPA DA DECISÃO <span class="live-mark">● LIVE TRACE</span></div><h2 id="thinking-title">Esperando o próximo cálculo</h2><p id="thinking-copy">O estado da partida e os planos vão aparecer aqui conforme o Buyer os publica.</p></div>
+      <div class="stage-readout"><span id="thinking-stage" class="stage-pill">AGUARDANDO</span><strong id="thinking-count">—</strong></div>
+    </div>
+    <div class="thinking-flow" id="thinking-flow" aria-label="Etapas publicadas do processo"></div>
+    <div class="thinking-board">
+      <section class="board-lane build-lane"><div class="lane-heading"><span>ESTADO OBSERVADO</span><small id="build-count">Build atual</small></div><div id="build-cards" class="card-rail"></div></section>
+      <div class="plan-bridge"><span id="bridge-icon">→</span><small id="bridge-label">analisando</small></div>
+      <section class="board-lane candidate-lane"><div class="lane-heading"><span id="plan-lane-title">PLANO EM ANÁLISE</span><small id="plan-lane-note">sem ação ainda</small></div><div id="plan-cards" class="card-rail"></div></section>
+    </div>
+    <div class="layout-progress" id="layout-progress" hidden><div class="layout-label"><span id="layout-copy">Cenário hipotético</span><b id="layout-count">0 / 0</b></div><div class="layout-track"><i id="layout-fill"></i></div></div>
+    <div class="mechanisms" id="mechanisms"></div>
+  </section>
+
+  <section class="verdict" id="verdict" hidden><span class="verdict-label">ESCOLHA</span><h2 id="choice">—</h2><p id="why"></p></section>
+
+  <div class="bottom diagnostics">
+    <section class="panel"><div class="panel-title"><h2>Conta atual, cache e supressão</h2></div><div id="work" class="inspection">Aguardando avaliação.</div></section>
+    <section class="panel"><div class="panel-title"><h2>Fila de prioridade em cache</h2></div><div id="priority" class="inspection">Aguardando prioridades.</div></section>
+  </div>
+  <div class="workspace">
+    <section class="panel"><div class="panel-title"><h2>Candidatos</h2><span id="order-note">Ordem de avaliação</span></div><div class="scroll"><table><thead><tr><th>Plano / item</th><th>Custo</th><th>Conclusão ↓</th><th>Valor / grafo</th><th>Pontos / mão</th><th>Caixa final</th></tr></thead><tbody id="plans"></tbody></table><div class="empty" id="empty">Os planos aparecerão aqui conforme forem calculados.</div></div><p class="footnote">Conclusão ↓ = limite inferior estimado no modelo, não taxa de vitória da run. Custos e utilidade mantêm suas próprias unidades.</p></section>
+    <aside class="panel inspector"><div class="panel-title"><h2>Inspecionar plano</h2></div><div id="inspection" class="inspection"><p class="muted">Selecione um candidato para comparar seus números e conexões.</p></div></aside>
+  </div>
+  <div class="bottom"><section class="panel"><div class="panel-title"><h2>Reroll e alternativas</h2></div><div id="reroll" class="inspection muted">Aguardando avaliação da loja.</div></section><section class="panel"><div class="panel-title"><h2>Exclusões e limites</h2></div><div id="excluded" class="inspection muted">Nenhuma exclusão registrada.</div></section></div>
+  <details class="panel raw"><summary>Registro da avaliação e dados completos disponíveis</summary><pre id="raw"></pre></details>
+  <footer><span>Derisor · Buyer</span><span id="updated">—</span><span>Somente leitura · esta tela não muda a estratégia nem envia ações</span></footer>
+</main>
+</body>
+</html>

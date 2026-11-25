@@ -1,0 +1,26 @@
+{
+  "same_run_restored": true,
+  "checks": [
+    {
+      "mode": "rank",
+      "confirmed": true,
+      "action_revision": 5,
+      "unchanged_resources": true,
+      "message": "hand sorted through the native rank callback"
+    },
+    {
+      "mode": "suit",
+      "confirmed": true,
+      "action_revision": 6,
+      "unchanged_resources": true,
+      "message": "hand sorted through the native suit callback"
+    },
+    {
+      "mode": "rank",
+      "confirmed": true,
+      "action_revision": 7,
+      "unchanged_resources": true,
+      "message": "hand sorted through the native rank callback"
+    }
+  ]
+}

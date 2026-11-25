@@ -1,0 +1,501 @@
+{
+  "tarot": [
+    {
+      "name": "The Fool",
+      "type": "Tarot",
+      "effect": "Creates the last Tarot or Planet card used this run (The Fool itself excluded).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_COPY_LAST"
+        }
+      }
+    },
+    {
+      "name": "The Magician",
+      "type": "Tarot",
+      "effect": "Enhances 2 selected cards into Lucky Cards.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_LUCKY_TWO"
+        }
+      }
+    },
+    {
+      "name": "The High Priestess",
+      "type": "Tarot",
+      "effect": "Creates up to 2 random Planet cards (must have room).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_GENERATE_PLANET"
+        }
+      }
+    },
+    {
+      "name": "The Empress",
+      "type": "Tarot",
+      "effect": "Enhances 2 selected cards into Mult Cards.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_MULT_TWO"
+        }
+      }
+    },
+    {
+      "name": "The Emperor",
+      "type": "Tarot",
+      "effect": "Creates up to 2 random Tarot cards (must have room).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_GENERATE_TAROT"
+        }
+      }
+    },
+    {
+      "name": "The Hierophant",
+      "type": "Tarot",
+      "effect": "Enhances 2 selected cards into Bonus Cards.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_BONUS_TWO"
+        }
+      }
+    },
+    {
+      "name": "The Lovers",
+      "type": "Tarot",
+      "effect": "Enhances 1 selected card into a Wild Card.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_WILD"
+        }
+      }
+    },
+    {
+      "name": "The Chariot",
+      "type": "Tarot",
+      "effect": "Enhances 1 selected card into a Steel Card.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_STEEL"
+        }
+      }
+    },
+    {
+      "name": "Justice",
+      "type": "Tarot",
+      "effect": "Enhances 1 selected card into a Glass Card.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_GLASS"
+        }
+      }
+    },
+    {
+      "name": "The Hermit",
+      "type": "Tarot",
+      "effect": "Doubles your money (max gain of $20).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_HERMIT"
+        }
+      }
+    },
+    {
+      "name": "The Wheel of Fortune",
+      "type": "Tarot",
+      "effect": "1 in 4 chance to add a Foil, Holographic or Polychrome edition to a random Joker.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_RANDOM_EDITION"
+        }
+      }
+    },
+    {
+      "name": "Strength",
+      "type": "Tarot",
+      "effect": "Increases the rank of up to 2 selected cards by 1.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_STRENGTH"
+        }
+      }
+    },
+    {
+      "name": "The Hanged Man",
+      "type": "Tarot",
+      "effect": "Destroys up to 2 selected cards."
+    },
+    {
+      "name": "Death",
+      "type": "Tarot",
+      "effect": "Select 2 cards; converts the left card into a copy of the right card.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_DEATH"
+        }
+      }
+    },
+    {
+      "name": "Temperance",
+      "type": "Tarot",
+      "effect": "Gives the total sell value of all current Jokers (max of $50).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_TEMPERANCE"
+        }
+      }
+    },
+    {
+      "name": "The Devil",
+      "type": "Tarot",
+      "effect": "Enhances 1 selected card into a Gold Card.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_GOLD"
+        }
+      }
+    },
+    {
+      "name": "The Tower",
+      "type": "Tarot",
+      "effect": "Enhances 1 selected card into a Stone Card.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_STONE"
+        }
+      }
+    },
+    {
+      "name": "The Star",
+      "type": "Tarot",
+      "effect": "Converts up to 3 selected cards to Diamonds.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_DIAMONDS"
+        }
+      }
+    },
+    {
+      "name": "The Moon",
+      "type": "Tarot",
+      "effect": "Converts up to 3 selected cards to Clubs.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_CLUBS"
+        }
+      }
+    },
+    {
+      "name": "The Sun",
+      "type": "Tarot",
+      "effect": "Converts up to 3 selected cards to Hearts.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_HEARTS"
+        }
+      }
+    },
+    {
+      "name": "Judgement",
+      "type": "Tarot",
+      "effect": "Creates a random Joker card (must have room)."
+    },
+    {
+      "name": "The World",
+      "type": "Tarot",
+      "effect": "Converts up to 3 selected cards to Spades.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_SPADES"
+        }
+      }
+    }
+  ],
+  "planet": [
+    {
+      "name": "Mercury",
+      "type": "Planet",
+      "poker_hand": "Pair",
+      "mult_per_level": 1,
+      "chips_per_level": 15,
+      "effect": "Levels up Pair (+1 Mult and +15 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "PAIR"
+        }
+      }
+    },
+    {
+      "name": "Venus",
+      "type": "Planet",
+      "poker_hand": "Three of a Kind",
+      "mult_per_level": 2,
+      "chips_per_level": 20,
+      "effect": "Levels up Three of a Kind (+2 Mult and +20 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "THREE_OF_A_KIND"
+        }
+      }
+    },
+    {
+      "name": "Earth",
+      "type": "Planet",
+      "poker_hand": "Full House",
+      "mult_per_level": 2,
+      "chips_per_level": 25,
+      "effect": "Levels up Full House (+2 Mult and +25 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "FULL_HOUSE"
+        }
+      }
+    },
+    {
+      "name": "Mars",
+      "type": "Planet",
+      "poker_hand": "Four of a Kind",
+      "mult_per_level": 3,
+      "chips_per_level": 30,
+      "effect": "Levels up Four of a Kind (+3 Mult and +30 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "FOUR_OF_A_KIND"
+        }
+      }
+    },
+    {
+      "name": "Jupiter",
+      "type": "Planet",
+      "poker_hand": "Flush",
+      "mult_per_level": 2,
+      "chips_per_level": 15,
+      "effect": "Levels up Flush (+2 Mult and +15 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "FLUSH"
+        }
+      }
+    },
+    {
+      "name": "Saturn",
+      "type": "Planet",
+      "poker_hand": "Straight",
+      "mult_per_level": 3,
+      "chips_per_level": 30,
+      "effect": "Levels up Straight (+3 Mult and +30 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "STRAIGHT"
+        }
+      }
+    },
+    {
+      "name": "Uranus",
+      "type": "Planet",
+      "poker_hand": "Two Pair",
+      "mult_per_level": 1,
+      "chips_per_level": 20,
+      "effect": "Levels up Two Pair (+1 Mult and +20 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "TWO_PAIR"
+        }
+      }
+    },
+    {
+      "name": "Neptune",
+      "type": "Planet",
+      "poker_hand": "Straight Flush",
+      "mult_per_level": 4,
+      "chips_per_level": 40,
+      "effect": "Levels up Straight Flush (+4 Mult and +40 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "STRAIGHT_FLUSH"
+        }
+      }
+    },
+    {
+      "name": "Pluto",
+      "type": "Planet",
+      "poker_hand": "High Card",
+      "mult_per_level": 1,
+      "chips_per_level": 10,
+      "effect": "Levels up High Card (+1 Mult and +10 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "HIGH_CARD"
+        }
+      }
+    },
+    {
+      "name": "Planet X",
+      "type": "Planet",
+      "poker_hand": "Five of a Kind",
+      "mult_per_level": 3,
+      "chips_per_level": 35,
+      "effect": "Levels up Five of a Kind (+3 Mult and +35 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "FIVE_OF_A_KIND"
+        }
+      }
+    },
+    {
+      "name": "Ceres",
+      "type": "Planet",
+      "poker_hand": "Flush House",
+      "mult_per_level": 4,
+      "chips_per_level": 40,
+      "effect": "Levels up Flush House (+4 Mult and +40 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "FLUSH_HOUSE"
+        }
+      }
+    },
+    {
+      "name": "Eris",
+      "type": "Planet",
+      "poker_hand": "Flush Five",
+      "mult_per_level": 3,
+      "chips_per_level": 50,
+      "effect": "Levels up Flush Five (+3 Mult and +50 Chips per level).",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PLANET",
+          "hand": "FLUSH_FIVE"
+        }
+      }
+    }
+  ],
+  "spectral": [
+    {
+      "name": "Familiar",
+      "type": "Spectral",
+      "effect": "Destroys 1 random card in your hand, then adds 3 random Enhanced face cards."
+    },
+    {
+      "name": "Grim",
+      "type": "Spectral",
+      "effect": "Destroys 1 random card in your hand, then adds 2 random Enhanced Aces."
+    },
+    {
+      "name": "Incantation",
+      "type": "Spectral",
+      "effect": "Destroys 1 random card in your hand, then adds 4 random Enhanced numbered cards."
+    },
+    {
+      "name": "Talisman",
+      "type": "Spectral",
+      "effect": "Adds a Gold Seal to 1 selected card in your hand.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_GOLD_SEAL"
+        }
+      }
+    },
+    {
+      "name": "Aura",
+      "type": "Spectral",
+      "effect": "Adds a Foil, Holographic or Polychrome edition to 1 selected card in hand."
+    },
+    {
+      "name": "Wraith",
+      "type": "Spectral",
+      "effect": "Creates a random Rare Joker, but sets your money to $0."
+    },
+    {
+      "name": "Sigil",
+      "type": "Spectral",
+      "effect": "Converts all cards in hand to a single random suit."
+    },
+    {
+      "name": "Ouija",
+      "type": "Spectral",
+      "effect": "Converts all cards in hand to a single random rank, and -1 hand size."
+    },
+    {
+      "name": "Ectoplasm",
+      "type": "Spectral",
+      "effect": "Adds Negative to a random Joker, and -1 hand size."
+    },
+    {
+      "name": "Immolate",
+      "type": "Spectral",
+      "effect": "Destroys 5 random cards in hand, then gain $20."
+    },
+    {
+      "name": "Ankh",
+      "type": "Spectral",
+      "effect": "Creates a copy of a random Joker, then destroys all other Jokers (copy is not Negative)."
+    },
+    {
+      "name": "Deja Vu",
+      "type": "Spectral",
+      "effect": "Adds a Red Seal to 1 selected card in your hand.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_RED_SEAL"
+        }
+      }
+    },
+    {
+      "name": "Hex",
+      "type": "Spectral",
+      "effect": "Adds Polychrome to a random Joker, then destroys all other Jokers."
+    },
+    {
+      "name": "Trance",
+      "type": "Spectral",
+      "effect": "Adds a Blue Seal to 1 selected card in your hand.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_BLUE_SEAL"
+        }
+      }
+    },
+    {
+      "name": "Medium",
+      "type": "Spectral",
+      "effect": "Adds a Purple Seal to 1 selected card in your hand.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_PURPLE_SEAL"
+        }
+      }
+    },
+    {
+      "name": "Cryptid",
+      "type": "Spectral",
+      "effect": "Creates 2 copies of 1 selected card in your hand."
+    },
+    {
+      "name": "The Soul",
+      "type": "Spectral",
+      "effect": "Creates a Legendary Joker (must have room). Can appear in any consumable pack."
+    },
+    {
+      "name": "Black Hole",
+      "type": "Spectral",
+      "effect": "Upgrades every poker hand by 1 level.",
+      "pairplay": {
+        "item": {
+          "effect": "ITEM_BLACK_HOLE"
+        }
+      }
+    }
+  ]
+}

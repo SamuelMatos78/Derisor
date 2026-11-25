@@ -1,0 +1,1277 @@
+--- a/decision.c
++++ b/decision.c
+@@ -1100,3 +1100,8 @@
+                        survivors, hidden->level, same_nipe ? "known" : "unknown");
+     return true;
+ }
++
++/* Read-only reuse of the original lexicographic selection for belief inputs. */
++bool choice_preferred(const Choice *candidate, const Choice *best, bool fewest) {
++    return better(candidate, best, fewest);
++}
+--- a/decision.h
++++ b/decision.h
+@@ -100,6 +100,7 @@
+ PokerType classify_choice(const Stateg *, const Choice *, List *scored);
+ bool valuable_held_card(const Stateg *, const Choice *, int index);
+ void print_choice(FILE *out, const char *label, const Choice *choice);
++bool choice_preferred(const Choice *, const Choice *, bool fewest);
+ 
+ /* Call only with actual Lucky outcomes supplied by the environment.
+    Space-level outcomes are not parameters of this helper; it returns NAN
+--- a/derrisor_api.c
++++ b/derrisor_api.c
+@@ -8,6 +8,7 @@
+ #include <string.h>
+ #include "decision.h"
+ #include "derrisor_api.h"
++#include "uncertainty.h"
+ 
+ _Static_assert(INT_MAX == 2147483647, "ABI v1 requires 32-bit C int");
+ 
+@@ -15,6 +16,9 @@
+ struct DerrisorSnapshot {
+     Stateg state;
+     List hand_ids, deck_ids, jocker_ids, item_ids, used_ids, hidden;
++    List public_pool;
++    BeliefOptions belief_options;
++    BeliefReport belief_report;
+     char error[256];
+     char *result;
+ };
+@@ -94,7 +98,7 @@
+ void drs_free(DerrisorSnapshot *s) {
+     if (!s) return;
+     for (Node *n = s->hidden.start; n; n = n->next) clear(&((Hidden *)n->data)->possible);
+-    clear(&s->hidden); state_clear(&s->state);
++    clear(&s->hidden); clear(&s->public_pool); state_clear(&s->state);
+     clear(&s->hand_ids); clear(&s->deck_ids); clear(&s->jocker_ids);
+     clear(&s->item_ids); clear(&s->used_ids);
+     free(s->result); free(s);
+@@ -130,6 +134,40 @@
+     return add_identified(s, where == DRS_HAND ? &s->state.cards_in_hand : &s->state.deck,
+                           where == DRS_HAND ? &s->hand_ids : &s->deck_ids,
+                           &card, sizeof(card), id);
++}
++int drs_public_card(DerrisorSnapshot *s,int count,int level,int chips,int enchant,
++                    int edit,int seal,int nipe,int royal,int debuffed,int front_level,int front_nipe) {
++    if (!s || count<1 || count>BELIEF_POOL_LIMIT-tam(&s->public_pool) ||
++        level<2 || level>14 || chips<0 || !valid_enchant(enchant) ||
++        edit<EDIT_NONE || edit>EDIT_POLYCHROME || seal<SEAL_NONE || seal>SEAL_PURPLE ||
++        (nipe!=UINT8_MAX && (nipe<0 || nipe>3)) || (enchant!=ENCHANT_STONE && nipe==UINT8_MAX) || !flag(royal) || !flag(debuffed) ||
++        front_level<2 || front_level>14 || front_nipe<0 || front_nipe>3)
++        return fail(s,"Invalid public belief-pool card");
++    PublicCard p={.card={.level=(uint8_t)level,.chips=chips,.enchant=(uint8_t)enchant,
++        .edit=(uint8_t)edit,.seal=(uint8_t)seal,.nipe=(uint8_t)nipe,.royal=royal,.debuffed=debuffed},
++        .front_level=front_level,.front_nipe=front_nipe};
++    for (int i=0;i<count;i++) if (!push(&s->public_pool,&p,sizeof(p))) return fail(s,"Allocation failed");
++    return 1;
++}
++int drs_hand_origin(DerrisorSnapshot *s,int slot,int level,int nipe) {
++    if (!s || slot<0 || slot>=tam(&s->state.cards_in_hand) || slot>=BELIEF_HAND_LIMIT ||
++        level<2 || level>14 || nipe<0 || nipe>3 ||
++        !((Card *)get(&s->state.cards_in_hand,slot))->level)
++        return fail(s,"Sort origin must describe an already visible hand card");
++    s->belief_options.front_level[slot]=level;s->belief_options.front_nipe[slot]=nipe;
++    return 1;
++}
++int drs_belief_config(DerrisorSnapshot *s,int samples,int attempts,int evaluations,
++                      int exact_limit,int seed,int sort_mode,int face_only) {
++    if (!s || samples<1 || samples>2048 || attempts<samples || attempts>10000000 ||
++        evaluations<1 || evaluations>10000000 || exact_limit<1 || exact_limit>4096 ||
++        seed<0 || sort_mode<0 || sort_mode>2 || !flag(face_only))
++        return fail(s,"Invalid hidden-card computation budget or constraints");
++    s->belief_options.samples=samples;s->belief_options.attempts=attempts;
++    s->belief_options.evaluations=evaluations;s->belief_options.exact_limit=exact_limit;
++    s->belief_options.seed=(unsigned)seed;s->belief_options.sort_mode=sort_mode;
++    s->belief_options.face_only=face_only;
++    return 1;
+ }
+ int drs_jocker(DerrisorSnapshot *s, const char *id, int effect, int sell_value,
+                double mult, double amount, int money_step, int level, int hand,
+@@ -209,6 +247,7 @@
+ static int prepare(DerrisorSnapshot *s) {
+     if (!s) return 0;
+     s->error[0] = '\0';
++    s->belief_report.active=false;
+     for (Node *n = s->hidden.start; n; n = n->next) {
+         Hidden *hidden = n->data;
+         const Card *card = get(&s->state.cards_in_hand, hidden->slot);
+@@ -255,7 +294,39 @@
+     quoted(out, get(ids, slot));
+     append(out, "}");
+ }
+-static void stats_json(Text *out, const Choice *choice) {
++static void belief_json(Text *out,const DerrisorSnapshot *s) {
++    const BeliefReport *r=&s->belief_report;
++    append(out,",\"uncertainty\":{\"exact_over_public_model\":%s,\"outcomes\":%d,\"attempts\":%d,"
++        "\"candidates\":%d,\"evaluations\":%d,\"public_pool_count\":%d,"
++        "\"sample_minimum_score\":%.17g,\"sample_maximum_score\":%.17g,"
++        "\"win_probability_estimate\":%.17g,\"simultaneous_probability_error_95\":%.17g,"
++        "\"candidate_universe_bound\":%.17g,\"hand_probabilities\":{",
++        r->exact ? "true":"false",r->outcomes,r->attempts,r->candidates,r->evaluations,r->public_pool_count,
++        r->sample_minimum,r->sample_maximum,r->probability_estimate,r->probability_error,r->candidate_universe_bound);
++    bool first=true;
++    for (int i=0;i<POKER_TYPE_COUNT;i++) if (r->hand_probability[i]) {
++        append(out,"%s",first ? "":",");quoted(out,poker_name((PokerType)i));
++        append(out,":%.17g",r->hand_probability[i]);first=false;
++    }
++    append(out,"},\"slots\":[");first=true;
++    for (int i=0;i<tam(&s->state.cards_in_hand);i++) {
++        if (((Card *)get(&s->state.cards_in_hand,i))->level) continue;
++        append(out,"%s{\"slot\":%d,\"rank_probabilities\":{",first ? "":",",i);first=false;
++        bool rank_first=true;
++        for (int j=2;j<15;j++) if (r->rank_probability[i][j]) {
++            append(out,"%s\"%d\":%.17g",rank_first ? "":",",j,r->rank_probability[i][j]);rank_first=false;
++        }
++        append(out,"},\"suit_probabilities\":{");bool suit_first=true;
++        for (int j=0;j<4;j++) if (r->suit_probability[i][j]) {
++            append(out,"%s\"%d\":%.17g",suit_first ? "":",",j,r->suit_probability[i][j]);suit_first=false;
++        }
++        append(out,"},\"scoring_probability\":%.17g}",r->scoring_probability[i]);
++    }
++    append(out,"],\"win_probability_interval_95\":[%.17g,%.17g],"
++        "\"evaluation_count_scope\":\"fixed-action aggregation; up to eight additional native proposal queries\"}",
++        fmax(0,r->probability_estimate-r->probability_error),fmin(1,r->probability_estimate+r->probability_error));
++}
++static void stats_json(Text *out, const Choice *choice, const BeliefReport *belief) {
+     const Statistics *v = &choice->stats;
+     append(out, "{\"hand\":"); quoted(out, poker_name(v->hand));
+     append(out, ",\"hand_id\":%d,\"play_slots\":[", v->hand);
+@@ -266,9 +337,12 @@
+         for (Node *n = choice->selected.start; n; n = n->next)
+             append(out, "%d%s", *(int *)n->data, n->next ? "," : "");
+     }
+-    append(out, "],\"minimum_score\":%.17g,\"maximum_score\":%.17g,\"random_mult_processings\":%d,"
+-           "\"expected_awarded_score\":%.17g",
+-           v->minimum_score, v->maximum_score, v->random_mult_processings, v->expected_awarded_score);
++    append(out, "],\"minimum_score\":%.17g,\"maximum_score\":",v->minimum_score);
++    if (belief && !belief->exact) append(out,"null");
++    else append(out,"%.17g",v->maximum_score);
++    append(out,",\"random_mult_processings\":");
++    if (belief) append(out,"null");else append(out,"%d",v->random_mult_processings);
++    append(out,",\"expected_awarded_score\":%.17g",v->expected_awarded_score);
+     append(out, ",\"guaranteed_money\":%d,\"scored_rank_processings\":{", v->guaranteed_money);
+     bool first_rank = true;
+     for (int rank = 2; rank <= 14; rank++) if (v->scored_rank_processings[rank]) {
+@@ -288,13 +362,15 @@
+                "\"score_components_scope\":\"conditioned_on_minimum_hand_level_upgrades\"",
+                v->hand_level_upgrade_trials, v->minimum_hand_level_upgrades,
+                v->expected_hand_level_upgrades);
+-    append(out, ",\"chips\":%.17g,\"mult\":%.17g,\"lucky_step\":%.17g,"
+-           "\"lucky_processings\":%d,\"scored_processings\":%d,\"held_queens\":%d,"
+-           "\"required_hits\":%d,\"win_probability\":%.17g,\"expected_score\":%.17g,"
+-           "\"expected_money\":%.17g,\"permanent_mult\":%.17g,\"permanent_xmult\":%.17g}",
+-           v->chips, v->mult, v->lucky_step, v->lucky_processings, v->scored_processings,
+-           v->held_queens, v->required_hits, v->win_probability, v->expected_score,
+-           v->expected_money, v->permanent_mult, v->permanent_xmult);
++    append(out, ",\"chips\":%.17g,\"mult\":%.17g,\"lucky_step\":%.17g,",v->chips,v->mult,v->lucky_step);
++    if (belief) append(out,"\"lucky_processings\":null,\"scored_processings\":null,\"held_queens\":null,\"required_hits\":null,");
++    else append(out,"\"lucky_processings\":%d,\"scored_processings\":%d,\"held_queens\":%d,\"required_hits\":%d,",
++                v->lucky_processings,v->scored_processings,v->held_queens,v->required_hits);
++    append(out,"\"win_probability\":%.17g,\"expected_score\":%.17g,\"expected_money\":%.17g,"
++               "\"permanent_mult\":%.17g,\"permanent_xmult\":%.17g",
++               v->win_probability,v->expected_score,v->expected_money,v->permanent_mult,v->permanent_xmult);
++    if (belief) append(out,",\"score_components_scope\":\"means over current hidden hypotheses; chips times mult is not expected score\"");
++    append(out,"}");
+ }
+ static const char *result_json(DerrisorSnapshot *s, const Choice *choice) {
+     const Statistics *v = &choice->stats;
+@@ -352,10 +428,11 @@
+         }
+         append(&out, "]");
+     }
+-    append(&out, "},\"win_probability_scope\":\"current_play_closes_blind\","
++    append(&out, "},\"win_probability_scope\":\"%s\","
+            "\"decision_context\":{\"hands_remaining\":%d,\"discards_remaining\":%d,"
+            "\"remaining_score\":%.17g,\"score_per_remaining_hand\":%.17g,"
+            "\"discard_probability_floor\":0.5,\"discard_reason\":",
++           s->belief_report.active ? "conditional_current_play_under_public_hidden_model" : "current_play_closes_blind",
+            s->state.hands, s->state.discard, s->state.target_score,
+            s->state.hands > 0 ? s->state.target_score / s->state.hands : 0);
+     quoted(&out, choice->discard_reason);
+@@ -366,8 +443,9 @@
+     if (choice->improvement_budget_probability < 0) append(&out, "null");
+     else append(&out, "%.17g", choice->improvement_budget_probability);
+     append(&out, ",\"evaluation_scope\":\"%s\",\"evaluation\":",
++           s->belief_report.active ? "current_action_under_public_hidden_distribution" :
+            choice->discard_action ? "best_current_play_before_discard" : "current_action");
+-    stats_json(&out, choice);
++    stats_json(&out, choice, s->belief_report.active ? &s->belief_report : NULL);
+     append(&out, ",\"inferences\":[");
+     for (Node *n = s->hidden.start; n; n = n->next) {
+         const Hidden *h = n->data;
+@@ -376,7 +454,9 @@
+         append(&out, ",\"level\":%u,\"nipe\":%u,\"probability\":1}%s",
+                card->level, card->nipe, n->next ? "," : "");
+     }
+-    append(&out, "]}");
++    append(&out, "]");
++    if (s->belief_report.active) belief_json(&out,s);
++    append(&out,"}");
+     uselocale(previous);
+     freelocale(numeric);
+     if (out.failed) { free(out.data); fail(s, "Allocation failed"); return NULL; }
+@@ -384,6 +464,18 @@
+     return s->result;
+ }
+ 
++const char *drs_decide_hidden(DerrisorSnapshot *s,int fewest_cards) {
++    if (!s || !flag(fewest_cards) || tam(&s->hidden)) {
++        fail(s,"Hidden distributions and certain legacy inferences cannot be combined");return NULL;
++    }
++    s->error[0]='\0';
++    Choice best;choice_init(&best);
++    const char *result=NULL;
++    if (choose_hidden_action(&s->state,&s->public_pool,&s->belief_options,fewest_cards,&best,
++        &s->belief_report,s->error,sizeof(s->error))) result=result_json(s,&best);
++    choice_clear(&best);
++    return result;
++}
+ const char *drs_decide_blind(DerrisorSnapshot *s, int fewest_cards, int allow_discard) {
+     if (!flag(fewest_cards) || !flag(allow_discard) || !prepare(s)) return NULL;
+     Choice best;
+--- a/derrisor_api.h
++++ b/derrisor_api.h
+@@ -32,5 +32,13 @@
+ const char *drs_evaluate(DerrisorSnapshot *s, const int *slots, int count, int item,
+                          int first, int second, int sell, int sell_item,
+                          int swap_first, int swap_second);
++/* Public anonymous multiset and verified ordering for uncertain CURRENT cards. */
++int drs_public_card(DerrisorSnapshot *, int count, int level, int chips, int enchant,
++                    int edit, int seal, int nipe, int royal, int debuffed,
++                    int front_level, int front_nipe);
++int drs_hand_origin(DerrisorSnapshot *, int slot, int front_level, int front_nipe);
++int drs_belief_config(DerrisorSnapshot *, int samples, int attempts, int evaluations,
++                      int exact_limit, int seed, int sort_mode, int face_only);
++const char *drs_decide_hidden(DerrisorSnapshot *, int fewest_cards);
+ double drs_deck_chance(DerrisorSnapshot *s, int draws, int level, int nipe);
+ #endif
+--- a/derrisor.py
++++ b/derrisor.py
+@@ -60,6 +60,34 @@
+     slot: int
+     sort_mode: str = "SORT_LEVEL"
+     possible: list[Card] = field(default_factory=list)
++
++
++@dataclass
++class PublicIdentity:
++    card: Card
++    count: int = 1
++    front_level: int = 0
++    front_nipe: int = 255
++
++
++@dataclass
++class SortOrigin:
++    slot: int
++    level: int
++    nipe: int
++
++
++@dataclass
++class HiddenBelief:
++    pool: list[PublicIdentity]
++    sort_mode: str = "none"
++    face_only: bool = False
++    samples: int = 128
++    max_attempts: int = 1000000
++    max_evaluations: int = 1000000
++    exact_limit: int = 1024
++    seed: int = 0
++    visible_origins: list[SortOrigin] = field(default_factory=list)
+ 
+ 
+ @dataclass
+@@ -82,6 +110,7 @@
+     required_play_count: int = 0
+     max_jokers: int = 5
+     forbidden_hands: list[str] = field(default_factory=list)
++    belief: HiddenBelief | None = None
+ 
+ 
+ class Error(RuntimeError):
+@@ -127,6 +156,15 @@
+             function = getattr(lib, name)
+             function.argtypes = arguments
+             function.restype = result
++        optional = {
++            "drs_public_card": ([ptr] + [integer]*11, integer),
++            "drs_hand_origin": ([ptr] + [integer]*3, integer),
++            "drs_belief_config": ([ptr] + [integer]*7, integer),
++            "drs_decide_hidden": ([ptr, integer], string),
++        }
++        for name, (arguments, result) in optional.items():
++            if hasattr(lib, name):
++                function=getattr(lib,name);function.argtypes=arguments;function.restype=result
+         if lib.drs_version() != 1:
+             raise Error("Unsupported Derrisor interface version; expected version 1")
+         _library = lib
+@@ -277,6 +315,29 @@
+                     _int(card.level, "possible.level"), _int(card.chips, "possible.chips"),
+                     _int(card.nipe, "possible.nipe"),
+                 ))
++        if state.belief is not None:
++            belief=state.belief
++            if not isinstance(belief,HiddenBelief):raise TypeError("belief must be HiddenBelief")
++            if state.hidden:raise ValueError("Certain inferences and hidden distributions are mutually exclusive")
++            if not hasattr(lib,"drs_decide_hidden"):raise Error("Hidden-card API unavailable; rebuild with make")
++            modes={"none":0,"rank":1,"suit":2}
++            if belief.sort_mode not in modes:raise ValueError("Invalid verified hand ordering")
++            _check(handle,lib.drs_belief_config(handle,
++                _int(belief.samples,"samples"),_int(belief.max_attempts,"max_attempts"),
++                _int(belief.max_evaluations,"max_evaluations"),_int(belief.exact_limit,"exact_limit"),
++                _int(belief.seed,"synthetic seed"),modes[belief.sort_mode],_bool(belief.face_only,"face_only")))
++            for row in _rows(belief.pool,PublicIdentity,"public identity pool"):
++                card=row.card
++                if not isinstance(card,Card):raise TypeError("public identity must contain a Card")
++                _check(handle,lib.drs_public_card(handle,_int(row.count,"count"),
++                    _int(card.level,"level"),_int(card.chips,"chips"),_symbol(card.enchant,"ENCHANT_"),
++                    _symbol(card.edit,"EDIT_"),_symbol(card.seal,"SEAL_"),_int(card.nipe,"nipe"),
++                    _bool(card.royal,"royal"),_bool(card.debuffed,"debuffed"),
++                    _int(row.front_level or card.level,"front_level"),
++                    _int(row.front_nipe if row.front_level else card.nipe,"front_nipe")))
++            for row in _rows(belief.visible_origins,SortOrigin,"visible sort origins"):
++                _check(handle,lib.drs_hand_origin(handle,_int(row.slot,"origin slot"),
++                    _int(row.level,"origin rank"),_int(row.nipe,"origin suit")))
+         yield handle
+     finally:
+         lib.drs_free(handle)
+@@ -347,3 +408,26 @@
+         if mask < 0:
+             raise _error(handle)
+         return [name for name in names if mask & (1 << _hand_symbol(name))]
++
++
++def decide_hidden(state: GameState, *, fewest_cards: bool = False) -> dict:
++    """C selects ONE fixed action over a public model of the current backs.
++
++    This does not observe real hidden cards or average world-local actions.
++    Sample extrema are not presented as guaranteed score bounds.
++    """
++    if not isinstance(state,GameState) or state.belief is None:
++        raise TypeError("decide_hidden requires a GameState with a HiddenBelief")
++    fewest=_bool(fewest_cards,"fewest_cards")
++    with _snapshot(state) as handle:
++        result=_result(handle,_lib().drs_decide_hidden(handle,fewest))
++    report=result["uncertainty"];stats=result["evaluation"]
++    result["evaluation_scope"]="current_action_under_public_hidden_distribution"
++    result["win_probability_scope"]="conditional_current_play; estimated unless enumeration is exact"
++    if not report["exact_over_public_model"]:stats["maximum_score"]=None
++    if len(report["hand_probabilities"])!=1:
++        stats["hand"]="Unresolved";stats["hand_id"]=None
++    for key in ("held_queens","scored_processings","lucky_processings","random_mult_processings","required_hits"):
++        stats[key]=None
++    stats["score_components_scope"]="means over current hidden hypotheses; chips times mult is not expected score"
++    return result
+--- a/Makefile
++++ b/Makefile
+@@ -3,11 +3,11 @@
+ CPPFLAGS += -I.
+ CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic -Werror -O2
+ LDLIBS = -lm
+-CORE = decision.c blind.c poker.c util.c
++CORE = decision.c blind.c uncertainty.c poker.c util.c
+ C_TESTS = tests/c/test.c tests/c/poker_checks.c tests/c/extensions_checks.c
+ API_CHECKS = tests/c/api_checks.c
+ SOURCES = $(C_TESTS) $(CORE)
+-HEADERS = decision.h poker.h elements.h util.h
++HEADERS = decision.h uncertainty.h poker.h elements.h util.h
+ 
+ .PHONY: all check check-python check-pair check-all sanitize clean
+ all: .build/test .build/api-checks .build/libderrisor.so
+@@ -29,7 +29,7 @@
+ 	./.build/api-checks
+ 
+ check-python: all
+-	$(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality
++	$(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden
+ 
+ # Visual integration is separate so the C/FFI baseline needs no OpenCV/Tesseract.
+ check-pair: all
+@@ -44,7 +44,7 @@
+ 	$(CC) $(CPPFLAGS) -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer $(API_CHECKS) derrisor_api.c $(CORE) $(LDLIBS) -o .build/api-sanitize
+ 	ASAN_OPTIONS=detect_leaks=0 ./.build/api-sanitize
+ 	$(CC) $(CPPFLAGS) -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=undefined -fno-sanitize-recover=all -fPIC -shared derrisor_api.c $(CORE) $(LDLIBS) -o .build/libderrisor-ubsan.so
+-	DERRISOR_LIBRARY="$(CURDIR)/.build/libderrisor-ubsan.so" $(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality
++	DERRISOR_LIBRARY="$(CURDIR)/.build/libderrisor-ubsan.so" $(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden
+ 
+ clean:
+ 	rm -rf .build
+--- a/pairplay/__main__.py
++++ b/pairplay/__main__.py
+@@ -103,6 +103,7 @@
+         from Buyer.history import HistoryObserver
+         performance=HistoryObserver(args.performance_history)
+     last_shop_advice=None
++    sorting_pending=None
+     shopping = None
+     if getattr(args,"auto_buy",False):
+         from .shopping import AutoBuyer
+@@ -190,6 +191,43 @@
+             time.sleep(args.poll_interval)
+             continue
+ 
++        visibility=game.get("visibility") or {}
++        if not isinstance(visibility,dict):raise InvalidState("Invalid Bridge visibility metadata")
++        backs=any(r.get("face_down") or r.get("hidden") for r in game.get("hand",[]))
++        if backs and visibility.get("schema_version")==1 and len(game["hand"])>1:
++            desired=getattr(args,"hidden_sort","rank")
++            order=visibility.get("ordering") or {}
++            if not isinstance(order,dict):raise InvalidState("Invalid Bridge hand-order metadata")
++            ids=[r["id"] for r in game["hand"]]
++            verified=order.get("verified") and order.get("mode")==desired and order.get("ids")==ids
++            if sorting_pending:
++                if snapshot.get("session_id")!=sorting_pending["session"]:
++                    raise InvalidState("API session changed while confirming native hand sorting")
++                if verified:sorting_pending=None
++                else:
++                    if set(ids)!=sorting_pending["ids"]:
++                        raise InvalidState("Hand changed before native sorting was confirmed")
++                    if time.monotonic()-sorting_pending["started"]>15:
++                        raise InvalidState("Native hand sorting acknowledged but not observed; no repeated sort sent")
++                    time.sleep(args.poll_interval)
++                    continue
++            if not verified:
++                if not any(r.get("type")=="sort_hand" for r in snapshot.get("actions_available",[])):
++                    raise InvalidState("Native Rank/Suit API action is unavailable; reload the updated Bridge")
++                action={"type":"sort_hand","mode":desired}
++                log.event("visibility_action",action=action,reason="observe native hand order before hidden-card inference")
++                if args.observe:break
++                response=client.dispatch(action,snapshot["action_revision"])
++                sorting_pending={"session":snapshot.get("session_id"),"ids":set(ids),"started":time.monotonic()}
++                log.event("api_action",action=action,message=response.get("message"))
++                actions+=1
++                if args.max_actions and actions>=args.max_actions:
++                    log.event("stopped",reason="max-actions",actions=actions)
++                    break
++                continue
++        else:
++            sorting_pending=None
++
+         response = (eye.decision(snapshot, eye_history, policy) if eye_active
+                     else client.decision(policy))
+         if response.get("action_revision") != snapshot["action_revision"]:
+@@ -220,6 +258,7 @@
+ 
+         log.event("decision", action=decision.get("action"), bridge_action=action,
+                   evaluation=decision.get("evaluation"),
++                  uncertainty=decision.get("uncertainty"),
+                   information_boundary=decision.get("information_boundary"),
+                   decision_context=decision.get("decision_context"),
+                   win_probability_scope=decision.get("win_probability_scope"),
+@@ -282,6 +321,7 @@
+     parser.add_argument("--max-actions", type=int, default=0, help="0 keeps watching; positive value stops after that many API actions")
+     parser.add_argument("--max-plays", type=int, default=0, help="0 is unlimited; otherwise stop after this many play actions")
+     parser.add_argument("--stop-at-shop", action="store_true")
++    parser.add_argument("--hidden-sort",choices=("rank","suit"),default="rank",help="Native ordering observed before hidden-card decisions")
+     parser.add_argument("--shop-advice",action="store_true",help="Print mathematical shop advice; never auto-buy")
+     parser.add_argument("--auto-buy",action="store_true",help="Execute Buyer shop plans and advance through payouts and blinds (Derisor Bridge)")
+     parser.add_argument("--performance-history",type=Path,
+--- a/Buyer/history.py
++++ b/Buyer/history.py
+@@ -99,6 +99,8 @@
+                 self.pending=None;changed=True
+             elif type(count) is int and count==pending["count"]+1 and type(score) in (int,float) and score>=pending["score"]:
+                 kind=pending["hand_type"] if pending.get("acknowledged") else None
++                if pending.get("uncertain_hand"):
++                    kind=state.get("last_hand_played") if pending.get("acknowledged") else None
+                 self.history.record_hand(score-pending["score"],kind,pending["version"],event_id=pending["event_id"])
+                 self.pending=None;changed=True
+             elif type(count) is int and count>pending["count"]+1:
+@@ -112,7 +114,7 @@
+     def prepare(self,snapshot,decision):
+         state=snapshot["state"]
+         self.pending={"count":state["hands_played"],"score":state["blind"]["score"],
+-                      "hand_type":decision["evaluation"]["hand"],"version":scoring_version(state),
++                      "hand_type":decision["evaluation"]["hand"],"uncertain_hand":bool(decision.get("uncertainty")),"version":scoring_version(state),
+                       "event_id":f"{snapshot.get('session_id')}:{snapshot['action_revision']}","acknowledged":False,
+                       "session_id":snapshot.get("session_id"),"ante":state.get("ante"),"blind":state["blind"].get("name")}
+         self._save()
+--- a/tests/c/api_checks.c
++++ b/tests/c/api_checks.c
+@@ -57,6 +57,23 @@
+     const char *json = drs_decide(s, 0);
+     assert(json && strstr(json, "inferences") && strstr(json, "\"probability\":1"));
+     drs_free(s);
++    /* Exercise the new model's full ownership lifecycle under ASan too. */
++    for (int iteration=0;iteration<20;iteration++) {
++        s=drs_new(0,1,0,2,2,0,16);assert(s);
++        assert(drs_required_play_count(s,1));
++        assert(drs_card(s,DRS_HAND,"back0",0,0,0,0,0,255,0,0,0));
++        assert(drs_card(s,DRS_HAND,"back1",0,0,0,0,0,255,0,0,0));
++        assert(!drs_hand_origin(s,0,14,0)); /* Cannot label a back as observed. */
++        assert(drs_public_card(s,1,14,11,0,0,0,0,0,0,14,0));
++        assert(drs_public_card(s,1,2,2,0,0,0,1,0,0,2,1));
++        assert(drs_belief_config(s,32,1000,10000,1024,0,0,0));
++        json=drs_decide_hidden(s,0);
++        assert(json && strstr(json,"\"win_probability\":0.5") && strstr(json,"\"outcomes\":2"));
++        assert(drs_decide_hidden(s,0));
++        /* Evaluating hypotheses never assigns an actual hidden identity. */
++        assert(!drs_decide(s,0));
++        drs_free(s);
++    }
+     drs_free(NULL);
+     puts("API checks: scalar ABI, validation, identity escaping, repeated snapshots and ownership passed.");
+     return 0;
+--- a/pairplay/README.md
++++ b/pairplay/README.md
+@@ -118,3 +118,7 @@
+ Search values eligible Planets only; C projections pay both reroll and purchase costs. Newly displayed Jokers receive ordinary purchase analysis. Booster purchases and reroll-targeted Joker search remain unsupported. Defaults live in `human_data/buyer/rules.json.shop_policy`; Buyer options include `reinvest_surplus` and `max_rerolls_per_shop`. The report/terminal shows gains, budgets and refusals. See [formulas and limits](../docs/buyer-math.md#surplus-reinvestment-and-bounded-shop-rerolls).
+ 
+ The Arm uses `max(1, observed hand level - 1)` in the transport input for one decision; actual levels are reobserved after play. Held Planet preparation remains an explicit unsupported case. C scoring is unchanged.
++
++## Face-down cards: Rank/Suit and probabilities
++
++Updated Lua publishes `visibility.schema_version=1`, enabling joint current-card inference in C. `--hidden-sort rank` (default) or `--hidden-sort suit` observes native sorting before the decision. Reopen Balatro to load the update. Fully hidden hands can receive a probabilistic action without actual hidden identities; the original scorer and lexicographic priority are reused. See [model, limits and records](../docs/hidden-cards.md). The previous lower-bound section describes compatibility with older Lua modules.
+--- a/pairplay/README.pt-BR.md
++++ b/pairplay/README.pt-BR.md
+@@ -99,3 +99,7 @@
+ A busca valoriza apenas Planetas elegíveis, usando o C e pagando rerroll/compra nos cenários. Coringas que aparecerem são avaliados normalmente após a troca da loja. Não compra pacotes nem modela busca por coringas como alvo de rerroll. `human_data/buyer/rules.json.shop_policy` contém os padrões; `reinvest_surplus` e `max_rerolls_per_shop` são opções Buyer. Ganhos, orçamento e recusas aparecem no relatório/terminal. Consulte [fórmulas e limites](../docs/buyer-math.pt-BR.md#reinvestir-excedente-e-rerrolar-com-orçamento).
+ 
+ The Arm usa `max(1, nível observado da mão - 1)` na entrada do adaptador para uma decisão; os níveis reais são relidos após jogar. Preparação com Planeta ainda retido permanece um caso explicitamente não suportado. A pontuação C não foi alterada.
++
++## Cartas fechadas: Rank/Suit e probabilidades
++
++Com o Lua atualizado, `visibility.schema_version=1` ativa a inferência conjunta no C. `--hidden-sort rank` (padrão) e `--hidden-sort suit` observam os botões nativos antes da decisão. Reabra Balatro para carregar a atualização. A mão totalmente fechada passa a receber uma ação probabilística sem consultar identidades reais; o pontuador e a prioridade lexicográfica existentes são reutilizados. Leia [modelo, limites e registros](../docs/hidden-cards.pt-BR.md). A seção anterior de limites inferiores descreve a compatibilidade com módulos Lua antigos.
+--- /dev/null
++++ b/uncertainty.c
+@@ -0,0 +1,311 @@
++#include <float.h>
++#include <math.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include "uncertainty.h"
++
++typedef struct {
++    const Stateg *base;
++    const BeliefOptions *options;
++    PublicCard pool[BELIEF_POOL_LIMIT];
++    int eligible[BELIEF_POOL_LIMIT], eligible_count, pool_count;
++    int hidden[BELIEF_HAND_LIMIT], hidden_count, hand_count;
++    Stateg *worlds;
++    double *weights, weight_total;
++    int capacity, count, tries, evaluations, candidates;
++    uint64_t random;
++    bool exhausted, found, fewest;
++    Choice *best;
++    BeliefReport *report;
++} Context;
++
++/* Synthetic, reproducible sampler, independent of Balatro's RNG. */
++static uint32_t random32(Context *c) {
++    c->random ^= c->random >> 12;
++    c->random ^= c->random << 25;
++    c->random ^= c->random >> 27;
++    return (uint32_t)((c->random * UINT64_C(2685821657736338717)) >> 32);
++}
++static unsigned bounded(Context *c, unsigned n) {
++    uint32_t value, threshold = (uint32_t)(0u-n) % n;
++    do { value = random32(c); } while (value < threshold);
++    return value % n;
++}
++static bool face(const PublicCard *p) {
++    return p->card.enchant != ENCHANT_STONE && p->front_level >= 11 && p->front_level <= 13;
++}
++static double nominal(int level) {
++    return level == 14 ? 11.4 : level > 10 ? 10 + (level-10)*0.1 : level;
++}
++static double sort_key(const PublicCard *p, int mode) {
++    /* Installed get_nominal: Spades > Hearts > Clubs > Diamonds.
++       Unobservable unique/original-suit tie breakers impose NO constraint. */
++    static const int suit[] = {3,2,1,4};
++    double mult = p->card.enchant == ENCHANT_STONE ? -1000 : mode == 2 ? 1000 : 1;
++    return nominal(p->front_level) + suit[p->front_nipe]*0.01*mult;
++}
++static bool compatible(Context *c, const PublicCard *picked) {
++    if (!c->options->sort_mode) return true;
++    double previous = DBL_MAX;
++    int hidden = 0;
++    for (int i=0; i<c->hand_count; i++) {
++        const Card *card = get(&c->base->cards_in_hand,i);
++        PublicCard p;
++        if (!card->level) p = picked[hidden++];
++        else {
++            p.card=*card;
++            p.front_level=c->options->front_level[i] ? c->options->front_level[i] : card->level;
++            p.front_nipe=c->options->front_level[i] ? c->options->front_nipe[i] : card->nipe;
++        }
++        if (p.front_nipe<0 || p.front_nipe>3) return false;
++        double current=sort_key(&p,c->options->sort_mode);
++        if (current > previous + 1e-10) return false;
++        previous=current;
++    }
++    return true;
++}
++static unsigned choose_count(unsigned n,unsigned k) {
++    if (k>n-k) k=n-k;
++    unsigned value=1;
++    for (unsigned i=1;i<=k;i++) value=value*(n-k+i)/i;
++    return value;
++}
++static double order_weight(Context *c,const PublicCard *picked) {
++    if (!c->options->sort_mode) return 1;
++    double keys[BELIEF_HAND_LIMIT];bool hidden[BELIEF_HAND_LIMIT];int at=0;
++    for (int i=0;i<c->hand_count;i++) {
++        const Card *card=get(&c->base->cards_in_hand,i);PublicCard p;
++        hidden[i]=!card->level;
++        if (hidden[i]) p=picked[at++];
++        else {
++            p.card=*card;
++            p.front_level=c->options->front_level[i] ? c->options->front_level[i] : card->level;
++            p.front_nipe=c->options->front_level[i] ? c->options->front_nipe[i] : card->nipe;
++        }
++        keys[i]=sort_key(&p,c->options->sort_mode);
++    }
++    double weight=1;
++    for (int start=0;start<c->hand_count;) {
++        int end=start,unknown=0;
++        while (end<c->hand_count && fabs(keys[end]-keys[start])<1e-10) {unknown+=hidden[end];end++;}
++        int total=end-start,known=total-unknown;
++        if (c->report->exact) {
++            /* Marginalize unobservable tie breakers. Up to a constant from
++               known-only cards, the likelihood is known! / total!. */
++            for (int factor=known+1;factor<=total;factor++) weight/=factor;
++        } else if (known && unknown) {
++            /* Hidden cards were canonically sorted already: correct only
++               their interleaving with known ties, by 1 / C(total,unknown). */
++            if (bounded(c,choose_count((unsigned)total,(unsigned)unknown))) return 0;
++        }
++        start=end;
++    }
++    return weight;
++}
++static bool store_world(Context *c, const PublicCard *picked) {
++    if (!compatible(c,picked)) return true;
++    double weight=order_weight(c,picked);
++    if (!weight) return true;
++    if (c->count>=c->capacity) return false;
++    Stateg *s=&c->worlds[c->count];
++    *s=*c->base;
++    ini(&s->cards_in_hand);
++    int hidden=0;
++    for (int i=0; i<c->hand_count; i++) {
++        const Card *original=get(&c->base->cards_in_hand,i);
++        Card card=original->level ? *original : picked[hidden].card;
++        if (!original->level) {
++            const PublicCard *p=&picked[hidden++];
++            c->report->rank_probability[i][p->front_level]+=weight;
++            c->report->suit_probability[i][p->front_nipe]+=weight;
++        }
++        int before=tam(&s->cards_in_hand);
++        add(&s->cards_in_hand,&card,sizeof(card));
++        if (tam(&s->cards_in_hand)!=before+1) {
++            clear(&s->cards_in_hand);
++            return false;
++        }
++    }
++    c->weights[c->count]=weight;c->weight_total+=weight;
++    c->count++;
++    return true;
++}
++static bool enumerate(Context *c, int depth, bool *used, PublicCard *picked) {
++    if (depth==c->hidden_count) { c->tries++; return store_world(c,picked); }
++    for (int i=0; i<c->eligible_count; i++) {
++        int at=c->eligible[i];
++        if (used[at]) continue;
++        used[at]=true; picked[depth]=c->pool[at];
++        if (!enumerate(c,depth+1,used,picked)) return false;
++        used[at]=false;
++    }
++    return true;
++}
++static bool sample(Context *c) {
++    int indices[BELIEF_POOL_LIMIT];
++    PublicCard picked[BELIEF_HAND_LIMIT];
++    while (c->count<c->capacity && c->tries<c->options->attempts) {
++        c->tries++;
++        memcpy(indices,c->eligible,(size_t)c->eligible_count*sizeof(int));
++        for (int i=0; i<c->hidden_count; i++) {
++            int at=i+(int)bounded(c,(unsigned)(c->eligible_count-i));
++            int tmp=indices[i];indices[i]=indices[at];indices[at]=tmp;
++            picked[i]=c->pool[indices[i]];
++        }
++        /* Conditioning exchangeable hidden positions on the observed order.
++           Random input order keeps equal nominal keys exchangeable. */
++        if (c->options->sort_mode) for (int i=1; i<c->hidden_count; i++) {
++            PublicCard p=picked[i];int j=i;
++            while (j>0 && sort_key(&picked[j-1],c->options->sort_mode)<sort_key(&p,c->options->sort_mode)) {
++                picked[j]=picked[j-1];j--;
++            }
++            picked[j]=p;
++        }
++        if (!store_world(c,picked)) return false;
++    }
++    return c->count==c->capacity;
++}
++static void copy_choice(Choice *to, const Choice *from) {
++    clear(&to->selected);*to=*from;ini(&to->selected);
++    for (Node *n=from->selected.start;n;n=n->next) add(&to->selected,n->data,sizeof(int));
++}
++static bool same_action(const Choice *a,const Choice *b) {
++    if (a->item!=b->item || a->lucky_first!=b->lucky_first || a->lucky_second!=b->lucky_second ||
++        a->swap_first!=b->swap_first || a->swap_second!=b->swap_second || tam(&a->selected)!=tam(&b->selected)) return false;
++    for (int i=0;i<tam(&a->selected);i++)
++        if (*(int *)get(&a->selected,i)!=*(int *)get(&b->selected,i)) return false;
++    return true;
++}
++static void evaluate_fixed(Context *c,Choice *candidate) {
++    c->candidates++;
++    /* No unobserved-target transformations: those require remembered public
++       action constraints before another posterior can be constructed. */
++    if ((candidate->lucky_first>=0 && !((Card *)get(&c->base->cards_in_hand,candidate->lucky_first))->level) ||
++        (candidate->lucky_second>=0 && !((Card *)get(&c->base->cards_in_hand,candidate->lucky_second))->level)) return;
++    Statistics sum={0};
++    double minimum=DBL_MAX,maximum=0,probability=0;
++    int money=INT32_MAX;
++    double types[POKER_TYPE_COUNT]={0},scored[BELIEF_HAND_LIMIT]={0};
++    for (int i=0;i<c->count;i++) {
++        if (++c->evaluations>c->options->evaluations) {c->exhausted=true;return;}
++        if (!evaluate_action(&c->worlds[i],candidate)) return;
++        const Statistics *v=&candidate->stats;
++        double weight=c->weights[i];
++        probability+=weight*v->win_probability;
++        sum.expected_score+=weight*v->expected_score;sum.expected_awarded_score+=weight*v->expected_awarded_score;
++        sum.expected_money+=weight*v->expected_money;sum.permanent_mult+=weight*v->permanent_mult;
++        sum.permanent_xmult+=weight*v->permanent_xmult;sum.chips+=weight*v->chips;sum.mult+=weight*v->mult;
++        if (v->minimum_score<minimum) minimum=v->minimum_score;
++        if (v->maximum_score>maximum) maximum=v->maximum_score;
++        if (v->guaranteed_money<money) money=v->guaranteed_money;
++        types[v->hand]+=weight;
++        for (int j=0;j<c->hand_count;j++) if (v->scored_card_mask & (UINT64_C(1)<<j)) scored[j]+=weight;
++    }
++    sum.expected_score/=c->weight_total;sum.expected_awarded_score/=c->weight_total;
++    sum.expected_money/=c->weight_total;sum.permanent_mult/=c->weight_total;
++    sum.permanent_xmult/=c->weight_total;sum.chips/=c->weight_total;sum.mult/=c->weight_total;
++    probability/=c->weight_total;
++    sum.win_probability=c->report->exact ? probability : fmin(probability,1-DBL_EPSILON);
++    sum.minimum_score=c->report->exact ? minimum : 0;
++    sum.maximum_score=maximum;
++    sum.guaranteed_money=c->report->exact ? money : 0;
++    if (c->report->exact) for (int j=0;j<c->hand_count;j++)
++        if (scored[j]==c->weight_total) sum.scored_card_mask|=UINT64_C(1)<<j;
++    for (int j=1;j<POKER_TYPE_COUNT;j++) if (types[j]>types[sum.hand]) sum.hand=(PokerType)j;
++    candidate->stats=sum;
++    if (!c->found || choice_preferred(candidate,c->best,c->fewest)) {
++        copy_choice(c->best,candidate);c->found=true;
++        c->report->sample_minimum=minimum;c->report->sample_maximum=maximum;
++        c->report->probability_estimate=probability;
++        for (int j=0;j<POKER_TYPE_COUNT;j++) c->report->hand_probability[j]=types[j]/c->weight_total;
++        for (int j=0;j<c->hand_count;j++) c->report->scoring_probability[j]=scored[j]/c->weight_total;
++    }
++}
++
++bool choose_hidden_action(const Stateg *base,const List *pool,const BeliefOptions *options,
++                          bool fewest,Choice *best,BeliefReport *report,char *error,size_t error_size) {
++    Context *c=calloc(1,sizeof(*c));
++    const char *reason="invalid hidden-card model";
++    bool success=false;
++    if (!c) goto done;
++    memset(report,0,sizeof(*report));report->active=true;
++    c->base=base;c->options=options;c->report=report;c->best=best;c->fewest=fewest;
++    c->random=UINT64_C(0x9e3779b97f4a7c15) ^ options->seed;
++    c->hand_count=tam(&base->cards_in_hand);c->pool_count=tam(pool);
++    if (c->hand_count<1 || c->hand_count>BELIEF_HAND_LIMIT ||
++        c->pool_count<1 || c->pool_count>BELIEF_POOL_LIMIT || options->samples<1 || options->samples>2048 ||
++        options->exact_limit<1 || options->exact_limit>4096 || options->sort_mode<0 || options->sort_mode>2 ||
++        options->attempts<options->samples || options->evaluations<1) goto done;
++    for (int i=0;i<c->hand_count;i++) if (!((Card *)get(&base->cards_in_hand,i))->level) c->hidden[c->hidden_count++]=i;
++    if (!c->hidden_count) goto done;
++    for (int i=0;i<c->pool_count;i++) {
++        c->pool[i]=*(PublicCard *)get(pool,i);
++        if (c->pool[i].front_level<2 || c->pool[i].front_level>14 ||
++            c->pool[i].front_nipe<0 || c->pool[i].front_nipe>3) goto done;
++        if (!options->face_only || face(&c->pool[i])) c->eligible[c->eligible_count++]=i;
++    }
++    if (c->eligible_count<c->hidden_count || c->pool_count-c->hidden_count<tam(&base->deck)) goto done;
++    int assignments=1;
++    for (int i=0;i<c->hidden_count;i++) {
++        if (assignments>options->exact_limit/(c->eligible_count-i)) {assignments=options->exact_limit+1;break;}
++        assignments*=c->eligible_count-i;
++    }
++    report->exact=assignments<=options->exact_limit;
++    c->capacity=report->exact ? assignments : options->samples;
++    c->worlds=calloc((size_t)c->capacity,sizeof(*c->worlds));
++    c->weights=calloc((size_t)c->capacity,sizeof(*c->weights));
++    if (!c->worlds || !c->weights) {reason="allocation failure";goto done;}
++    if (report->exact) {
++        bool used[BELIEF_POOL_LIMIT]={false};PublicCard picked[BELIEF_HAND_LIMIT];
++        if (!enumerate(c,0,used,picked)) {reason="allocation failure";goto done;}
++    } else if (!sample(c)) {reason="not enough independent compatible hidden-card hypotheses";goto done;}
++    if (!c->count) {reason="public hand order and card pool are contradictory";goto done;}
++    for (int i=0;i<c->hand_count;i++) for (int j=0;j<15;j++) report->rank_probability[i][j]/=c->weight_total;
++    for (int i=0;i<c->hand_count;i++) for (int j=0;j<4;j++) report->suit_probability[i][j]/=c->weight_total;
++    Choice candidate;choice_init(&candidate);
++    /* Exhaustive current-card subsets, exactly as the native play rule. */
++    for (unsigned mask=1;mask<(1u<<c->hand_count) && !c->exhausted;mask++) {
++        unsigned bits=mask;int count=0;while (bits) {count+=(int)(bits&1u);bits>>=1;}
++        if (count>5 || (base->required_play_count && count!=base->required_play_count)) continue;
++        clear(&candidate.selected);
++        for (int i=0;i<c->hand_count;i++) if (mask&(1u<<i)) add(&candidate.selected,&i,sizeof(i));
++        evaluate_fixed(c,&candidate);
++    }
++    choice_clear(&candidate);
++    /* Native proposals add existing preparations/reorders. Their world-local
++       optima are proposals ONLY: every resulting action is reevaluated FIXED
++       over ALL hypotheses before the shared lexicographic comparison. */
++    Choice proposals[8];int proposal_count=0;
++    for (int i=0;i<c->count && i<8 && !c->exhausted;i++) {
++        Choice p;choice_init(&p);
++        if (choose_action_policy(&c->worlds[i],fewest,&p,NULL,false,true)) {
++            bool seen=false;
++            for (int j=0;j<proposal_count;j++) if (same_action(&p,&proposals[j])) seen=true;
++            if (!seen) {choice_init(&proposals[proposal_count]);copy_choice(&proposals[proposal_count++],&p);evaluate_fixed(c,&p);}
++        }
++        choice_clear(&p);
++    }
++    for (int i=0;i<proposal_count;i++) choice_clear(&proposals[i]);
++    if (c->exhausted) {reason="hidden-card evaluation budget exhausted";goto done;}
++    if (!c->found) {reason="no action supported across the public hidden-card hypotheses";goto done;}
++    best->discard_reason="current_hidden_distribution; observe again after this action";
++    report->outcomes=c->count;report->attempts=c->tries;
++    report->candidates=c->candidates;report->evaluations=c->evaluations;report->public_pool_count=c->pool_count;
++    /* Proposals depend on samples: use a PREDECLARED universe bound, not
++       merely the number of actions that happened to be proposed. */
++    double jokers=tam(&base->jockers);
++    double alternatives=1.0+tam(&base->items)*(1.0+c->hand_count*c->hand_count)
++        +jokers*(jokers-1)/2.0;
++    report->candidate_universe_bound=((1u<<c->hand_count)-1)*alternatives;
++    report->probability_error=report->exact ? 0 : sqrt(log(2.0*report->candidate_universe_bound/0.05)/(2*c->count));
++    if (report->probability_error>1) report->probability_error=1;
++    success=true;
++done:
++    if (!success && error && error_size) snprintf(error,error_size,"%s",reason);
++    if (c) {
++        for (int i=0;i<c->count;i++) clear(&c->worlds[i].cards_in_hand);
++        free(c->worlds);free(c->weights);free(c);
++    }
++    return success;
++}
+--- /dev/null
++++ b/uncertainty.h
+@@ -0,0 +1,29 @@
++#ifndef DERRISOR_UNCERTAINTY_H
++#define DERRISOR_UNCERTAINTY_H
++#include "decision.h"
++
++enum { BELIEF_HAND_LIMIT = 12, BELIEF_POOL_LIMIT = 1024 };
++typedef struct { Card card; int front_level, front_nipe; } PublicCard;
++typedef struct {
++    int samples, attempts, evaluations, exact_limit, sort_mode;
++    unsigned int seed;
++    bool face_only;
++    int front_level[BELIEF_HAND_LIMIT], front_nipe[BELIEF_HAND_LIMIT];
++} BeliefOptions;
++typedef struct {
++    bool active, exact;
++    int outcomes, attempts, candidates, evaluations, public_pool_count;
++    double sample_minimum, sample_maximum, probability_estimate, probability_error;
++    double candidate_universe_bound;
++    double hand_probability[POKER_TYPE_COUNT];
++    double rank_probability[BELIEF_HAND_LIMIT][15];
++    double suit_probability[BELIEF_HAND_LIMIT][4];
++    double scoring_probability[BELIEF_HAND_LIMIT];
++} BeliefReport;
++
++/* Samples alternative identities of the CURRENT hand; no successor states,
++   future draw order or real-game RNG are read. Each action stays fixed. */
++bool choose_hidden_action(const Stateg *, const List *public_pool,
++                          const BeliefOptions *, bool fewest, Choice *,
++                          BeliefReport *, char *error, size_t error_size);
++#endif
+--- /dev/null
++++ b/pairplay/hidden.py
+@@ -0,0 +1,119 @@
++"""Transport public composition/order constraints to native hidden-card inputs.
++
++No action ranking or score formula lives here. Sampling and the fixed-action
++comparison run in C. Hidden IDs are used only as action recipients.
++"""
++from collections import Counter
++from pathlib import Path
++import json
++import math
++
++from Buyer.model import card, SUITS
++
++
++def _key(row):
++    rank=row.get('rank_id');suit=row.get('suit')
++    if type(rank) is not int or not 2<=rank<=14 or suit not in SUITS:
++        raise ValueError('Public card composition lacks rank/suit')
++    properties=row.get('visible_properties') or {}
++    if not isinstance(properties,dict):raise ValueError('Invalid visible properties')
++    permanent=properties.get('perma_bonus',0)
++    if type(permanent) not in (int,float) or not math.isfinite(permanent) or permanent<0 or int(permanent)!=permanent:
++        raise ValueError('Invalid public permanent chips')
++    permanent=int(permanent)
++    edition=row.get('edition_key')
++    if isinstance(edition,str):edition=edition.removeprefix('e_')
++    return (rank,suit,row.get('enhancement_key'),edition,row.get('seal'),permanent)
++
++
++def public_belief(snapshot, engine, drs):
++    state=snapshot['state'];visibility=state.get('visibility')
++    if not isinstance(visibility,dict) or visibility.get('schema_version')!=1:
++        raise ValueError('Reload the updated Bridge visibility module for hidden-card decisions')
++    full=state.get('shop_analysis',{}).get('full_deck')
++    unavailable=visibility.get('known_unavailable')
++    if (not isinstance(full,list) or not isinstance(unavailable,list)
++            or any(not isinstance(r,dict) for r in full+unavailable)):
++        raise ValueError('Public deck and observed-unavailable composition are required')
++    counts=Counter();examples={}
++    for row in full:
++        if 'id' in row:raise ValueError('Public deck composition must not contain instance IDs')
++        count=row.get('count',1)
++        if type(count) is not int or count<1:raise ValueError('Invalid public card multiplicity')
++        key=_key(row);counts[key]+=count;examples[key]=row
++    hidden=[r for r in state['hand'] if r.get('face_down') or r.get('hidden')]
++    visible=[r for r in state['hand'] if not r.get('face_down') and not r.get('hidden')]
++    # Subtract only facts actually observed face up. Never correlate a back's
++    # instance ID with a previous identity or an area-specific deck list.
++    for group,anonymous in ((unavailable,True),(visible,False)):
++        for row in group:
++            if anonymous and 'id' in row:raise ValueError('Known-unavailable composition must be anonymous')
++            count=row.get('count',1) if anonymous else 1
++            if type(count) is not int or count<1:raise ValueError('Invalid observed card multiplicity')
++            counts[_key(row)]-=count
++    if any(n<0 for n in counts.values()):raise ValueError('Observed cards contradict the public deck composition')
++    pool_size=sum(counts.values());outside=pool_size-len(hidden)-state['deck_count']
++    if outside<0 or outside>state.get('discard_count',0)+state.get('play_count',0):
++        raise ValueError('Unseen-area counts contradict the public card composition')
++    order=visibility.get('ordering') or {}
++    if not isinstance(order,dict) or type(order.get('verified',False)) is not bool:
++        raise ValueError('Invalid verified-order metadata')
++    mode='none'
++    if order.get('verified'):
++        if order.get('mode') not in ('rank','suit') or order.get('ids')!=[r['id'] for r in state['hand']]:
++            raise ValueError('Verified public hand order is stale or invalid')
++        mode=order['mode']
++    contexts=visibility.get('hidden_constraints') or []
++    if not isinstance(contexts,list) or any(not isinstance(r,dict) or type(r.get('face_only')) is not bool for r in contexts):
++        raise ValueError('Invalid public visibility constraints')
++    by_id={r.get('id'):r for r in contexts if isinstance(r,dict)}
++    face_only=bool(hidden) and all(by_id.get(r['id'],{}).get('face_only') is True for r in hidden)
++    settings=json.loads((Path(engine)/'human_data/visibility/rules.json').read_text())
++    options=settings['computation']
++    pool=[]
++    for i,(key,count) in enumerate(sorted(counts.items(),key=lambda p:repr(p[0]))):
++        if count:
++            row=examples[key]
++            pool.append(drs.PublicIdentity(card(row,'public-type-'+str(i)),count,
++                                           row['rank_id'],SUITS[row['suit']]))
++    origins=[drs.SortOrigin(i,row['rank_id'],SUITS[row['suit']]) for i,row in enumerate(state['hand'])
++             if not row.get('face_down') and not row.get('hidden')]
++    belief=drs.HiddenBelief(pool=pool,sort_mode=mode,face_only=face_only,visible_origins=origins,**options)
++    return belief,{'public_pool_count':pool_size,'unseen_unavailable_count':outside,
++                   'ordering':mode,'all_backs_known_to_be_faces':face_only,
++                   'hidden_identities_read':False,'pool_source':'full public composition minus face-up observations'}
++
++
++def flip_probabilities(snapshot,belief,engine):
++    """Public draw-rule probabilities, distinct from identity posteriors."""
++    state=snapshot['state'];blind=state['blind'];name=blind['name']
++    if blind.get('disabled'):return {'after_play':0,'after_discard':0,'source':'disabled blind'}
++    if name=='The House':return {'after_play':0,'after_discard':0,'initial_deal':1,
++                                 'source':'first deal while hands_played=0 and discards_used=0'}
++    if name=='The Fish':return {'after_play':1,'after_discard':0,'source':'press_play sets prepped; drawn_to_hand clears it'}
++    if name=='The Wheel':
++        normal=state['visibility'].get('normal_probability')
++        if type(normal) not in (int,float) or not math.isfinite(normal) or normal<0:
++            raise ValueError('The Wheel requires the observed normal probability multiplier')
++        rules=json.loads((Path(engine)/'human_data/visibility/rules.json').read_text())
++        denominator=rules['blinds']['The Wheel']['denominator']
++        if type(denominator) not in (int,float) or not math.isfinite(denominator) or denominator<=0:
++            raise ValueError('Invalid configured Wheel denominator')
++        p=min(1,normal/denominator)
++        return {'after_play':p,'after_discard':p,'source':'observed normal_probability / 7'}
++    if name=='The Mark':
++        pareidolia=any(r.get('name')=='Pareidolia' and not r.get('debuffed') for r in state.get('jokers',[]))
++        if pareidolia:return {'after_play':1,'after_discard':1,'source':'Pareidolia makes every card a face'}
++        # Before any unavailable backs exist, their total face count is fixed:
++        # Mark backs are faces. With ambiguous older contexts, report no exact
++        # numerical next-draw estimate instead of inventing an identity.
++        h=sum(bool(r.get('face_down') or r.get('hidden')) for r in state['hand'])
++        unseen=sum(r.count for r in belief.pool)-h-state['deck_count']
++        face_count=sum(r.count for r in belief.pool if r.card.enchant!='ENCHANT_STONE' and 11<=r.front_level<=13)
++        if not belief.face_only or unseen:
++            return {'after_play':None,'after_discard':None,'source':'face-only rule; unavailable origins remain ambiguous'}
++        denominator=sum(r.count for r in belief.pool)-h
++        p=(face_count-h)/denominator if denominator else 0
++        return {'after_play':p,'after_discard':p,'source':'public face-only composition conditional on current backs'}
++    raise ValueError('No verified face-down rule for '+str(name))
++
+--- /dev/null
++++ b/human_data/visibility/rules.json
+@@ -0,0 +1,18 @@
++{
++  "schema_version": 1,
++  "source": "Installed Balatro 1.0.1o-FULL: Blind.stay_flipped, Card.get_nominal, CardArea.sort",
++  "computation": {
++    "samples": 128,
++    "max_attempts": 1000000,
++    "max_evaluations": 1000000,
++    "exact_limit": 1024,
++    "seed": 0
++  },
++  "notes": "Seed is synthetic and independent of the game's RNG. Current actions are fixed across hidden hypotheses; no future draw order is read.",
++  "blinds": {
++    "The Wheel": {
++      "denominator": 7,
++      "source": "Blind.stay_flipped in installed 1.0.1o-FULL"
++    }
++  }
++}
+--- /dev/null
++++ b/tests/test_hidden.py
+@@ -0,0 +1,142 @@
++"""Hidden identities are hypotheses; actions stay fixed before aggregation."""
++from copy import deepcopy
++from dataclasses import replace
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from types import SimpleNamespace
++import json,unittest
++from unittest.mock import Mock,patch
++import derrisor as d
++
++
++def back(i):return d.Card('back'+str(i),0,0)
++def actual(rank,suit=0,**kw):return d.Card(str(rank)+'-'+str(suit),rank,11 if rank==14 else min(10,rank),suit,**kw)
++def identity(rank,suit=0,**kw):return d.PublicIdentity(actual(rank,suit,**kw))
++
++class NativeHiddenTests(unittest.TestCase):
++    def test_fixed_action_prevents_clairvoyant_world_local_selection(self):
++        state=d.GameState(16,[back(0),back(1)],required_play_count=1,
++            belief=d.HiddenBelief([identity(14),identity(2,1)]))
++        before=deepcopy(state);r=d.decide_hidden(state)
++        self.assertEqual(r['evaluation']['win_probability'],.5)
++        self.assertEqual(r['evaluation']['expected_awarded_score'],11.5)
++        self.assertEqual(len(r['action']['targets']),1)
++        self.assertEqual(r['uncertainty']['outcomes'],2)
++        self.assertTrue(r['uncertainty']['exact_over_public_model'])
++        self.assertEqual(state,before)
++
++    def test_joint_identities_are_drawn_without_replacement(self):
++        state=d.GameState(100,[back(0),back(1)],required_play_count=2,
++            belief=d.HiddenBelief([d.PublicIdentity(actual(14),2),identity(2,1)]))
++        r=d.decide_hidden(state)
++        self.assertAlmostEqual(r['uncertainty']['hand_probabilities']['Pair'],1/3)
++        self.assertEqual(r['uncertainty']['outcomes'],6)
++        self.assertEqual(r['evaluation']['hand'],'Unresolved')
++
++    def test_sorting_duplicate_ranks_does_not_overweight_tied_multisets(self):
++        state=d.GameState(100,[back(0),back(1)],required_play_count=2,
++            belief=d.HiddenBelief([d.PublicIdentity(actual(14),2),identity(2,1)],sort_mode='rank'))
++        exact=d.decide_hidden(state)
++        self.assertAlmostEqual(exact['uncertainty']['hand_probabilities']['Pair'],1/3)
++        state.belief.exact_limit=1;state.belief.samples=512
++        sampled=d.decide_hidden(state)
++        self.assertLess(abs(sampled['uncertainty']['hand_probabilities']['Pair']-1/3),.08)
++
++    def test_visible_tie_interleaving_is_marginalized_consistently(self):
++        known=replace(actual(14),id='known-ace')
++        state=d.GameState(100,[known,back(0)],required_play_count=2,
++            belief=d.HiddenBelief([identity(14),identity(2,1)],sort_mode='rank'))
++        exact=d.decide_hidden(state)
++        self.assertAlmostEqual(exact['uncertainty']['slots'][0]['rank_probabilities']['14'],1/3)
++        state.belief.exact_limit=1;state.belief.samples=512
++        sampled=d.decide_hidden(state)
++        self.assertLess(abs(sampled['uncertainty']['slots'][0]['rank_probabilities']['14']-1/3),.08)
++
++    def test_rank_sort_conditions_on_visible_anchors(self):
++        state=d.GameState(50,[actual(13),back(0),actual(12)],required_play_count=3,
++            belief=d.HiddenBelief([identity(13,1),identity(10,2)],sort_mode='rank'))
++        r=d.decide_hidden(state)
++        self.assertEqual(r['uncertainty']['outcomes'],1)
++        self.assertEqual(r['uncertainty']['slots'][0]['rank_probabilities'],{'13':1})
++        self.assertEqual(r['evaluation']['expected_awarded_score'],60)
++
++    def test_suit_sort_uses_the_games_suit_order(self):
++        state=d.GameState(1,[actual(13,3),back(0),actual(14,1)],
++            belief=d.HiddenBelief([identity(12,0),identity(2,2)],sort_mode='suit'))
++        r=d.decide_hidden(state)
++        self.assertEqual(r['uncertainty']['slots'][0]['suit_probabilities'],{'0':1})
++
++    def test_mark_faces_exclude_ace_and_stone_without_pareidolia(self):
++        stone=d.PublicIdentity(d.Card('stone',2,0,255,enchant='ENCHANT_STONE'),1,13,3)
++        state=d.GameState(1,[back(0)],belief=d.HiddenBelief([identity(14),identity(12),stone],face_only=True))
++        r=d.decide_hidden(state)
++        self.assertEqual(r['uncertainty']['outcomes'],1)
++        self.assertEqual(r['uncertainty']['slots'][0]['rank_probabilities'],{'12':1})
++
++    def test_monte_carlo_extrema_are_not_guaranteed_bounds(self):
++        pool=[identity(rank,suit) for rank in range(2,15) for suit in range(4)]
++        state=d.GameState(1,[back(i) for i in range(8)],
++            deck=[d.Card('deck'+str(i),0,0) for i in range(44)],
++            belief=d.HiddenBelief(pool,sort_mode='rank',samples=64))
++        r=d.decide_hidden(state,fewest_cards=True);u=r['uncertainty']
++        self.assertFalse(u['exact_over_public_model']);self.assertEqual(u['outcomes'],64)
++        self.assertIsNone(r['evaluation']['maximum_score'])
++        self.assertEqual(r['evaluation']['minimum_score'],0)
++        self.assertLess(r['evaluation']['win_probability'],1)
++        self.assertEqual(u['win_probability_estimate'],1)
++        self.assertGreater(u['simultaneous_probability_error_95'],0)
++        self.assertGreater(u['slots'][0]['rank_probabilities'].get('14',0),u['slots'][-1]['rank_probabilities'].get('14',0))
++
++    def test_budget_exhaustion_does_not_return_a_partial_optimum(self):
++        state=d.GameState(16,[back(0)],belief=d.HiddenBelief([identity(14),identity(2)],max_evaluations=1))
++        with self.assertRaisesRegex(d.Error,'budget'):d.decide_hidden(state)
++
++    def test_contradictory_order_and_missing_cards_fail_controlled(self):
++        state=d.GameState(1,[actual(2),back(0)],belief=d.HiddenBelief([identity(14)],sort_mode='rank'))
++        with self.assertRaisesRegex(d.Error,'contradictory'):d.decide_hidden(state)
++        state.cards_in_hand=[back(0),back(1)]
++        with self.assertRaises(d.Error):d.decide_hidden(state)
++
++    def test_unobserved_target_preparations_are_not_assumed_known(self):
++        state=d.GameState(100,[back(0)],items=[d.Item('glass',effect='ITEM_GLASS')],
++            belief=d.HiddenBelief([identity(14),identity(2)]))
++        self.assertEqual(d.decide_hidden(state)['action']['type'],'PLAY_CARDS')
++
++class HiddenHistoryTests(unittest.TestCase):
++    def test_actual_hand_type_replaces_an_uncertain_forecast_label(self):
++        from Buyer.history import HistoryObserver
++        with TemporaryDirectory() as folder:
++            observer=HistoryObserver(Path(folder)/'history.json')
++            s={'session_id':'s','action_revision':1,'state':{'phase':'SELECTING_HAND','busy':False,'ante':1,
++                'hands_played':0,'blind':{'name':'The House','score':0}}}
++            observer.observe(s);observer.prepare(s,{'evaluation':{'hand':'Unresolved'},'uncertainty':{'outcomes':128}});observer.acknowledge()
++            s['state'].update(hands_played=1,last_hand_played='Pair');s['state']['blind']['score']=100
++            observer.observe(s)
++            event=next(r for r in observer.history.events if r['kind']=='hand')
++            self.assertEqual(event['hand_type'],'Pair');self.assertEqual(event['score'],100)
++
++class HiddenOrderingTests(unittest.TestCase):
++    def test_native_sort_is_confirmed_before_the_c_decision(self):
++        from pairplay.__main__ import _run_bridge
++        from tests.test_shopping import snapshot
++        s=snapshot();s['state'].update(phase='SELECTING_HAND',hand=[{'id':'a','face_down':True},{'id':'b','face_down':True}],
++            visibility={'schema_version':1,'ordering':{'verified':False}})
++        s['actions_available']=[{'type':'sort_hand'}]
++        ordered=deepcopy(s);ordered['action_revision']=2
++        ordered['state']['visibility']['ordering']={'verified':True,'mode':'suit','ids':['a','b']}
++        client=Mock();client.health.return_value={'server':{'status':'running'},'balatro':{'connection':'connected','session_match':True}}
++        client.state.side_effect=[s,s,ordered]
++        client.dispatch.return_value={'message':'accepted'}
++        client.decision.return_value={'action_revision':2,'decision':{'evaluation':{'hand':'Unresolved'},
++            'uncertainty':{},'bridge_action':{'type':'play_cards','cards':['a']}}}
++        with TemporaryDirectory() as folder:
++            args=SimpleNamespace(endpoint='http://127.0.0.1:8765',hand_history=Path(folder)/'eye.json',
++                stop_at_shop=False,observe=False,poll_interval=.001,max_actions=0,max_plays=1,
++                hidden_sort='suit',performance_history=None)
++            with patch('pairplay.__main__.DerisorBridgeClient',return_value=client):
++                _run_bridge(args,{}, {'fewest_cards':False,'allow_discard':True},Mock())
++        self.assertEqual([c.args[0]['type'] for c in client.dispatch.call_args_list],['sort_hand','play_cards'])
++        self.assertEqual(client.dispatch.call_args_list[0].args[0]['mode'],'suit')
++        client.decision.assert_called_once()
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/docs/hidden-cards.md
+@@ -0,0 +1,50 @@
++# Playing with face-down cards
++
++The Bridge publishes `visibility.schema_version=1`. Pairplay observes the native Rank or Suit order, then asks C for one action under a public model of the current hand. The existing scorer and lexicographic comparator remain responsible for scoring and selection. Ordinary fully visible hands keep their original native policy.
++
++```sh
++venv/bin/python -u -m pairplay --live --auto-buy --hidden-sort rank
++# Condition on Suit instead:
++venv/bin/python -u -m pairplay --live --auto-buy --hidden-sort suit
++```
++
++The Lua update must be loaded by reopening Balatro. The HTTP `sort_hand` action accepts `mode: rank|suit`, invokes `G.FUNCS.sort_hand_value` or `G.FUNCS.sort_hand_suit`, and returns public card order. It spends no hand/discard. The observer invalidates its verification when order, membership or blind scope changes. Manual order is never assumed to be sorted. This version uses the latest verified ordering, without combining multiple historical sort observations.
++
++## Information boundary
++
++The pool is the anonymous full owned-deck multiset minus currently visible hand cards and cards observed face up in hand/play that subsequently became unavailable in this blind. Observation starts at SELECTING_HAND, preventing leftover faces from a prior blind from becoming identity knowledge after a shuffle. Played faces are collected every update; covered discard cards are not inspected. Remembered facts are grouped without IDs. The identity of a current back is never recovered from its ID or past identity.
++
++No remaining-draw histogram, draw order, seed, RNG state or actual hidden rank/suit/property enters the model. Pool identities are public card types, not instance-to-area mappings. Sampling uses a separate synthetic PRNG. The `stay_flipped` observer calls the original exactly once and records only the public cause, preserving the game's random-call stream.
++
++## Conditional probabilities
++
++For card type `c`, `P(c | back) ∝ count(c) × P(back | c)`, followed by the verified order constraints. Assignments are joint draws without replacement. A deck with one Ace cannot put two Aces into two unknown slots.
++
++| Blind | Per-card rule |
++| --- | --- |
++| The House | First deal stays down while both played-hand and discard-use counters are zero. Draws after play/discard are face up. |
++| The Wheel | `min(1, normal_probability / 7)` from the public probability multiplier. The multiplier cancels from rank inference once a back is already observed. |
++| The Mark | Figures; Pareidolia makes every card a face. A face-only constraint is used only when the draw cause was observed and remains valid. |
++| The Fish | Draws after play stay down; `drawn_to_hand` clears that condition, so discard replacements are face up. |
++
++Draw-time Mark constraints retain the public Pareidolia context; removing the Joker later does not turn an unrestricted back into a figure deduction. A changed public composition invalidates old constraints conservatively. If an origin/category of unavailable cards is ambiguous, the next-draw numeric probability is null. The retained public model can be broader than all information a human remembered; its probabilities are not calibrated run-win rates.
++
++Rank/Suit keys follow the installed vanilla game's nominal/suit rules, including Stone ordering. Private original-suit/unique-value tie breakers are not read. They are treated as exchangeable: exact enumeration weights a tied group by `known! / total!` up to a constant; sampling corrects interleaving with known ties by `1 / C(total, hidden)`. This prevents sorting duplicates from changing the two-Aces-and-a-2 Pair control from 1/3 to an incorrect 1/2. Tiebreak exchangeability is an explicit model assumption, not access to private creation history.
++
++## Fixed actions and native priorities
++
++For one fixed action `a`, C aggregates native scores over compatible current identities: `E[S(a) | observations] = Σ w_h S_C(a,h)`. It then applies the existing order: current-play clearance probability, optional fewest-card tie break for certainty, permanent Mult, money, awarded points. It never averages separately optimized world outcomes. The two-back Ace/2 one-card control returns 50%, not the clairvoyant 100%.
++
++All legal 1..5-card current subsets are evaluated, respecting required count. Up to eight native world-local proposals add supported preparations/reorders; every proposal is then reevaluated fixed across all hypotheses. Targeted consumables on unresolved cards are excluded because their remembered transformations would require additional constraints. Zero-target preparations and observed-card targets remain eligible. This is bounded candidate coverage, not global optimality over preparations/orders.
++
++The new path chooses current plays/preparations/reorders. It does not plan a discard under hidden identities; the original guarded discard policy resumes when the hand is fully visible. No successor search or future card sequence is expanded. Each sampled state is an alternative identity of the same current hand.
++
++## Exact support, estimates and records
++
++`human_data/visibility/rules.json` contains samples (128), attempts (1,000,000), aggregate-evaluation budget (1,000,000), exact-assignment limit (1024) and synthetic seed (0). Pool limit: 1024 cards; current-hand limit: 12. Exhausted budgets and contradictory data stop without returning a partial optimum.
++
++Small assignment spaces are enumerated with multiplicity/tie weights; larger ones use independent compatible samples. `exact_over_public_model` means enumeration under this declared model, not knowledge of the actual hidden card. Sample extrema are recorded separately. For sampling, `minimum_score=0` is conservative and `maximum_score=null`; sampled wins never trigger a claim of a guaranteed win or the certainty-only fewest-card rule.
++
++A simultaneous conditional probability error uses Hoeffding: `ε = sqrt(log(2M/.05)/(2n))`, capped at one. `M` bounds the complete fixed-action universe, including native proposals that depend on samples. This bounds Monte Carlo error under the public model; it does not cover missing observations/model assumptions. Chips and Mult components are conditional means; their product is not the expected score.
++
++`--record FILE.jsonl` retains public snapshots, posteriors, decisions and actions. Per-slot rank/suit/scoring probabilities and method/budget diagnostics are in `uncertainty`. Actual played type comes from public `last_hand_played`, replacing the unresolved forecast label in score history. OCR, screenshots and mouse automation remain outside the active path.
+--- /dev/null
++++ b/docs/hidden-cards.pt-BR.md
+@@ -0,0 +1,50 @@
++# Jogar com cartas viradas para baixo
++
++A ponte publica `visibility.schema_version=1`. Pairplay observa a ordem nativa de Rank ou Suit e pede ao C uma ação sob um modelo público da mão atual. O pontuador e a comparação lexicográfica existentes continuam calculando e escolhendo. Mãos totalmente visíveis mantêm a política nativa anterior.
++
++```sh
++venv/bin/python -u -m pairplay --live --auto-buy --hidden-sort rank
++# Usar a ordem por naipe:
++venv/bin/python -u -m pairplay --live --auto-buy --hidden-sort suit
++```
++
++É necessário reabrir o Balatro para carregar o Lua atualizado. A ação HTTP `sort_hand` recebe `mode: rank|suit` e chama `G.FUNCS.sort_hand_value` ou `G.FUNCS.sort_hand_suit`. Não gasta mão ou descarte. A verificação é invalidada se ordem, composição da mão ou blind mudarem; uma ordem manual nunca é presumida ordenada. Esta versão usa a última ordem verificada, sem combinar observações históricas de ambas as ordenações.
++
++## Informações permitidas
++
++O conjunto possível é o multiconjunto anônimo de cartas pertencentes à run, menos cartas visíveis na mão e cartas vistas com a face exposta que ficaram indisponíveis nesta blind. A observação começa em SELECTING_HAND, evitando carregar identidades da blind anterior através de um embaralhamento. Faces jogadas são observadas em cada atualização; cartas cobertas no descarte não são inspecionadas. Os fatos lembrados são agrupados sem IDs. Um ID de carta fechada não é usado para recuperar sua identidade anterior.
++
++Não entram histograma do conjunto de compra, ordem de compra, seed, estado do RNG nem rank/naipe/propriedades reais de cartas fechadas. O conjunto contém tipos públicos, sem mapa de instância para área. A amostragem usa PRNG sintético independente. O observador de `stay_flipped` chama a função original exatamente uma vez e registra somente a causa pública, preservando a sequência de chamadas aleatórias do jogo.
++
++## Probabilidades condicionadas
++
++Para tipo de carta `c`, `P(c | fechada) ∝ quantidade(c) × P(fechada | c)`, seguida das restrições de ordenação verificadas. As atribuições são conjuntas, sem reposição: um único Ás não pode ocupar dois slots ocultos.
++
++| Blind | Regra por carta |
++| --- | --- |
++| The House | A primeira compra fica fechada enquanto mãos jogadas e descartes usados são zero. Reposições após jogar/descartar ficam abertas. |
++| The Wheel | `min(1, normal_probability / 7)`, com multiplicador público observado. Esse fator cancela na inferência de rank quando a carta já foi observada fechada. |
++| The Mark | Figuras; Pareidolia torna todas as cartas figuras. A restrição é usada quando a causa da compra foi observada e continua válida. |
++| The Fish | Reposições após jogar ficam fechadas; `drawn_to_hand` limpa a condição, deixando reposições por descarte abertas. |
++
++A causa da Mark guarda o contexto público de Pareidolia no momento da compra; vender o coringa depois não transforma uma carta irrestrita em figura deduzida. Mudanças na composição pública invalidam restrições antigas conservadoramente. Origem/categoria ambígua de cartas indisponíveis produz probabilidade numérica nula para a próxima compra. O modelo retido pode ser mais amplo que toda a informação lembrada por um humano; suas probabilidades não são taxas calibradas de vitória de run.
++
++As chaves Rank/Suit seguem as regras de nominal/naipe do jogo vanilla instalado, incluindo Stone. Desempates privados de naipe original/valor único não são lidos e são tratados como permutáveis. A enumeração exata usa peso `conhecidas! / total!` por grupo empatado, até uma constante; a amostragem corrige a intercalação com conhecidas por `1 / C(total, ocultas)`. Isso preserva 1/3 de chance de Pair no controle de dois Ases e um 2, evitando o erro de 1/2 após ordenar. A permutabilidade do desempate é uma hipótese explícita do modelo, sem acesso ao histórico privado de criação.
++
++## Ações fixas e prioridade nativa
++
++Para uma ação fixa `a`, o C agrega suas pontuações nativas sobre identidades atuais compatíveis: `E[S(a) | observações] = soma(w_h × S_C(a,h))`. Depois usa a ordem existente: chance de fechar a blind agora, desempate opcional de menos cartas apenas com certeza, Mult permanente, dinheiro e pontos. Não faz a média de resultados otimizados separadamente em cada hipótese. O controle de Ás/2 em dois slots ocultos, jogando uma carta, retorna 50%, não os 100% de uma escolha clarividente.
++
++Avaliam-se todos os subconjuntos atuais legais de 1..5 cartas, respeitando a quantidade obrigatória. Até oito propostas nativas acrescentam preparações/reordenações; cada proposta volta a ser avaliada fixa em todas as hipóteses. Consumíveis direcionados a cartas não resolvidas ficam excluídos, pois exigiriam lembrar transformações adicionais. Preparações sem alvos e alvos observados continuam elegíveis. A cobertura é limitada; não é ótimo global de preparações/ordens.
++
++O caminho novo escolhe jogadas, preparações e reordenações atuais. Não planeja descarte sob identidade oculta; a política nativa anterior de descarte volta quando a mão está totalmente visível. Não há expansão de estados sucessores ou de sequência futura de cartas. Cada estado amostrado é uma identidade alternativa da mesma mão atual.
++
++## Suporte exato, estimativas e registros
++
++`human_data/visibility/rules.json` contém amostras (128), tentativas (1.000.000), avaliações agregadas (1.000.000), limite de atribuições exatas (1024) e seed sintética (0). Limites: 1024 cartas no conjunto e 12 na mão. Orçamento esgotado ou dados contraditórios interrompem sem retornar um ótimo parcial.
++
++Espaços pequenos são enumerados com pesos de multiplicidade/empate; maiores usam amostras compatíveis independentes. `exact_over_public_model` indica enumeração sob esse modelo declarado, não conhecimento da carta real. Extremos amostrais ficam separados. Com amostragem, `minimum_score=0` é conservador e `maximum_score=null`; vitórias amostradas não são anunciadas como garantidas nem acionam o desempate reservado à certeza.
++
++O erro simultâneo condicional de probabilidade usa Hoeffding: `ε = sqrt(log(2M/.05)/(2n))`, limitado a um. `M` limita o universo completo de ações fixas, incluindo propostas dependentes da amostra. O intervalo limita erro Monte Carlo sob o modelo público; não cobre hipóteses do modelo ou observações ausentes. Chips/Mult são médias condicionais; seu produto não é a pontuação esperada.
++
++`--record ARQUIVO.jsonl` preserva snapshots públicos, distribuições, decisões e ações. `uncertainty` inclui probabilidades de rank/naipe/pontuação por slot, método e orçamento. O tipo realmente jogado vem de `last_hand_played`, substituindo o rótulo não resolvido no histórico. OCR, capturas de tela e mouse permanecem fora do fluxo ativo.

@@ -1,0 +1,36 @@
+{
+  "engine_files": [
+    "decision.c",
+    "decision.h",
+    "derrisor_api.c",
+    "derrisor_api.h",
+    "derrisor.py",
+    "Makefile",
+    "pairplay/__main__.py",
+    "Buyer/history.py",
+    "tests/c/api_checks.c",
+    "pairplay/README.md",
+    "pairplay/README.pt-BR.md",
+    "uncertainty.c",
+    "uncertainty.h",
+    "pairplay/hidden.py",
+    "human_data/visibility/rules.json",
+    "tests/test_hidden.py",
+    "docs/hidden-cards.md",
+    "docs/hidden-cards.pt-BR.md"
+  ],
+  "bridge_files": [
+    "engine_adapter.py",
+    "bridge.lua",
+    "server.py",
+    "api.schema.json",
+    "README.md",
+    "tests/test_hidden_adapter.py",
+    "tests/test_visibility.py",
+    "tests/test_mouth_adapter.py"
+  ],
+  "native_before_sha256": "caceb36f930a85dcca856d8bcab142f9f3939b8a7ea62cb5b4072a55603f2142",
+  "native_after_sha256": "2c6f046b114fb00ac22584dea56056fdafacc6520ddec6e365ff9453e775b4d1",
+  "original_decision_body_unchanged": true,
+  "original_poker_blind_util_unchanged": true
+}

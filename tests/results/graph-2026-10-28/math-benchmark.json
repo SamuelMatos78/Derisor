@@ -1,0 +1,27 @@
+{
+  "controls": [
+    {
+      "variant": "previous_empirical_convolution",
+      "seconds_30_inputs": [
+        0.013261615007650107,
+        0.013590110000222921,
+        0.011516049999045208
+      ],
+      "median_seconds": 0.013261615007650107
+    },
+    {
+      "variant": "compiled_count_graph",
+      "seconds_30_inputs": [
+        0.0008778509945841506,
+        0.0007630600011907518,
+        0.0006923129985807464
+      ],
+      "median_seconds": 0.0007630600011907518
+    }
+  ],
+  "max_absolute_difference": 2.842170943040401e-14,
+  "bin_count": 8,
+  "hands": 4,
+  "cache": "cleared before each batch; native library loaded before timing",
+  "scope": "same IID formula only; not full shopping latency"
+}

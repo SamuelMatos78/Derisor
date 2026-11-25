@@ -1,0 +1,1733 @@
+{
+  "schema_version": 1,
+  "global_value": {
+    "base": 0,
+    "per_ante": 0
+  },
+  "item_values": {
+    "8 Ball": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Abstract Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Acrobat": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Ancient Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Ankh": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Antimatter": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Arcana Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Arrowhead": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Astronomer": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Aura": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Banner": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Baron": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Baseball Card": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Black Hole": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Blackboard": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Blank": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Bloodstone": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Blue Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Blueprint": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Bootstraps": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Brainstorm": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Buffoon Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Bull": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Burglar": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Burnt Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Business Card": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Campfire": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Canio": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Card Sharp": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Cartomancer": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Castle": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Cavendish": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Celestial Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Ceremonial Dagger": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Ceres": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Certificate": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Chaos the Clown": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Chicot": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Clearance Sale": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Clever Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Cloud 9": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Constellation": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Crafty Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Crazy Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Credit Card": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Cryptid": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Crystal Ball": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "DNA": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Death": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Deja Vu": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Delayed Gratification": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Devious Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Diet Cola": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Director's Cut": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Driver's License": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Droll Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Drunkard": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Dusk": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Earth": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Ectoplasm": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Egg": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Eris": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Erosion": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Even Steven": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Faceless Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Familiar": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Fibonacci": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Flash Card": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Flower Pot": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Fortune Teller": {
+      "base": 2,
+      "per_ante": 0
+    },
+    "Four Fingers": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Gift Card": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Glass Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Glow Up": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Gluttonous Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Golden Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Golden Ticket": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Grabber": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Greedy Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Green Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Grim": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Gros Michel": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Hack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Half Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Hallucination": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Hanging Chad": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Hex": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Hieroglyph": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Hiker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Hit the Road": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Hologram": {
+      "base": 2,
+      "per_ante": 0
+    },
+    "Hone": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Ice Cream": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Illusion": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Immolate": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Incantation": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Invisible Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Joker Stencil": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Jolly Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Judgement": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Juggler": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Jumbo Arcana Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Jumbo Buffoon Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Jumbo Celestial Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Jumbo Spectral Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Jumbo Standard Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Jupiter": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Justice": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Liquidation": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Loyalty Card": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Luchador": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Lucky Cat": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Lusty Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mad Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Madness": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Magic Trick": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mail-In Rebate": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Marble Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mars": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Matador": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Medium": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mega Arcana Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mega Buffoon Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mega Celestial Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mega Spectral Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mega Standard Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mercury": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Merry Andy": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Midas Mask": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mime": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Misprint": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Money Tree": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mr. Bones": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Mystic Summit": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Nacho Tong": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Neptune": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Obelisk": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Observatory": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Odd Todd": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Omen Globe": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Onyx Agate": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Oops! All 6s": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Ouija": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Overstock": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Overstock Plus": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Paint Brush": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Palette": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Pareidolia": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Perkeo": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Petroglyph": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Photograph": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Planet Merchant": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Planet Tycoon": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Planet X": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Pluto": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Popcorn": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Raised Fist": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Ramen": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Recyclomancy": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Red Card": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Reroll Glut": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Reroll Surplus": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Reserved Parking": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Retcon": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Ride the Bus": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Riff-raff": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Rocket": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Rough Gem": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Runner": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Satellite": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Saturn": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Scary Face": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Scholar": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Seance": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Seed Money": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Seeing Double": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Seltzer": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Shoot the Moon": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Shortcut": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Showman": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Sigil": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Sixth Sense": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Sly Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Smeared Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Smiley Face": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Sock and Buskin": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Space Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Spare Trousers": {
+      "base": 2,
+      "per_ante": 0
+    },
+    "Spectral Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Splash": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Square Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Standard Pack": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Steel Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Stone Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Strength": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Stuntman": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Supernova": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Superposition": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Swashbuckler": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Talisman": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Tarot Merchant": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Tarot Tycoon": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Telescope": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Temperance": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Chariot": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Devil": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Duo": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Emperor": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Empress": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Family": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Fool": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Hanged Man": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Hermit": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Hierophant": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The High Priestess": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Idol": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Lovers": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Magician": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Moon": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Order": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Soul": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Star": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Sun": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Tower": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Tribe": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Trio": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The Wheel of Fortune": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "The World": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Throwback": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "To Do List": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "To the Moon": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Trading Card": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Trance": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Triboulet": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Troubadour": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Turtle Bean": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Uranus": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Vagabond": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Vampire": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Venus": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Walkie Talkie": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Wasteful": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Wee Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Wily Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Wraith": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Wrathful Joker": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Yorick": {
+      "base": 0,
+      "per_ante": 0
+    },
+    "Zany Joker": {
+      "base": 0,
+      "per_ante": 0
+    }
+  },
+  "edges": [
+    {
+      "source": "Spare Trousers",
+      "target": "Uranus",
+      "polarity": "attract",
+      "reason": "evolui dois pares, o coringa fica mais forte sempre que contem dois pares, logo ele deixa a mão mais favoravel de se jogar enquanto se fortalece",
+      "formula": {
+        "base": 1,
+        "per_ante": 0.2,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Astronomer",
+      "target": "Constellation",
+      "polarity": "attract",
+      "reason": "free_planet",
+      "formula": {
+        "base": 2.5,
+        "per_ante": -0.05,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Flash Card",
+      "target": "Chaos the Clown",
+      "polarity": "attract",
+      "reason": "fica mais forte a cada rerool a sinergia é que um permite dar rerool gratuitamente",
+      "formula": {
+        "base": 3,
+        "per_ante": -0.05,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Flash Card",
+      "target": "Reroll Glut",
+      "polarity": "attract",
+      "reason": "abaixa o preço marginal do reroll",
+      "formula": {
+        "base": 3,
+        "per_ante": -0.05,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Flash Card",
+      "target": "Reroll Surplus",
+      "polarity": "attract",
+      "reason": "diminui o preço dos reroll",
+      "formula": {
+        "base": 2.5,
+        "per_ante": -0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Fibonacci",
+      "target": "Hack",
+      "polarity": "attract",
+      "reason": "3 cartas da fibonnaci são repetidas 2x potencialmente",
+      "formula": {
+        "base": 1,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Lucky Cat",
+      "target": "The Magician",
+      "polarity": "attract",
+      "reason": "depende da ativação de cartas da sorte e isso transforma cartas em cartas da sorte",
+      "formula": {
+        "base": 1,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Space Joker",
+      "target": "Oops! All 6s",
+      "polarity": "attract",
+      "reason": "dobra a chance da mão ser evoluida",
+      "formula": {
+        "base": 1.7,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Lucky Cat",
+      "target": "Oops! All 6s",
+      "polarity": "attract",
+      "reason": "dobra a chance de uma carta da sorte ser ativa",
+      "formula": {
+        "base": 1,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Bloodstone",
+      "target": "Oops! All 6s",
+      "polarity": "attract",
+      "reason": "garante 100% de ativação em copas",
+      "formula": {
+        "base": 1,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Smeared Joker",
+      "target": "Bloodstone",
+      "polarity": "attract",
+      "reason": "dobra as cartas de ativação",
+      "formula": {
+        "base": 3,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Cartomancer",
+      "target": "Fortune Teller",
+      "polarity": "attract",
+      "reason": "garante cartas de tarot ao começar a build permitindo mais conexões",
+      "formula": {
+        "base": 1.5,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Baron",
+      "target": "Mime",
+      "polarity": "attract",
+      "reason": "Mime reativa habilidades de cartas seguradas na mão, multiplicando repetidamente o efeito de X1.5 Mult concedido pelo Baron a cada Rei.",
+      "formula": {
+        "base": 3,
+        "per_ante": 0.2,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Shoot the Moon",
+      "target": "Mime",
+      "polarity": "attract",
+      "reason": "Mime reativa habilidades na mão, aplicando os +13 Mult de cada Dama retida duas vezes.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Reserved Parking",
+      "target": "Mime",
+      "polarity": "attract",
+      "reason": "Mime reativa os efeitos na mão, dobrando as chances de acionar o ganho de $1 por figura retida.",
+      "formula": {
+        "base": 1.5,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Photograph",
+      "target": "Hanging Chad",
+      "polarity": "attract",
+      "reason": "Hanging Chad reativa a primeira carta pontuada 2 vezes adicionais, acionando o multiplicador de X2 do Photograph em todas as reativações.",
+      "formula": {
+        "base": 2.5,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Photograph",
+      "target": "Sock and Buskin",
+      "polarity": "attract",
+      "reason": "Sock and Buskin reativa figuras pontuadas, fazendo a primeira figura disparar o X2 Mult do Photograph novamente.",
+      "formula": {
+        "base": 2.2,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Triboulet",
+      "target": "Sock and Buskin",
+      "polarity": "attract",
+      "reason": "Sock and Buskin reativa figuras pontuadas, aplicando o X2 Mult do Triboulet em Reis e Damas a cada reativação.",
+      "formula": {
+        "base": 3,
+        "per_ante": 0.2,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Scary Face",
+      "target": "Sock and Buskin",
+      "polarity": "attract",
+      "reason": "Reativa figuras pontuadas, dobrando a concessão de +30 Fichas do Scary Face.",
+      "formula": {
+        "base": 1.8,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Smiley Face",
+      "target": "Sock and Buskin",
+      "polarity": "attract",
+      "reason": "Reativa figuras pontuadas, dobrando os +5 Mult concedidos por figura pontuada.",
+      "formula": {
+        "base": 1.8,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Pareidolia",
+      "target": "Midas Mask",
+      "polarity": "attract",
+      "reason": "Pareidolia torna todas as cartas em figuras, permitindo que Midas Mask converta qualquer carta pontuada em carta de Ouro.",
+      "formula": {
+        "base": 2.5,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Pareidolia",
+      "target": "Scary Face",
+      "polarity": "attract",
+      "reason": "Todas as cartas pontuadas passam a contar como figuras e concedem +30 Fichas.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Pareidolia",
+      "target": "Smiley Face",
+      "polarity": "attract",
+      "reason": "Todas as cartas jogadas são tratadas como figuras e fornecem +5 Mult.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Pareidolia",
+      "target": "Business Card",
+      "polarity": "attract",
+      "reason": "Todas as cartas da mão se tornam elegíveis para a chance de 1 em 2 de gerar $2 ao pontuar.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Midas Mask",
+      "target": "Golden Ticket",
+      "polarity": "attract",
+      "reason": "Midas Mask transforma figuras em Ouro, fazendo o Golden Ticket gerar $4 para cada figura pontuada.",
+      "formula": {
+        "base": 2.5,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Midas Mask",
+      "target": "Vampire",
+      "polarity": "attract",
+      "reason": "Midas Mask adiciona a melhoria de Ouro às figuras pontuadas e o Vampire a remove no mesmo instante para ganhar +0.1 XMult por carta.",
+      "formula": {
+        "base": 2.8,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "DNA",
+      "target": "Hologram",
+      "polarity": "attract",
+      "reason": "DNA insere cartas permanentes no baralho a cada rodada, alimentando continuamente o ganho de XMult do Hologram.",
+      "formula": {
+        "base": 2.5,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Certificate",
+      "target": "Hologram",
+      "polarity": "attract",
+      "reason": "Certificate adiciona cartas com selo ao baralho no início das rodadas, concedendo +0.25 XMult por rodada para o Hologram.",
+      "formula": {
+        "base": 2.2,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Marble Joker",
+      "target": "Hologram",
+      "polarity": "attract",
+      "reason": "Gera cartas de Pedra ao selecionar blinds, alimentando o crescimento de XMult do Hologram.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Marble Joker",
+      "target": "Stone Joker",
+      "polarity": "attract",
+      "reason": "Gera cartas de Pedra que aumentam diretamente a quantidade de Fichas concedidas pelo Stone Joker.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Trading Card",
+      "target": "Erosion",
+      "polarity": "attract",
+      "reason": "Trading Card destrói cartas via descarte, reduzindo o baralho abaixo de 52 e acelerando o ganho de Mult do Erosion.",
+      "formula": {
+        "base": 2.2,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Trading Card",
+      "target": "Canio",
+      "polarity": "attract",
+      "reason": "Destruir cartas de figura via descarte com o Trading Card incrementa permanentemente o XMult do Canio.",
+      "formula": {
+        "base": 2.5,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Swashbuckler",
+      "target": "Egg",
+      "polarity": "attract",
+      "reason": "Egg acumula $3 em valor de venda a cada rodada, expandindo diretamente o bônus de Mult fornecido pelo Swashbuckler.",
+      "formula": {
+        "base": 2.2,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Gift Card",
+      "target": "Swashbuckler",
+      "polarity": "attract",
+      "reason": "Gift Card aumenta o valor de venda dos coringas e consumíveis a cada rodada, aumentando o Mult concedido pelo Swashbuckler.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Ceremonial Dagger",
+      "target": "Egg",
+      "polarity": "attract",
+      "reason": "Egg acumula valor de venda rapidamente; ao ser destruído pelo Ceremonial Dagger, converte seu alto valor de venda em Mult permanente.",
+      "formula": {
+        "base": 2.4,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Riff-raff",
+      "target": "Ceremonial Dagger",
+      "polarity": "attract",
+      "reason": "Riff-raff gera coringas comuns ao selecionar blinds, servindo de combustível contínuo para a destruição do Ceremonial Dagger.",
+      "formula": {
+        "base": 2.3,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Riff-raff",
+      "target": "Campfire",
+      "polarity": "attract",
+      "reason": "Riff-raff gera coringas comuns sem custo a cada blind, permitindo vendê-los imediatamente para aumentar o XMult do Campfire.",
+      "formula": {
+        "base": 2.2,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Four Fingers",
+      "target": "Shortcut",
+      "polarity": "attract",
+      "reason": "Permitem montar Sequências e Straight Flushes usando apenas 4 cartas e ignorando lacunas de 1 rank.",
+      "formula": {
+        "base": 2.5,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Four Fingers",
+      "target": "Superposition",
+      "polarity": "attract",
+      "reason": "Facilita fechar a condição de Straight com Ás usando 4 cartas, acelerando a geração de Tarots pelo Superposition.",
+      "formula": {
+        "base": 1.8,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Smeared Joker",
+      "target": "Onyx Agate",
+      "polarity": "attract",
+      "reason": "Smeared Joker une Espadas e Paus no mesmo naipe, dobrando as cartas do baralho capazes de acionar o bônus de +7 Mult do Onyx Agate.",
+      "formula": {
+        "base": 2.2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Smeared Joker",
+      "target": "Ancient Joker",
+      "polarity": "attract",
+      "reason": "Unifica os 4 naipes em 2 grupos equivalentes, dobrando a proporção de cartas que ativam o naipe da rodada do Ancient Joker.",
+      "formula": {
+        "base": 2.3,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Oops! All 6s",
+      "target": "Business Card",
+      "polarity": "attract",
+      "reason": "Aumenta a probabilidade do Business Card de 1 em 2 para 2 em 2 (100%), garantindo $2 em cada figura pontuada.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Oops! All 6s",
+      "target": "Reserved Parking",
+      "polarity": "attract",
+      "reason": "Eleva a chance do Reserved Parking para 100%, garantindo $1 por carta de figura mantida na mão.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Wee Joker",
+      "target": "Hack",
+      "polarity": "attract",
+      "reason": "Hack reativa cartas de rank 2, fazendo o Wee Joker acumular +8 Fichas extras a cada reativação.",
+      "formula": {
+        "base": 2.5,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Walkie Talkie",
+      "target": "Hack",
+      "polarity": "attract",
+      "reason": "Hack reativa cartas 4 pontuadas, multiplicando o bônus de +10 Fichas e +4 Mult concedido pelo Walkie Talkie.",
+      "formula": {
+        "base": 2.2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "To the Moon",
+      "target": "Bull",
+      "polarity": "attract",
+      "reason": "To the Moon maximiza os juros ao final da rodada, aumentando rapidamente a reserva de dinheiro que potencializa as Fichas do Bull.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0,
+        "per_100_money": 0.2
+      }
+    },
+    {
+      "source": "To the Moon",
+      "target": "Bootstraps",
+      "polarity": "attract",
+      "reason": "Impulsiona o acúmulo de juros por rodada, ampliando a quantia guardada que gera Mult passivo para o Bootstraps.",
+      "formula": {
+        "base": 2,
+        "per_ante": 0,
+        "per_100_money": 0.2
+      }
+    },
+    {
+      "source": "Burglar",
+      "target": "Mystic Summit",
+      "polarity": "attract",
+      "reason": "Burglar zera os descartes ao selecionar o blind, ativando imediatamente a condição do Mystic Summit (+15 Mult quando resta 0 descartes).",
+      "formula": {
+        "base": 2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Burglar",
+      "target": "Green Joker",
+      "polarity": "attract",
+      "reason": "Burglar dá +3 Mãos e zera descartes, permitindo jogar mais mãos sem sofrer penalidades por descartar no Green Joker.",
+      "formula": {
+        "base": 2.2,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Burglar",
+      "target": "Ramen",
+      "polarity": "attract",
+      "reason": "Ao zerar os descartes, impede descartes acidentais que degradariam o multiplicador XMult do Ramen.",
+      "formula": {
+        "base": 1.8,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Blueprint",
+      "target": "Brainstorm",
+      "polarity": "attract",
+      "reason": "Permitem clonar a habilidade do melhor coringa do inventário, multiplicando exponencialmente os efeitos de XMult ou utilidade.",
+      "formula": {
+        "base": 3,
+        "per_ante": 0.2,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Midas Mask",
+      "target": "Driver's License",
+      "polarity": "attract",
+      "reason": "Midas Mask melhora rapidamente figuras pontuadas para Ouro, facilitando atingir as 16 cartas melhoradas exigidas pelo Driver's License.",
+      "formula": {
+        "base": 2.4,
+        "per_ante": 0.1,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Splash",
+      "target": "Business Card",
+      "polarity": "attract",
+      "reason": "Splash faz todas as cartas pontuarem, permitindo incluir figuras extras em qualquer mão descartável para tentar gerar $2.",
+      "formula": {
+        "base": 1.8,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Juggler",
+      "target": "Stuntman",
+      "polarity": "attract",
+      "reason": "Juggler dá +1 no tamanho da mão, aliviando a penalidade de -2 no tamanho da mão do Stuntman.",
+      "formula": {
+        "base": 1.8,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Troubadour",
+      "target": "Stuntman",
+      "polarity": "attract",
+      "reason": "Troubadour concede +2 no tamanho da mão, anulando por completo a redução de mão causada pelo Stuntman.",
+      "formula": {
+        "base": 2.2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Joker Stencil",
+      "target": "Abstract Joker",
+      "polarity": "repel",
+      "reason": "Joker Stencil exige slots de Coringa vazios para dar XMult, enquanto o Abstract Joker requer o máximo de Coringas possuídos para dar Mult.",
+      "formula": {
+        "base": -2.5,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Riff-raff",
+      "target": "Joker Stencil",
+      "polarity": "repel",
+      "reason": "Riff-raff ocupa os slots vazios de Coringa com coringas comuns, reduzindo o multiplicador XMult do Joker Stencil.",
+      "formula": {
+        "base": -2.2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Burglar",
+      "target": "Banner",
+      "polarity": "repel",
+      "reason": "Burglar elimina os descartes ao selecionar o blind, fazendo o Banner ficar com 0 descartes restantes e fornecer 0 Fichas.",
+      "formula": {
+        "base": -2.5,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Burglar",
+      "target": "Delayed Gratification",
+      "polarity": "repel",
+      "reason": "Sem descartes disponíveis pelo Burglar, o Delayed Gratification não consegue acumular descartes não utilizados para gerar renda.",
+      "formula": {
+        "base": -2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Pareidolia",
+      "target": "Ride the Bus",
+      "polarity": "repel",
+      "reason": "Pareidolia faz com que todas as cartas jogadas contem como figuras, fazendo qualquer mão pontuada zerar o acúmulo de Ride the Bus.",
+      "formula": {
+        "base": -3,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Vagabond",
+      "target": "Bull",
+      "polarity": "repel",
+      "reason": "Vagabond exige ter $4 ou menos para criar Tarots, enquanto o Bull necessita de quantias elevadas de dinheiro para gerar Fichas.",
+      "formula": {
+        "base": -2.8,
+        "per_ante": 0,
+        "per_100_money": -0.2
+      }
+    },
+    {
+      "source": "Vagabond",
+      "target": "Bootstraps",
+      "polarity": "repel",
+      "reason": "Vagabond requer saldo zerado ou mínimo ($4 ou menos), enquanto Bootstraps exige acumular dinheiro para fornecer Mult.",
+      "formula": {
+        "base": -2.8,
+        "per_ante": 0,
+        "per_100_money": -0.2
+      }
+    },
+    {
+      "source": "Half Joker",
+      "target": "Square Joker",
+      "polarity": "repel",
+      "reason": "Half Joker requer mãos de 3 ou menos cartas, enquanto o Square Joker exige exatamente 4 cartas jogadas, tornando-os incompatíveis na mesma mão.",
+      "formula": {
+        "base": -2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Half Joker",
+      "target": "The Family",
+      "polarity": "repel",
+      "reason": "The Family exige Quadra (4 cartas), violando o limite máximo de 3 cartas exigido pelo Half Joker.",
+      "formula": {
+        "base": -2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Chicot",
+      "target": "Matador",
+      "polarity": "repel",
+      "reason": "Chicot anula o efeito de todos os Boss Blinds, impedindo o Matador de ativar seu gatilho e zerando seus ganhos de dinheiro.",
+      "formula": {
+        "base": -2.5,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    },
+    {
+      "source": "Luchador",
+      "target": "Matador",
+      "polarity": "repel",
+      "reason": "Vender o Luchador desativa o Boss Blind, impedindo a habilidade do Boss de disparar e bloqueando a recompensa de $8 do Matador.",
+      "formula": {
+        "base": -2,
+        "per_ante": 0,
+        "per_100_money": 0
+      }
+    }
+  ]
+}

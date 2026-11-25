@@ -1,0 +1,17 @@
+{
+  "project_tests": 205,
+  "bridge_tests": 87,
+  "native_controls": "passed",
+  "sanitizers": "passed; scope in provenance",
+  "second_run_decisions_preserved": 49,
+  "buyer_strategy_and_data_unchanged": true,
+  "original_benchmark_unchanged": true,
+  "leaf_native_sale": "jokers:14042",
+  "window_native_discard": [
+    "hand:187",
+    "hand:172"
+  ],
+  "conditional_redraw_win_probability": 0.9601139601139601,
+  "live_state_read": true,
+  "live_game_actions": 0
+}

@@ -1,0 +1,54 @@
+{
+  "protocol_version": 1,
+  "action": {
+    "type": "PLAY_CARDS",
+    "targets": [
+      {
+        "slot": 0,
+        "id": "hand:2286"
+      }
+    ]
+  },
+  "win_probability_scope": "current_play_closes_blind",
+  "decision_context": {
+    "hands_remaining": 4,
+    "discards_remaining": 4,
+    "remaining_score": 450,
+    "score_per_remaining_hand": 112.5,
+    "discard_probability_floor": 0.5,
+    "discard_reason": "rank_completion_below_half"
+  },
+  "discard_rank_completion_probability": 0.309951676230746,
+  "evaluation_scope": "current_action",
+  "evaluation": {
+    "hand": "High Card",
+    "hand_id": 0,
+    "play_slots": [
+      0
+    ],
+    "minimum_score": 16,
+    "maximum_score": 16,
+    "random_mult_processings": 0,
+    "expected_awarded_score": 16,
+    "guaranteed_money": 0,
+    "scored_rank_processings": {
+      "14": 1
+    },
+    "scored_card_slots": [
+      0
+    ],
+    "chips": 16,
+    "mult": 1,
+    "lucky_step": 20,
+    "lucky_processings": 0,
+    "scored_processings": 1,
+    "held_queens": 1,
+    "required_hits": 2,
+    "win_probability": 0,
+    "expected_score": 16,
+    "expected_money": 0,
+    "permanent_mult": 0,
+    "permanent_xmult": 0
+  },
+  "inferences": []
+}

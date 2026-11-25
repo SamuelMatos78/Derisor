@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "trials": [
+    {
+      "deck_size": 52,
+      "median_seconds": 2.5079605279988755,
+      "peak_rss_kib": 24548,
+      "deterministic": true,
+      "runs": [
+        {
+          "deck_size": 52,
+          "seconds": 2.5079605279988755,
+          "peak_rss_kib": 24324,
+          "status": "evaluated",
+          "recommended": "pair:x:ice",
+          "score": 3099.0,
+          "clear_probability_interval": [
+            0.5198386043400396,
+            1
+          ],
+          "native_budget": {
+            "used": 1140,
+            "limit": 20000,
+            "exhausted": false
+          },
+          "coverage": {
+            "offers_evaluated": 4,
+            "offers_omitted_by_budget": 0,
+            "two_item_sets_tried": 8,
+            "pair_budget": 8,
+            "native_scenario_calls": 104,
+            "cache_hits": 2
+          },
+          "fixture_sha256": "7a6ffe82d67badf7033c364eec78dc2776f43ce2280a5133a25c176203449c82",
+          "result_sha256": "0d7b8c036fdedd365bc4131107d8a0d95ef12d2c7d572c37eef37a18034eadbd"
+        },
+        {
+          "deck_size": 52,
+          "seconds": 2.518559207999715,
+          "peak_rss_kib": 24456,
+          "status": "evaluated",
+          "recommended": "pair:x:ice",
+          "score": 3099.0,
+          "clear_probability_interval": [
+            0.5198386043400396,
+            1
+          ],
+          "native_budget": {
+            "used": 1140,
+            "limit": 20000,
+            "exhausted": false
+          },
+          "coverage": {
+            "offers_evaluated": 4,
+            "offers_omitted_by_budget": 0,
+            "two_item_sets_tried": 8,
+            "pair_budget": 8,
+            "native_scenario_calls": 104,
+            "cache_hits": 2
+          },
+          "fixture_sha256": "7a6ffe82d67badf7033c364eec78dc2776f43ce2280a5133a25c176203449c82",
+          "result_sha256": "0d7b8c036fdedd365bc4131107d8a0d95ef12d2c7d572c37eef37a18034eadbd"
+        },
+        {
+          "deck_size": 52,
+          "seconds": 2.419362730001012,
+          "peak_rss_kib": 24548,
+          "status": "evaluated",
+          "recommended": "pair:x:ice",
+          "score": 3099.0,
+          "clear_probability_interval": [
+            0.5198386043400396,
+            1
+          ],
+          "native_budget": {
+            "used": 1140,
+            "limit": 20000,
+            "exhausted": false
+          },
+          "coverage": {
+            "offers_evaluated": 4,
+            "offers_omitted_by_budget": 0,
+            "two_item_sets_tried": 8,
+            "pair_budget": 8,
+            "native_scenario_calls": 104,
+            "cache_hits": 2
+          },
+          "fixture_sha256": "7a6ffe82d67badf7033c364eec78dc2776f43ce2280a5133a25c176203449c82",
+          "result_sha256": "0d7b8c036fdedd365bc4131107d8a0d95ef12d2c7d572c37eef37a18034eadbd"
+        }
+      ]
+    },
+    {
+      "deck_size": 80,
+      "median_seconds": 1.982897153000522,
+      "peak_rss_kib": 24776,
+      "deterministic": true,
+      "runs": [
+        {
+          "deck_size": 80,
+          "seconds": 1.9681614039982378,
+          "peak_rss_kib": 24776,
+          "status": "evaluated",
+          "recommended": "pair:x:ice",
+          "score": 3033.0,
+          "clear_probability_interval": [
+            0.5198386043400396,
+            1
+          ],
+          "native_budget": {
+            "used": 1081,
+            "limit": 20000,
+            "exhausted": false
+          },
+          "coverage": {
+            "offers_evaluated": 4,
+            "offers_omitted_by_budget": 0,
+            "two_item_sets_tried": 8,
+            "pair_budget": 8,
+            "native_scenario_calls": 104,
+            "cache_hits": 2
+          },
+          "fixture_sha256": "d906df2c468e29674a489639e342ad4e728ee2182c65cf784be82b24b4149464",
+          "result_sha256": "c2bc41afe7b0113cbf5f4c9eb6f880d0d222999b8019305a5f247c36797d4aa5"
+        },
+        {
+          "deck_size": 80,
+          "seconds": 1.982897153000522,
+          "peak_rss_kib": 24684,
+          "status": "evaluated",
+          "recommended": "pair:x:ice",
+          "score": 3033.0,
+          "clear_probability_interval": [
+            0.5198386043400396,
+            1
+          ],
+          "native_budget": {
+            "used": 1081,
+            "limit": 20000,
+            "exhausted": false
+          },
+          "coverage": {
+            "offers_evaluated": 4,
+            "offers_omitted_by_budget": 0,
+            "two_item_sets_tried": 8,
+            "pair_budget": 8,
+            "native_scenario_calls": 104,
+            "cache_hits": 2
+          },
+          "fixture_sha256": "d906df2c468e29674a489639e342ad4e728ee2182c65cf784be82b24b4149464",
+          "result_sha256": "c2bc41afe7b0113cbf5f4c9eb6f880d0d222999b8019305a5f247c36797d4aa5"
+        },
+        {
+          "deck_size": 80,
+          "seconds": 2.0129248540015396,
+          "peak_rss_kib": 24580,
+          "status": "evaluated",
+          "recommended": "pair:x:ice",
+          "score": 3033.0,
+          "clear_probability_interval": [
+            0.5198386043400396,
+            1
+          ],
+          "native_budget": {
+            "used": 1081,
+            "limit": 20000,
+            "exhausted": false
+          },
+          "coverage": {
+            "offers_evaluated": 4,
+            "offers_omitted_by_budget": 0,
+            "two_item_sets_tried": 8,
+            "pair_budget": 8,
+            "native_scenario_calls": 104,
+            "cache_hits": 2
+          },
+          "fixture_sha256": "d906df2c468e29674a489639e342ad4e728ee2182c65cf784be82b24b4149464",
+          "result_sha256": "c2bc41afe7b0113cbf5f4c9eb6f880d0d222999b8019305a5f247c36797d4aa5"
+        }
+      ]
+    },
+    {
+      "deck_size": 104,
+      "median_seconds": 2.56244650500048,
+      "peak_rss_kib": 24884,
+      "deterministic": true,
+      "runs": [
+        {
+          "deck_size": 104,
+          "seconds": 2.56244650500048,
+          "peak_rss_kib": 24632,
+          "status": "evaluated",
+          "recommended": "pair:x:ice",
+          "score": 2658.0,
+          "clear_probability_interval": [
+            0.5198386043400396,
+            1
+          ],
+          "native_budget": {
+            "used": 1103,
+            "limit": 20000,
+            "exhausted": false
+          },
+          "coverage": {
+            "offers_evaluated": 4,
+            "offers_omitted_by_budget": 0,
+            "two_item_sets_tried": 8,
+            "pair_budget": 8,
+            "native_scenario_calls": 104,
+            "cache_hits": 2
+          },
+          "fixture_sha256": "af222a3a593be22809a039db21b8684034b352c36e8ae5e8a5db17e8ffa09aa9",
+          "result_sha256": "a6289a66ed09902f7fa556c397fdac6bf14e1ef75f918283d160d7cc5511cb84"
+        },
+        {
+          "deck_size": 104,
+          "seconds": 2.5511983500000497,
+          "peak_rss_kib": 24604,
+          "status": "evaluated",
+          "recommended": "pair:x:ice",
+          "score": 2658.0,
+          "clear_probability_interval": [
+            0.5198386043400396,
+            1
+          ],
+          "native_budget": {
+            "used": 1103,
+            "limit": 20000,
+            "exhausted": false
+          },
+          "coverage": {
+            "offers_evaluated": 4,
+            "offers_omitted_by_budget": 0,
+            "two_item_sets_tried": 8,
+            "pair_budget": 8,
+            "native_scenario_calls": 104,
+            "cache_hits": 2
+          },
+          "fixture_sha256": "af222a3a593be22809a039db21b8684034b352c36e8ae5e8a5db17e8ffa09aa9",
+          "result_sha256": "a6289a66ed09902f7fa556c397fdac6bf14e1ef75f918283d160d7cc5511cb84"
+        },
+        {
+          "deck_size": 104,
+          "seconds": 2.5661805649997405,
+          "peak_rss_kib": 24884,
+          "status": "evaluated",
+          "recommended": "pair:x:ice",
+          "score": 2658.0,
+          "clear_probability_interval": [
+            0.5198386043400396,
+            1
+          ],
+          "native_budget": {
+            "used": 1103,
+            "limit": 20000,
+            "exhausted": false
+          },
+          "coverage": {
+            "offers_evaluated": 4,
+            "offers_omitted_by_budget": 0,
+            "two_item_sets_tried": 8,
+            "pair_budget": 8,
+            "native_scenario_calls": 104,
+            "cache_hits": 2
+          },
+          "fixture_sha256": "af222a3a593be22809a039db21b8684034b352c36e8ae5e8a5db17e8ffa09aa9",
+          "result_sha256": "a6289a66ed09902f7fa556c397fdac6bf14e1ef75f918283d160d7cc5511cb84"
+        }
+      ]
+    }
+  ],
+  "quality_scope": "Native-score/constraint regressions are independent controls; this measures conditional projections, not live win rate.",
+  "memory_scope": "Linux ru_maxrss: fresh child process including Python, C library, catalogs and history; KiB."
+}

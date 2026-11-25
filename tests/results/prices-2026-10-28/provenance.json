@@ -1,0 +1,68 @@
+{
+  "timestamp_utc": "2026-10-28T03:46:19.034516+00:00",
+  "native_unchanged_sha256": "2c6f046b114fb00ac22584dea56056fdafacc6520ddec6e365ff9453e775b4d1",
+  "source_before": "../hidden-2026-10-28/runtime-sources.tar.gz",
+  "sources": [
+    {
+      "path": "Buyer/shop_search.py",
+      "sha256": "23faf175efe462a102111b8e8d78f4b2816dac3aec1991716361f84513d7be62"
+    },
+    {
+      "path": "Buyer/purchase.py",
+      "sha256": "3c183065428272610cc819b7a953a10c942defe64503a5fe434ff0f4ec32932e"
+    },
+    {
+      "path": "Buyer/README.md",
+      "sha256": "af0cab563dc770ebfb4da2a8b0f9bc535f44a529eaa0c7e85f8c0b9b4f5bf3dd"
+    },
+    {
+      "path": "Buyer/README.pt-BR.md",
+      "sha256": "cbe91a0dd6fcf076355005b729b3704383f90f428e7d24f1cafb4f6a241f74db"
+    },
+    {
+      "path": "pairplay/__main__.py",
+      "sha256": "6be8ba9b2e6e803b59c8bca6281d83634f9713566a2d9bb4050f97d01c1c242b"
+    },
+    {
+      "path": "docs/buyer-math.md",
+      "sha256": "496a4abaaa57cb33fe70477a65a699379e48608394ee929401d3c6842fc010a1"
+    },
+    {
+      "path": "docs/buyer-math.pt-BR.md",
+      "sha256": "77c18661b7f4ec10048c181b9d8c49f2b3807d3f1edeabeb937f3ff9608c9426"
+    },
+    {
+      "path": "human_data/buyer/rules.json",
+      "sha256": "4d1fa2d3c853ba332a0fdfd7ad18403a4c04d8056e5284a47060a20507181b44"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "a312b540be49a2fe5027cf4e9a4d09545239916fdfda14bc842273fb9924f480"
+    },
+    {
+      "path": "Buyer/pricing.py",
+      "sha256": "4b0141166e46794b65a06cf5e8465fb178bbfb80b49d808cb6d9425f341795e3"
+    },
+    {
+      "path": "human_data/buyer/prices.json",
+      "sha256": "9fbab16f963040ea632f4aacec62652ee504017613cf640878fab41636240097"
+    },
+    {
+      "path": "tests/test_pricing.py",
+      "sha256": "27bc62c5facd139ac2bf00bda7b4784fe05554af66d5d4a1918aaab52bdff700"
+    }
+  ],
+  "bridge_sources": [
+    {
+      "path": "bridge.lua",
+      "sha256": "fd7d0687298cdfbe7cab16b22dfd9c1c18ccd7cd3fba06f9f78acdb85ee62614"
+    },
+    {
+      "path": "tests/test_visibility.py",
+      "sha256": "403b52ad07d38de06b16550c0a9261730652e4d14f7296017faffb440e72fb4f"
+    }
+  ],
+  "live_run": "../hidden-2026-10-28/live",
+  "public_information_only": true,
+  "game_sources_or_save_files_included": false
+}

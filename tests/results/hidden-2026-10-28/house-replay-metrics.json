@@ -1,0 +1,20 @@
+{
+  "seconds": 0.24194930199882947,
+  "peak_rss_kib": 39056,
+  "action": {
+    "type": "play_cards",
+    "cards": [
+      "hand:15722",
+      "hand:15632",
+      "hand:15692",
+      "hand:15812",
+      "hand:15742"
+    ]
+  },
+  "expected_awarded_score": 666.4609375,
+  "win_probability_estimate": 0,
+  "outcomes": 128,
+  "fixed_actions": 225,
+  "aggregate_evaluations": 28800,
+  "scope": "read-only replay of archived House; initial new-schema public observation; no verified Rank/Suit order"
+}

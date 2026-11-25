@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-10-27T19:38:13.935332+00:00",
+  "python_core_tests": 103,
+  "c_tests": "passed",
+  "native_sanitizers": "ASan + UBSan passed; latest Python/FFI UBSan suite: 103 passed",
+  "bridge_tests": 60,
+  "live_attempts": 1,
+  "live_attempt_status": "resumed after user manually handled The Mark; paused before first hand of Ante 5 The House (all cards face down)",
+  "live_hands_compared": 39,
+  "exact_expected_score_matches": 37,
+  "native_score_range_mismatches": 0,
+  "blinds_cleared": 12,
+  "second_attempt": "not started; current saved attempt preserved while awaiting user choice",
+  "controls": [
+    {
+      "case": "ante1_big",
+      "trials": 256,
+      "before_clears": 135.0,
+      "after_clears": 235.0,
+      "paired_improved": 110,
+      "paired_worsened": 10,
+      "scope": "synthetic one-Blind model, no Jokers; not live run-win rates",
+      "timing_scope": "control seconds includes forecast plus regeneration of raw trials"
+    },
+    {
+      "case": "ante1_manacle_score_and_size",
+      "trials": 256,
+      "before_clears": 21.0,
+      "after_clears": 113.0,
+      "paired_improved": 95,
+      "paired_worsened": 3,
+      "scope": "synthetic one-Blind model, no Jokers; not live run-win rates",
+      "timing_scope": "control seconds includes forecast plus regeneration of raw trials"
+    }
+  ],
+  "scoring_algorithms_changed": false,
+  "policy_change": "blind.c only: remaining-discard rank opportunity and terminal-loss guard",
+  "history_change": "stable scoring phases and final GAME_OVER hand confirmation",
+  "buyer_change": "no simulated rounds after certain elimination; native end-of-round rental/effects still apply once",
+  "visible_card_lower_bound_checks": 2,
+  "manual_interludes": 1,
+  "hidden_card_test_scope": "468 synthetic rank/suit/enhancement configurations; only visible-card play executed, hidden identities not read",
+  "bridge_transport_change": "bounded re-read for FileNotFoundError during Windows IPC replacement, no cached snapshots or POST retries",
+  "current_attempt_complete": false
+}

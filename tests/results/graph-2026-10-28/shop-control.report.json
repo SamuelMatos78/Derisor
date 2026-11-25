@@ -1,0 +1,4774 @@
+{
+  "schema_version": 1,
+  "status": "evaluated",
+  "buylist": [
+    {
+      "plan_id": "boosters:3986",
+      "action": "open_pack",
+      "items": [
+        {
+          "id": "boosters:3986",
+          "name": "Buffoon Pack",
+          "kind": "Booster",
+          "cost": 4
+        }
+      ],
+      "sell_ids": [],
+      "net_cost": 4,
+      "delta_score": 216.1049461364746,
+      "score_gain_ratio": 1.6742744029219176,
+      "delta_clearance_utility": 1.5471373445478416,
+      "interest_lost_next_round": 1.0,
+      "delta_hand_probability": null,
+      "prediction": {
+        "mean_round_score": 536.6049461364746,
+        "mean_score_per_played_hand": 232.033203125,
+        "discounted_clearance_utility": 2.265107654335168,
+        "terminal_cash": 12.910401204767101,
+        "terminal_liquidation_wealth": 14.816651204767101,
+        "cash_after_purchase": 4.0,
+        "next_interest": 0.0,
+        "clearance_margin": 0.8088194444444444,
+        "expected_unused_hand_income": 2.317470398346315,
+        "expected_hands_used_next_blind": 2.99981689453125,
+        "expected_unused_hands_next_blind": 1.00018310546875,
+        "clear_probability_interval": [
+          0.0,
+          1.0
+        ],
+        "model_clear_probability_interval": [
+          0.5629348754882812,
+          0.6541595458984375
+        ],
+        "surplus_reinvestment_gain": 151.908203125,
+        "offer_distribution_exact": false,
+        "offer_scenarios": 32,
+        "offer_effective_sample_size": 32.0,
+        "offer_probability_error": 0.24008069782998018,
+        "offer_confidence_level": 0.95,
+        "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+        "offer_score_standard_error": 33.135221122639265,
+        "hand_formation": null
+      },
+      "dominated": false,
+      "target_policy": null,
+      "coverage": "modelled scoring and declared progression; see report limitations",
+      "pack": {
+        "status": "evaluated",
+        "cost": 4,
+        "slots": 2,
+        "choices": 1,
+        "prediction": {
+          "mean_round_score": 536.6049461364746,
+          "mean_score_per_played_hand": 232.033203125,
+          "discounted_clearance_utility": 2.265107654335168,
+          "terminal_cash": 12.910401204767101,
+          "terminal_liquidation_wealth": 14.816651204767101,
+          "cash_after_purchase": 4.0,
+          "next_interest": 0.0,
+          "clearance_margin": 0.8088194444444444,
+          "expected_unused_hand_income": 2.317470398346315,
+          "expected_hands_used_next_blind": 2.99981689453125,
+          "expected_unused_hands_next_blind": 1.00018310546875,
+          "clear_probability_interval": [
+            0.0,
+            1.0
+          ],
+          "model_clear_probability_interval": [
+            0.5629348754882812,
+            0.6541595458984375
+          ],
+          "surplus_reinvestment_gain": 151.908203125,
+          "offer_distribution_exact": false,
+          "offer_scenarios": 32,
+          "offer_effective_sample_size": 32.0,
+          "offer_probability_error": 0.24008069782998018,
+          "offer_confidence_level": 0.95,
+          "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+          "offer_score_standard_error": 33.135221122639265
+        },
+        "favorable_encounter": null,
+        "selected_items_expected_count": {
+          "Mime": 0.03125,
+          "Odd Todd": 0.03125,
+          "Misprint": 0.0625,
+          "Hanging Chad": 0.03125,
+          "Splash": 0.03125,
+          "Sock and Buskin": 0.03125,
+          "Half Joker": 0.03125,
+          "Greedy Joker": 0.09375,
+          "The Duo": 0.03125,
+          "Smeared Joker": 0.03125,
+          "Ice Cream": 0.03125,
+          "Wrathful Joker": 0.03125,
+          "Crazy Joker": 0.03125,
+          "Photograph": 0.03125,
+          "Space Joker": 0.03125,
+          "Abstract Joker": 0.03125,
+          "Wily Joker": 0.03125,
+          "Joker": 0.0625,
+          "Smiley Face": 0.03125,
+          "Popcorn": 0.03125,
+          "Riff-raff": 0.03125,
+          "Shoot the Moon": 0.0625,
+          "Joker Stencil": 0.03125
+        },
+        "probability_any_purchase": 0.875,
+        "expected_total_spend": 4.0,
+        "expected_sale_income": 0.0,
+        "expected_net_spend": 4.0,
+        "mean_purchase_price": 0.0,
+        "excluded_choices": {
+          "Cloud 9: Cloud 9: no verified native scoring model": 1,
+          "Green Joker: Green Joker: no verified native scoring model": 2,
+          "Flash Card: Flash Card: no verified native scoring model": 1,
+          "Reserved Parking: Reserved Parking: no verified native scoring model": 2,
+          "Certificate: Certificate: no verified native scoring model": 1,
+          "Superposition: Superposition: no verified native scoring model": 1,
+          "Sixth Sense: Sixth Sense: no verified native scoring model": 1,
+          "Red Card: Red Card: no verified native scoring model": 1,
+          "Supernova: Supernova: no verified native scoring model": 1,
+          "Rocket: Rocket: no verified native scoring model": 2,
+          "Hiker: Hiker: no verified native scoring model": 1,
+          "Bloodstone: Bloodstone: Correlated random card multipliers are not represented by the C evaluator.": 1,
+          "Luchador: Luchador: no verified native scoring model": 1,
+          "8 Ball: 8 Ball: no verified native scoring model": 1,
+          "Ride the Bus: Ride the Bus: no verified native scoring model": 1,
+          "Rough Gem: Rough Gem: no verified native scoring model": 1,
+          "Faceless Joker: Faceless Joker: no verified native scoring model": 1,
+          "DNA: DNA: no verified native scoring model": 1,
+          "Trading Card: Trading Card: no verified native scoring model": 1,
+          "Arrowhead: Arrowhead: no verified native scoring model": 1,
+          "Burnt Joker: Burnt Joker: no verified native scoring model": 1,
+          "Square Joker: Square Joker: no verified native scoring model": 1
+        },
+        "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+        "renewed_areas": [],
+        "retained_areas": [],
+        "scope": "one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped",
+        "offer_id": "boosters:3986"
+      }
+    },
+    {
+      "plan_id": "boosters:3991",
+      "action": "open_pack",
+      "items": [
+        {
+          "id": "boosters:3991",
+          "name": "Jumbo Celestial Pack",
+          "kind": "Booster",
+          "cost": 6
+        }
+      ],
+      "sell_ids": [],
+      "net_cost": 6,
+      "delta_score": 127.69444274902344,
+      "score_gain_ratio": 1.3984225982808844,
+      "delta_clearance_utility": 0.7604221200324762,
+      "interest_lost_next_round": 1.0,
+      "delta_hand_probability": null,
+      "prediction": {
+        "mean_round_score": 448.19444274902344,
+        "mean_score_per_played_hand": 122.5703125,
+        "discounted_clearance_utility": 1.4783924298198026,
+        "terminal_cash": 4.899531649605706,
+        "terminal_liquidation_wealth": 4.899531649605706,
+        "cash_after_purchase": 2.0,
+        "next_interest": 0.0,
+        "clearance_margin": 0.08951388888888893,
+        "expected_unused_hand_income": 0.37113752630830277,
+        "expected_hands_used_next_blind": 3.6851806640625,
+        "expected_unused_hands_next_blind": 0.3148193359375,
+        "clear_probability_interval": [
+          0.0,
+          1.0
+        ],
+        "model_clear_probability_interval": [
+          0.5810089111328125,
+          0.5810089111328125
+        ],
+        "surplus_reinvestment_gain": 42.4453125,
+        "offer_distribution_exact": false,
+        "offer_scenarios": 32,
+        "offer_effective_sample_size": 32.0,
+        "offer_probability_error": 0.24008069782998018,
+        "offer_confidence_level": 0.95,
+        "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+        "offer_score_standard_error": 3.2249682414157386,
+        "hand_formation": null
+      },
+      "dominated": true,
+      "target_policy": null,
+      "coverage": "modelled scoring and declared progression; see report limitations",
+      "pack": {
+        "status": "evaluated",
+        "cost": 6,
+        "slots": 5,
+        "choices": 1,
+        "prediction": {
+          "mean_round_score": 448.19444274902344,
+          "mean_score_per_played_hand": 122.5703125,
+          "discounted_clearance_utility": 1.4783924298198026,
+          "terminal_cash": 4.899531649605706,
+          "terminal_liquidation_wealth": 4.899531649605706,
+          "cash_after_purchase": 2.0,
+          "next_interest": 0.0,
+          "clearance_margin": 0.08951388888888893,
+          "expected_unused_hand_income": 0.37113752630830277,
+          "expected_hands_used_next_blind": 3.6851806640625,
+          "expected_unused_hands_next_blind": 0.3148193359375,
+          "clear_probability_interval": [
+            0.0,
+            1.0
+          ],
+          "model_clear_probability_interval": [
+            0.5810089111328125,
+            0.5810089111328125
+          ],
+          "surplus_reinvestment_gain": 42.4453125,
+          "offer_distribution_exact": false,
+          "offer_scenarios": 32,
+          "offer_effective_sample_size": 32.0,
+          "offer_probability_error": 0.24008069782998018,
+          "offer_confidence_level": 0.95,
+          "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+          "offer_score_standard_error": 3.2249682414157386
+        },
+        "favorable_encounter": null,
+        "selected_items_expected_count": {
+          "Uranus": 0.59375,
+          "Venus": 0.125,
+          "Mercury": 0.1875,
+          "Pluto": 0.0625
+        },
+        "probability_any_purchase": 0.96875,
+        "expected_total_spend": 6.0,
+        "expected_sale_income": 0.0,
+        "expected_net_spend": 6.0,
+        "mean_purchase_price": 0.0,
+        "excluded_choices": {},
+        "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+        "renewed_areas": [],
+        "retained_areas": [],
+        "scope": "one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped",
+        "offer_id": "boosters:3991"
+      }
+    },
+    {
+      "plan_id": "save",
+      "action": "save",
+      "items": [],
+      "sell_ids": [],
+      "net_cost": 0,
+      "delta_score": 0.0,
+      "score_gain_ratio": 1.0,
+      "delta_clearance_utility": 0.0,
+      "interest_lost_next_round": 0,
+      "delta_hand_probability": {
+        "FULL_HOUSE": 0.0,
+        "HIGH_CARD": 0.0,
+        "PAIR": 0.0,
+        "STRAIGHT": 0.0,
+        "THREE_OF_A_KIND": 0.0,
+        "TWO_PAIR": 0.0
+      },
+      "prediction": {
+        "mean_round_score": 320.5,
+        "median_round_score": 400.0,
+        "mean_score_per_played_hand": 80.125,
+        "minimum_modelled_round_score": 64.0,
+        "maximum_modelled_round_score": 468.0,
+        "clearance_margin": -0.2877777777777778,
+        "clear_probability_interval": [
+          0,
+          1
+        ],
+        "model_clear_probability_interval": [
+          0.010986328125,
+          0.010986328125
+        ],
+        "discounted_clearance_utility": 0.7179703097873263,
+        "terminal_cash": 8.054931640625,
+        "terminal_liquidation_wealth": 8.054931640625,
+        "cash_after_purchase": 8,
+        "next_interest": 1,
+        "expected_unused_hand_income": 0.0,
+        "expected_unused_hands_next_blind": 0.0,
+        "expected_hands_used_next_blind": 4.0,
+        "round_income_projection": [
+          0.054931640625,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizon_mean_score_per_hand": [
+          80.125,
+          80.125,
+          80.125,
+          80.125
+        ],
+        "horizon_available_hands": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "hand_formation": {
+          "probabilities": {
+            "FULL_HOUSE": 0.03125,
+            "HIGH_CARD": 1.0,
+            "PAIR": 0.8125,
+            "STRAIGHT": 0.125,
+            "THREE_OF_A_KIND": 0.0625,
+            "TWO_PAIR": 0.4375
+          },
+          "samples": 32,
+          "exact": false,
+          "cdf_error": 0.24008069782998018,
+          "scope": "selectable_type_after_stated_draw; no discards or survival implied",
+          "method": "fixed_seed_iid_draws",
+          "seed": 0
+        },
+        "played_hand_frequency": {
+          "Three of a Kind": 1,
+          "High Card": 1,
+          "Two Pair": 4,
+          "Pair": 2
+        },
+        "horizon_targets": [
+          450,
+          600,
+          800,
+          1200.0
+        ],
+        "horizon_source": "observed_next_target_then_standard_score_only_scenarios; boss rules unknown",
+        "samples": 8,
+        "exact": false,
+        "sampling_cdf_error": 1,
+        "scenario_seed": 0,
+        "simulation_steps": 0,
+        "representative_joker_order": [],
+        "assumptions": [
+          "Repeated-hand score convolution assumes IID current-deal responses; no future card states are expanded.",
+          "Discards and unknown boss rules are not simulated; declared growth/decay use aggregate event moments on current deals.",
+          "Pareto action suppression is restricted to the deterministic constant Chips/Mult family; other effects evaluate all current selections.",
+          "Joker order is checked with one native pair swap on the best retained selection."
+        ],
+        "scope": "conditional current-deal C response model; not calibrated full-run survival",
+        "model": "connections-v2",
+        "surplus_reinvestment_gain": 0
+      },
+      "dominated": true,
+      "target_policy": null,
+      "coverage": "modelled scoring and declared progression; see report limitations"
+    }
+  ],
+  "recommended": "boosters:3986",
+  "model": "connections-v2",
+  "compiled_graph": null,
+  "connections": {
+    "nodes": [
+      {
+        "id": "jokers:3973",
+        "name": "Midas Mask",
+        "schedule_priority": [
+          0,
+          0
+        ],
+        "connections": [],
+        "public_resources": []
+      },
+      {
+        "id": "jokers:3977",
+        "name": "Onyx Agate",
+        "schedule_priority": [
+          0,
+          0
+        ],
+        "connections": [],
+        "public_resources": []
+      },
+      {
+        "id": "vouchers:3981",
+        "name": "Seed Money",
+        "schedule_priority": [
+          0,
+          0
+        ],
+        "connections": [],
+        "public_resources": []
+      },
+      {
+        "id": "boosters:3986",
+        "name": "Buffoon Pack",
+        "schedule_priority": [
+          0,
+          0
+        ],
+        "connections": [],
+        "public_resources": []
+      },
+      {
+        "id": "boosters:3991",
+        "name": "Jumbo Celestial Pack",
+        "schedule_priority": [
+          0,
+          0
+        ],
+        "connections": [],
+        "public_resources": []
+      }
+    ],
+    "evaluation": "C responses on shared public deals",
+    "priority": "connections, public activation resources; final value remains lexicographic",
+    "suppression": "identical native inputs are reused; no sampled-zero effect is declared impossible",
+    "scope": "declared connections schedule work; they are not additive score bonuses"
+  },
+  "suppression": {
+    "equivalent_current_selections": 41316,
+    "native_classifications": 49984,
+    "scalar_json_responses_avoided": 29596,
+    "unsupported_current_actions": 0,
+    "portfolio_actions": 21542,
+    "equivalent_native_inputs": 204,
+    "reused_portfolios": 112,
+    "identical_current_deals": 12
+  },
+  "native_finalist_verification": null,
+  "recommended_action": "open_pack",
+  "packs": [
+    {
+      "status": "evaluated",
+      "cost": 4,
+      "slots": 2,
+      "choices": 1,
+      "prediction": {
+        "mean_round_score": 536.6049461364746,
+        "mean_score_per_played_hand": 232.033203125,
+        "discounted_clearance_utility": 2.265107654335168,
+        "terminal_cash": 12.910401204767101,
+        "terminal_liquidation_wealth": 14.816651204767101,
+        "cash_after_purchase": 4.0,
+        "next_interest": 0.0,
+        "clearance_margin": 0.8088194444444444,
+        "expected_unused_hand_income": 2.317470398346315,
+        "expected_hands_used_next_blind": 2.99981689453125,
+        "expected_unused_hands_next_blind": 1.00018310546875,
+        "clear_probability_interval": [
+          0.0,
+          1.0
+        ],
+        "model_clear_probability_interval": [
+          0.5629348754882812,
+          0.6541595458984375
+        ],
+        "surplus_reinvestment_gain": 151.908203125,
+        "offer_distribution_exact": false,
+        "offer_scenarios": 32,
+        "offer_effective_sample_size": 32.0,
+        "offer_probability_error": 0.24008069782998018,
+        "offer_confidence_level": 0.95,
+        "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+        "offer_score_standard_error": 33.135221122639265
+      },
+      "favorable_encounter": null,
+      "selected_items_expected_count": {
+        "Mime": 0.03125,
+        "Odd Todd": 0.03125,
+        "Misprint": 0.0625,
+        "Hanging Chad": 0.03125,
+        "Splash": 0.03125,
+        "Sock and Buskin": 0.03125,
+        "Half Joker": 0.03125,
+        "Greedy Joker": 0.09375,
+        "The Duo": 0.03125,
+        "Smeared Joker": 0.03125,
+        "Ice Cream": 0.03125,
+        "Wrathful Joker": 0.03125,
+        "Crazy Joker": 0.03125,
+        "Photograph": 0.03125,
+        "Space Joker": 0.03125,
+        "Abstract Joker": 0.03125,
+        "Wily Joker": 0.03125,
+        "Joker": 0.0625,
+        "Smiley Face": 0.03125,
+        "Popcorn": 0.03125,
+        "Riff-raff": 0.03125,
+        "Shoot the Moon": 0.0625,
+        "Joker Stencil": 0.03125
+      },
+      "probability_any_purchase": 0.875,
+      "expected_total_spend": 4.0,
+      "expected_sale_income": 0.0,
+      "expected_net_spend": 4.0,
+      "mean_purchase_price": 0.0,
+      "excluded_choices": {
+        "Cloud 9: Cloud 9: no verified native scoring model": 1,
+        "Green Joker: Green Joker: no verified native scoring model": 2,
+        "Flash Card: Flash Card: no verified native scoring model": 1,
+        "Reserved Parking: Reserved Parking: no verified native scoring model": 2,
+        "Certificate: Certificate: no verified native scoring model": 1,
+        "Superposition: Superposition: no verified native scoring model": 1,
+        "Sixth Sense: Sixth Sense: no verified native scoring model": 1,
+        "Red Card: Red Card: no verified native scoring model": 1,
+        "Supernova: Supernova: no verified native scoring model": 1,
+        "Rocket: Rocket: no verified native scoring model": 2,
+        "Hiker: Hiker: no verified native scoring model": 1,
+        "Bloodstone: Bloodstone: Correlated random card multipliers are not represented by the C evaluator.": 1,
+        "Luchador: Luchador: no verified native scoring model": 1,
+        "8 Ball: 8 Ball: no verified native scoring model": 1,
+        "Ride the Bus: Ride the Bus: no verified native scoring model": 1,
+        "Rough Gem: Rough Gem: no verified native scoring model": 1,
+        "Faceless Joker: Faceless Joker: no verified native scoring model": 1,
+        "DNA: DNA: no verified native scoring model": 1,
+        "Trading Card: Trading Card: no verified native scoring model": 1,
+        "Arrowhead: Arrowhead: no verified native scoring model": 1,
+        "Burnt Joker: Burnt Joker: no verified native scoring model": 1,
+        "Square Joker: Square Joker: no verified native scoring model": 1
+      },
+      "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+      "renewed_areas": [],
+      "retained_areas": [],
+      "scope": "one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped",
+      "offer_id": "boosters:3986"
+    },
+    {
+      "status": "evaluated",
+      "cost": 6,
+      "slots": 5,
+      "choices": 1,
+      "prediction": {
+        "mean_round_score": 448.19444274902344,
+        "mean_score_per_played_hand": 122.5703125,
+        "discounted_clearance_utility": 1.4783924298198026,
+        "terminal_cash": 4.899531649605706,
+        "terminal_liquidation_wealth": 4.899531649605706,
+        "cash_after_purchase": 2.0,
+        "next_interest": 0.0,
+        "clearance_margin": 0.08951388888888893,
+        "expected_unused_hand_income": 0.37113752630830277,
+        "expected_hands_used_next_blind": 3.6851806640625,
+        "expected_unused_hands_next_blind": 0.3148193359375,
+        "clear_probability_interval": [
+          0.0,
+          1.0
+        ],
+        "model_clear_probability_interval": [
+          0.5810089111328125,
+          0.5810089111328125
+        ],
+        "surplus_reinvestment_gain": 42.4453125,
+        "offer_distribution_exact": false,
+        "offer_scenarios": 32,
+        "offer_effective_sample_size": 32.0,
+        "offer_probability_error": 0.24008069782998018,
+        "offer_confidence_level": 0.95,
+        "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+        "offer_score_standard_error": 3.2249682414157386
+      },
+      "favorable_encounter": null,
+      "selected_items_expected_count": {
+        "Uranus": 0.59375,
+        "Venus": 0.125,
+        "Mercury": 0.1875,
+        "Pluto": 0.0625
+      },
+      "probability_any_purchase": 0.96875,
+      "expected_total_spend": 6.0,
+      "expected_sale_income": 0.0,
+      "expected_net_spend": 6.0,
+      "mean_purchase_price": 0.0,
+      "excluded_choices": {},
+      "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+      "renewed_areas": [],
+      "retained_areas": [],
+      "scope": "one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped",
+      "offer_id": "boosters:3991"
+    }
+  ],
+  "baseline": {
+    "mean_round_score": 320.5,
+    "median_round_score": 400.0,
+    "mean_score_per_played_hand": 80.125,
+    "minimum_modelled_round_score": 64.0,
+    "maximum_modelled_round_score": 468.0,
+    "clearance_margin": -0.2877777777777778,
+    "clear_probability_interval": [
+      0,
+      1
+    ],
+    "model_clear_probability_interval": [
+      0.010986328125,
+      0.010986328125
+    ],
+    "discounted_clearance_utility": 0.7179703097873263,
+    "terminal_cash": 8.054931640625,
+    "terminal_liquidation_wealth": 8.054931640625,
+    "cash_after_purchase": 8,
+    "next_interest": 1,
+    "expected_unused_hand_income": 0.0,
+    "expected_unused_hands_next_blind": 0.0,
+    "expected_hands_used_next_blind": 4.0,
+    "round_income_projection": [
+      0.054931640625,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "horizon_mean_score_per_hand": [
+      80.125,
+      80.125,
+      80.125,
+      80.125
+    ],
+    "horizon_available_hands": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "hand_formation": {
+      "probabilities": {
+        "FULL_HOUSE": 0.03125,
+        "HIGH_CARD": 1.0,
+        "PAIR": 0.8125,
+        "STRAIGHT": 0.125,
+        "THREE_OF_A_KIND": 0.0625,
+        "TWO_PAIR": 0.4375
+      },
+      "samples": 32,
+      "exact": false,
+      "cdf_error": 0.24008069782998018,
+      "scope": "selectable_type_after_stated_draw; no discards or survival implied",
+      "method": "fixed_seed_iid_draws",
+      "seed": 0
+    },
+    "played_hand_frequency": {
+      "Three of a Kind": 1,
+      "High Card": 1,
+      "Two Pair": 4,
+      "Pair": 2
+    },
+    "horizon_targets": [
+      450,
+      600,
+      800,
+      1200.0
+    ],
+    "horizon_source": "observed_next_target_then_standard_score_only_scenarios; boss rules unknown",
+    "samples": 8,
+    "exact": false,
+    "sampling_cdf_error": 1,
+    "scenario_seed": 0,
+    "simulation_steps": 0,
+    "representative_joker_order": [],
+    "assumptions": [
+      "Repeated-hand score convolution assumes IID current-deal responses; no future card states are expanded.",
+      "Discards and unknown boss rules are not simulated; declared growth/decay use aggregate event moments on current deals.",
+      "Pareto action suppression is restricted to the deterministic constant Chips/Mult family; other effects evaluate all current selections.",
+      "Joker order is checked with one native pair swap on the best retained selection."
+    ],
+    "scope": "conditional current-deal C response model; not calibrated full-run survival",
+    "model": "connections-v2"
+  },
+  "pareto_frontier": [
+    "boosters:3986"
+  ],
+  "excluded": [
+    {
+      "id": "jokers:3973",
+      "name": "Midas Mask",
+      "reasons": [
+        "Midas Mask: no verified native scoring model"
+      ]
+    },
+    {
+      "id": "jokers:3977",
+      "name": "Onyx Agate",
+      "reasons": [
+        "Onyx Agate: no verified native scoring model"
+      ]
+    },
+    {
+      "id": "vouchers:3981",
+      "name": "Seed Money",
+      "reasons": [
+        "unaffordable"
+      ]
+    }
+  ],
+  "configuration_version": "246531c62f63ef26dc1d6eac2b954b866d16d30827f276bf19694be39c1916f6",
+  "recent_performance": {
+    "scoring_configuration_version": "246531c62f63ef26dc1d6eac2b954b866d16d30827f276bf19694be39c1916f6",
+    "samples": 0,
+    "median_hand_score": null,
+    "recent_score_dispersion": null,
+    "frequency": {},
+    "median_by_type": {},
+    "status": "insufficient_history",
+    "estimated_clearance_margin": null
+  },
+  "generation": {
+    "status": "complete",
+    "category": {
+      "Joker": 0.7142857142857143,
+      "Planet": 0.14285714285714285,
+      "Playing Card": 0.0,
+      "Spectral": 0.0,
+      "Tarot": 0.14285714285714285
+    },
+    "joker_rarity": {
+      "common": 0.5,
+      "uncommon": 0.17857142857142858,
+      "rare": 0.03571428571428572,
+      "legendary": 0.0
+    },
+    "individual": {
+      "8 Ball": 0.00847457627118644,
+      "Abstract Joker": 0.00847457627118644,
+      "Banner": 0.00847457627118644,
+      "Blue Joker": 0.00847457627118644,
+      "Business Card": 0.00847457627118644,
+      "Chaos the Clown": 0.00847457627118644,
+      "Clever Joker": 0.00847457627118644,
+      "Crafty Joker": 0.00847457627118644,
+      "Crazy Joker": 0.00847457627118644,
+      "Credit Card": 0.00847457627118644,
+      "Delayed Gratification": 0.00847457627118644,
+      "Devious Joker": 0.00847457627118644,
+      "Droll Joker": 0.00847457627118644,
+      "Drunkard": 0.00847457627118644,
+      "Egg": 0.00847457627118644,
+      "Even Steven": 0.00847457627118644,
+      "Faceless Joker": 0.00847457627118644,
+      "Fortune Teller": 0.00847457627118644,
+      "Gluttonous Joker": 0.00847457627118644,
+      "Golden Joker": 0.00847457627118644,
+      "Greedy Joker": 0.00847457627118644,
+      "Green Joker": 0.00847457627118644,
+      "Gros Michel": 0.00847457627118644,
+      "Half Joker": 0.00847457627118644,
+      "Hallucination": 0.00847457627118644,
+      "Hanging Chad": 0.00847457627118644,
+      "Ice Cream": 0.00847457627118644,
+      "Joker": 0.00847457627118644,
+      "Jolly Joker": 0.00847457627118644,
+      "Juggler": 0.00847457627118644,
+      "Lusty Joker": 0.00847457627118644,
+      "Mad Joker": 0.00847457627118644,
+      "Mail-In Rebate": 0.00847457627118644,
+      "Misprint": 0.00847457627118644,
+      "Mystic Summit": 0.00847457627118644,
+      "Odd Todd": 0.00847457627118644,
+      "Photograph": 0.00847457627118644,
+      "Popcorn": 0.00847457627118644,
+      "Raised Fist": 0.00847457627118644,
+      "Red Card": 0.00847457627118644,
+      "Reserved Parking": 0.00847457627118644,
+      "Ride the Bus": 0.00847457627118644,
+      "Riff-raff": 0.00847457627118644,
+      "Runner": 0.00847457627118644,
+      "Scary Face": 0.00847457627118644,
+      "Scholar": 0.00847457627118644,
+      "Shoot the Moon": 0.00847457627118644,
+      "Sly Joker": 0.00847457627118644,
+      "Smiley Face": 0.00847457627118644,
+      "Splash": 0.00847457627118644,
+      "Square Joker": 0.00847457627118644,
+      "Supernova": 0.00847457627118644,
+      "Superposition": 0.00847457627118644,
+      "Swashbuckler": 0.00847457627118644,
+      "To Do List": 0.00847457627118644,
+      "Walkie Talkie": 0.00847457627118644,
+      "Wily Joker": 0.00847457627118644,
+      "Wrathful Joker": 0.00847457627118644,
+      "Zany Joker": 0.00847457627118644,
+      "Acrobat": 0.003078817733990148,
+      "Arrowhead": 0.003078817733990148,
+      "Astronomer": 0.003078817733990148,
+      "Blackboard": 0.003078817733990148,
+      "Bloodstone": 0.003078817733990148,
+      "Bootstraps": 0.003078817733990148,
+      "Bull": 0.003078817733990148,
+      "Burglar": 0.003078817733990148,
+      "Card Sharp": 0.003078817733990148,
+      "Cartomancer": 0.003078817733990148,
+      "Castle": 0.003078817733990148,
+      "Ceremonial Dagger": 0.003078817733990148,
+      "Certificate": 0.003078817733990148,
+      "Cloud 9": 0.003078817733990148,
+      "Constellation": 0.003078817733990148,
+      "Diet Cola": 0.003078817733990148,
+      "Dusk": 0.003078817733990148,
+      "Erosion": 0.003078817733990148,
+      "Fibonacci": 0.003078817733990148,
+      "Flash Card": 0.003078817733990148,
+      "Flower Pot": 0.003078817733990148,
+      "Four Fingers": 0.003078817733990148,
+      "Gift Card": 0.003078817733990148,
+      "Hack": 0.003078817733990148,
+      "Hiker": 0.003078817733990148,
+      "Hologram": 0.003078817733990148,
+      "Joker Stencil": 0.003078817733990148,
+      "Loyalty Card": 0.003078817733990148,
+      "Luchador": 0.003078817733990148,
+      "Madness": 0.003078817733990148,
+      "Marble Joker": 0.003078817733990148,
+      "Matador": 0.003078817733990148,
+      "Merry Andy": 0.003078817733990148,
+      "Mime": 0.003078817733990148,
+      "Mr. Bones": 0.003078817733990148,
+      "Oops! All 6s": 0.003078817733990148,
+      "Pareidolia": 0.003078817733990148,
+      "Ramen": 0.003078817733990148,
+      "Rocket": 0.003078817733990148,
+      "Rough Gem": 0.003078817733990148,
+      "Satellite": 0.003078817733990148,
+      "Seance": 0.003078817733990148,
+      "Seeing Double": 0.003078817733990148,
+      "Seltzer": 0.003078817733990148,
+      "Shortcut": 0.003078817733990148,
+      "Showman": 0.003078817733990148,
+      "Sixth Sense": 0.003078817733990148,
+      "Smeared Joker": 0.003078817733990148,
+      "Sock and Buskin": 0.003078817733990148,
+      "Space Joker": 0.003078817733990148,
+      "Spare Trousers": 0.003078817733990148,
+      "The Idol": 0.003078817733990148,
+      "Throwback": 0.003078817733990148,
+      "To the Moon": 0.003078817733990148,
+      "Trading Card": 0.003078817733990148,
+      "Troubadour": 0.003078817733990148,
+      "Turtle Bean": 0.003078817733990148,
+      "Vampire": 0.003078817733990148,
+      "Ancient Joker": 0.0017857142857142859,
+      "Baron": 0.0017857142857142859,
+      "Baseball Card": 0.0017857142857142859,
+      "Blueprint": 0.0017857142857142859,
+      "Brainstorm": 0.0017857142857142859,
+      "Burnt Joker": 0.0017857142857142859,
+      "Campfire": 0.0017857142857142859,
+      "DNA": 0.0017857142857142859,
+      "Driver's License": 0.0017857142857142859,
+      "Hit the Road": 0.0017857142857142859,
+      "Invisible Joker": 0.0017857142857142859,
+      "Obelisk": 0.0017857142857142859,
+      "Stuntman": 0.0017857142857142859,
+      "The Duo": 0.0017857142857142859,
+      "The Family": 0.0017857142857142859,
+      "The Order": 0.0017857142857142859,
+      "The Tribe": 0.0017857142857142859,
+      "The Trio": 0.0017857142857142859,
+      "Vagabond": 0.0017857142857142859,
+      "Wee Joker": 0.0017857142857142859,
+      "Chicot": 0.0,
+      "Perkeo": 0.0,
+      "Triboulet": 0.0,
+      "Yorick": 0.0,
+      "Earth": 0.015873015873015872,
+      "Jupiter": 0.015873015873015872,
+      "Mars": 0.015873015873015872,
+      "Mercury": 0.015873015873015872,
+      "Neptune": 0.015873015873015872,
+      "Pluto": 0.015873015873015872,
+      "Saturn": 0.015873015873015872,
+      "Uranus": 0.015873015873015872,
+      "Venus": 0.015873015873015872,
+      "Ankh": 0.0,
+      "Aura": 0.0,
+      "Cryptid": 0.0,
+      "Deja Vu": 0.0,
+      "Ectoplasm": 0.0,
+      "Familiar": 0.0,
+      "Grim": 0.0,
+      "Hex": 0.0,
+      "Immolate": 0.0,
+      "Incantation": 0.0,
+      "Medium": 0.0,
+      "Ouija": 0.0,
+      "Sigil": 0.0,
+      "Talisman": 0.0,
+      "Trance": 0.0,
+      "Wraith": 0.0,
+      "Death": 0.006493506493506493,
+      "Judgement": 0.006493506493506493,
+      "Justice": 0.006493506493506493,
+      "Strength": 0.006493506493506493,
+      "Temperance": 0.006493506493506493,
+      "The Chariot": 0.006493506493506493,
+      "The Devil": 0.006493506493506493,
+      "The Emperor": 0.006493506493506493,
+      "The Empress": 0.006493506493506493,
+      "The Fool": 0.006493506493506493,
+      "The Hanged Man": 0.006493506493506493,
+      "The Hermit": 0.006493506493506493,
+      "The Hierophant": 0.006493506493506493,
+      "The High Priestess": 0.006493506493506493,
+      "The Lovers": 0.006493506493506493,
+      "The Magician": 0.006493506493506493,
+      "The Moon": 0.006493506493506493,
+      "The Star": 0.006493506493506493,
+      "The Sun": 0.006493506493506493,
+      "The Tower": 0.006493506493506493,
+      "The Wheel of Fortune": 0.006493506493506493,
+      "The World": 0.006493506493506493
+    },
+    "mechanism": "shop",
+    "pool_sizes": {
+      "common": 59,
+      "uncommon": 58,
+      "rare": 20,
+      "legendary": 4,
+      "Planet": 9,
+      "Playing Card": 52,
+      "Spectral": 16,
+      "Tarot": 22
+    },
+    "playing_cards": {
+      "probability_per_slot": 0.0,
+      "fronts": "uniform vanilla 52-card fronts",
+      "modifiers": "owned Illusion; see public market generation model"
+    }
+  },
+  "pricing": {
+    "modifiers": {
+      "discount_percent": 0,
+      "inflation": 0,
+      "edition_rate": 1,
+      "source": "observed API pricing modifiers",
+      "assumptions": []
+    },
+    "items": [
+      {
+        "name": "8 Ball",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Abstract Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Acrobat",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Ancient Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Arrowhead",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Astronomer",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Banner",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Baron",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Baseball Card",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Blackboard",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Bloodstone",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Blue Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Blueprint",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 10,
+        "ordinary_price": 10,
+        "edition_prices": {
+          "base": 10,
+          "foil": 12,
+          "holo": 13,
+          "polychrome": 15,
+          "negative": 15
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 10.112
+      },
+      {
+        "name": "Bootstraps",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Brainstorm",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 10,
+        "ordinary_price": 10,
+        "edition_prices": {
+          "base": 10,
+          "foil": 12,
+          "holo": 13,
+          "polychrome": 15,
+          "negative": 15
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 10.112
+      },
+      {
+        "name": "Bull",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Burglar",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Burnt Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Business Card",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Campfire",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 9,
+        "ordinary_price": 9,
+        "edition_prices": {
+          "base": 9,
+          "foil": 11,
+          "holo": 12,
+          "polychrome": 14,
+          "negative": 14
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 9.112
+      },
+      {
+        "name": "Card Sharp",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Cartomancer",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Castle",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Ceremonial Dagger",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Certificate",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Chaos the Clown",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Clever Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Cloud 9",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Constellation",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Crafty Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Crazy Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Credit Card",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 1,
+        "ordinary_price": 1,
+        "edition_prices": {
+          "base": 1,
+          "foil": 3,
+          "holo": 4,
+          "polychrome": 6,
+          "negative": 6
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 1.1119999999999999
+      },
+      {
+        "name": "DNA",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Death",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Delayed Gratification",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Devious Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Diet Cola",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Driver's License",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Droll Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Drunkard",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Dusk",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Earth",
+        "kind": "Planet",
+        "probability_per_slot": 0.015873015873015872,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Egg",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Erosion",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Even Steven",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Faceless Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Fibonacci",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Flash Card",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Flower Pot",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Fortune Teller",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Four Fingers",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Gift Card",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Gluttonous Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Golden Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Greedy Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Green Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Gros Michel",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Hack",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Half Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Hallucination",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Hanging Chad",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Hiker",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Hit the Road",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Hologram",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Ice Cream",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Invisible Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 2,
+        "ordinary_price": 2,
+        "edition_prices": {
+          "base": 2,
+          "foil": 4,
+          "holo": 5,
+          "polychrome": 7,
+          "negative": 7
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 2.112
+      },
+      {
+        "name": "Joker Stencil",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Jolly Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 3.112
+      },
+      {
+        "name": "Judgement",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Juggler",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Jupiter",
+        "kind": "Planet",
+        "probability_per_slot": 0.015873015873015872,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Justice",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Loyalty Card",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Luchador",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Lusty Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Mad Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Madness",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Mail-In Rebate",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Marble Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Mars",
+        "kind": "Planet",
+        "probability_per_slot": 0.015873015873015872,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Matador",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Mercury",
+        "kind": "Planet",
+        "probability_per_slot": 0.015873015873015872,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Merry Andy",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Midas Mask",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Mime",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Misprint",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Mr. Bones",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Mystic Summit",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Neptune",
+        "kind": "Planet",
+        "probability_per_slot": 0.015873015873015872,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Obelisk",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Odd Todd",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Onyx Agate",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Oops! All 6s",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Pareidolia",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Photograph",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Pluto",
+        "kind": "Planet",
+        "probability_per_slot": 0.015873015873015872,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Popcorn",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Raised Fist",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Ramen",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Red Card",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Reserved Parking",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Ride the Bus",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Riff-raff",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Rocket",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Rough Gem",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Runner",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Satellite",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Saturn",
+        "kind": "Planet",
+        "probability_per_slot": 0.015873015873015872,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Scary Face",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Scholar",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Seance",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Seeing Double",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Seltzer",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Shoot the Moon",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Shortcut",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Showman",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Sixth Sense",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Sly Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 3.112
+      },
+      {
+        "name": "Smeared Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Smiley Face",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Sock and Buskin",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Space Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Spare Trousers",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Splash",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 3.112
+      },
+      {
+        "name": "Square Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Strength",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Stuntman",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Supernova",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Superposition",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Swashbuckler",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Temperance",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Chariot",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Devil",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Duo",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "The Emperor",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Empress",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Family",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "The Fool",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Hanged Man",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Hermit",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Hierophant",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The High Priestess",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Idol",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "The Lovers",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Magician",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Moon",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Order",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "The Star",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Sun",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Tower",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The Tribe",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "The Trio",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "The Wheel of Fortune",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "The World",
+        "kind": "Tarot",
+        "probability_per_slot": 0.006493506493506493,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Throwback",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "To Do List",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "To the Moon",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Trading Card",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Troubadour",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Turtle Bean",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 6,
+        "ordinary_price": 6,
+        "edition_prices": {
+          "base": 6,
+          "foil": 8,
+          "holo": 9,
+          "polychrome": 11,
+          "negative": 11
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 6.112
+      },
+      {
+        "name": "Uranus",
+        "kind": "Planet",
+        "probability_per_slot": 0.015873015873015872,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Vagabond",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Vampire",
+        "kind": "Joker",
+        "probability_per_slot": 0.0029761904761904765,
+        "base_cost": 7,
+        "ordinary_price": 7,
+        "edition_prices": {
+          "base": 7,
+          "foil": 9,
+          "holo": 10,
+          "polychrome": 12,
+          "negative": 12
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 7.112
+      },
+      {
+        "name": "Venus",
+        "kind": "Planet",
+        "probability_per_slot": 0.015873015873015872,
+        "base_cost": 3,
+        "ordinary_price": 3,
+        "edition_prices": {
+          "base": 3,
+          "foil": 5,
+          "holo": 6,
+          "polychrome": 8,
+          "negative": 8
+        },
+        "edition_probabilities": {
+          "base": 1
+        },
+        "mean_ordinary_price": 3
+      },
+      {
+        "name": "Walkie Talkie",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Wee Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.0017857142857142859,
+        "base_cost": 8,
+        "ordinary_price": 8,
+        "edition_prices": {
+          "base": 8,
+          "foil": 10,
+          "holo": 11,
+          "polychrome": 13,
+          "negative": 13
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 8.112
+      },
+      {
+        "name": "Wily Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      },
+      {
+        "name": "Wrathful Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 5,
+        "ordinary_price": 5,
+        "edition_prices": {
+          "base": 5,
+          "foil": 7,
+          "holo": 8,
+          "polychrome": 10,
+          "negative": 10
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 5.112
+      },
+      {
+        "name": "Zany Joker",
+        "kind": "Joker",
+        "probability_per_slot": 0.00847457627118644,
+        "base_cost": 4,
+        "ordinary_price": 4,
+        "edition_prices": {
+          "base": 4,
+          "foil": 6,
+          "holo": 7,
+          "polychrome": 9,
+          "negative": 9
+        },
+        "edition_probabilities": {
+          "negative": 0.003,
+          "polychrome": 0.003,
+          "holo": 0.014,
+          "foil": 0.02,
+          "base": 0.96
+        },
+        "mean_ordinary_price": 4.112
+      }
+    ],
+    "categories": {
+      "Joker": {
+        "mass": 0.714285714285713,
+        "conditional_mean_price": 5.090121468926557
+      },
+      "Tarot": {
+        "mass": 0.14285714285714288,
+        "conditional_mean_price": 3.0
+      },
+      "Planet": {
+        "mass": 0.14285714285714285,
+        "conditional_mean_price": 3.0
+      }
+    },
+    "covered_slot_mass": 0.9999999999999976,
+    "mean_price_conditional_on_covered_items": 4.492943906376119,
+    "observed_offers": [
+      {
+        "id": "boosters:3986",
+        "name": "Buffoon Pack",
+        "kind": "Booster",
+        "cost": 4
+      },
+      {
+        "id": "boosters:3991",
+        "name": "Jumbo Celestial Pack",
+        "kind": "Booster",
+        "cost": 6
+      },
+      {
+        "id": "jokers:3973",
+        "name": "Midas Mask",
+        "kind": "Joker",
+        "cost": 7
+      },
+      {
+        "id": "jokers:3977",
+        "name": "Onyx Agate",
+        "kind": "Joker",
+        "cost": 7
+      },
+      {
+        "id": "vouchers:3981",
+        "name": "Seed Money",
+        "kind": "Voucher",
+        "cost": 10
+      }
+    ],
+    "omitted_items": [],
+    "rental_purchase_price": 1,
+    "coupon_purchase_price": 0,
+    "scope": "ordinary first-slot marginal; Joker editions included; rental/coupon/tag frequencies and packs excluded; no affordability or scoring benefit implied"
+  },
+  "waiting": [],
+  "limitations": [
+    "Future targets after the observed next Blind are standard score-only scenarios, without unknown boss rules.",
+    "Clearance intervals condition on this public-deck/native-discard policy; they are not calibrated run win rates.",
+    "Future expected scoring income is not committed as cash; only guaranteed income is projected.",
+    "Future shop items are not assumed owned or free; encounter estimates do not imply survival or affordability.",
+    "Reordering uses native pair swaps, without a claim of global ordering optimality.",
+    "Tarot targets are currently editable cards or the native policy on simulated future held cards.",
+    "Growth outside the explicitly modelled event rules is frozen at its observed current value.",
+    "Held Gold, Blue/Purple seals, random money/items and future shop benefits are not projected as guaranteed resources."
+  ],
+  "reroll": {
+    "status": "evaluated",
+    "cost": 5,
+    "slots": 2,
+    "choices": null,
+    "prediction": {
+      "mean_round_score": 406.6086883544922,
+      "mean_score_per_played_hand": 147.19140625,
+      "discounted_clearance_utility": 1.4329608896920456,
+      "terminal_cash": 5.504205440278184,
+      "terminal_liquidation_wealth": 5.754205440278184,
+      "cash_after_purchase": 1.6875,
+      "next_interest": 0.0,
+      "clearance_margin": 0.3083680555555556,
+      "expected_unused_hand_income": 1.1237786179616336,
+      "expected_hands_used_next_blind": 3.53253173828125,
+      "expected_unused_hands_next_blind": 0.46746826171875,
+      "clear_probability_interval": [
+        0.0,
+        1.0
+      ],
+      "model_clear_probability_interval": [
+        0.2911224365234375,
+        0.2911224365234375
+      ],
+      "surplus_reinvestment_gain": 67.06640625,
+      "offer_distribution_exact": false,
+      "offer_scenarios": 32,
+      "offer_effective_sample_size": 32.0,
+      "offer_probability_error": 0.24008069782998018,
+      "offer_confidence_level": 0.95,
+      "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+      "offer_score_standard_error": 24.32248270284844
+    },
+    "favorable_encounter": {
+      "probability": 0.17019042651097926,
+      "favorable_first_slot_mass": 0.08862034387458118,
+      "evaluated_first_slot_mass": 0.17323501357399662,
+      "unclassified_first_slot_mass": 0.8267649864260034,
+      "exact_for_classified_event": true,
+      "scope": "at least one classified favorable affordable singleton; no sale; other outcomes remain unclassified; not the probability of a winning run"
+    },
+    "selected_items_expected_count": {
+      "Venus": 0.03125,
+      "Splash": 0.03125,
+      "Sly Joker": 0.0625,
+      "The Empress": 0.0625,
+      "Pluto": 0.0625,
+      "Jolly Joker": 0.0625,
+      "Justice": 0.03125,
+      "Credit Card": 0.03125,
+      "Raised Fist": 0.03125,
+      "The Moon": 0.03125
+    },
+    "probability_any_purchase": 0.40625,
+    "expected_total_spend": 6.3125,
+    "expected_sale_income": 0.0,
+    "expected_net_spend": 6.3125,
+    "mean_purchase_price": 3.0,
+    "excluded_choices": {
+      "Mars: unaffordable": 1,
+      "Seed Money: unaffordable": 58,
+      "Venus: unaffordable": 1,
+      "Lusty Joker: unaffordable": 4,
+      "Blackboard: unaffordable": 2,
+      "Odd Todd: unaffordable": 2,
+      "Wily Joker: unaffordable": 2,
+      "Luchador: unaffordable": 1,
+      "The Emperor: Tarot is not executable by the live native player": 1,
+      "Arrowhead: unaffordable": 1,
+      "Misprint: unaffordable": 2,
+      "Rough Gem: unaffordable": 1,
+      "Juggler: unaffordable": 1,
+      "The Tower: unaffordable": 1,
+      "The Empress: unaffordable": 2,
+      "The Devil: unaffordable": 1,
+      "Saturn: unaffordable": 1,
+      "Photograph: unaffordable": 2,
+      "Blueprint: unaffordable": 2,
+      "Walkie Talkie: unaffordable": 1,
+      "Devious Joker: unaffordable": 1,
+      "Supernova: unaffordable": 1,
+      "Ramen: unaffordable": 1,
+      "The Star: unaffordable": 2,
+      "Judgement: Tarot is not executable by the live native player": 2,
+      "Dusk: unaffordable": 1,
+      "Abstract Joker: unaffordable": 1,
+      "Sly Joker: unaffordable": 1,
+      "Earth: unaffordable": 1,
+      "Turtle Bean: unaffordable": 2,
+      "8 Ball: unaffordable": 1,
+      "Zany Joker: unaffordable": 1,
+      "Judgement: unaffordable": 1,
+      "Raised Fist: unaffordable": 3,
+      "Gros Michel: unaffordable": 1,
+      "Gift Card: unaffordable": 1,
+      "Jolly Joker: unaffordable": 1,
+      "Superposition: unaffordable": 2,
+      "Astronomer: unaffordable": 2,
+      "Droll Joker: unaffordable": 1,
+      "Erosion: unaffordable": 1,
+      "The Order: unaffordable": 1,
+      "Diet Cola: unaffordable": 1,
+      "Cloud 9: unaffordable": 2,
+      "Mr. Bones: unaffordable": 2
+    },
+    "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+    "renewed_areas": [
+      "jokers"
+    ],
+    "retained_areas": [
+      "boosters",
+      "vouchers",
+      "consumables"
+    ],
+    "scope": "one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped",
+    "recommended": false,
+    "reason": "observed plan is at least as good after costs",
+    "projected_shop_score_per_hand": 147.19140625,
+    "mandatory_interest_reserve": 0
+  },
+  "shop_policy": {
+    "mandatory_interest_reserve": 0,
+    "interest_cap_reference": 25,
+    "reroll_limit": "explicit user option only; no default cap",
+    "priority": "clearance, horizon utility, score growth, terminal wealth/cash; costs and interest projected"
+  },
+  "coverage": {
+    "offers_evaluated": 5,
+    "offers_omitted_by_budget": 0,
+    "two_item_sets_tried": 0,
+    "pair_budget": 8,
+    "native_scenario_calls": 448,
+    "cache_hits": 290
+  },
+  "native_budget": {
+    "used": 29652,
+    "limit": 1000000,
+    "exhausted": false
+  },
+  "market_native_budget": {
+    "used": 29652,
+    "limit": 1000000
+  },
+  "rules_source": "human_data/buyer/rules.json + installed Lua; scoring in existing C",
+  "skip_interface": {
+    "forecast": "baseline",
+    "economy": "prediction.terminal_cash",
+    "horizon": "horizon_targets",
+    "implemented_decision": false
+  }
+}

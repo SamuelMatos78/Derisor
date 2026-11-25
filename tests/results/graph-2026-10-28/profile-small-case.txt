@@ -1,0 +1,32 @@
+         4341921 function calls (3593551 primitive calls) in 8.540 seconds
+
+   Ordered by: cumulative time
+   List reduced from 436 to 24 due to restriction <24>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    8.545    8.545 /tmp/derisor-ante-graph/work/Buyer/purchase.py:54(analyze_shop)
+        3    0.003    0.001    7.921    2.640 /tmp/derisor-ante-graph/work/Buyer/market.py:346(forecast)
+       13    0.000    0.000    7.662    0.589 /tmp/derisor-ante-graph/work/Buyer/market.py:283(best_observed)
+    84/13    0.010    0.000    7.662    0.589 /tmp/derisor-ante-graph/work/Buyer/market.py:292(visit)
+       80    0.005    0.000    4.087    0.051 /tmp/derisor-ante-graph/work/Buyer/market.py:244(_targeted_offer)
+      119    0.001    0.000    3.949    0.033 /tmp/derisor-ante-graph/work/Buyer/evaluate.py:100(_call)
+      119    3.858    0.032    3.948    0.033 /tmp/derisor-ante-graph/work/derrisor.py:390(decide_blind)
+       93    0.016    0.000    3.866    0.042 /tmp/derisor-ante-graph/work/Buyer/response.py:346(evaluate)
+      144    0.036    0.000    3.202    0.022 /tmp/derisor-ante-graph/work/Buyer/response.py:303(_responses)
+      258    0.178    0.001    2.566    0.010 /tmp/derisor-ante-graph/work/Buyer/response.py:211(_deal_response)
+        1    0.000    0.000    1.457    1.457 /tmp/derisor-ante-graph/work/Buyer/shop_search.py:19(reroll_search)
+    29952    0.031    0.000    1.078    0.000 /usr/lib/python3.14/dataclasses.py:1475(asdict)
+      186    0.929    0.005    1.068    0.006 /tmp/derisor-ante-graph/work/Buyer/response.py:156(_many)
+520414/29952    0.589    0.000    1.020    0.000 /usr/lib/python3.14/dataclasses.py:1499(_asdict_inner)
+      279    0.046    0.000    0.546    0.002 /tmp/derisor-ante-graph/work/Buyer/response.py:112(_effect_key)
+      897    0.002    0.000    0.541    0.001 {built-in method builtins.next}
+      674    0.196    0.000    0.524    0.001 /tmp/derisor-ante-graph/work/derrisor.py:247(_snapshot)
+      337    0.001    0.000    0.519    0.002 /usr/lib/python3.14/contextlib.py:136(__enter__)
+     2576    0.011    0.000    0.451    0.000 /usr/lib/python3.14/json/__init__.py:185(dumps)
+     2576    0.009    0.000    0.438    0.000 /usr/lib/python3.14/json/encoder.py:185(encode)
+     2576    0.263    0.000    0.425    0.000 /usr/lib/python3.14/json/encoder.py:207(iterencode)
+      724    0.005    0.000    0.342    0.000 /tmp/derisor-ante-graph/work/Buyer/history.py:10(configuration_version)
+    45496    0.193    0.000    0.313    0.000 /usr/lib/python3.14/dataclasses.py:1445(fields)
+253606/3355    0.113    0.000    0.289    0.000 /usr/lib/python3.14/copy.py:110(deepcopy)
+
+

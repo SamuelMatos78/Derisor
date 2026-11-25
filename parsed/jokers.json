@@ -1,0 +1,1352 @@
+[
+  {
+    "id": "8-ball",
+    "name": "8 Ball",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "1 in 4 chance for each played 8s to create a when scored",
+    "has_guide": false
+  },
+  {
+    "id": "abstract",
+    "name": "Abstract Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "+3 Mult for each Joker card",
+    "has_guide": false
+  },
+  {
+    "id": "banner",
+    "name": "Banner",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "+30 Chips for each remaining discard (Currently + Chips)",
+    "has_guide": false
+  },
+  {
+    "id": "blue-joker",
+    "name": "Blue Joker",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "+2 Chips for each remaining card in Deck (Currently + Chips)",
+    "has_guide": false
+  },
+  {
+    "id": "business",
+    "name": "Business Card",
+    "rarity": "common",
+    "cost": 2,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "cavendish",
+    "name": "Cavendish",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "3 Mult 1 in 1000 chance this card is destroy at end of round",
+    "has_guide": true
+  },
+  {
+    "id": "chaos",
+    "name": "Chaos the Clown",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "1 free Reroll per shop",
+    "has_guide": false
+  },
+  {
+    "id": "clever",
+    "name": "Clever Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "+80 Chips if played hand contains a Two Pair",
+    "has_guide": false
+  },
+  {
+    "id": "crafty",
+    "name": "Crafty Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "+80 Chips if played hand contains a Flush",
+    "has_guide": false
+  },
+  {
+    "id": "crazy",
+    "name": "Crazy Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "+12 Mult if played hand contains a Straight",
+    "has_guide": false
+  },
+  {
+    "id": "credit-card",
+    "name": "Credit Card",
+    "rarity": "common",
+    "cost": 20,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "delayed-grat",
+    "name": "Delayed Gratification",
+    "rarity": "common",
+    "cost": 2,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "devious",
+    "name": "Devious Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "+100 Chips if played hand contains a Straight",
+    "has_guide": false
+  },
+  {
+    "id": "droll",
+    "name": "Droll Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "+10 Mult if played hand contains a Flush",
+    "has_guide": false
+  },
+  {
+    "id": "drunkard",
+    "name": "Drunkard",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "+1 discard",
+    "has_guide": false
+  },
+  {
+    "id": "egg",
+    "name": "Egg",
+    "rarity": "common",
+    "cost": 3,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "even-steven",
+    "name": "Even Steven",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "Played cards with even rank give +4 Mult when scored (10, 8, 6, 4, 2)",
+    "has_guide": false
+  },
+  {
+    "id": "faceless",
+    "name": "Faceless Joker",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "fortune-teller",
+    "name": "Fortune Teller",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "+1 Mult per card used this run (Currently )",
+    "has_guide": false
+  },
+  {
+    "id": "gluttenous-joker",
+    "name": "Gluttonous Joker",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Played cards with suit give +3 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "golden",
+    "name": "Golden Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "ticket",
+    "name": "Golden Ticket",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "greedy-joker",
+    "name": "Greedy Joker",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Played cards with suit give +3 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "green-joker",
+    "name": "Green Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "This Joker gains +1 Mult per hand played and -1 Mult per discard",
+    "has_guide": false
+  },
+  {
+    "id": "gros-michel",
+    "name": "Gros Michel",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "auto",
+    "effect": "+15 Mult 1 in 6 chance this card is destroyed at the end of the round",
+    "has_guide": false
+  },
+  {
+    "id": "half",
+    "name": "Half Joker",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "auto",
+    "effect": "+20 Mult if played hand contains 3 or fewer cards",
+    "has_guide": false
+  },
+  {
+    "id": "hallucination",
+    "name": "Hallucination",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "1 in 2 chance to create a card when any Booster Pack is opened",
+    "has_guide": false
+  },
+  {
+    "id": "hanging-chad",
+    "name": "Hanging Chad",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "Retrigger first played card used in scoring 2 additional times",
+    "has_guide": false
+  },
+  {
+    "id": "ice-cream",
+    "name": "Ice Cream",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "auto",
+    "effect": "+100 Chips, -5 Chips for every hand played",
+    "has_guide": false
+  },
+  {
+    "id": "joker",
+    "name": "Joker",
+    "rarity": "common",
+    "cost": 2,
+    "scoring": "auto",
+    "effect": "+4 Mult",
+    "has_guide": false
+  },
+  {
+    "id": "jolly",
+    "name": "Jolly Joker",
+    "rarity": "common",
+    "cost": 3,
+    "scoring": "auto",
+    "effect": "+8 Mult if played hand contains a Pair",
+    "has_guide": false
+  },
+  {
+    "id": "juggler",
+    "name": "Juggler",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "+1 hand size",
+    "has_guide": false
+  },
+  {
+    "id": "lusty-joker",
+    "name": "Lusty Joker",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Played cards with suit give +3 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "mad",
+    "name": "Mad Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "+10 Mult if played hand contains a Two Pair",
+    "has_guide": false
+  },
+  {
+    "id": "mail",
+    "name": "Mail-In Rebate",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "misprint",
+    "name": "Misprint",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "+0 - +23 Mult",
+    "has_guide": false
+  },
+  {
+    "id": "mystic-summit",
+    "name": "Mystic Summit",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "auto",
+    "effect": "+15 Mult when 0 discards remaining",
+    "has_guide": false
+  },
+  {
+    "id": "odd-todd",
+    "name": "Odd Todd",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "Played cards with odd rank give +31 Chips when scored (A, 9, 7, 5, 3)",
+    "has_guide": false
+  },
+  {
+    "id": "photograph",
+    "name": "Photograph",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "First played face card gives 2 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "popcorn",
+    "name": "Popcorn",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "auto",
+    "effect": "+20 Mult, -4 Mult per round played",
+    "has_guide": false
+  },
+  {
+    "id": "raised-fist",
+    "name": "Raised Fist",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Adds double the rank of lowest card held in hand to Mult",
+    "has_guide": false
+  },
+  {
+    "id": "red-card",
+    "name": "Red Card",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "This Joker gains +3 Mult when any Booster Pack is skipped (Currently + Mult)",
+    "has_guide": false
+  },
+  {
+    "id": "reserved-parking",
+    "name": "Reserved Parking",
+    "rarity": "common",
+    "cost": 1,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "ride-the-bus",
+    "name": "Ride the Bus",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "This Joker gains +1 Mult per consecutive hand played without a scoring face card (Currently +)",
+    "has_guide": false
+  },
+  {
+    "id": "riff-raff",
+    "name": "Riff-raff",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "When Blind is selected, create 2 Jokers",
+    "has_guide": false
+  },
+  {
+    "id": "runner",
+    "name": "Runner",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "auto",
+    "effect": "Gains +15 Chips if played hand contains a Straight (Currently + Chips)",
+    "has_guide": false
+  },
+  {
+    "id": "scary-face",
+    "name": "Scary Face",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "Played face cards give +30 Chips when scored",
+    "has_guide": false
+  },
+  {
+    "id": "scholar",
+    "name": "Scholar",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "Played Aces give +20 Chips and +4 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "shoot-the-moon",
+    "name": "Shoot the Moon",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "+13 Mult for each Queen held in hand",
+    "has_guide": false
+  },
+  {
+    "id": "sly",
+    "name": "Sly Joker",
+    "rarity": "common",
+    "cost": 3,
+    "scoring": "auto",
+    "effect": "+50 Chips if played hand contains a Pair",
+    "has_guide": false
+  },
+  {
+    "id": "smiley",
+    "name": "Smiley Face",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "Played face cards give +5 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "splash",
+    "name": "Splash",
+    "rarity": "common",
+    "cost": 3,
+    "scoring": "manual",
+    "effect": "Every played card counts in scoring",
+    "has_guide": false
+  },
+  {
+    "id": "square",
+    "name": "Square Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "This Joker gains +4 Chips if played hand has exactly 4 cards (Currently + Chips)",
+    "has_guide": false
+  },
+  {
+    "id": "supernova",
+    "name": "Supernova",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Adds the number of times poker hand has been played to Mult",
+    "has_guide": false
+  },
+  {
+    "id": "superposition",
+    "name": "Superposition",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "Create a card if poker hand contains an Ace and a Straight",
+    "has_guide": false
+  },
+  {
+    "id": "swashbuckler",
+    "name": "Swashbuckler",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "Adds the sell value of all other owned Jokers to Mult",
+    "has_guide": false
+  },
+  {
+    "id": "todo-list",
+    "name": "To Do List",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "walkie-talkie",
+    "name": "Walkie Talkie",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "Each played 10 or 4 gives +10 Chips and +4 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "wily",
+    "name": "Wily Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "+100 Chips if played hand contains a Three of a Kind",
+    "has_guide": false
+  },
+  {
+    "id": "wrathful-joker",
+    "name": "Wrathful Joker",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Played cards with suit give +3 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "zany",
+    "name": "Zany Joker",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "auto",
+    "effect": "+12 Mult if played hand contains a Three of a Kind",
+    "has_guide": false
+  },
+  {
+    "id": "acrobat",
+    "name": "Acrobat",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "X3 Mult on the final hand of the round",
+    "has_guide": false
+  },
+  {
+    "id": "arrowhead",
+    "name": "Arrowhead",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "Played cards with suit give +50 Chips when scored",
+    "has_guide": false
+  },
+  {
+    "id": "astronomer",
+    "name": "Astronomer",
+    "rarity": "common",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "All cards and in the shop are free",
+    "has_guide": true
+  },
+  {
+    "id": "blackboard",
+    "name": "Blackboard",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "3 Mult if all cards held in hand are or",
+    "has_guide": false
+  },
+  {
+    "id": "bloodstone",
+    "name": "Bloodstone",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "1 in 2 chance for played cards with Diamond suit to give X1.5 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "bootstraps",
+    "name": "Bootstraps",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "auto",
+    "effect": null,
+    "has_guide": true
+  },
+  {
+    "id": "bull",
+    "name": "Bull",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "+2 Chips for each dollar you have (Currently + Chips)",
+    "has_guide": false
+  },
+  {
+    "id": "burglar",
+    "name": "Burglar",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "When Blind is selected, gain +3 Hands and lose all discards",
+    "has_guide": false
+  },
+  {
+    "id": "card-sharp",
+    "name": "Card Sharp",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "3 Mult if played poker hand has already been played this round",
+    "has_guide": false
+  },
+  {
+    "id": "cartomancer",
+    "name": "Cartomancer",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "Create a card when Blind is selected",
+    "has_guide": true
+  },
+  {
+    "id": "castle",
+    "name": "Castle",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "auto",
+    "effect": "This Joker gains +3 Chips per discarded card, suit changes every round (Currently + Chips)",
+    "has_guide": false
+  },
+  {
+    "id": "ceremonial",
+    "name": "Ceremonial Dagger",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "auto",
+    "effect": "When Blind is selected, destroy Joker to the right and permanently add double its sell value to this Mult (Currently + Mult)",
+    "has_guide": false
+  },
+  {
+    "id": "certificate",
+    "name": "Certificate",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "When round begins, add a random playing card with a random seal to your hand",
+    "has_guide": true
+  },
+  {
+    "id": "cloud-9",
+    "name": "Cloud 9",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "constellation",
+    "name": "Constellation",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "auto",
+    "effect": "This Joker gains 0.1 Mult every time a card is used (Currently Mult)",
+    "has_guide": true
+  },
+  {
+    "id": "diet-cola",
+    "name": "Diet Cola",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "Sell this card to create a free Double Tag",
+    "has_guide": false
+  },
+  {
+    "id": "dusk",
+    "name": "Dusk",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Retrigger all played cards in the final hand of the round",
+    "has_guide": false
+  },
+  {
+    "id": "erosion",
+    "name": "Erosion",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "+4 Mult for each card below 52 cards in your full deck",
+    "has_guide": false
+  },
+  {
+    "id": "fibonacci",
+    "name": "Fibonacci",
+    "rarity": "common",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "Each plaed Ace, 2, 3, 5, or 8 gives +8 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "flash",
+    "name": "Flash Card",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "auto",
+    "effect": "This Joker gains +2 Mult per reroll in the shop (Currently + Mult)",
+    "has_guide": false
+  },
+  {
+    "id": "flower-pot",
+    "name": "Flower Pot",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "3 Mult if poker hand contains a card, card, card, and card",
+    "has_guide": false
+  },
+  {
+    "id": "four-fingers",
+    "name": "Four Fingers",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "All Flushes and Straights can be made with 4 cards",
+    "has_guide": false
+  },
+  {
+    "id": "gift",
+    "name": "Gift Card",
+    "rarity": "common",
+    "cost": 1,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "glass",
+    "name": "Glass Joker",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "auto",
+    "effect": "This Joker gains 0.75 Mult for every Glass Card that is destroyed (Currently Mult)",
+    "has_guide": true
+  },
+  {
+    "id": "hack",
+    "name": "Hack",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "Retrigger each played 2, 3, 4, or 5",
+    "has_guide": false
+  },
+  {
+    "id": "hiker",
+    "name": "Hiker",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Every played card permanently gains +5 Chips when scored",
+    "has_guide": false
+  },
+  {
+    "id": "hologram",
+    "name": "Hologram",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "auto",
+    "effect": "This Joker gains 0.25 Mult every time a playing card is added to your deck (Currently Mult)",
+    "has_guide": true
+  },
+  {
+    "id": "stencil",
+    "name": "Joker Stencil",
+    "rarity": "common",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "1 Mult for each empty Joker slot Joker stencil included (Currently )",
+    "has_guide": false
+  },
+  {
+    "id": "loyalty-card",
+    "name": "Loyalty Card",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "4 Mult every 6 hands played ( remaining)",
+    "has_guide": false
+  },
+  {
+    "id": "luchador",
+    "name": "Luchador",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Sell this card to disable the current Boss Blind",
+    "has_guide": false
+  },
+  {
+    "id": "lucky-cat",
+    "name": "Lucky Cat",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "auto",
+    "effect": "This Joker gains 0.25 Mult every time a Lucky card successfully triggers (Currently Mult)",
+    "has_guide": true
+  },
+  {
+    "id": "madness",
+    "name": "Madness",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "When Small Blind or Big Blind is selected, gain 0.5 Mult and destroy a random Joker (Currently )",
+    "has_guide": true
+  },
+  {
+    "id": "marble",
+    "name": "Marble Joker",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "Adds one Stone card to deck when Blind is selected",
+    "has_guide": false
+  },
+  {
+    "id": "matador",
+    "name": "Matador",
+    "rarity": "common",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "merry-andy",
+    "name": "Merry Andy",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "+3 discards, -1 hand size",
+    "has_guide": false
+  },
+  {
+    "id": "midas-mask",
+    "name": "Midas Mask",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "All played face cards become Gold cards when scored",
+    "has_guide": false
+  },
+  {
+    "id": "mime",
+    "name": "Mime",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Retrigger all card held in hand abilities",
+    "has_guide": true
+  },
+  {
+    "id": "mr-bones",
+    "name": "Mr. Bones",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Prevents Death if chips scored are at least 25% of required chips self destructs",
+    "has_guide": false
+  },
+  {
+    "id": "onyx-agate",
+    "name": "Onyx Agate",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "Played cards with suit give +7 Mult when scored",
+    "has_guide": false
+  },
+  {
+    "id": "oops",
+    "name": "Oops! All 6s",
+    "rarity": "common",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": "Double all listed probabilities (ex: 1 in 3 -> 2 in 3)",
+    "has_guide": false
+  },
+  {
+    "id": "pareidolia",
+    "name": "Pareidolia",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "All cards are considered Face cards",
+    "has_guide": true
+  },
+  {
+    "id": "ramen",
+    "name": "Ramen",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "auto",
+    "effect": "Mult, loses 0.01 Mult per card discarded",
+    "has_guide": false
+  },
+  {
+    "id": "rocket",
+    "name": "Rocket",
+    "rarity": "common",
+    "cost": 2,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "rough-gem",
+    "name": "Rough Gem",
+    "rarity": "common",
+    "cost": 1,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "satellite",
+    "name": "Satellite",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "seance",
+    "name": "Seance",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "If played poker hand is a Straight Flush, create a random Spectral card (must have room)",
+    "has_guide": false
+  },
+  {
+    "id": "seeing-double",
+    "name": "Seeing Double",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "2 Mult if played hand has a scoring Club card and a scoring card of any other suit",
+    "has_guide": false
+  },
+  {
+    "id": "selzer",
+    "name": "Seltzer",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "Retrigger all cards played for the next hands",
+    "has_guide": false
+  },
+  {
+    "id": "shortcut",
+    "name": "Shortcut",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "Allows Straights to be made with gaps of 1 rank (ex: 10 8 6 5 3)",
+    "has_guide": false
+  },
+  {
+    "id": "ring-master",
+    "name": "Showman",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "Joker, , , and cards may appear multiple times",
+    "has_guide": false
+  },
+  {
+    "id": "sixth-sense",
+    "name": "Sixth Sense",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "If first hand of round is a single 6, destroy it and create a card",
+    "has_guide": false
+  },
+  {
+    "id": "smeared",
+    "name": "Smeared Joker",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "and count as the same suit, and count as the same suit",
+    "has_guide": false
+  },
+  {
+    "id": "sock-and-buskin",
+    "name": "Sock and Buskin",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "Retrigger all played face cards",
+    "has_guide": false
+  },
+  {
+    "id": "space",
+    "name": "Space Joker",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": "1 in 4 chance to upgrade level of played poker hand",
+    "has_guide": false
+  },
+  {
+    "id": "trousers",
+    "name": "Spare Trousers",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "This Joker gains +2 Mult if played hand contains a Two Pair (Currently + Mult)",
+    "has_guide": false
+  },
+  {
+    "id": "steel-joker",
+    "name": "Steel Joker",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "This Joker gains 0.2 Mult for each Steel Card in your full deck (Currently Mult)",
+    "has_guide": false
+  },
+  {
+    "id": "stone",
+    "name": "Stone Joker",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "This Joker gains +25 Chips for each Stone Card in your full deck (Currently + Chips)",
+    "has_guide": false
+  },
+  {
+    "id": "idol",
+    "name": "The Idol",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "Each played of gives 2 Mult when scored Card changes every round",
+    "has_guide": true
+  },
+  {
+    "id": "throwback",
+    "name": "Throwback",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "0.25 Mult for each Blind skipped this run (Currently Mult)",
+    "has_guide": true
+  },
+  {
+    "id": "to-the-moon",
+    "name": "To the Moon",
+    "rarity": "common",
+    "cost": 5,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "trading",
+    "name": "Trading Card",
+    "rarity": "common",
+    "cost": 3,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "troubadour",
+    "name": "Troubadour",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "+2 hand size, -1 hands per round",
+    "has_guide": false
+  },
+  {
+    "id": "turtle-bean",
+    "name": "Turtle Bean",
+    "rarity": "common",
+    "cost": 6,
+    "scoring": "manual",
+    "effect": "+5 hand size, reduces by 1 each round",
+    "has_guide": false
+  },
+  {
+    "id": "vampire",
+    "name": "Vampire",
+    "rarity": "common",
+    "cost": 7,
+    "scoring": "auto",
+    "effect": "This Joker gains 0.1 Mult per scoring Enhanced card played, removes card Enhancement (Currently Mult)",
+    "has_guide": true
+  },
+  {
+    "id": "ancient",
+    "name": "Ancient Joker",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "Each played card with suit gives 1.5 Mult when scored suit changes at end of round",
+    "has_guide": false
+  },
+  {
+    "id": "baron",
+    "name": "Baron",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "Each King held in hand gives 1.5 Mult",
+    "has_guide": true
+  },
+  {
+    "id": "baseball",
+    "name": "Baseball Card",
+    "rarity": "common",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "Uncommon Jokers each give 1.5 Mult",
+    "has_guide": false
+  },
+  {
+    "id": "blueprint",
+    "name": "Blueprint",
+    "rarity": "rare",
+    "cost": 10,
+    "scoring": "manual",
+    "effect": "Copies ability of Joker to the right",
+    "has_guide": true
+  },
+  {
+    "id": "brainstorm",
+    "name": "Brainstorm",
+    "rarity": "rare",
+    "cost": 10,
+    "scoring": "manual",
+    "effect": "Copies the ability of the leftmost Joker",
+    "has_guide": true
+  },
+  {
+    "id": "burnt",
+    "name": "Burnt Joker",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "Upgrade the level of the first discarded poker hand each round",
+    "has_guide": true
+  },
+  {
+    "id": "campfire",
+    "name": "Campfire",
+    "rarity": "rare",
+    "cost": 9,
+    "scoring": "manual",
+    "effect": "This Joker gains 0.25 Mult for each card sold, resets when Boss Blind is defeated (Currently Mult)",
+    "has_guide": true
+  },
+  {
+    "id": "dna",
+    "name": "DNA",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "If first hand of round has only 1 card, add a permanent copy to deck and draw it to hand",
+    "has_guide": true
+  },
+  {
+    "id": "drivers-license",
+    "name": "Driver's License",
+    "rarity": "rare",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "X3 Mult if you have at least 16 Enhanced cards in your full deck",
+    "has_guide": false
+  },
+  {
+    "id": "hit-the-road",
+    "name": "Hit the Road",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "This Joker gains 0.5 Mult for every Jack discarded this round (Currently )",
+    "has_guide": true
+  },
+  {
+    "id": "invisible",
+    "name": "Invisible Joker",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "manual",
+    "effect": "After 2 rounds, sell this card to duplicate a random Joker (Currently /2)",
+    "has_guide": false
+  },
+  {
+    "id": "obelisk",
+    "name": "Obelisk",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "auto",
+    "effect": "This Joker gains 0.2 Mult per consecutive hand played without playing your most played poker hand (Currently Mult)",
+    "has_guide": true
+  },
+  {
+    "id": "stuntman",
+    "name": "Stuntman",
+    "rarity": "rare",
+    "cost": 7,
+    "scoring": "manual",
+    "effect": "+250 Chips, -2 hand size",
+    "has_guide": true
+  },
+  {
+    "id": "duo",
+    "name": "The Duo",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "auto",
+    "effect": "2 Mult if played hand contains a Pair",
+    "has_guide": false
+  },
+  {
+    "id": "family",
+    "name": "The Family",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "auto",
+    "effect": "4 Mult if played hand contains a Four of a Kind",
+    "has_guide": false
+  },
+  {
+    "id": "order",
+    "name": "The Order",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "auto",
+    "effect": "3 Mult if played hand contains a Straight",
+    "has_guide": false
+  },
+  {
+    "id": "tribe",
+    "name": "The Tribe",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "auto",
+    "effect": "2 Mult if played hand contains a Flush",
+    "has_guide": false
+  },
+  {
+    "id": "trio",
+    "name": "The Trio",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "auto",
+    "effect": "3 Mult if played hand contains a Three of a Kind",
+    "has_guide": false
+  },
+  {
+    "id": "vagabond",
+    "name": "Vagabond",
+    "rarity": "rare",
+    "cost": 4,
+    "scoring": "manual",
+    "effect": null,
+    "has_guide": false
+  },
+  {
+    "id": "wee",
+    "name": "Wee Joker",
+    "rarity": "rare",
+    "cost": 8,
+    "scoring": "auto",
+    "effect": "This Joker gains +8 Chips when each played 2 is scored (Currently + Chips)",
+    "has_guide": true
+  },
+  {
+    "id": "Canio",
+    "name": "Canio",
+    "rarity": "legendary",
+    "cost": 20,
+    "scoring": "manual",
+    "effect": "This Joker gains 1 Mult when a face card is destroyed (Currently Mult)",
+    "has_guide": true
+  },
+  {
+    "id": "chicot",
+    "name": "Chicot",
+    "rarity": "legendary",
+    "cost": 20,
+    "scoring": "manual",
+    "effect": "Disables effect of every Boss Blind",
+    "has_guide": true
+  },
+  {
+    "id": "perkeo",
+    "name": "Perkeo",
+    "rarity": "legendary",
+    "cost": 20,
+    "scoring": "manual",
+    "effect": "Creates a copy of 1 random consumable card in your possession at the end of the shop",
+    "has_guide": true
+  },
+  {
+    "id": "triboulet",
+    "name": "Triboulet",
+    "rarity": "legendary",
+    "cost": 20,
+    "scoring": "manual",
+    "effect": "Played Kings and Queens each give 2 Mult when scored",
+    "has_guide": true
+  },
+  {
+    "id": "yorick",
+    "name": "Yorick",
+    "rarity": "legendary",
+    "cost": 20,
+    "scoring": "manual",
+    "effect": "This Joker gains 1 Mult every 23 [23] cards discarded (Currently Mult)",
+    "has_guide": true
+  }
+]

@@ -1,0 +1,24 @@
+python3 -m unittest -v test_python
+test_cash_boundaries_and_unsupported_joint_income (test_python.IntegrationTests.test_cash_boundaries_and_unsupported_joint_income) ... ok
+test_classification_all_thirteen_types_and_levels (test_python.IntegrationTests.test_classification_all_thirteen_types_and_levels) ... ok
+test_deck_counts_removal_and_dynamic_collections (test_python.IntegrationTests.test_deck_counts_removal_and_dynamic_collections) ... ok
+test_ffi_rejects_invalid_values_without_truncation (test_python.IntegrationTests.test_ffi_rejects_invalid_values_without_truncation) ... ok
+test_five_original_scenarios_match_real_c_baseline (test_python.IntegrationTests.test_five_original_scenarios_match_real_c_baseline) ... ok
+test_full_red_processing_and_non_scoring_cards (test_python.IntegrationTests.test_full_red_processing_and_non_scoring_cards) ... ok
+test_inference_ambiguity_contradiction_and_suit_boundaries (test_python.IntegrationTests.test_inference_ambiguity_contradiction_and_suit_boundaries) ... ok
+test_item_sale_eternal_flags_and_jocker_editions (test_python.IntegrationTests.test_item_sale_eternal_flags_and_jocker_editions) ... ok
+test_original_alternatives_and_observed_snapshots (test_python.IntegrationTests.test_original_alternatives_and_observed_snapshots) ... ok
+test_real_bonus_foil_red_debuff_and_eternal_joker (test_python.IntegrationTests.test_real_bonus_foil_red_debuff_and_eternal_joker) ... ok
+test_real_constellation_pluto_and_observed_reordering (test_python.IntegrationTests.test_real_constellation_pluto_and_observed_reordering) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.019s
+
+OK
+FFI scenario 1: USE_CONSUMABLE; P(win)=0.180800; E(score)=1494.000; matches original C baseline
+FFI scenario 2: PLAY_CARDS; P(win)=1.000000; E(score)=120.000; matches original C baseline
+FFI scenario 3: SELL_JOKER; P(win)=1.000000; E(score)=528.000; matches original C baseline
+FFI scenario 4: PLAY_CARDS; P(win)=1.000000; E(score)=1042.000; matches original C baseline
+FFI scenario 5: PLAY_CARDS; P(win)=1.000000; E(score)=264.000; matches original C baseline
+FFI real A: Bonus+Foil+Red; debuffed Ace still makes Pair; 1152 vs active Ace alone 935; eternal sale rejected by C
+FFI real B: observed T0 -> USE_PLANET (171.6); observed T1 -> REORDER_JOKERS (202.8); observed T2 -> PLAY_CARDS (202.8)

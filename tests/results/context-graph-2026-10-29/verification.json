@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "time_utc": "2026-10-30T01:26:28.073664+00:00",
+  "graph_id": "7bc53c7f528ecb92b8fa774d4c13d34c8b68d7db12f23fee25167851e57b48dc",
+  "source_hashes": {
+    "Buyer/build_graph.py": "ed9aff2d34f4151fc5c6e448b8a53568a94e7f714bc1c0b726190da8f655a4cb",
+    "Buyer/connections.py": "d2bf620aadefa16f03e5e0812a3dc380f6615b3f49aa21e266f7379807ade4fc",
+    "Buyer/context_graph.py": "62f874e5ccfc3cc0a9e5799dc33433ff93b148ab100f55120527c781dce1c954",
+    "Buyer/evaluate.py": "5cdbef88869633dcc96c411409f5ee944017124c9ea9c9a4bc95abef0eef3aca",
+    "Buyer/graph.py": "6fd35c50b8eaf783032fa4aee15887d0dde62f97c7c6a82cdd3efe6ff0d889ba",
+    "Buyer/market.py": "40793433b8c76646f02acc10704797466d93f18b9de495c1851e1c0f63ed0d6e",
+    "Buyer/model.py": "229a4733768c1678cd90a6407836b081c776155ae3b3dfdbe167c6109040c3ed",
+    "Buyer/native/math_graph.c": "89d8b4820894b9885cddab49dbe01581fdfdcc789ba0efdeb47b3815a0585594",
+    "Buyer/purchase.py": "d2523e7e3f9a4768a0876d418f2ba37ef84b9a73bde9ee0936cd3b35123d8fab",
+    "Buyer/response.py": "5131696afd13b0f75bd3d4d3ee935d036131e62af83fc430f80ad71f1438c9a8",
+    "blind.c": "67bbebfa6b1aa9e608b76f596dd428cd3d146086a8aa961d5dcc764c804b3be2",
+    "decision.h": "a3d916a92c2732bb17180cbb5909cf9409fc29111b4ca2ec312c910a8a88b29b",
+    "derrisor_api.c": "e660cc2a285f98a0419fd7000ea173e2d0c9b552fbdcac5340f9fbf3eabb0308",
+    "human_data/buyer/connection_rules.json": "f1e5fd1b83c279bdfe5c208ef49d852d1ea734bef8dd04304d39ad21f793b99d",
+    "human_data/buyer/graph_edits.json": "e3a49ccd480a75d18c087800239a09d5c0eacf1a38c121133da41b82181a46f2",
+    "human_data/buyer/market.json": "3dd506cd7ff0ad9d6d73376c21a975e030c0379cfb067ed22abc28348644305e",
+    "human_data/buyer/rules.json": "db52ef7d308fef34479bb7d3ca5474a87b41a85e7115337ce372fb8272f9ea1f",
+    "human_data/buyer/skips.json": "80e4ef859379cfc49067311171ef978a23e171ba1f7e0b0f2c362749e778b209",
+    "human_data/buyer/synergies.json": "f726b31b40b0b096aae35595df25f46fb6a73846c3a14474b5abf0c8eec83224",
+    "human_data/consumables/consumables.json": "afa841b1afb64682bf4861b7f730535cb37a059b20c29ca275982b3b07ea277e",
+    "human_data/jokers/jokers.json": "5ac30e56a01eaf0749979cdc2e3e1f35c651eafce16cf90ebf3c6a464eeb64e3",
+    "human_data/vouchers/vouchers.json": "168b9893074d92bbc5946cb7350e9f93fd9bf780bc8c3d54068e5e3d954a367e"
+  },
+  "native_sha256": "e43f7f7fd2594a8aa928e4bd5fedc3d3a28003bd9efa68e5b2e8f8dd3d451fde",
+  "checks": {
+    "python": {
+      "run": 232,
+      "skipped": 3,
+      "ok": true,
+      "log": "python.log"
+    },
+    "native": {
+      "ok": true,
+      "log": "native.log"
+    },
+    "http_contracts": {
+      "run": 23,
+      "ok": true,
+      "log": "api.log"
+    },
+    "address_undefined_sanitizers": {
+      "run": 10,
+      "ok": true,
+      "log": "sanitizers.log"
+    },
+    "browser": {
+      "http_read": true,
+      "http_build": true,
+      "http_save_recompile": true,
+      "image": true,
+      "browser": {
+        "loaded": true,
+        "tabs": true,
+        "multi_select": true,
+        "joint_ranking": true,
+        "screenshot": "graph-editor.png"
+      }
+    },
+    "javascript_syntax": {
+      "ok": true,
+      "command": "node --check human_data/buyer/graph_editor.js"
+    }
+  },
+  "benchmark": {
+    "native_prediction_equal": true,
+    "speed_ratio": 2.322690406389338,
+    "scope": "Same 24-blind conditional public-deal model; exhaustive versus certified response reuse. Not a live win-rate or old four-round Buyer comparison."
+  },
+  "live_game_actions": 0
+}

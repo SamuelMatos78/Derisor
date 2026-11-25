@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-10-28T03:46:19.019330+00:00",
+  "native_sha256": "2c6f046b114fb00ac22584dea56056fdafacc6520ddec6e365ff9453e775b4d1",
+  "native_before_hidden_sha256": "caceb36f930a85dcca856d8bcab142f9f3939b8a7ea62cb5b4072a55603f2142",
+  "original_decision_body_preserved": true,
+  "original_poker_blind_util_preserved": true,
+  "new_native_module": "uncertainty.c; fixed current-action aggregation then original comparator",
+  "runtime_sources": "runtime-sources.tar.gz; before price update, including Mouth adapter",
+  "price_successor": "../prices-2026-10-28/source.patch",
+  "public_information_only": true,
+  "game_sources_or_save_files_included": false
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source": "Installed Balatro 1.0.1o-FULL: Card:set_cost, center.cost, poll_edition; no game RNG is queried",
+  "category_base_cost": {
+    "Tarot": 3,
+    "Planet": 3,
+    "Spectral": 4,
+    "Playing Card": 1,
+    "Voucher": 10
+  },
+  "booster_base_cost": {
+    "normal": 4,
+    "jumbo": 6,
+    "mega": 8
+  },
+  "edition_extra_cost": {
+    "base": 0,
+    "foil": 2,
+    "holo": 3,
+    "polychrome": 5,
+    "negative": 5
+  },
+  "edition_thresholds": {
+    "negative": 0.003,
+    "polychrome": 0.006,
+    "holo": 0.02,
+    "foil": 0.04
+  },
+  "rental_purchase_cost": 1,
+  "coupon_purchase_cost": 0,
+  "minimum_purchase_cost": 1,
+  "discount_vouchers": {
+    "v_clearance_sale": 25,
+    "v_liquidation": 50
+  },
+  "edition_vouchers": {
+    "v_hone": 2,
+    "v_glow_up": 4
+  },
+  "scope": "Ordinary shop pricing; observed offers remain authoritative. Booster scaling/tutorial, tags, mods and future inflation repricing are excluded from reroll valuation. Edition rows are conditional variations, not independent effects.",
+  "catalog_name_aliases": {
+    "Caino": "Canio"
+  }
+}

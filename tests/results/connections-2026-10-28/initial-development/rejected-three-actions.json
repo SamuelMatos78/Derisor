@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "full",
+    "seconds": 0.16119184299896006,
+    "baseline_points": 80.125,
+    "candidate_points": 493.375,
+    "native_calls": 1804,
+    "cache_hits": 1,
+    "suppression": {
+      "portfolio_actions": 1684,
+      "reused_portfolios": 8
+    }
+  },
+  {
+    "variant": "no_cache",
+    "seconds": 0.13846361999458168,
+    "baseline_points": 80.125,
+    "candidate_points": 493.375,
+    "native_calls": 1864,
+    "cache_hits": 0,
+    "suppression": {
+      "portfolio_actions": 1684,
+      "reused_portfolios": 16
+    }
+  },
+  {
+    "variant": "all_current_selections",
+    "seconds": 0.22809606599912513,
+    "baseline_points": 80.125,
+    "candidate_points": 672.875,
+    "native_calls": 3488,
+    "cache_hits": 1,
+    "suppression": {
+      "portfolio_actions": 0,
+      "reused_portfolios": 8
+    }
+  }
+]

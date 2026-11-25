@@ -1,0 +1,50 @@
+./game.lua:171:    self.shared_soul = Sprite(0, 0, self.CARD_W, self.CARD_H, self.ASSET_ATLAS["centers"], self.P_CENTERS.soul.pos)
+./game.lua:172:    self.shared_undiscovered_joker = Sprite(0, 0, self.CARD_W, self.CARD_H, self.ASSET_ATLAS["centers"], self.P_CENTERS.undiscovered_joker.pos)
+./game.lua:173:    self.shared_undiscovered_tarot = Sprite(0, 0, self.CARD_W, self.CARD_H, self.ASSET_ATLAS["centers"], self.P_CENTERS.undiscovered_tarot.pos)
+./game.lua:226:        tag_rare =          {name = 'Rare Tag',         set = 'Tag', discovered = false, min_ante = nil, order = 2, config = {type = 'store_joker_create', odds = 3}, requires = 'j_blueprint', pos = {x = 1,y = 0}},
+./game.lua:364:    self.P_CENTERS = {
+./game.lua:498:        j_blueprint=        {order = 123,  unlocked = false, discovered = false, blueprint_compat = true, perishable_compat = true, eternal_compat = true, rarity = 3, cost = 10,name = "Blueprint", pos = {x=0,y=3}, set = "Joker", effect = "Copycat", cost_mult = 1.0, config = {},unlock_condition = {type = 'win_custom'}},
+./game.lua:526:        j_perkeo=           {order = 150,  unlocked = false, discovered = false, blueprint_compat = true, perishable_compat = true, eternal_compat = true, rarity = 4, cost = 20, name = "Perkeo", pos = {x=7,y=8}, soul_pos = {x=7, y=9}, set = "Joker", effect = "", config = {}, unlock_condition = {type = '', extra = '', hidden = true}},
+./game.lua:745:    for k, v in pairs(self.P_CENTERS) do
+./game.lua:814:    for k, v in pairs(self.P_CENTERS) do
+./game.lua:1199:    for k, v in pairs(self.P_CENTERS) do
+./game.lua:1275:    self.GAME.selected_back = Back(G.P_CENTERS.b_red)
+./game.lua:1428:                SC = Card(G.ROOM.T.w/2 - SC_scale*G.CARD_W/2, 10. + G.ROOM.T.h/2 - SC_scale*G.CARD_H/2, SC_scale*G.CARD_W, SC_scale*G.CARD_H, G.P_CARDS.empty, G.P_CENTERS['j_joker'])
+./game.lua:1457:                                    card_size*G.CARD_W, card_size*G.CARD_H, pseudorandom_element(G.P_CARDS), G.P_CENTERS.c_base)
+./game.lua:1529:    self.GAME.selected_back = Back(G.P_CENTERS.b_red)
+./game.lua:1599:    local replace_card = Card(self.title_top.T.x, self.title_top.T.y, 1.2*G.CARD_W*SC_scale, 1.2*G.CARD_H*SC_scale, G.P_CARDS.S_A, G.P_CENTERS.c_base)
+./game.lua:1640:    if replace_card and (G.P_CENTERS.j_blueprint.unlocked) then
+./game.lua:1653:                    card = Card(self.title_top.T.x, self.title_top.T.y, 1.2*G.CARD_W*SC_scale, 1.2*G.CARD_H*SC_scale, nil, pseudorandom_element(viable_unlockables) or self.P_CENTERS.j_joker)
+./game.lua:1722:    self.GAME.selected_back = Back(G.P_CENTERS.b_red)
+./game.lua:1780:    local replace_card = Card(self.title_top.T.x, self.title_top.T.y, 1.2*G.CARD_W*SC_scale, 1.2*G.CARD_H*SC_scale, G.P_CARDS.S_A, G.P_CENTERS.c_base)
+./game.lua:2095:                            Card.apply_to_run(nil, G.P_CENTERS[v.id])
+./game.lua:3125:                                        if G.GAME.current_round.voucher and G.P_CENTERS[G.GAME.current_round.voucher] then
+./game.lua:3127:                                            G.shop_vouchers.T.y, G.CARD_W, G.CARD_H, G.P_CARDS.empty, G.P_CENTERS[G.GAME.current_round.voucher],{bypass_discovery_center = true, bypass_discovery_ui = true})
+./game.lua:3153:                                                G.shop_booster.T.y, G.CARD_W*1.27, G.CARD_H*1.27, G.P_CARDS.empty, G.P_CENTERS[G.GAME.current_round.used_packs[i]], {bypass_discovery_center = true, bypass_discovery_ui = true})
+./card.lua:213:            self.children.back = Sprite(self.T.x, self.T.y, self.T.w, self.T.h, G.ASSET_ATLAS["centers"], self.params.bypass_back or (self.playing_card and G.GAME[self.back].pos or G.P_CENTERS['b_red'].pos))
+./card.lua:229:    for k, v in pairs(G.P_CENTERS) do
+./card.lua:350:        for k, v in pairs(G.P_CENTERS) do
+./card.lua:392:        self.edition.mult = G.P_CENTERS.e_holo.config.extra
+./card.lua:397:        self.edition.chips = G.P_CENTERS.e_foil.config.extra
+./card.lua:402:        self.edition.x_mult = G.P_CENTERS.e_polychrome.config.extra
+./card.lua:422:            if not G.P_CENTERS['e_'..(self.edition.type)].discovered then 
+./card.lua:423:                discover_card(G.P_CENTERS['e_'..(self.edition.type)])
+./card.lua:426:            if not G.P_CENTERS['e_base'].discovered then 
+./card.lua:427:                discover_card(G.P_CENTERS['e_base'])
+./card.lua:578:            if not G.P_CENTERS['e_'..(self.edition.type)].discovered then 
+./card.lua:579:                discover_card(G.P_CENTERS['e_'..(self.edition.type)])
+./card.lua:582:            if not G.P_CENTERS['e_base'].discovered then 
+./card.lua:583:                discover_card(G.P_CENTERS['e_base'])
+./card.lua:1143:                G.E_MANAGER:add_event(Event({trigger = 'after',delay = 0.1,func = function() G.hand.highlighted[i]:set_ability(G.P_CENTERS[self.ability.consumeable.mod_conv]);return true end }))
+./card.lua:2297:                    message = localize{type = 'variable', key = 'a_xmult', vars = {G.P_CENTERS.v_observatory.config.extra}},
+./card.lua:2298:                    Xmult_mod = G.P_CENTERS.v_observatory.config.extra
+./card.lua:2468:                            center = G.P_CENTERS.c_base}, G.hand, nil, nil, {G.C.SECONDARY_SET.Enhanced})
+./card.lua:2585:                        local card = Card(G.play.T.x + G.play.T.w/2, G.play.T.y, G.CARD_W, G.CARD_H, front, G.P_CENTERS.m_stone, {playing_card = G.playing_card})
+./card.lua:3448:                                v:set_ability(G.P_CENTERS.m_gold, nil, true)
+./card.lua:3468:                            if v.config.center ~= G.P_CENTERS.c_base and not v.debuff and not v.vampired then 
+./card.lua:3471:                                v:set_ability(G.P_CENTERS.c_base, nil, true)
+./card.lua:4182:                if v.config.center ~= G.P_CENTERS.c_base then self.ability.driver_tally = self.ability.driver_tally+1 end
+./card.lua:4188:                if v.config.center == G.P_CENTERS.m_steel then self.ability.steel_tally = self.ability.steel_tally+1 end
+./card.lua:4200:                if v.config.center == G.P_CENTERS.m_stone then self.ability.stone_tally = self.ability.stone_tally+1 end
+./card.lua:4663:    self.config.center = G.P_CENTERS[self.config.center_key]
+./card.lua:4742:        for k, v in pairs(G.P_CENTERS) do

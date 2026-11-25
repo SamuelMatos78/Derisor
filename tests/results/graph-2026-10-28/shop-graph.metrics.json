@@ -1,0 +1,24 @@
+{
+  "model": "graph-v3",
+  "seconds": 4.040868867989047,
+  "rss_kib": 29952,
+  "status": "evaluated",
+  "action": "open_pack",
+  "plan": "boosters:3986",
+  "budget": {
+    "used": 29652,
+    "limit": 1000000,
+    "exhausted": false
+  },
+  "suppression": {
+    "equivalent_current_selections": 41316,
+    "native_classifications": 49984,
+    "scalar_json_responses_avoided": 29596,
+    "unsupported_current_actions": 0,
+    "portfolio_actions": 21542,
+    "compiled_round_evaluations": 455,
+    "equivalent_native_inputs": 204,
+    "reused_portfolios": 112,
+    "identical_current_deals": 12
+  }
+}

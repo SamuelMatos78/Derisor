@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://derisor.local/schemas/bridge-v1.json",
+  "title": "Derisor Bridge HTTP API v1",
+  "description": "Versioned loopback API. The action vocabulary is closed and each action rejects extra fields.",
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "idList": {"type": "array", "items": {"$ref": "#/$defs/id"}, "maxItems": 20, "uniqueItems": true},
+    "action": {
+      "oneOf": [
+        {"$ref": "#/$defs/startRun"},
+        {"$ref": "#/$defs/continueRun"},
+        {"$ref": "#/$defs/selectBlind"},
+        {"$ref": "#/$defs/skipBlind"},
+        {"$ref": "#/$defs/playCards"},
+        {"$ref": "#/$defs/discardCards"},
+        {"$ref": "#/$defs/selectCards"},
+        {"$ref": "#/$defs/buyItem"},
+        {"$ref": "#/$defs/buyAndUseItem"},
+        {"$ref": "#/$defs/sellItem"},
+        {"$ref": "#/$defs/rerollShop"},
+        {"$ref": "#/$defs/useConsumable"},
+        {"$ref": "#/$defs/sortHand"},
+        {"$ref": "#/$defs/reorderCards"},
+        {"$ref": "#/$defs/reorderJokers"},
+        {"$ref": "#/$defs/cashOut"},
+        {"$ref": "#/$defs/choosePackItem"},
+        {"$ref": "#/$defs/skipPack"},
+        {"$ref": "#/$defs/returnToMenu"}
+      ]
+    },
+    "startRun": {
+      "type": "object", "required": ["type"], "additionalProperties": false,
+      "properties": {
+        "type": {"const": "start_run"}, "stake": {"type": "integer", "minimum": 1, "maximum": 8},
+        "deck": {"type": "string", "maxLength": 80}, "seed": {"type": "string", "pattern": "^[A-Z0-9]{8}$"},
+        "replace_saved": {"type": "boolean"}
+      },
+      "dependentRequired": {"replace_saved": ["seed"]}
+    },
+    "continueRun": {"type": "object", "required": ["type"], "additionalProperties": false, "properties": {"type": {"const": "continue_run"}}},
+    "selectBlind": {"type": "object", "required": ["type", "blind"], "additionalProperties": false, "properties": {"type": {"const": "select_blind"}, "blind": {"enum": ["Small", "Big", "Boss"]}}},
+    "skipBlind": {"type": "object", "required": ["type", "blind"], "additionalProperties": false, "properties": {"type": {"const": "skip_blind"}, "blind": {"enum": ["Small", "Big", "Boss"]}}},
+    "playCards": {"type": "object", "required": ["type", "cards"], "additionalProperties": false, "properties": {"type": {"const": "play_cards"}, "cards": {"$ref": "#/$defs/idList", "minItems": 1}}},
+    "discardCards": {"type": "object", "required": ["type", "cards"], "additionalProperties": false, "properties": {"type": {"const": "discard_cards"}, "cards": {"$ref": "#/$defs/idList", "minItems": 1}}},
+    "selectCards": {"type": "object", "required": ["type", "cards"], "additionalProperties": false, "properties": {"type": {"const": "select_cards"}, "cards": {"$ref": "#/$defs/idList"}}},
+    "buyItem": {"type": "object", "required": ["type", "id"], "additionalProperties": false, "properties": {"type": {"const": "buy_item"}, "id": {"$ref": "#/$defs/id"}}},
+    "buyAndUseItem": {"type": "object", "required": ["type", "id"], "additionalProperties": false, "properties": {"type": {"const": "buy_and_use_item"}, "id": {"$ref": "#/$defs/id"}}},
+    "sellItem": {"type": "object", "required": ["type", "id"], "additionalProperties": false, "properties": {"type": {"const": "sell_item"}, "id": {"$ref": "#/$defs/id"}}},
+    "rerollShop": {"type": "object", "required": ["type"], "additionalProperties": false, "properties": {"type": {"const": "reroll_shop"}}},
+    "useConsumable": {"type": "object", "required": ["type", "id"], "additionalProperties": false, "properties": {"type": {"const": "use_consumable"}, "id": {"$ref": "#/$defs/id"}, "cards": {"$ref": "#/$defs/idList"}}},
+    "sortHand": {"type": "object", "required": ["type", "mode"], "additionalProperties": false, "properties": {"type": {"const": "sort_hand"}, "mode": {"enum": ["rank", "suit"]}}},
+    "reorderCards": {"type": "object", "required": ["type", "area", "order"], "additionalProperties": false, "properties": {"type": {"const": "reorder_cards"}, "area": {"const": "hand"}, "order": {"$ref": "#/$defs/idList"}}},
+    "reorderJokers": {"type": "object", "required": ["type", "order"], "additionalProperties": false, "properties": {"type": {"const": "reorder_jokers"}, "order": {"$ref": "#/$defs/idList"}}},
+    "cashOut": {"type": "object", "required": ["type"], "additionalProperties": false, "properties": {"type": {"const": "cash_out"}}},
+    "choosePackItem": {"type": "object", "required": ["type", "id"], "additionalProperties": false, "properties": {"type": {"const": "choose_pack_item"}, "id": {"$ref": "#/$defs/id"}, "cards": {"$ref": "#/$defs/idList"}}},
+    "skipPack": {"type": "object", "required": ["type"], "additionalProperties": false, "properties": {"type": {"const": "skip_pack"}}},
+    "returnToMenu": {
+      "type": "object", "required": ["type"], "additionalProperties": false,
+      "properties": {"type": {"const": "return_to_menu"}, "run_id": {"type": "string", "minLength": 1, "maxLength": 200}, "abandon": {"type": "boolean"}},
+      "dependentRequired": {"abandon": ["run_id"]}
+    },
+    "actionEnvelope": {
+      "type": "object", "required": ["schema_version", "expected_revision", "action"], "additionalProperties": false,
+      "properties": {"schema_version": {"const": 1}, "expected_revision": {"type": "integer", "minimum": 0}, "action": {"$ref": "#/$defs/action"}}
+    },
+    "errorResponse": {
+      "type": "object", "required": ["schema_version", "error"], "additionalProperties": true,
+      "properties": {"schema_version": {"const": 1}, "error": {"type": "object", "required": ["code", "message"], "properties": {"code": {"type": "string"}, "message": {"type": "string"}, "details": {}}, "additionalProperties": false}}
+    },
+    "actionResponse": {
+      "type": "object", "required": ["schema_version", "request_id", "status"], "additionalProperties": true,
+      "properties": {"schema_version": {"const": 1}, "request_id": {"type": "string"}, "status": {"enum": ["completed", "pending"]}, "ok": {"type": "boolean"}, "error": {"type": "object"}, "poll": {"type": "string"}}
+    }
+  }
+}

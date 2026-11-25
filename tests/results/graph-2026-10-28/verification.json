@@ -1,0 +1,13 @@
+{
+  "project_tests": 198,
+  "bridge_tests": 83,
+  "native_controls": "passed",
+  "sanitizers": "passed; scope in provenance",
+  "legacy_verified": true,
+  "original_benchmark_unchanged": true,
+  "live_state_read": true,
+  "play_order_schema_version": 1,
+  "new_live_game_actions": 0,
+  "full_shop_speedup_demonstrated": false,
+  "kernel_speedup": 17.379517976247495
+}

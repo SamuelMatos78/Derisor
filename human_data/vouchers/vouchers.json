@@ -1,0 +1,294 @@
+
+{
+  "vouchers": [
+    {
+      "name": "Overstock",
+      "tier": "A",
+      "cost": 10,
+      "category": "Shop",
+      "upgrade": false,
+      "effect": "+1 card slot available in shop (to 3 slots).",
+      "unlock": null
+    },
+    {
+      "name": "Overstock Plus",
+      "tier": "A",
+      "cost": 10,
+      "category": "Shop",
+      "upgrade": true,
+      "effect": "+1 card slot available in shop (to 4 slots).",
+      "unlock": "Spend a total of $2,500 across runs."
+    },
+    {
+      "name": "Clearance Sale",
+      "tier": "A",
+      "cost": 10,
+      "category": "Economy",
+      "upgrade": false,
+      "effect": "All cards and packs in shop are 25% off.",
+      "unlock": null
+    },
+    {
+      "name": "Liquidation",
+      "tier": "A",
+      "cost": 10,
+      "category": "Economy",
+      "upgrade": true,
+      "effect": "All cards and packs in shop are 50% off.",
+      "unlock": "Redeem at least 10 Voucher cards in one run."
+    },
+    {
+      "name": "Hone",
+      "tier": "B",
+      "cost": 10,
+      "category": "Edition",
+      "upgrade": false,
+      "effect": "Foil, Holographic, and Polychrome cards appear 2× more often.",
+      "unlock": null
+    },
+    {
+      "name": "Glow Up",
+      "tier": "B",
+      "cost": 10,
+      "category": "Edition",
+      "upgrade": true,
+      "effect": "Foil, Holographic, and Polychrome cards appear 4× more often.",
+      "unlock": "Have a Polychrome Joker."
+    },
+    {
+      "name": "Reroll Surplus",
+      "tier": "B",
+      "cost": 10,
+      "category": "Economy",
+      "upgrade": false,
+      "effect": "Rerolls cost $2 less.",
+      "unlock": null
+    },
+    {
+      "name": "Reroll Glut",
+      "tier": "B",
+      "cost": 10,
+      "category": "Economy",
+      "upgrade": true,
+      "effect": "Rerolls cost an additional $2 less.",
+      "unlock": "Reroll the shop a total of 100 times across runs."
+    },
+    {
+      "name": "Crystal Ball",
+      "tier": "A",
+      "cost": 10,
+      "category": "Consumable",
+      "upgrade": false,
+      "effect": "+1 consumable slot.",
+      "unlock": null
+    },
+    {
+      "name": "Omen Globe",
+      "tier": "B",
+      "cost": 10,
+      "category": "Consumable",
+      "upgrade": true,
+      "effect": "Spectral cards may appear in any of the Arcana Packs.",
+      "unlock": "Use a total of 25 Tarot cards across runs."
+    },
+    {
+      "name": "Telescope",
+      "tier": "A",
+      "cost": 10,
+      "category": "Consumable",
+      "upgrade": false,
+      "effect": "Celestial Packs always contain the Planet card for your most played poker hand.",
+      "unlock": null
+    },
+    {
+      "name": "Observatory",
+      "tier": "S",
+      "cost": 10,
+      "category": "Consumable",
+      "upgrade": true,
+      "effect": "Planet cards in your consumable area give ×1.5 Mult for their specified poker hand.",
+      "unlock": "Use a total of 25 Planet cards across runs."
+    },
+    {
+      "name": "Grabber",
+      "tier": "S",
+      "cost": 10,
+      "category": "Hand",
+      "upgrade": false,
+      "effect": "Permanently gain +1 hand per round.",
+      "unlock": null
+    },
+    {
+      "name": "Nacho Tong",
+      "tier": "S",
+      "cost": 10,
+      "category": "Hand",
+      "upgrade": true,
+      "effect": "Permanently gain an additional +1 hand per round.",
+      "unlock": "Play a total of 2,500 cards across runs."
+    },
+    {
+      "name": "Wasteful",
+      "tier": "A",
+      "cost": 10,
+      "category": "Discard",
+      "upgrade": false,
+      "effect": "Permanently gain +1 discard each round.",
+      "unlock": null
+    },
+    {
+      "name": "Recyclomancy",
+      "tier": "A",
+      "cost": 10,
+      "category": "Discard",
+      "upgrade": true,
+      "effect": "Permanently gain an additional +1 discard each round.",
+      "unlock": "Discard a total of 2,500 cards across runs."
+    },
+    {
+      "name": "Tarot Merchant",
+      "tier": "C",
+      "cost": 10,
+      "category": "Consumable",
+      "upgrade": false,
+      "effect": "Tarot cards appear 2× more frequently in the shop.",
+      "unlock": null
+    },
+    {
+      "name": "Tarot Tycoon",
+      "tier": "C",
+      "cost": 10,
+      "category": "Consumable",
+      "upgrade": true,
+      "effect": "Tarot cards appear 4× more frequently in the shop.",
+      "unlock": "Buy out the Tarot Merchant 50 times across runs."
+    },
+    {
+      "name": "Planet Merchant",
+      "tier": "C",
+      "cost": 10,
+      "category": "Consumable",
+      "upgrade": false,
+      "effect": "Planet cards appear 2× more frequently in the shop.",
+      "unlock": null
+    },
+    {
+      "name": "Planet Tycoon",
+      "tier": "C",
+      "cost": 10,
+      "category": "Consumable",
+      "upgrade": true,
+      "effect": "Planet cards appear 4× more frequently in the shop.",
+      "unlock": "Buy out the Planet Merchant 50 times across runs."
+    },
+    {
+      "name": "Seed Money",
+      "tier": "B",
+      "cost": 10,
+      "category": "Economy",
+      "upgrade": false,
+      "effect": "Raise the cap on interest earned in each round to $10.",
+      "unlock": null
+    },
+    {
+      "name": "Money Tree",
+      "tier": "B",
+      "cost": 10,
+      "category": "Economy",
+      "upgrade": true,
+      "effect": "Raise the cap on interest earned in each round to $20.",
+      "unlock": "Max out the Seed Money interest cap ($50) for the first time."
+    },
+    {
+      "name": "Blank",
+      "tier": "D",
+      "cost": 10,
+      "category": "Special",
+      "upgrade": false,
+      "effect": "Does nothing. Required to unlock Antimatter.",
+      "unlock": null
+    },
+    {
+      "name": "Antimatter",
+      "tier": "S",
+      "cost": 10,
+      "category": "Joker",
+      "upgrade": true,
+      "effect": "+1 Joker slot.",
+      "unlock": "Redeem Blank Voucher 10 total times across runs."
+    },
+    {
+      "name": "Magic Trick",
+      "tier": "C",
+      "cost": 10,
+      "category": "Shop",
+      "upgrade": false,
+      "effect": "Playing cards can be purchased from the shop.",
+      "unlock": null
+    },
+    {
+      "name": "Illusion",
+      "tier": "B",
+      "cost": 10,
+      "category": "Shop",
+      "upgrade": true,
+      "effect": "Playing cards in shop may have an Enhancement, Edition, or Seal.",
+      "unlock": "Have a deck of 75+ cards at the end of a run."
+    },
+    {
+      "name": "Hieroglyph",
+      "tier": "B",
+      "cost": 10,
+      "category": "Ante",
+      "upgrade": false,
+      "effect": "-1 Ante, -1 hand each round.",
+      "unlock": null
+    },
+    {
+      "name": "Petroglyph",
+      "tier": "B",
+      "cost": 10,
+      "category": "Ante",
+      "upgrade": true,
+      "effect": "-1 Ante again, -1 discard each round.",
+      "unlock": "Reach Ante level 12."
+    },
+    {
+      "name": "Director's Cut",
+      "tier": "C",
+      "cost": 10,
+      "category": "Blind",
+      "upgrade": false,
+      "effect": "Reroll Boss Blind 1 time per Ante, $10 per roll.",
+      "unlock": null
+    },
+    {
+      "name": "Retcon",
+      "tier": "B",
+      "cost": 10,
+      "category": "Blind",
+      "upgrade": true,
+      "effect": "Reroll Boss Blind unlimited times, $10 per roll.",
+      "unlock": "Reroll the Boss Blind 25 times across runs."
+    },
+    {
+      "name": "Paint Brush",
+      "tier": "S",
+      "cost": 10,
+      "category": "Hand",
+      "upgrade": false,
+      "effect": "+1 hand size.",
+      "unlock": null
+    },
+    {
+      "name": "Palette",
+      "tier": "S",
+      "cost": 10,
+      "category": "Hand",
+      "upgrade": true,
+      "effect": "+1 hand size again.",
+      "unlock": "Reduce your hand size down to 5 cards."
+    }
+  ]
+}
+

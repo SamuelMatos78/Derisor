@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "source": "Installed Balatro 1.0.1o-FULL; audited Lua and executable SHA in tests/results/buyer-2026-10-27/provenance.json",
+  "default_shop_weights": {
+    "Joker": 20,
+    "Tarot": 4,
+    "Planet": 4,
+    "Spectral": 0,
+    "Playing Card": 0
+  },
+  "rarity_probabilities": {
+    "common": 0.7,
+    "uncommon": 0.25,
+    "rare": 0.05,
+    "legendary": 0
+  },
+  "joker_profiles": {
+    "Ramen": {
+      "fields": {
+        "xmult": 2
+      },
+      "api_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "events": {
+        "discarded_cards": {
+          "field": "xmult",
+          "delta": -0.01,
+          "destroy_at": 1
+        }
+      },
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Throwback": {
+      "fields": {
+        "xmult": 1
+      },
+      "api_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "events": {
+        "skips": {
+          "field": "xmult",
+          "delta": 0.25
+        }
+      },
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Madness": {
+      "fields": {
+        "xmult": 1
+      },
+      "api_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "madness": 0.5,
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Campfire": {
+      "fields": {
+        "xmult": 1
+      },
+      "api_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "events": {
+        "cards_sold": {
+          "field": "xmult",
+          "delta": 0.25
+        }
+      },
+      "reset_boss": "xmult",
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Glass Joker": {
+      "fields": {
+        "xmult": 1
+      },
+      "api_fields": {
+        "xmult": [
+          "x_mult"
+        ]
+      },
+      "events": {
+        "glass_destroyed": {
+          "field": "xmult",
+          "delta": 0.75
+        }
+      },
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Steel Joker": {
+      "fields": {},
+      "deck_scaling": {
+        "enchant": "ENCHANT_STEEL",
+        "field": "xmult",
+        "base": 1,
+        "amount": 0.2
+      },
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Stone Joker": {
+      "fields": {
+        "effect": "JOCKER_FLAT_CHIPS"
+      },
+      "deck_scaling": {
+        "enchant": "ENCHANT_STONE",
+        "field": "amount",
+        "base": 0,
+        "amount": 25
+      },
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Driver's License": {
+      "fields": {},
+      "enhanced_threshold": {
+        "count": 16,
+        "xmult": 3
+      },
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Golden Joker": {
+      "fields": {},
+      "income_per_round": 4,
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Showman": {
+      "fields": {},
+      "passive": "duplicates",
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Astronomer": {
+      "fields": {},
+      "passive": "free_planets",
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Juggler": {
+      "fields": {},
+      "hand_size": 1,
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    },
+    "Credit Card": {
+      "fields": {},
+      "bankruptcy_floor": -20,
+      "source": "installed Balatro card.lua calculate_joker / game.lua",
+      "coverage": "current_scoring_and_declared_events"
+    }
+  },
+  "events": {
+    "Popcorn": {
+      "rounds": {
+        "field": "mult",
+        "delta": -4,
+        "destroy_at": 0
+      }
+    },
+    "Ice Cream": {
+      "hands": {
+        "field": "amount",
+        "delta": -5,
+        "destroy_at": 0
+      }
+    },
+    "Egg": {
+      "rounds": {
+        "field": "sell_value",
+        "delta": 3
+      }
+    },
+    "Hologram": {
+      "cards_added": {
+        "field": "xmult",
+        "delta": 0.25
+      }
+    },
+    "Constellation": {
+      "planets_used": {
+        "field": "xmult",
+        "delta": 0.1
+      }
+    }
+  },
+  "hand_size": {
+    "Stuntman": -2,
+    "Juggler": 1,
+    "Merry Andy": -1,
+    "Troubadour": 2
+  },
+  "hazards": {
+    "Gros Michel": {
+      "probability": 0.16666666666666666
+    },
+    "Cavendish": {
+      "probability": 0.001
+    }
+  },
+  "tarot_transforms": {
+    "The Magician": {
+      "op": "enhance",
+      "value": "ENCHANT_LUCKY",
+      "count": 2
+    },
+    "The Empress": {
+      "op": "enhance",
+      "value": "ENCHANT_MULT",
+      "count": 2
+    },
+    "The Hierophant": {
+      "op": "enhance",
+      "value": "ENCHANT_BONUS",
+      "count": 2
+    },
+    "The Lovers": {
+      "op": "enhance",
+      "value": "ENCHANT_WILD",
+      "count": 1
+    },
+    "The Chariot": {
+      "op": "enhance",
+      "value": "ENCHANT_STEEL",
+      "count": 1
+    },
+    "Justice": {
+      "op": "enhance",
+      "value": "ENCHANT_GLASS",
+      "count": 1
+    },
+    "The Devil": {
+      "op": "enhance",
+      "value": "ENCHANT_GOLD",
+      "count": 1
+    },
+    "The Tower": {
+      "op": "enhance",
+      "value": "ENCHANT_STONE",
+      "count": 1
+    },
+    "Strength": {
+      "op": "rank_increment",
+      "count": 2
+    },
+    "Death": {
+      "op": "copy",
+      "count": 2
+    },
+    "The Hanged Man": {
+      "op": "destroy",
+      "count": 2
+    },
+    "The Star": {
+      "op": "suit",
+      "value": 2,
+      "count": 3
+    },
+    "The Moon": {
+      "op": "suit",
+      "value": 1,
+      "count": 3
+    },
+    "The Sun": {
+      "op": "suit",
+      "value": 0,
+      "count": 3
+    },
+    "The World": {
+      "op": "suit",
+      "value": 3,
+      "count": 3
+    },
+    "The Hermit": {
+      "op": "cash_double",
+      "cap": 20
+    },
+    "Temperance": {
+      "op": "sell_total",
+      "cap": 50
+    }
+  },
+  "base_blinds": {
+    "1": [
+      300,
+      800,
+      2000,
+      5000,
+      11000,
+      20000,
+      35000,
+      50000
+    ],
+    "2": [
+      300,
+      900,
+      2600,
+      8000,
+      20000,
+      36000,
+      60000,
+      100000
+    ],
+    "3": [
+      300,
+      1000,
+      3200,
+      9000,
+      25000,
+      60000,
+      110000,
+      200000
+    ]
+  },
+  "unsupported_reasons": {
+    "Bloodstone": "Correlated random card multipliers are not represented by the C evaluator.",
+    "The Idol": "The rank/suit target and per-card conjunction are not yet represented.",
+    "Ancient Joker": "Per-card suit xMult is not yet represented.",
+    "Vampire": "Removes enhancements before scoring; a constant multiplier would misprice its effect.",
+    "Lucky Cat": "Growth during Lucky resolution is correlated with this hand score.",
+    "Obelisk": "Depends on/reset by run hand-frequency context before scoring.",
+    "Card Sharp": "Repeated-hand scoring context is not represented by current C scoring.",
+    "Loyalty Card": "Counter-dependent pre-score activation is not represented.",
+    "Flower Pot": "Four-suit scoring conjunction is not represented.",
+    "Baseball Card": "Cross-Joker rarity multiplier phase is not represented."
+  },
+  "fresh_values": {
+    "Popcorn": {
+      "mult": 20
+    },
+    "Ice Cream": {
+      "amount": 100
+    },
+    "Hologram": {
+      "xmult": 1
+    },
+    "Constellation": {
+      "xmult": 1
+    },
+    "Joker Stencil": {
+      "xmult": 0
+    }
+  },
+  "verified_shop_weight_overrides": {
+    "Tarot Merchant": {
+      "Tarot": 9.6
+    },
+    "Tarot Tycoon": {
+      "Tarot": 32
+    },
+    "Planet Merchant": {
+      "Planet": 9.6
+    },
+    "Planet Tycoon": {
+      "Planet": 32
+    },
+    "Magic Trick": {
+      "Playing Card": 4
+    },
+    "Illusion": {
+      "Playing Card": 4
+    },
+    "Ghost Deck": {
+      "Spectral": 2
+    }
+  },
+  "shop_policy": {
+    "reinvest_surplus": true,
+    "max_rerolls_per_shop": 2,
+    "planet_base_cost": 3
+  }
+}

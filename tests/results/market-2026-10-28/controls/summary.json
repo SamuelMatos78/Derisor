@@ -1,0 +1,452 @@
+[
+  {
+    "case": "one-slot",
+    "scope": "controlled finite public pool",
+    "seconds": 0.0028367170016281307,
+    "peak_rss_kib_process": 33668,
+    "recommended_action": "reroll_shop",
+    "recommended": "save",
+    "reroll": {
+      "status": "evaluated",
+      "cost": 5,
+      "slots": 1,
+      "choices": null,
+      "prediction": {
+        "mean_round_score": 19.6,
+        "mean_score_per_played_hand": 19.6,
+        "discounted_clearance_utility": 1.0,
+        "terminal_cash": 79.7,
+        "terminal_liquidation_wealth": 79.7,
+        "cash_after_purchase": 74.7,
+        "next_interest": 5.0,
+        "clearance_margin": 0.9600000000000002,
+        "clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "model_clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "surplus_reinvestment_gain": 3.6000000000000014,
+        "offer_distribution_exact": true,
+        "offer_scenarios": 2,
+        "offer_probability_error_95": 0,
+        "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+        "offer_score_standard_error": 0
+      },
+      "selected_items_expected_count": {
+        "Pluto": 0.1
+      },
+      "probability_any_purchase": 0.1,
+      "expected_total_spend": 5.3,
+      "expected_sale_income": 0.0,
+      "expected_net_spend": 5.3,
+      "mean_purchase_price": 2.9999999999999982,
+      "excluded_choices": {
+        "Aura: purchase type has no verified marginal model": 1
+      },
+      "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+      "renewed_areas": [
+        "jokers"
+      ],
+      "retained_areas": [
+        "boosters",
+        "vouchers",
+        "consumables"
+      ],
+      "scope": "supported-choice policy; unknown effects may be skipped; no guarantee of run victory",
+      "recommended": true,
+      "reason": "predicted joint-shop benefit after costs",
+      "projected_shop_score_per_hand": 19.6,
+      "mandatory_interest_reserve": 0
+    },
+    "pack_forecasts": [],
+    "result_sha256": "b8dac5fa50123490cd30291809753ca7153e9257f33ae75e4bd721ec6d2797e4"
+  },
+  {
+    "case": "two-slots",
+    "scope": "controlled finite public pool",
+    "seconds": 0.0038485270051751286,
+    "peak_rss_kib_process": 33668,
+    "recommended_action": "reroll_shop",
+    "recommended": "save",
+    "reroll": {
+      "status": "evaluated",
+      "cost": 5,
+      "slots": 2,
+      "choices": null,
+      "prediction": {
+        "mean_round_score": 23.400000000000002,
+        "mean_score_per_played_hand": 23.400000000000002,
+        "discounted_clearance_utility": 1.0,
+        "terminal_cash": 79.4,
+        "terminal_liquidation_wealth": 79.4,
+        "cash_after_purchase": 74.4,
+        "next_interest": 5.000000000000001,
+        "clearance_margin": 1.3400000000000003,
+        "clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "model_clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "surplus_reinvestment_gain": 7.400000000000002,
+        "offer_distribution_exact": true,
+        "offer_scenarios": 4,
+        "offer_probability_error_95": 0,
+        "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+        "offer_score_standard_error": 0
+      },
+      "selected_items_expected_count": {
+        "Pluto": 0.2
+      },
+      "probability_any_purchase": 0.19,
+      "expected_total_spend": 5.600000000000001,
+      "expected_sale_income": 0.0,
+      "expected_net_spend": 5.600000000000001,
+      "mean_purchase_price": 3.000000000000007,
+      "excluded_choices": {
+        "Aura: purchase type has no verified marginal model": 5,
+        "Incantation: purchase type has no verified marginal model": 1
+      },
+      "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+      "renewed_areas": [
+        "jokers"
+      ],
+      "retained_areas": [
+        "boosters",
+        "vouchers",
+        "consumables"
+      ],
+      "scope": "supported-choice policy; unknown effects may be skipped; no guarantee of run victory",
+      "recommended": true,
+      "reason": "predicted joint-shop benefit after costs",
+      "projected_shop_score_per_hand": 23.400000000000002,
+      "mandatory_interest_reserve": 0
+    },
+    "pack_forecasts": [],
+    "result_sha256": "d0cd0aa140b81da9e7a3b099a59f5339c9999cdd9089b724d0b5dd1ea0322484"
+  },
+  {
+    "case": "three-slots",
+    "scope": "controlled finite public pool",
+    "seconds": 0.008936197002185509,
+    "peak_rss_kib_process": 33668,
+    "recommended_action": "reroll_shop",
+    "recommended": "save",
+    "reroll": {
+      "status": "evaluated",
+      "cost": 5,
+      "slots": 3,
+      "choices": null,
+      "prediction": {
+        "mean_round_score": 27.4,
+        "mean_score_per_played_hand": 27.4,
+        "discounted_clearance_utility": 1.0,
+        "terminal_cash": 79.1,
+        "terminal_liquidation_wealth": 79.1,
+        "cash_after_purchase": 74.1,
+        "next_interest": 5.0,
+        "clearance_margin": 1.74,
+        "clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "model_clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "surplus_reinvestment_gain": 11.399999999999999,
+        "offer_distribution_exact": true,
+        "offer_scenarios": 8,
+        "offer_probability_error_95": 0,
+        "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+        "offer_score_standard_error": 0
+      },
+      "selected_items_expected_count": {
+        "Pluto": 0.3
+      },
+      "probability_any_purchase": 0.27099999999999996,
+      "expected_total_spend": 5.8999999999999995,
+      "expected_sale_income": 0.0,
+      "expected_net_spend": 5.8999999999999995,
+      "mean_purchase_price": 2.9999999999999982,
+      "excluded_choices": {
+        "Aura: purchase type has no verified marginal model": 19,
+        "Incantation: purchase type has no verified marginal model": 8
+      },
+      "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+      "renewed_areas": [
+        "jokers"
+      ],
+      "retained_areas": [
+        "boosters",
+        "vouchers",
+        "consumables"
+      ],
+      "scope": "supported-choice policy; unknown effects may be skipped; no guarantee of run victory",
+      "recommended": true,
+      "reason": "predicted joint-shop benefit after costs",
+      "projected_shop_score_per_hand": 27.4,
+      "mandatory_interest_reserve": 0
+    },
+    "pack_forecasts": [],
+    "result_sha256": "3b42dc17a747fabba0c0add067d433f0454414564832e49ce4cb4d20c1eb693a"
+  },
+  {
+    "case": "below-interest-balance",
+    "scope": "controlled finite public pool",
+    "seconds": 0.003526065993355587,
+    "peak_rss_kib_process": 33668,
+    "recommended_action": "reroll_shop",
+    "recommended": "save",
+    "reroll": {
+      "status": "evaluated",
+      "cost": 5,
+      "slots": 2,
+      "choices": null,
+      "prediction": {
+        "mean_round_score": 23.400000000000002,
+        "mean_score_per_played_hand": 23.400000000000002,
+        "discounted_clearance_utility": 1.0,
+        "terminal_cash": 17.200000000000003,
+        "terminal_liquidation_wealth": 17.200000000000003,
+        "cash_after_purchase": 14.4,
+        "next_interest": 2.8000000000000003,
+        "clearance_margin": 1.3400000000000003,
+        "clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "model_clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "surplus_reinvestment_gain": 7.400000000000002,
+        "offer_distribution_exact": true,
+        "offer_scenarios": 4,
+        "offer_probability_error_95": 0,
+        "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+        "offer_score_standard_error": 0
+      },
+      "selected_items_expected_count": {
+        "Pluto": 0.2
+      },
+      "probability_any_purchase": 0.19,
+      "expected_total_spend": 5.600000000000001,
+      "expected_sale_income": 0.0,
+      "expected_net_spend": 5.600000000000001,
+      "mean_purchase_price": 3.000000000000007,
+      "excluded_choices": {
+        "Aura: purchase type has no verified marginal model": 5,
+        "Incantation: purchase type has no verified marginal model": 1
+      },
+      "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+      "renewed_areas": [
+        "jokers"
+      ],
+      "retained_areas": [
+        "boosters",
+        "vouchers",
+        "consumables"
+      ],
+      "scope": "supported-choice policy; unknown effects may be skipped; no guarantee of run victory",
+      "recommended": true,
+      "reason": "predicted joint-shop benefit after costs",
+      "projected_shop_score_per_hand": 23.400000000000002,
+      "mandatory_interest_reserve": 0
+    },
+    "pack_forecasts": [],
+    "result_sha256": "37489f6c3e09474572786a15cb7263686111586c00934c43795f991d06b6849b"
+  },
+  {
+    "case": "shared-purchase-budget",
+    "scope": "controlled finite public pool",
+    "seconds": 0.002970775996800512,
+    "peak_rss_kib_process": 33668,
+    "recommended_action": "reroll_shop",
+    "recommended": "save",
+    "reroll": {
+      "status": "evaluated",
+      "cost": 5,
+      "slots": 2,
+      "choices": null,
+      "prediction": {
+        "mean_round_score": 22.840000000000003,
+        "mean_score_per_played_hand": 22.840000000000003,
+        "discounted_clearance_utility": 1.0,
+        "terminal_cash": 2.43,
+        "terminal_liquidation_wealth": 2.43,
+        "cash_after_purchase": 2.43,
+        "next_interest": 0.0,
+        "clearance_margin": 1.2840000000000003,
+        "clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "model_clear_probability_interval": [
+          1.0,
+          1.0
+        ],
+        "surplus_reinvestment_gain": 6.840000000000003,
+        "offer_distribution_exact": true,
+        "offer_scenarios": 4,
+        "offer_probability_error_95": 0,
+        "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+        "offer_score_standard_error": 0
+      },
+      "selected_items_expected_count": {
+        "Pluto": 0.19
+      },
+      "probability_any_purchase": 0.19,
+      "expected_total_spend": 5.57,
+      "expected_sale_income": 0.0,
+      "expected_net_spend": 5.57,
+      "mean_purchase_price": 3.0000000000000013,
+      "excluded_choices": {
+        "Pluto: unaffordable": 2,
+        "Aura: unaffordable": 5,
+        "Incantation: unaffordable": 1
+      },
+      "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+      "renewed_areas": [
+        "jokers"
+      ],
+      "retained_areas": [
+        "boosters",
+        "vouchers",
+        "consumables"
+      ],
+      "scope": "supported-choice policy; unknown effects may be skipped; no guarantee of run victory",
+      "recommended": true,
+      "reason": "predicted joint-shop benefit after costs",
+      "projected_shop_score_per_hand": 22.840000000000003,
+      "mandatory_interest_reserve": 0
+    },
+    "pack_forecasts": [],
+    "result_sha256": "0bf7f816b9dbafbd2c2c9a785f435c71332676401b72bd697200de21e6d78502"
+  },
+  {
+    "case": "pack-five-choose-1",
+    "scope": "controlled identical Planet fallback; pack cost paid once",
+    "seconds": 0.002881600012187846,
+    "peak_rss_kib_process": 33668,
+    "recommended_action": "open_pack",
+    "recommended": "pack",
+    "reroll": {
+      "status": "unavailable",
+      "recommended": false,
+      "reason": "explicit user reroll limit reached"
+    },
+    "pack_forecasts": [
+      {
+        "status": "evaluated",
+        "cost": 4,
+        "slots": 5,
+        "choices": 1,
+        "prediction": {
+          "mean_round_score": 52.0,
+          "mean_score_per_played_hand": 52.0,
+          "discounted_clearance_utility": 1.0,
+          "terminal_cash": 81.0,
+          "terminal_liquidation_wealth": 81.0,
+          "cash_after_purchase": 76.0,
+          "next_interest": 5.0,
+          "clearance_margin": 4.2,
+          "clear_probability_interval": [
+            1.0,
+            1.0
+          ],
+          "model_clear_probability_interval": [
+            1.0,
+            1.0
+          ],
+          "surplus_reinvestment_gain": 36.0,
+          "offer_distribution_exact": true,
+          "offer_scenarios": 1,
+          "offer_probability_error_95": 0,
+          "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+          "offer_score_standard_error": 0
+        },
+        "selected_items_expected_count": {
+          "Pluto": 1.0
+        },
+        "probability_any_purchase": 1.0,
+        "expected_total_spend": 4.0,
+        "expected_sale_income": 0.0,
+        "expected_net_spend": 4.0,
+        "mean_purchase_price": 0.0,
+        "excluded_choices": {},
+        "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+        "renewed_areas": [],
+        "retained_areas": [],
+        "scope": "supported-choice policy; unknown effects may be skipped; no guarantee of run victory",
+        "offer_id": "pack"
+      }
+    ],
+    "result_sha256": "adee575411f5a37ecf3c59058db48259851bc65f27e165b22d3d49498bfca9f8"
+  },
+  {
+    "case": "pack-five-choose-2",
+    "scope": "controlled identical Planet fallback; pack cost paid once",
+    "seconds": 0.00982238000142388,
+    "peak_rss_kib_process": 33668,
+    "recommended_action": "open_pack",
+    "recommended": "pack",
+    "reroll": {
+      "status": "unavailable",
+      "recommended": false,
+      "reason": "explicit user reroll limit reached"
+    },
+    "pack_forecasts": [
+      {
+        "status": "evaluated",
+        "cost": 4,
+        "slots": 5,
+        "choices": 2,
+        "prediction": {
+          "mean_round_score": 108.0,
+          "mean_score_per_played_hand": 108.0,
+          "discounted_clearance_utility": 1.0,
+          "terminal_cash": 81.0,
+          "terminal_liquidation_wealth": 81.0,
+          "cash_after_purchase": 76.0,
+          "next_interest": 5.0,
+          "clearance_margin": 9.8,
+          "clear_probability_interval": [
+            1.0,
+            1.0
+          ],
+          "model_clear_probability_interval": [
+            1.0,
+            1.0
+          ],
+          "surplus_reinvestment_gain": 92.0,
+          "offer_distribution_exact": true,
+          "offer_scenarios": 1,
+          "offer_probability_error_95": 0,
+          "probability_interval_scope": "weighted conditional player-model intervals; outer offer integration error is reported separately",
+          "offer_score_standard_error": 0
+        },
+        "selected_items_expected_count": {
+          "Pluto": 2.0
+        },
+        "probability_any_purchase": 1.0,
+        "expected_total_spend": 4.0,
+        "expected_sale_income": 0.0,
+        "expected_net_spend": 4.0,
+        "mean_purchase_price": 0.0,
+        "excluded_choices": {},
+        "information_scope": "public pools; synthetic joint offers; choices optimized only after revelation",
+        "renewed_areas": [],
+        "retained_areas": [],
+        "scope": "supported-choice policy; unknown effects may be skipped; no guarantee of run victory",
+        "offer_id": "pack"
+      }
+    ],
+    "result_sha256": "e1d2cac5c8ba77e3816808f1aeaea3e5cbd3153c0042f277a7303e5d4ba1f861"
+  }
+]

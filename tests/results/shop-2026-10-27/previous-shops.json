@@ -1,0 +1,675 @@
+[
+  {
+    "money": 9,
+    "ante": 1,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        0
+      ],
+      [
+        "ERROR",
+        null,
+        0
+      ],
+      [
+        "Mystic Summit",
+        null,
+        0
+      ],
+      [
+        "Delayed Gratification",
+        null,
+        0
+      ],
+      [
+        "Grabber",
+        null,
+        10
+      ]
+    ],
+    "selected": "jokers:3108",
+    "planet_plans": []
+  },
+  {
+    "money": 9,
+    "ante": 1,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        0
+      ],
+      [
+        "ERROR",
+        null,
+        0
+      ],
+      [
+        "Delayed Gratification",
+        null,
+        0
+      ],
+      [
+        "Grabber",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 15,
+    "ante": 2,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Temperance",
+        null,
+        3
+      ],
+      [
+        "Gros Michel",
+        null,
+        5
+      ],
+      [
+        "Grabber",
+        null,
+        10
+      ]
+    ],
+    "selected": "pair:jokers:3652:jokers:3647",
+    "planet_plans": []
+  },
+  {
+    "money": 11,
+    "ante": 2,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Grabber",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 18,
+    "ante": 2,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Fortune Teller",
+        null,
+        6
+      ],
+      [
+        "Shoot the Moon",
+        null,
+        5
+      ],
+      [
+        "Grabber",
+        null,
+        10
+      ]
+    ],
+    "selected": "jokers:4096",
+    "planet_plans": []
+  },
+  {
+    "money": 13,
+    "ante": 2,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Fortune Teller",
+        null,
+        6
+      ],
+      [
+        "Grabber",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 20,
+    "ante": 2,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        6
+      ],
+      [
+        "ERROR",
+        null,
+        6
+      ],
+      [
+        "The Moon",
+        null,
+        3
+      ],
+      [
+        "Mars",
+        null,
+        3
+      ],
+      [
+        "Grabber",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": [
+      {
+        "id": "jokers:4569",
+        "names": [
+          "Mars"
+        ],
+        "gain": 0.0,
+        "utility": 4.0,
+        "dominated": true
+      },
+      {
+        "id": "pair:jokers:4569:jokers:4564",
+        "names": [
+          "Mars",
+          "The Moon"
+        ],
+        "gain": 90.5,
+        "utility": 4.0,
+        "dominated": true
+      },
+      {
+        "id": "pair:jokers:4564:jokers:4569",
+        "names": [
+          "The Moon",
+          "Mars"
+        ],
+        "gain": 90.5,
+        "utility": 4.0,
+        "dominated": true
+      }
+    ]
+  },
+  {
+    "money": 30,
+    "ante": 3,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Fibonacci",
+        null,
+        8
+      ],
+      [
+        "Splash",
+        null,
+        3
+      ],
+      [
+        "Hieroglyph",
+        null,
+        10
+      ]
+    ],
+    "selected": "pair:jokers:5065:jokers:5061",
+    "planet_plans": []
+  },
+  {
+    "money": 19,
+    "ante": 3,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Hieroglyph",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 28,
+    "ante": 3,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Matador",
+        null,
+        9
+      ],
+      [
+        "Green Joker",
+        null,
+        4
+      ],
+      [
+        "Hieroglyph",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 39,
+    "ante": 3,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Lusty Joker",
+        null,
+        5
+      ],
+      [
+        "Mad Joker",
+        null,
+        4
+      ],
+      [
+        "Hieroglyph",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 50,
+    "ante": 4,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        6
+      ],
+      [
+        "ERROR",
+        null,
+        8
+      ],
+      [
+        "Green Joker",
+        null,
+        4
+      ],
+      [
+        "Superposition",
+        null,
+        4
+      ],
+      [
+        "Wasteful",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 58,
+    "ante": 4,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Hack",
+        null,
+        6
+      ],
+      [
+        "Egg",
+        null,
+        4
+      ],
+      [
+        "Wasteful",
+        null,
+        10
+      ]
+    ],
+    "selected": "jokers:9113",
+    "planet_plans": []
+  },
+  {
+    "money": 52,
+    "ante": 4,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Egg",
+        null,
+        4
+      ],
+      [
+        "Wasteful",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 61,
+    "ante": 4,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        6
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Riff-Raff",
+        null,
+        6
+      ],
+      [
+        "8 Ball",
+        null,
+        5
+      ],
+      [
+        "Wasteful",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 71,
+    "ante": 5,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "The Empress",
+        null,
+        3
+      ],
+      [
+        "Bloodstone",
+        null,
+        7
+      ],
+      [
+        "Magic Trick",
+        null,
+        10
+      ]
+    ],
+    "selected": "jokers:10483",
+    "planet_plans": []
+  },
+  {
+    "money": 68,
+    "ante": 5,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "Bloodstone",
+        null,
+        7
+      ],
+      [
+        "Magic Trick",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 76,
+    "ante": 5,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        8
+      ],
+      [
+        "Scholar",
+        null,
+        4
+      ],
+      [
+        "Onyx Agate",
+        null,
+        7
+      ],
+      [
+        "Magic Trick",
+        null,
+        10
+      ]
+    ],
+    "selected": "jokers:11253:jokers:3108",
+    "planet_plans": []
+  },
+  {
+    "money": 74,
+    "ante": 5,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        4
+      ],
+      [
+        "ERROR",
+        null,
+        8
+      ],
+      [
+        "Onyx Agate",
+        null,
+        7
+      ],
+      [
+        "Magic Trick",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  },
+  {
+    "money": 83,
+    "ante": 5,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        6
+      ],
+      [
+        "ERROR",
+        null,
+        6
+      ],
+      [
+        "Strength",
+        null,
+        3
+      ],
+      [
+        "Scary Face",
+        null,
+        4
+      ],
+      [
+        "Magic Trick",
+        null,
+        10
+      ]
+    ],
+    "selected": "jokers:12088:jokers:11253",
+    "planet_plans": []
+  },
+  {
+    "money": 81,
+    "ante": 5,
+    "offers": [
+      [
+        "ERROR",
+        null,
+        6
+      ],
+      [
+        "ERROR",
+        null,
+        6
+      ],
+      [
+        "Strength",
+        null,
+        3
+      ],
+      [
+        "Magic Trick",
+        null,
+        10
+      ]
+    ],
+    "selected": "save",
+    "planet_plans": []
+  }
+]

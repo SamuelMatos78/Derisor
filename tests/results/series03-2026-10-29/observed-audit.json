@@ -1,0 +1,120 @@
+{
+  "runs": [
+    {
+      "seed": "D0000000",
+      "status": "loss",
+      "verified_score_deltas": 29,
+      "out_of_bounds": [],
+      "stone_score_deltas": []
+    },
+    {
+      "seed": "D0000001",
+      "status": "win",
+      "verified_score_deltas": 20,
+      "out_of_bounds": [],
+      "stone_score_deltas": [
+        {
+          "minimum": 13268,
+          "maximum": 13268,
+          "actual": 13268,
+          "stone": true,
+          "scope": "current_action"
+        },
+        {
+          "minimum": 35112,
+          "maximum": 35112,
+          "actual": 35112,
+          "stone": true,
+          "scope": "current_action"
+        }
+      ]
+    },
+    {
+      "seed": "D0000002",
+      "status": "loss",
+      "verified_score_deltas": 17,
+      "out_of_bounds": [],
+      "stone_score_deltas": []
+    },
+    {
+      "seed": "D0000003",
+      "status": "loss",
+      "verified_score_deltas": 19,
+      "out_of_bounds": [],
+      "stone_score_deltas": []
+    },
+    {
+      "seed": "D0000004",
+      "status": "agent_error",
+      "verified_score_deltas": 3,
+      "out_of_bounds": [],
+      "stone_score_deltas": []
+    },
+    {
+      "seed": "D0000005",
+      "status": "agent_error",
+      "verified_score_deltas": 9,
+      "out_of_bounds": [],
+      "stone_score_deltas": []
+    },
+    {
+      "seed": "D0000006",
+      "status": "loss",
+      "verified_score_deltas": 21,
+      "out_of_bounds": [],
+      "stone_score_deltas": []
+    },
+    {
+      "seed": "D0000007",
+      "status": "incomplete",
+      "verified_score_deltas": 4,
+      "out_of_bounds": [],
+      "stone_score_deltas": []
+    }
+  ],
+  "skip_failures": {
+    "evaluated": 9,
+    "native response budget exhausted": 36,
+    "Skip projection does not represent visible boss rule: The Fish": 4,
+    "Skip reward not yet modelled: tag_holo": 3,
+    "Skip projection does not represent visible boss rule: The Pillar": 6,
+    "Skip reward not yet modelled: tag_foil": 5,
+    "Skip projection does not represent visible boss rule: The Flint": 4,
+    "Skip reward not yet modelled: tag_coupon": 3,
+    "Skip reward not yet modelled: tag_d_six": 4,
+    "Skip projection does not represent visible boss rule: The Hook": 2,
+    "Skip reward not yet modelled: tag_rare": 3,
+    "Skip projection does not represent visible boss rule: The Arm": 6,
+    "Skip projection does not represent visible boss rule: Verdant Leaf": 2,
+    "Skip reward not yet modelled: tag_negative": 1,
+    "Skip projection does not represent visible boss rule: The Mark": 4,
+    "Skip reward not yet modelled: tag_top_up": 2,
+    "Skip projection does not represent visible boss rule: The Wheel": 4,
+    "Skip projection does not represent visible boss rule: The Eye": 2,
+    "Skip reward not yet modelled: tag_uncommon": 2,
+    "Skip projection does not represent visible boss rule: The Mouth": 2,
+    "Skip reward not yet modelled: tag_boss": 2,
+    "Skip reward not yet modelled: tag_polychrome": 2
+  },
+  "tarot_exclusions": {},
+  "pack_exclusions": {
+    "The High Priestess: Tarot generation/random outcomes not yet valued": 2,
+    "The Fool: Tarot generation/random outcomes not yet valued": 3,
+    "Flower Pot: Flower Pot: Four-suit scoring conjunction is not represented.": 2,
+    "Vagabond: Vagabond: no verified native scoring model": 1,
+    "The Moon: native current-hand target policy does not use this pack effect": 2,
+    "Judgement: Tarot generation/random outcomes not yet valued": 4,
+    "The Wheel of Fortune: Tarot generation/random outcomes not yet valued": 4,
+    "Incantation: Spectral effect is not represented by the native projection": 1,
+    "The Sun: native current-hand target policy does not use this pack effect": 1,
+    "Death: native current-hand target policy does not use this pack effect": 2,
+    "Mail-In Rebate: Mail-In Rebate: no verified native scoring model": 1,
+    "Square Joker: Square Joker: no verified native scoring model": 1,
+    "Burglar: Burglar: no verified native scoring model": 1,
+    "Wraith: Spectral effect is not represented by the native projection": 1,
+    "Medium: native current-hand target policy does not use this pack effect": 1,
+    "The Emperor: Tarot generation/random outcomes not yet valued": 1,
+    "The Star: native current-hand target policy does not use this pack effect": 1,
+    "Green Joker: Green Joker: no verified native scoring model": 1
+  }
+}

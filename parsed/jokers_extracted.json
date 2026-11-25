@@ -1,0 +1,152 @@
+{
+  "Cavendish": {
+    "effect": "Cavendish gives ×3 Mult every scored hand, with a 1 in 1000 chance to self-destruct at the end of each round.",
+    "unlock_required": true,
+    "unlock_requirement": "Gros Michel must destroy itself naturally in a prior run."
+  },
+  "Astronomer": {
+    "effect": "Astronomer makes all Celestial Packs and Planet cards in the shop cost $0. The discount applies to base Celestial Packs, Jumbo Celestial Packs, Mega Celestial Packs, and any standalone Planet card that shows up in the regular shop slots. Astronomer contributes no mult on its own. The value is entirely economic: every shop pass with Astronomer can now include Planet packs without paying for them.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Bootstraps": {
+    "effect": "Bootstraps gives +2 Mult per $5 you currently have. The mult is checked every scored hand and reflects your current cash. Cash scaling: $20 → +8, $50 → +20, $100 → +40, $200 → +80. Hoarding cash directly buys mult. The effect is additive and scales linearly with cash holdings.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Cartomancer": {
+    "effect": "When Blind is selected, creates a random Tarot card from the full Tarot pool, placed into the consumable slot if space is available. If the slot is full, the Tarot is wasted. Up to 24 free Tarots can be obtained across a run (3 per ante × 8 antes).",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Certificate": {
+    "effect": "When round begins, add a random playing card with a random seal to your hand. The card has a random rank, suit, and seal (Red, Blue, Gold, or Purple). The card joins your hand for that round only — it does NOT join your permanent deck. After the round ends, the card is gone. The seal effect, however, fires while the card is in hand or scored. Red Seal: retriggers the card once when scored. Free +1 trigger if Certificate's card lands in your played hand. Blue Seal: creates a Planet card if held in hand at end of round. Free Planet card per round. Gold Seal: gives $3 when held in hand at end of round. Free economy. Purple Seal: creates a Tarot card if discarded. Free Tarot per round if you remember to discard the Certificate card.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Constellation": {
+    "effect": "This Joker gains 0.1 Mult permanently every time a Planet card is used. Using a Planet card from your consumable slot, or cracking a Celestial Pack and using the Planet inside, both count.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Glass Joker": {
+    "effect": "Glass Joker gains 0.75 Mult permanently every time a Glass card is destroyed. Glass cards have a 25% chance to be destroyed on play.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Hologram": {
+    "effect": "This Joker gains 0.25 Mult permanently every time a playing card is added to your deck (Currently Mult). 'Added' means newly created cards: from Tarots, Spectrals, Standard packs purchased, Marble Joker spawns — any card that joins the deck after run start. Hologram does NOT grow from cards already in your starting deck. It also doesn't grow from deck modifications that change existing cards (Strength rank-up, suit conversion). Only true additions count.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Lucky Cat": {
+    "effect": "This Joker gains 0.25 Mult permanently every time a Lucky card successfully triggers. Lucky cards have a 1 in 5 chance for +20 Mult and a 1 in 15 chance for +$20 when scored, contributing to the trigger.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Madness": {
+    "effect": "When Small Blind or Big Blind is selected, gain 0.5 Mult and destroy a random Joker. Boss Blinds do not trigger Madness — neither the gain nor the destruction.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Mime": {
+    "effect": "Retrigger every card held in hand ability during scoring. Specifically: when a held card has a trigger that fires during scoring (Steel ×1.5 Mult, hand-held seals, Baron's per-King mult), Mime fires that effect a second time. Does NOT retrigger cards in the scored hand. Value depends on held-card abilities like Steel, Baron, or seals.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Pareidolia": {
+    "effect": "All cards in your deck are considered face cards for any effect that checks 'is this a face card.' Applies to held-in-hand and played cards. Transforms jokers like Triboulet, Canio, Smiley Face, Sock and Buskin, Hack, Scary Face, Business Card by enabling their face-card-based effects. Context-dependent and silent, with no visual changes or mult/chip gains.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "The Idol": {
+    "effect": "The Idol gives +2 Mult per scoring card that matches a specific rank AND suit. The rank and suit are randomly chosen and change every round. The Idol's effect text always shows the current target (e.g., 'Each played 8 of Hearts gives +2 Mult when scored').",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Throwback": {
+    "effect": "Throwback gives ×0.25 Mult per Blind skipped this run. The mult is checked every hand based on total skips, growing linearly up to 16 skippable Blinds (max ×4). Boss Blinds cannot be skipped.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Vampire": {
+    "effect": "This Joker gains 0.1 Mult permanently per scoring Enhanced card played, removes the enhancement from that card. 'Enhanced' means Bonus, Mult, Wild, Glass, Steel, Gold, Stone, or Lucky enhancement. The card reverts to a plain playing card after enhancement is removed.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Baron": {
+    "effect": "Each King held in hand gives ×1.5 Mult at scoring. Held — not played. Played Kings don't count; they have to still be in your hand when the scoring hand fires. Multiplier scales as: 1 King = ×1.5, 2 Kings = ×2.25, 3 Kings = ×3.375, 4 Kings = ×5.0625, 5 Kings = ×7.59. Base curve scales with hand size and card-filter jokers.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Blueprint": {
+    "effect": "Blueprint reads the joker directly to its right every time scoring fires, re-applying that joker's full effect from Blueprint's own slot. The copy is live, not a snapshot — if the target joker's state changes mid-round, Blueprint follows. Does not copy re-trigger jokers (Hanging Chad, Sock and Buskin, Mime), accumulated growth onto Blueprint, or '1 in X chance' rolls. Doubles multiplicative effects (e.g., X3 mult becomes X6). With Bloodstone, re-rolls its own dice for two independent chances per scored card. Best targets: conditional X-Mult jokers. Worst targets: flat +Mult, economy/utility, or destruction/one-shot jokers.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Brainstorm": {
+    "effect": "Copies the ability of the leftmost Joker. Re-applies its effect from Brainstorm's slot on every scoring trigger. If Brainstorm is the leftmost Joker, it tries to copy itself (no-op). Must have at least one Joker to its left to function. Reads the current X-mult of scaling Jokers and applies it again. Does not gain benefits from itself (e.g., Hologram/Constellation/Madness/Vampire). Works while Campfire is active but resets on Boss Blind defeat.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Burnt Joker": {
+    "effect": "Upgrades the level of the first hand type you discard each round by 1. The upgrade is permanent, stacks with future levels, and applies to that hand type whenever you score it. Discard to trigger Burnt; do not play the hand. The upgrade is for the first discard each round.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Campfire": {
+    "effect": "Campfire gains ×0.25 Mult every time you sell a card (joker, consumable, voucher upgrades count). The mult resets to ×1 when you defeat a Boss Blind.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "DNA": {
+    "effect": "If the first hand of a round consists of exactly 1 card, permanently add a copy of that card to your deck and draw it to your hand. The copy retains the card's enhancements, seal, and edition.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Hit the Road": {
+    "effect": "Hit the Road gains ×0.5 Mult permanently for every Jack discarded during a round. The growth carries over forever — discards in Ante 2 still pay off in Ante 8.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Obelisk": {
+    "effect": "Obelisk gains ×0.2 Mult per consecutive hand played that is NOT your most-played hand type. The growth is permanent but resets the moment you play your most-played hand.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Stuntman": {
+    "effect": "Stuntman gives a flat +250 Chips every scored hand in exchange for -2 hand size.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Wee Joker": {
+    "effect": "Gains +8 Chips permanently each time a 2 is scored.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Chicot": {
+    "effect": "Disables the effect of every Boss Blind. The Boss Blind's chip requirement still applies, but its passive/triggered abilities — discarding cards, raising blind cost, debuffing cards, locking hand types — are turned off.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Perkeo": {
+    "effect": "At the end of every shop, Perkeo creates a Negative copy of one random consumable card currently in your possession. Negative copies do not occupy a slot and are kept indefinitely.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Canio": {
+    "effect": "Gains 1 Mult when a face card is destroyed. Canio gains ×1 Mult permanently every time a face card is destroyed. A face card is a Jack, Queen, or King — or any card if you have Pareidolia in play.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Triboulet": {
+    "effect": "Gives ×3 Mult every time a King or Queen is played and scored. The effect is multiplicative and stacks per face card in the played hand. 1 King → ×3, 2 Kings/Queens → ×9, 4 Kings/Queens → ×81, 5 Kings/Queens → ×243. Cards in hand do NOT trigger — only cards in the scoring hand.",
+    "unlock_required": false,
+    "unlock_requirement": null
+  },
+  "Yorick": {
+    "effect": "Gains 1 Mult every 23 cards discarded (Currently Mult)",
+    "unlock_required": false,
+    "unlock_requirement": null
+  }
+}

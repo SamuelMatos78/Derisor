@@ -1,0 +1,36 @@
+{
+  "seed": "D0000013",
+  "status": "win",
+  "run_id": "8bdb9892b494545e01231f06c17ce27a:run:14",
+  "started_utc": "2026-11-23T06:11:18.899792+00:00",
+  "return_code": 0,
+  "seconds": 1035.8587275560021,
+  "finished_utc": "2026-11-23T06:28:34.759466+00:00",
+  "history": {
+    "truncated_records": 0,
+    "play_actions": 36,
+    "discard_actions": 15,
+    "purchases": 42,
+    "rerolls": 12,
+    "pack_choices": 22,
+    "skips": 1,
+    "max_ante_observed": 9,
+    "last_observed": {
+      "phase": "NEW_ROUND",
+      "ante": 9,
+      "money": 3,
+      "blind": {
+        "block_play": false,
+        "boss": true,
+        "debuff_text": "All cards debuffed until 1 Joker sold ",
+        "disabled": false,
+        "name": "Verdant Leaf",
+        "on_deck": "Boss",
+        "score": 100912,
+        "target_score": 100000
+      },
+      "run_outcome": "win"
+    },
+    "pauses": []
+  }
+}

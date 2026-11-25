@@ -1,0 +1,22 @@
+.............................................sss...................................................................................................................FFI scenario 1: USE_CONSUMABLE; P(win)=0.180800; E(score)=1494.000; matches original C baseline
+FFI scenario 2: PLAY_CARDS; P(win)=1.000000; E(score)=120.000; matches original C baseline
+FFI scenario 3: SELL_JOKER; P(win)=1.000000; E(score)=528.000; matches original C baseline
+FFI scenario 4: PLAY_CARDS; P(win)=1.000000; E(score)=1042.000; matches original C baseline
+FFI scenario 5: PLAY_CARDS; P(win)=1.000000; E(score)=264.000; matches original C baseline
+FFI real A: Bonus+Foil+Red; debuffed Ace still makes Pair; 1152 vs active Ace alone 935; eternal sale rejected by C
+FFI real B: observed T0 -> USE_PLANET (171.6); observed T1 -> REORDER_JOKERS (202.8); observed T2 -> PLAY_CARDS (202.8)
+{"kind": "benchmark_run", "seed": "D0000000", "run_id": "owned:D0000000", "terminal_log": "/tmp/tmptlkyjg3p/D0000000/terminal.jsonl"}
+./tmp/derisor-context-88po318i/pairplay/benchmark.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpu7rili38/events.jsonl' mode='r' encoding='utf-8'>
+  for line in path.open(encoding='utf-8'):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.{"kind": "benchmark_run", "seed": "D0000000", "run_id": "owned:D0000000", "terminal_log": "/tmp/tmpp68s23gc/D0000000/terminal.jsonl"}
+{"seed": "D0000000", "status": "win", "summary": {"scheduled": 2, "attempted": 1, "wins": 1, "losses": 0, "agent_failures": 0, "game_win_rate": 1.0, "strict_success_rate": 1.0, "pending": 1}}
+{"kind": "benchmark_run", "seed": "D0000001", "run_id": "owned:D0000001", "terminal_log": "/tmp/tmpp68s23gc/D0000001/terminal.jsonl"}
+{"seed": "D0000001", "status": "agent_error", "summary": {"scheduled": 2, "attempted": 2, "wins": 1, "losses": 0, "agent_failures": 1, "game_win_rate": 1.0, "strict_success_rate": 0.5, "pending": 0}}
+.{"kind": "benchmark_run", "seed": "D0000000", "run_id": "owned:D0000000", "terminal_log": "/tmp/tmpgithdtds/D0000000/terminal.jsonl"}
+{"seed": "D0000000", "status": "loss", "summary": {"scheduled": 1, "attempted": 1, "wins": 0, "losses": 1, "agent_failures": 0, "game_win_rate": 0.0, "strict_success_rate": 0.0, "pending": 0}}
+..................................................................
+----------------------------------------------------------------------
+Ran 232 tests in 26.425s
+
+OK (skipped=3)

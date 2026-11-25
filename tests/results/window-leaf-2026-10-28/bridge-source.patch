@@ -1,0 +1,210 @@
+--- before/README.md
++++ after/README.md
+@@ -166,4 +166,6 @@
+ 
+ `state.play_order_schema_version=1` indica que a ordem de IDs em `play_cards.cards` é aplicada como ordem de pontuação. A ponte reposiciona apenas as cartas jogadas nas posições já ocupadas por elas antes do callback nativo que ordena por `T.x`; cartas retidas mantêm suas posições. O adaptador rejeita uma ordem nova se o Lua aberto ainda não anunciar essa capacidade. Salve e reabra Balatro após a atualização e reinicie a API para carregar a biblioteca C nova.
+ 
++`state.joker_sale_schema_version=1` anuncia vendas de coringas em `SELECTING_HAND`, sujeitas ao `Card:can_sell_card` nativo e aos IDs anunciados em `actions_available`. A Verdant Leaf ativa a regra C `joker_sale_clears_debuff`. Se a mão atual não cobre o orçamento por mão restante, o C avalia uma venda legal para recuperar os efeitos, compara as projeções de pontuação dos coringas restantes e retorna somente `sell_item`. O orquestrador aguarda remoção do coringa, crédito da venda, `blind.disabled=true` e atualização do debuff das cartas antes de calcular outra jogada. As projeções de pontuação da venda não são resultados já realizados. Desativar Leaf ou não ter coringa vendável conserva a política normal.
++
+ O cliente continua usando `skip_blind`, já existente, protegido pela blind atualmente oferecida e pela tag visível. Não foi criado endpoint de decisão nem alterado o motor C. Salvar e reabrir Balatro carrega a observação nova. A decisão e seus limites ficam documentados no Derisor em `docs/buyer-connections.pt-BR.md`.
+--- before/bridge.lua
++++ after/bridge.lua
+@@ -548,6 +548,13 @@
+             add('sort_hand',{mode={type='string',enum={'rank','suit'}}},{'calls the same native callbacks as the Rank and Suit buttons'})
+         end
+         if #hand > 1 then add('reorder_cards', {area = 'hand', order = hand_ids}, {'order is a complete permutation of current hand IDs'}) end
++        local sellable = array()
++        for index,card in ipairs((G.jokers and G.jokers.cards) or {}) do
++            if card_can_sell(card) then sellable[#sellable+1]=card_id(card,'jokers',index) end
++        end
++        if #sellable>0 then
++            add('sell_item',{id={type='string',item_ids=sellable}}, {'Joker passes Card:can_sell_card during hand selection'})
++        end
+         if #((G.jokers and G.jokers.cards) or {}) > 1 then
+             add('reorder_jokers', {order = card_ids(G.jokers.cards, 'jokers')}, {'order is a complete permutation of owned jokers'})
+         end
+@@ -990,7 +997,7 @@
+         poker_hand_levels = {},
+         modifiers = visible_modifiers(game),
+         shop_analysis = shop_analysis(game),
+-        skip_context = visible_skip_context(phase),skip_schema_version=1,play_order_schema_version=1,
++        skip_context = visible_skip_context(phase),skip_schema_version=1,play_order_schema_version=1,joker_sale_schema_version=1,
+         profile = safe_string(G and G.SETTINGS and G.SETTINGS.profile, 8),
+         tutorial_complete = not not (G and G.SETTINGS and G.SETTINGS.tutorial_complete),
+     }
+@@ -1308,8 +1315,11 @@
+         G.FUNCS.reroll_shop({})
+         return true, 200, 'accepted', 'shop reroll dispatched through G.FUNCS.reroll_shop'
+     elseif kind == 'sell_item' then
+-        if phase ~= 'SHOP' then return false, 409, 'wrong_phase', 'sell_item is available only in the shop' end
++        if phase ~= 'SHOP' and phase ~= 'SELECTING_HAND' then return false, 409, 'wrong_phase', 'sell_item requires a shop or current hand' end
+         local card = find_owned_card(action.id)
++        if phase=='SELECTING_HAND' and not find_card(G.jokers,'jokers',action.id) then
++            return false,409,'sell_not_legal','only an owned Joker can be sold during hand selection'
++        end
+         if not card or not card_can_sell(card) then return false, 409, 'sell_not_legal', 'card is stale or Balatro disabled selling it' end
+         G.FUNCS.sell_card({config = {ref_table = card}})
+         return true, 200, 'accepted', 'sale dispatched through G.FUNCS.sell_card'
+--- before/engine_adapter.py
++++ after/engine_adapter.py
+@@ -171,11 +171,20 @@
+         "The Tooth": "custo em dinheiro por carta jogada",
+         "The Eye": "histórico de tipos de mãos já jogados",
+         "The Serpent": "reposição fixa de três cartas",
+-        "Verdant Leaf": "venda obrigatória para remover debuff",
+         "Amber Acorn": "ordem/identidade ocultas dos coringas",
+     }
+     if not blind.get("disabled") and blind_name in unmodeled:
+         raise SnapshotError(f"{blind_name}: o contrato C ainda não representa {unmodeled[blind_name]}")
++    leaf_active=blind_name=='Verdant Leaf' and not blind.get('disabled')
++    sale_allowed=set()
++    if leaf_active:
++        if state.get('joker_sale_schema_version')!=1:
++            raise SnapshotError('Verdant Leaf: salve e reabra Balatro para carregar a venda de coringas durante a blind')
++        for entry in snapshot.get('actions_available',[]):
++            if entry.get('type')=='sell_item':
++                for value in entry.get('parameters',{}).get('id',{}).get('item_ids',[]):
++                    identity=value.get('id') if isinstance(value,dict) else value
++                    if isinstance(identity,str):sale_allowed.add(identity)
+     if state.get("deck_key") == "b_plasma" or state.get("deck_name") == "Plasma Deck":
+         raise SnapshotError("Plasma Deck: balanceamento final de Chips/Mult ainda não representado no contrato C")
+     if blind.get("block_play"):
+@@ -318,6 +327,10 @@
+         if any(item.effect == "ITEM_PLANET" for item in items):
+             raise SnapshotError("Observatory: xMult dos planetas mantidos não está representado no contrato C")
+ 
++    if leaf_active:
++        # This native flag constrains sales only. No unadvertised sale may
++        # enter the preparation search, even if the card is not Eternal.
++        for j in jockers:j.eternal=j.eternal or j.id not in sale_allowed
+     game = drs.GameState(
+         target_score=remaining_score, cards_in_hand=hand,
+         money=counter("money"), hands=counter("hands_left"),
+@@ -334,6 +347,7 @@
+         max_jokers=counter("joker_limit", 5),
+         forbidden_hands=_mouth_forbidden(state),
+         lucky_money_denominator=15,
++        joker_sale_clears_debuff=bool(leaf_active),
+         # Deck identities come only from public unordered counts.
+     )
+     if "ROYAL_FLUSH" not in game.poker_hands:
+@@ -455,6 +469,12 @@
+                 raise SnapshotError("alvo de consumível inválido ou desatualizado")
+             cards.append(target["id"])
+         bridge_action = {"type": "use_consumable", "id": action["id"], "cards": cards}
++    elif kind == 'SELL_JOKER':
++        slot=action.get('slot');rows=state.get('jokers') or []
++        if (type(slot) is not int or not 0<=slot<len(rows) or action.get('id')!=rows[slot].get('id')
++                or rows[slot].get('eternal') or game.jockers[slot].eternal):
++            raise SnapshotError('venda nativa referencia um coringa indisponível ou protegido')
++        bridge_action={'type':'sell_item','id':action['id']}
+     elif kind == "REORDER_JOKERS":
+         rows = state.get("jokers") or []
+         order = action.get("order")
+--- before/tests/test_window_leaf.py
++++ after/tests/test_window_leaf.py
+@@ -0,0 +1,104 @@
++"""Recorded Window/Leaf boundaries and preservation of the second run."""
++from copy import deepcopy
++import ctypes as C
++import ctypes.util
++import json
++import os
++from pathlib import Path
++import sys
++import unittest
++
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from engine_adapter import choose,SnapshotError,_make_state
++
++ROOT=Path(os.environ.get('DERRISOR_ROOT',Path(__file__).resolve().parents[3]/'bots/Derisor'))
++FIXTURES=ROOT/'tests/fixtures'
++LUA=ctypes.util.find_library('luajit-5.1')
++
++
++def leaf():
++    s=json.loads((FIXTURES/'leaf-final.json').read_text())
++    # The recorded old Lua could not advertise hand sales. Emulate the new
++    # contract explicitly; Lua legality is independently tested below.
++    s['state']['joker_sale_schema_version']=1
++    s['actions_available'].append({'type':'sell_item','parameters':{'id':{'item_ids':[
++        r['id'] for r in s['state']['jokers'] if not r.get('eternal')]}}})
++    return s
++
++
++class PublicFailureTests(unittest.TestCase):
++    def test_leaf_old_protocol_pauses_and_updated_protocol_executes_only_native_sale(self):
++        old=json.loads((FIXTURES/'leaf-final.json').read_text())
++        with self.assertRaisesRegex(SnapshotError,'reabra'):choose(old,ROOT)
++        s=leaf();before=deepcopy(s);r=choose(s,ROOT)
++        self.assertEqual(r['bridge_action'],{'type':'sell_item','id':'jokers:14042'})
++        self.assertEqual(r['evaluation']['expected_awarded_score'],11890)
++        self.assertEqual(r['evaluation_scope'],'post_sale_current_play_projection')
++        self.assertEqual(s,before)
++
++    def test_leaf_respects_game_sale_allowlist_and_works_after_disable(self):
++        s=leaf();s['actions_available'][-1]['parameters']['id']['item_ids']=['jokers:11566']
++        self.assertEqual(choose(s,ROOT)['bridge_action']['id'],'jokers:11566')
++        s['actions_available'][-1]['parameters']['id']['item_ids']=[]
++        self.assertNotEqual(choose(s,ROOT,allow_discard=False)['bridge_action']['type'],'sell_item')
++        s=leaf();s['state']['blind']['disabled']=True
++        s['state'].pop('joker_sale_schema_version')
++        self.assertFalse(_make_state(s,ROOT)[1].joker_sale_clears_debuff)
++        self.assertNotEqual(choose(s,ROOT,allow_discard=False)['bridge_action']['type'],'sell_item')
++
++    def test_window_and_the_second_runs_public_hidden_decision_keep_native_boundary(self):
++        window=json.loads((FIXTURES/'window-final.json').read_text())
++        self.assertEqual(choose(window,ROOT)['bridge_action'],{'type':'discard_cards','cards':['hand:187','hand:172']})
++        count=0
++        for row in json.loads((FIXTURES/'second-run-regression.json').read_text()):
++            if 'snapshot' not in row:continue
++            r=choose(row['snapshot'],ROOT)
++            for field in ('action','bridge_action','evaluation'):self.assertEqual(r[field],row['decision'][field])
++            self.assertFalse(r['information_boundary']['hidden_card_identities_read']);count+=1
++        self.assertEqual(count,1)
++
++
++@unittest.skipUnless(LUA,'LuaJIT unavailable')
++class NativeSaleCallbackTests(unittest.TestCase):
++    def test_hand_sale_is_advertised_and_validated_by_the_real_lua_dispatcher(self):
++        source=(Path(__file__).resolve().parents[1]/'bridge.lua').read_text().replace('return Bridge\n',
++            'Bridge.actions=actions_for\nBridge.action=run_action\nBridge.state=observed_state\nreturn Bridge\n')
++        program=('local B=(function()\n'+source+'\nend)()\n'+r'''
++G={STATE=1,STATES={SELECTING_HAND=1,BLIND_SELECT=2},STAGE=1,STAGES={RUN=1},FUNCS={},
++ GAME={round=1,current_round={hands_left=4,discards_left=3},round_resets={ante=8},
++       blind={name='Verdant Leaf',chips=100000},hands={}},
++ hand={cards={},highlighted={},config={highlighted_limit=5,card_limit=8}},
++ jokers={cards={},config={card_limit=5}},consumeables={cards={},config={card_limit=2}},
++ deck={cards={}},discard={cards={}},play={cards={}},playing_cards={}}
++local a={ID=1,ability={name='Joker'},can_sell_card=function() return true end}
++local b={ID=2,ability={name='Protected',eternal=true},can_sell_card=function() return false end}
++local c={ID=3,ability={name='Tarot'},can_sell_card=function() return true end}
++G.jokers.cards={a,b};G.consumeables.cards={c}
++local advertised=nil
++for _,action in ipairs(B.actions('SELECTING_HAND')) do if action.type=='sell_item' then advertised=action end end
++assert(advertised and #advertised.parameters.id.item_ids==1)
++assert(advertised.parameters.id.item_ids[1]=='jokers:1')
++assert(B.state('SELECTING_HAND').joker_sale_schema_version==1)
++local sold=0
++function G.FUNCS.sell_card(e) assert(e.config.ref_table==a);sold=sold+1 end
++assert(not B.action({type='sell_item',id='jokers:2'}))
++assert(not B.action({type='sell_item',id='consumables:3'}))
++assert(not B.action({type='sell_item',id='jokers:99'}))
++assert(sold==0)
++assert(B.action({type='sell_item',id='jokers:1'}) and sold==1)
++G.STATE=2
++assert(not B.action({type='sell_item',id='jokers:1'}) and sold==1)
++''').encode()
++        lib=C.CDLL(LUA);lib.luaL_newstate.restype=C.c_void_p
++        lib.luaL_openlibs.argtypes=[C.c_void_p];lib.luaL_loadstring.argtypes=[C.c_void_p,C.c_char_p]
++        lib.lua_pcall.argtypes=[C.c_void_p,C.c_int,C.c_int,C.c_int]
++        lib.lua_tolstring.argtypes=[C.c_void_p,C.c_int,C.c_void_p];lib.lua_tolstring.restype=C.c_char_p
++        lib.lua_close.argtypes=[C.c_void_p];state=lib.luaL_newstate()
++        try:
++            lib.luaL_openlibs(state);status=lib.luaL_loadstring(state,program)
++            if status==0:status=lib.lua_pcall(state,0,0,0)
++            if status:self.fail(lib.lua_tolstring(state,-1,None).decode())
++        finally:lib.lua_close(state)
++
++
++if __name__=='__main__':unittest.main()

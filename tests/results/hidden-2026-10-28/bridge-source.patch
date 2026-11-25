@@ -1,0 +1,780 @@
+--- a/engine_adapter.py
++++ b/engine_adapter.py
+@@ -4,6 +4,7 @@
+ import json
+ from copy import deepcopy
+ import math
++import re
+ from pathlib import Path
+ import sys
+ 
+@@ -46,7 +47,28 @@
+     return value
+ 
+ 
+-def _make_state(snapshot: dict, engine_root: Path):
++def _mouth_forbidden(state):
++    """Translate the publicly displayed locked type to existing C legality."""
++    blind=state['blind']
++    if blind.get('name')!='The Mouth' or blind.get('disabled'):
++        return []
++    count=state.get('hands_played')
++    if type(count) is not int or count<0:
++        raise SnapshotError('The Mouth requires the observed hands_played counter')
++    if count==0:
++        return []
++    text=blind.get('debuff_text')
++    match=re.search(r'\[([^\[\]]+)\]\s*$',text) if isinstance(text,str) else None
++    required=match.group(1) if match else None
++    if required not in POKER_HAND_SYMBOLS:
++        raise SnapshotError('The Mouth: public locked hand type is missing or unsupported in blind.debuff_text')
++    allowed={POKER_HAND_SYMBOLS[required]}
++    if required in ('Royal Flush','Straight Flush'):
++        allowed={'ROYAL_FLUSH','STRAIGHT_FLUSH'}
++    return sorted(set(POKER_HAND_SYMBOLS.values())-allowed)
++
++
++def _make_state(snapshot: dict, engine_root: Path, *, allow_hidden=False):
+     sys.dont_write_bytecode = True
+     if str(engine_root) not in sys.path:
+         sys.path.insert(0, str(engine_root))
+@@ -89,6 +111,8 @@
+ 
+     def card_from(row: dict):
+         if row.get("face_down") or row.get("hidden"):
++            if allow_hidden:
++                return drs.Card(id=row["id"],level=0,chips=0,nipe=255)
+             raise SnapshotError(f"carta oculta não pode fornecer identidade ao motor C: {row.get('id')!r}")
+         enhancement_key = row.get("enhancement_key")
+         enhancement = enhancements.get(enhancement_key, "ENCHANT_NONE")
+@@ -146,7 +170,6 @@
+         "The Ox": "zerar dinheiro conforme o histórico de mãos",
+         "The Tooth": "custo em dinheiro por carta jogada",
+         "The Eye": "histórico de tipos de mãos já jogados",
+-        "The Mouth": "tipo obrigatório conforme a primeira mão da blind",
+         "The Serpent": "reposição fixa de três cartas",
+         "Verdant Leaf": "venda obrigatória para remover debuff",
+         "Amber Acorn": "ordem/identidade ocultas dos coringas",
+@@ -309,6 +332,7 @@
+         deck=remaining_deck,
+         required_play_count=0 if blind.get("disabled") else counter("required_play_count", 0),
+         max_jokers=counter("joker_limit", 5),
++        forbidden_hands=_mouth_forbidden(state),
+         lucky_money_denominator=15,
+         # Deck identities come only from public unordered counts.
+     )
+@@ -346,6 +370,10 @@
+     valid_rows = isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
+     hidden = [row for row in rows if row.get("face_down") or row.get("hidden")] if valid_rows else []
+     observed = snapshot
++    visibility = state.get("visibility")
++    if visibility is not None and not isinstance(visibility,dict):
++        raise SnapshotError("visibility observado não é um objeto")
++    belief_mode = bool(hidden) and (visibility or {}).get("schema_version") == 1
+     if hidden:
+         # Execute only native choices among visible cards. Do not correlate
+         # hidden IDs with past observations or subtract a draw-pile histogram.
+@@ -353,20 +381,32 @@
+         if any(any(row.get(key) is not None for key in private_fields) for row in hidden):
+             raise SnapshotError("carta oculta contém identidade/propriedades que não podem ser usadas")
+         observed = deepcopy(snapshot)
+-        observed["state"]["hand"] = [row for row in state.get("hand",[]) if not row.get("face_down") and not row.get("hidden")]
++        if not belief_mode:
++            observed["state"]["hand"] = [row for row in state.get("hand",[]) if not row.get("face_down") and not row.get("hidden")]
+         observed["state"].pop("remaining_deck_counts",None)
+         if not observed["state"]["hand"]:
+             raise SnapshotError("mão sem cartas visíveis: nenhuma jogada determinada pelo contrato atual")
+-    drs, game, hand_rows, consumables = _make_state(observed, engine_root)
+-    if hidden:
++    drs, game, hand_rows, consumables = _make_state(observed, engine_root,allow_hidden=belief_mode)
++    if hidden and not belief_mode:
+         # These effects can get WORSE when an omitted held card is restored.
+         # Other supported held effects must be nonnegative/multipliers >= 1.
+         unsafe = {"JOCKER_RAISED_FIST","JOCKER_BLACKBOARD_XMULT"}
+         if any(j.effect in unsafe or (j.effect == "JOCKER_HELD_LEVEL_MULT" and j.amount < 0)
+                 or (j.effect == "JOCKER_HELD_LEVEL_XMULT" and j.amount < 1) for j in game.jockers):
+             raise SnapshotError("carta oculta impede limitar os efeitos das cartas retidas nesta configuração")
+-    result = drs.decide_blind(game, fewest_cards=fewest_cards, allow_discard=allow_discard and not hidden)
+-    if hidden:
++    if belief_mode:
++        from pairplay.hidden import public_belief,flip_probabilities
++        try:
++            game.belief,model=public_belief(observed,engine_root,drs)
++            result=drs.decide_hidden(game,fewest_cards=fewest_cards)
++            result["uncertainty"]["public_model"]=model
++            result["uncertainty"]["next_draw_face_down_probability"]=flip_probabilities(observed,game.belief,engine_root)
++            result["uncertainty"]["discard_policy"]="normal native discard policy resumes when identities are observed"
++        except (ValueError,TypeError,drs.Error) as error:
++            raise SnapshotError(str(error)) from error
++    else:
++        result = drs.decide_blind(game, fewest_cards=fewest_cards, allow_discard=allow_discard and not hidden)
++    if hidden and not belief_mode:
+         stats = result["evaluation"]
+         # Do not spend a hand that fails even the native per-hand score budget.
+         # No hidden identity is assigned to make this check pass.
+@@ -428,7 +468,7 @@
+     else:
+         raise SnapshotError(f"ação do motor C sem tradução segura para a ponte: {kind!r}")
+     _validate_cerulean_bell_selection(state, bridge_action)
+-    if hidden:
++    if hidden and not belief_mode:
+         original_slots = {row["id"]:i for i,row in enumerate(state["hand"])}
+         mapping = {i:original_slots[row["id"]] for i,row in enumerate(hand_rows)}
+         for target in result["action"].get("targets",[]):
+@@ -440,4 +480,6 @@
+     return {**result, "bridge_action": bridge_action,
+             "information_boundary": {"draw_pile_cards_read": False, "rng_or_seed_read": False,
+                 "public_deck_histogram_read": observed["state"].get("remaining_deck_counts") is not None,
+-                "hidden_card_identities_read": False, "hidden_cards_withheld": len(hidden)}}
++                "hidden_card_identities_read": False, "hidden_cards_withheld": len(hidden),
++                "public_full_deck_multiset_read": belief_mode,
++                "known_face_up_unavailable_counts_read": belief_mode}}
+--- a/bridge.lua
++++ b/bridge.lua
+@@ -536,6 +536,9 @@
+                                    cards = {type = 'array', optional = true, item_ids = hand_ids}},
+                 {'each item is checked by Card:can_use_consumeable before execution'}, consumables)
+         end
++        if #hand > 1 and G.FUNCS and type(G.FUNCS.sort_hand_value)=='function' and type(G.FUNCS.sort_hand_suit)=='function' then
++            add('sort_hand',{mode={type='string',enum={'rank','suit'}}},{'calls the same native callbacks as the Rank and Suit buttons'})
++        end
+         if #hand > 1 then add('reorder_cards', {area = 'hand', order = hand_ids}, {'order is a complete permutation of current hand IDs'}) end
+         if #((G.jokers and G.jokers.cards) or {}) > 1 then
+             add('reorder_jokers', {order = card_ids(G.jokers.cards, 'jokers')}, {'order is a complete permutation of owned jokers'})
+@@ -625,20 +628,26 @@
+ 
+ -- Public deck-view composition. No instance IDs, locations, draw order,
+ -- pseudorandom values, or future blind identities are exported.
++local function public_card_fact(card)
++    local base, ability = card.base or {}, card.ability or {}
++    local center = card.config and card.config.center or {}
++    local rank = safe_number(base.id)
++    if not rank or rank < 2 or rank > 14 then return nil end
++    local fact = {rank_id=rank, suit=safe_string(base.suit,20),
++        nominal_chips=safe_number(base.nominal) or (rank==14 and 11 or math.min(10,rank)),
++        enhancement_key=type(center.key)=='string' and center.key:sub(1,2)=='m_' and center.key or nil,
++        edition_key=edition_key(card), seal=safe_string(card.seal,20),
++        visible_properties={perma_bonus=safe_number(ability.perma_bonus) or 0}}
++    return fact
++end
++
+ local function deck_multiset(area)
+     if not G or type(G.playing_cards) ~= 'table' then return nil end
+     local groups = {}
+     for _, card in ipairs(G.playing_cards) do
+         if area == nil or card.area == area then
+-            local base, ability = card.base or {}, card.ability or {}
+-            local center = card.config and card.config.center or {}
+-            local rank = safe_number(base.id)
+-            if not rank or rank < 2 or rank > 14 then return nil end
+-            local fact = {rank_id=rank, suit=safe_string(base.suit,20),
+-                nominal_chips=safe_number(base.nominal) or (rank==14 and 11 or math.min(10,rank)),
+-                enhancement_key=type(center.key)=='string' and center.key:sub(1,2)=='m_' and center.key or nil,
+-                edition_key=edition_key(card), seal=safe_string(card.seal,20),
+-                visible_properties={perma_bonus=safe_number(ability.perma_bonus) or 0}}
++            local fact=public_card_fact(card)
++            if not fact then return nil end
+             local key = JSON.encode(fact)
+             if groups[key] then groups[key].count=groups[key].count+1
+             else fact.count=1;groups[key]=fact end
+@@ -649,6 +658,99 @@
+     table.sort(keys)
+     for _, key in ipairs(keys) do result[#result+1]=groups[key] end
+     return result
++end
++
++-- Facts remembered only while their faces were publicly visible. Identity
++-- information is grouped anonymously when cards leave the hand.
++local function knowledge_epoch(game)
++    return tostring(game and game.round)..':'..tostring(game and game.blind and game.blind.name)
++end
++local function public_signature()
++    return JSON.encode(deck_multiset(nil))
++end
++local function public_pareidolia()
++    for _, card in ipairs((G and G.jokers and G.jokers.cards) or {}) do
++        if card.ability and card.ability.name=='Pareidolia' and not card.debuff then return true end
++    end
++    return false
++end
++local function hand_ids()
++    local result=array()
++    for i, card in ipairs((G and G.hand and G.hand.cards) or {}) do result[#result+1]=card_id(card,'hand',i) end
++    return result
++end
++local function install_flip_observer()
++    if Bridge.flip_observer_installed or not (Blind and type(Blind.stay_flipped)=='function') then return end
++    local original=Blind.stay_flipped
++    Bridge.hidden_context=setmetatable({}, {__mode='k'})
++    Blind.stay_flipped=function(self,area,card)
++        -- Exactly one original call: no extra is_face/Stone/random query.
++        local stays=original(self,area,card)
++        if stays and G and area==G.hand then
++            Bridge.hidden_context[card]={epoch=knowledge_epoch(G.GAME),signature=public_signature(),
++                face_only=self.name=='The Mark' and not public_pareidolia()}
++        end
++        return stays
++    end
++    Bridge.flip_observer_installed=true
++end
++local function observe_public_cards(game,phase)
++    if not G then return end
++    local epoch=knowledge_epoch(game)
++    if Bridge.public_game~=game or Bridge.public_epoch~=epoch then
++        Bridge.public_seen=setmetatable({}, {__mode='k'})
++        Bridge.public_observation_started=false
++        Bridge.public_game=game;Bridge.public_epoch=epoch
++    end
++    -- Do not carry leftover faces across a shuffle/new-round transition.
++    if phase=='SELECTING_HAND' then Bridge.public_observation_started=true end
++    if not Bridge.public_observation_started or
++        (phase~='SELECTING_HAND' and phase~='HAND_PLAYED' and phase~='DRAW_TO_HAND') then return end
++    for _, area in ipairs({G.hand or {},G.play or {}}) do
++        for _, card in ipairs(area.cards or {}) do
++            if card.facing~='back' then
++                local fact=public_card_fact(card)
++                if fact then Bridge.public_seen[card]=fact end
++            end
++        end
++    end
++end
++local function visibility_info(game,phase)
++    if not G then return {schema_version=1,ordering={verified=false},known_unavailable=array(),hidden_constraints=array()} end
++    observe_public_cards(game,phase)
++    local epoch=knowledge_epoch(game)
++    local groups={}
++    for _, card in ipairs(G.playing_cards or {}) do
++        local fact=Bridge.public_seen[card]
++        if fact and card.area and (card.area==G.play or card.area==G.discard) then
++            local key=JSON.encode(fact)
++            if groups[key] then groups[key].count=groups[key].count+1
++            else
++                local copy={};for k,v in pairs(fact) do copy[k]=v end
++                copy.count=1;groups[key]=copy
++            end
++        end
++    end
++    local keys, unavailable={},array()
++    for key in pairs(groups) do keys[#keys+1]=key end
++    table.sort(keys)
++    for _,key in ipairs(keys) do unavailable[#unavailable+1]=groups[key] end
++    local ids=hand_ids();local order={mode='none',verified=false}
++    local recorded=Bridge.verified_hand_order
++    if recorded and recorded.game==game and recorded.epoch==epoch and JSON.encode(recorded.ids)==JSON.encode(ids) then
++        order={mode=recorded.mode,verified=true,ids=ids}
++    end
++    local contexts=array();local signature=public_signature()
++    for i,card in ipairs((G.hand and G.hand.cards) or {}) do
++        if card.facing=='back' then
++            local known=Bridge.hidden_context and Bridge.hidden_context[card]
++            contexts[#contexts+1]={id=ids[i],face_only=known and known.epoch==epoch
++                and known.signature==signature and known.face_only or false}
++        end
++    end
++    return {schema_version=1,ordering=order,known_unavailable=unavailable,hidden_constraints=contexts,
++        normal_probability=safe_number(game and game.probabilities and game.probabilities.normal),
++        knowledge_scope='face-up hand/play observations in current blind; no hidden-ID identity lookup'}
+ end
+ 
+ local function shop_analysis(game)
+@@ -825,6 +927,8 @@
+     elseif type(usage) == 'table' then state.tarot_usage = safe_number(usage.tarot) end
+     state.tarot_usage_scope = 'run'
+     if blind and blind.name == 'The Psychic' and not blind.disabled then state.required_play_count = 5 else state.required_play_count = 0 end
++    state.visibility=visibility_info(game,phase)
++    state.last_hand_played=safe_string(game and game.last_hand_played,100)
+     return state
+ end
+ 
+@@ -843,7 +947,8 @@
+         hand_limit = state.hand_limit, joker_limit = state.joker_limit,
+         consumable_limit = state.consumable_limit, tarot_usage = state.tarot_usage,
+         tarot_usage_scope = state.tarot_usage_scope,
+-        shop_analysis = state.shop_analysis,
++        shop_analysis = state.shop_analysis, visibility = state.visibility,
++        last_hand_played = state.last_hand_played,
+         deck_key = state.deck_key, deck_name = state.deck_name,
+     }, actions = actions})
+     if action_signature ~= Bridge.previous_action_signature then
+@@ -1013,6 +1118,15 @@
+         end
+         G.FUNCS.skip_blind({UIBox = blind_box, config = {id = action.blind}})
+         return true, 200, 'accepted', 'blind skip dispatched through G.FUNCS.skip_blind'
++    elseif kind == 'sort_hand' then
++        if phase~='SELECTING_HAND' or not G.hand or #G.hand.cards<2 then
++            return false,409,'wrong_phase','sort_hand requires a current hand'
++        end
++        local callback=action.mode=='rank' and G.FUNCS.sort_hand_value or action.mode=='suit' and G.FUNCS.sort_hand_suit
++        if type(callback)~='function' then return false,400,'invalid_sort_mode','mode must be rank or suit with an available callback' end
++        callback({})
++        Bridge.verified_hand_order={game=G.GAME,epoch=knowledge_epoch(G.GAME),mode=action.mode,ids=hand_ids()}
++        return true,200,'accepted','hand sorted through the native '..action.mode..' callback'
+     elseif kind == 'select_cards' or kind == 'play_cards' or kind == 'discard_cards' then
+         if phase ~= 'SELECTING_HAND' or not G.hand then return false, 409, 'wrong_phase', 'hand actions require SELECTING_HAND' end
+         local chosen, message = choose_hand_cards(action.cards)
+@@ -1266,6 +1380,8 @@
+ end
+ 
+ function Bridge.tick(_dt)
++    install_flip_observer()
++    observe_public_cards(G and G.GAME,phase_name())
+     local now = love.timer and love.timer.getTime and love.timer.getTime() or os.clock()
+     if now - Bridge.last_poll < Bridge.poll_interval then return end
+     Bridge.last_poll = now
+--- a/server.py
++++ b/server.py
+@@ -30,7 +30,7 @@
+ ACTION_TYPES = {
+     "start_run", "continue_run", "select_blind", "play_cards", "discard_cards",
+     "select_cards", "skip_blind", "buy_item", "sell_item", "reroll_shop",
+-    "use_consumable", "reorder_cards", "reorder_jokers", "cash_out",
++    "use_consumable", "sort_hand", "reorder_cards", "reorder_jokers", "cash_out",
+     "choose_pack_item", "skip_pack", "return_to_menu",
+ }
+ 
+@@ -194,6 +194,7 @@
+             "reroll_shop": {"type"},
+             "use_consumable": {"type", "id", "cards"},
+             "reorder_cards": {"type", "area", "order"},
++            "sort_hand": {"type", "mode"},
+             "reorder_jokers": {"type", "order"},
+             "cash_out": {"type"},
+             "choose_pack_item": {"type", "id"},
+@@ -225,6 +226,8 @@
+                 raise BridgeError(400, "invalid_stake", "stake deve ser um inteiro entre 1 e 8.")
+             if "deck" in value and (not isinstance(value["deck"], str) or len(value["deck"]) > 80):
+                 raise BridgeError(400, "invalid_deck", "deck deve ser um identificador curto.")
++        if kind == "sort_hand" and value.get("mode") not in ("rank", "suit"):
++            raise BridgeError(400,"invalid_sort_mode","mode deve ser rank ou suit.")
+         if kind == "reorder_cards":
+             if value.get("area") not in ("hand", "jokers"):
+                 raise BridgeError(400, "invalid_area", "area deve ser hand ou jokers.")
+--- a/api.schema.json
++++ b/api.schema.json
+@@ -6,15 +6,27 @@
+   "$defs": {
+     "error": {
+       "type": "object",
+-      "required": ["schema_version", "error"],
++      "required": [
++        "schema_version",
++        "error"
++      ],
+       "properties": {
+-        "schema_version": {"const": 1},
++        "schema_version": {
++          "const": 1
++        },
+         "error": {
+           "type": "object",
+-          "required": ["code", "message"],
++          "required": [
++            "code",
++            "message"
++          ],
+           "properties": {
+-            "code": {"type": "string"},
+-            "message": {"type": "string"},
++            "code": {
++              "type": "string"
++            },
++            "message": {
++              "type": "string"
++            },
+             "details": {}
+           },
+           "additionalProperties": false
+@@ -24,31 +36,98 @@
+     },
+     "actionEnvelope": {
+       "type": "object",
+-      "required": ["schema_version", "expected_revision", "action"],
++      "required": [
++        "schema_version",
++        "expected_revision",
++        "action"
++      ],
+       "properties": {
+-        "schema_version": {"const": 1},
+-        "expected_revision": {"type": "integer", "minimum": 0},
++        "schema_version": {
++          "const": 1
++        },
++        "expected_revision": {
++          "type": "integer",
++          "minimum": 0
++        },
+         "action": {
+           "type": "object",
+-          "required": ["type"],
+-          "properties": {"type": {"type": "string"}},
+-          "additionalProperties": true
++          "required": [
++            "type"
++          ],
++          "properties": {
++            "type": {
++              "type": "string"
++            }
++          },
++          "additionalProperties": true,
++          "allOf": [
++            {
++              "if": {
++                "properties": {
++                  "type": {
++                    "const": "sort_hand"
++                  }
++                }
++              },
++              "then": {
++                "$ref": "#/$defs/sortHandAction"
++              }
++            }
++          ]
+         }
+       },
+       "additionalProperties": false
+     },
+     "actionResult": {
+       "type": "object",
+-      "required": ["schema_version", "request_id", "status"],
++      "required": [
++        "schema_version",
++        "request_id",
++        "status"
++      ],
+       "properties": {
+-        "schema_version": {"const": 1},
+-        "request_id": {"type": "string"},
+-        "status": {"enum": ["completed", "pending"]},
+-        "ok": {"type": "boolean"},
+-        "error": {"type": "object"},
+-        "poll": {"type": "string"}
++        "schema_version": {
++          "const": 1
++        },
++        "request_id": {
++          "type": "string"
++        },
++        "status": {
++          "enum": [
++            "completed",
++            "pending"
++          ]
++        },
++        "ok": {
++          "type": "boolean"
++        },
++        "error": {
++          "type": "object"
++        },
++        "poll": {
++          "type": "string"
++        }
+       },
+       "additionalProperties": true
++    },
++    "sortHandAction": {
++      "type": "object",
++      "required": [
++        "type",
++        "mode"
++      ],
++      "properties": {
++        "type": {
++          "const": "sort_hand"
++        },
++        "mode": {
++          "enum": [
++            "rank",
++            "suit"
++          ]
++        }
++      },
++      "additionalProperties": false
+     }
+   }
+ }
+--- a/README.md
++++ b/README.md
+@@ -139,3 +139,9 @@
+ ## The Arm
+ 
+ O adaptador projeta cada nível como `max(1, nível observado - 1)` para a próxima decisão, pois `Blind:debuff_hand` aplica a redução antes dos coringas de fase `before` e da pontuação. O C continua calculando a mão; a observação original não é alterada e a próxima leitura da API traz o nível realizado. Boss desativada usa os níveis originais. Preparação com Planeta ainda retido é rejeitada explicitamente para evitar inverter a ordem de uso/redução. Os testes incluem mínimo 1, nível 3→2 (108→52 pontos no controle de Ás) e a rejeição dessa preparação.
++
++## Visibilidade e ordenação nativa
++
++`sort_hand` aceita `{"type":"sort_hand","mode":"rank"}` ou `mode:"suit"` em SELECTING_HAND. Chama os mesmos callbacks dos botões, sem mão/descarte gasto. `state.visibility` versão 1 publica somente ordem verificada, composição anônima vista com a face exposta e causas públicas observadas de cartas fechadas. `normal_probability` é um multiplicador público, sem seed/RNG. `last_hand_played` registra o tipo realmente jogado. Reabra Balatro para carregar o Lua atualizado.
++
++O adaptador envia o conjunto público e restrições ao C, que amostra identidades da mão atual, avalia cada ação fixa e usa a comparação lexicográfica existente. Extremos amostrais não viram garantias. Não se recupera identidade por ID nem se lê ordem de compra. [Modelo e limites](../../bots/Derisor/docs/hidden-cards.pt-BR.md).
+--- /dev/null
++++ b/tests/test_hidden_adapter.py
+@@ -0,0 +1,84 @@
++"""Public pool transport, conditional flip rules, and no private identities."""
++from copy import deepcopy
++from pathlib import Path
++import json,os,sys,unittest
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from engine_adapter import choose,SnapshotError
++from test_integration_audit import snapshot,ROOT
++
++
++def fact(rank,suit='Hearts',**extra):
++    return {'rank_id':rank,'suit':suit,'visible_properties':{'perma_bonus':0},**extra}
++
++
++def hidden_snapshot(blind='The House'):
++    s=snapshot();g=s['state'];g['blind']['name']=blind
++    g.update(hand=[{'id':'opaque-back','face_down':True}],deck_count=2,discard_count=0,play_count=0,
++        shop_analysis={'full_deck':[fact(14),fact(12),fact(2,'Spades')]},
++        visibility={'schema_version':1,'known_unavailable':[],'normal_probability':1,
++                    'ordering':{'verified':False},'hidden_constraints':[]})
++    return s
++
++class HiddenAdapterTests(unittest.TestCase):
++    def test_all_hidden_cards_produce_a_fixed_legal_native_action(self):
++        s=hidden_snapshot();before=deepcopy(s);r=choose(s,ROOT)
++        self.assertEqual(r['bridge_action'],{'type':'play_cards','cards':['opaque-back']})
++        self.assertTrue(r['uncertainty']['exact_over_public_model'])
++        self.assertEqual(r['uncertainty']['outcomes'],3)
++        self.assertFalse(r['information_boundary']['hidden_card_identities_read'])
++        self.assertEqual(s,before)
++
++    def test_public_unavailable_and_current_visible_cards_are_removed_once(self):
++        s=hidden_snapshot();g=s['state'];g['deck_count']=1
++        g['visibility']['known_unavailable']=[fact(14)]
++        g['discard_count']=1
++        r=choose(s,ROOT);probs=r['uncertainty']['slots'][0]['rank_probabilities']
++        self.assertEqual(probs,{'2':.5,'12':.5})
++        g['hand'].append({'id':'visible-two',**fact(2,'Spades')});g['deck_count']=0
++        r=choose(s,ROOT)
++        self.assertEqual(r['uncertainty']['slots'][0]['rank_probabilities'],{'12':1})
++
++    def test_wheel_probability_does_not_reweight_already_hidden_ranks(self):
++        s=hidden_snapshot('The Wheel');before=choose(s,ROOT)
++        s['state']['visibility']['normal_probability']=2;after=choose(s,ROOT)
++        self.assertEqual(before['uncertainty']['slots'],after['uncertainty']['slots'])
++        self.assertEqual(before['evaluation']['expected_score'],after['evaluation']['expected_score'])
++        self.assertAlmostEqual(after['uncertainty']['next_draw_face_down_probability']['after_play'],2/7)
++
++    def test_house_and_fish_after_action_rules_are_different(self):
++        house=choose(hidden_snapshot(),ROOT)['uncertainty']['next_draw_face_down_probability']
++        fish=choose(hidden_snapshot('The Fish'),ROOT)['uncertainty']['next_draw_face_down_probability']
++        self.assertEqual((house['after_play'],house['after_discard']),(0,0))
++        self.assertEqual((fish['after_play'],fish['after_discard']),(1,0))
++
++    def test_mark_conditions_only_on_a_publicly_recorded_face_constraint(self):
++        s=hidden_snapshot('The Mark');g=s['state']
++        g['visibility']['hidden_constraints']=[{'id':'opaque-back','face_only':True}]
++        r=choose(s,ROOT)
++        self.assertEqual(r['uncertainty']['slots'][0]['rank_probabilities'],{'12':1})
++        g['visibility']['hidden_constraints'][0]['face_only']=False
++        # A back drawn with Pareidolia must retain the broader distribution.
++        g['jokers']=[{'id':'pareidolia','name':'Pareidolia'}]
++        r=choose(s,ROOT)
++        self.assertEqual(r['uncertainty']['outcomes'],3)
++        self.assertEqual(r['uncertainty']['next_draw_face_down_probability']['after_play'],1)
++
++    def test_hidden_fields_stale_order_private_pool_ids_and_missing_counts_reject(self):
++        cases=[]
++        s=hidden_snapshot();s['state']['visibility']=[];cases.append(s)
++        s=hidden_snapshot();s['state']['visibility']['known_unavailable']=[None];cases.append(s)
++        s=hidden_snapshot();s['state']['hand'][0]['rank_id']=14;cases.append(s)
++        s=hidden_snapshot();s['state']['visibility']['ordering']={'verified':True,'mode':'rank','ids':['other']};cases.append(s)
++        s=hidden_snapshot();s['state']['shop_analysis']['full_deck'][0]['id']='private-deck-id';cases.append(s)
++        s=hidden_snapshot();s['state']['deck_count']=3;cases.append(s)
++        for s in cases:
++            with self.subTest(state=s):
++                with self.assertRaises(SnapshotError):choose(s,ROOT)
++
++    def test_opaque_id_text_never_changes_the_identity_distribution(self):
++        s=hidden_snapshot();before=choose(s,ROOT)
++        s['state']['hand'][0]['id']='this-is-not-an-ace-really';after=choose(s,ROOT)
++        self.assertEqual(before['uncertainty']['slots'],after['uncertainty']['slots'])
++        self.assertEqual(before['evaluation'],after['evaluation'])
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/tests/test_visibility.py
+@@ -0,0 +1,120 @@
++"""Execute the real Bridge and installed native sorting callbacks in LuaJIT."""
++import ctypes as C
++import ctypes.util
++import json
++from pathlib import Path
++import unittest,zipfile
++from server import IPCBridge,BridgeError
++
++GAME=Path.home()/'.local/share/Steam/steamapps/common/Balatro/Balatro.exe'
++LUA=ctypes.util.find_library('luajit-5.1')
++
++class SortActionContractTests(unittest.TestCase):
++    def test_rank_suit_and_invalid_actions(self):
++        for mode in ('rank','suit'):
++            action={'type':'sort_hand','mode':mode}
++            self.assertEqual(IPCBridge._validate_action(action),action)
++        for action in ({'type':'sort_hand'}, {'type':'sort_hand','mode':'value'},
++                       {'type':'sort_hand','mode':'rank','lua':'return secret'}):
++            with self.assertRaises(BridgeError):IPCBridge._validate_action(action)
++
++@unittest.skipUnless(LUA and GAME.is_file(),'installed game/LuaJIT unavailable')
++class VisibilityLuaTests(unittest.TestCase):
++    def test_callbacks_public_memory_and_no_extra_random_calls(self):
++        with zipfile.ZipFile(GAME) as z:
++            buttons=z.read('functions/button_callbacks.lua').decode()
++            a=buttons.index('G.FUNCS.sort_hand_suit =');b=buttons.index('--Checks if the cost',a)
++            callbacks=buttons[a:b]
++            def function(name,marker):
++                text=z.read(name).decode();a=text.index(marker);b=text.find('\nfunction ',a+1);return text[a:b]
++            nominal=function('card.lua','function Card:get_nominal')
++            sorting=function('cardarea.lua','function CardArea:sort')
++        source=(Path(__file__).resolve().parents[1]/'bridge.lua').read_text().replace('return Bridge\n',
++            'Bridge.test_observed=observed_state\nBridge.test_action=run_action\nBridge.test_install=install_flip_observer\nreturn Bridge\n')
++        harness=r'''
++local B=(function()
++BRIDGE_SOURCE
++end)()
++Card={};CardArea={}
++NOMINAL_FUNCTION
++SORT_FUNCTION
++G={STATES={SELECTING_HAND=1},STATE=1,STAGES={RUN=1},STAGE=1,FUNCS={},
++ GAME={round=1,current_round={hands_left=4,discards_left=3},probabilities={normal=2},
++       hands={['High Card']={level=1}},blind={name='The Mark',chips=300},chips=0},
++ hand=setmetatable({cards={},highlighted={},config={card_limit=8}},{__index=CardArea}),
++ jokers={cards={},config={card_limit=5}},deck={cards={}},discard={cards={}},play={cards={}},
++ playing_cards={}}
++function play_sound(_) end
++CALLBACK_FUNCTIONS
++local function card(rank,suit,id,nominal)
++ local suit_nominal={Spades=.04,Hearts=.03,Clubs=.02,Diamonds=.01}
++ return setmetatable({base={id=rank,suit=suit,nominal=nominal,suit_nominal=suit_nominal[suit],face_nominal=rank==14 and .4 or rank==12 and .2 or 0},
++   ability={},config={center={}},sort_id=id,unique_val=id,facing='front',
++   get_chip_bonus=function() return nominal end},{__index=Card})
++end
++local a,h,d=card(14,'Hearts',1,11),card(12,'Spades',2,10),card(2,'Diamonds',3,2)
++a.area=G.hand;h.area=G.hand;d.area=G.deck;h.facing='back'
++G.hand.cards={h,a};G.deck.cards={d};G.playing_cards={a,h,d}
++local calls,random_calls=0,0
++local original_random=math.random
++math.random=function(...) random_calls=random_calls+1;return original_random(...) end
++Blind={stay_flipped=function(_,area,card) calls=calls+1;math.random();return true end}
++B.test_install()
++local blind=setmetatable({name='The Mark'},{__index=Blind})
++assert(blind:stay_flipped(G.hand,h)==true and calls==1 and random_calls==1,'one original visibility query')
++local first=B.test_observed('SELECTING_HAND')
++assert(#first.visibility.known_unavailable==0)
++assert(first.visibility.hidden_constraints[1].face_only==true)
++assert(first.visibility.normal_probability==2)
++assert(first.hand[1].rank_id==nil and first.hand[1].suit==nil)
++local ok=B.test_action({type='sort_hand',mode='rank'})
++assert(ok and G.hand.config.sort=='desc')
++assert(G.hand.cards[1]==a and G.hand.cards[2]==h)
++local ranked=B.test_observed('SELECTING_HAND')
++assert(ranked.visibility.ordering.verified and ranked.visibility.ordering.mode=='rank')
++assert(ranked.visibility.ordering.ids[1]==ranked.hand[1].id)
++assert(B.test_action({type='sort_hand',mode='suit'}))
++assert(G.hand.cards[1]==h and G.hand.config.sort=='suit desc')
++assert(B.test_observed('SELECTING_HAND').visibility.ordering.mode=='suit')
++-- Manual reordering invalidates the recorded observation; no hidden sort key
++-- is read in order to claim a new verification.
++G.hand.cards={a,h}
++assert(not B.test_observed('SELECTING_HAND').visibility.ordering.verified)
++-- Observing a face before it turns over does not identify that back by ID.
++h.facing='front';B.test_observed('SELECTING_HAND');h.facing='back'
++local again=B.test_observed('SELECTING_HAND')
++assert(again.hand[2].rank_id==nil and #again.visibility.known_unavailable==0)
++-- A publicly seen card that leaves the hand is remembered anonymously.
++G.hand.cards={h};a.area=G.discard;G.discard.cards={a}
++local outside=B.test_observed('SELECTING_HAND').visibility.known_unavailable
++assert(#outside==1 and outside[1].rank_id==14 and outside[1].count==1 and outside[1].id==nil)
++-- Pareidolia at DRAW TIME makes a Mark back unrestricted; removing it later
++-- must not change that already observed cause into a face-only deduction.
++G.jokers.cards={{ability={name='Pareidolia'}}}
++assert(blind:stay_flipped(G.hand,h)==true and calls==2)
++G.jokers.cards={}
++assert(not B.test_observed('SELECTING_HAND').visibility.hidden_constraints[1].face_only)
++-- Blind scope resets remembered unavailable cards.
++assert(random_calls==2,'observer must not change the game RNG stream')
++G.GAME.round=2
++assert(#B.test_observed('SELECTING_HAND').visibility.known_unavailable==0)
++-- A visible leftover during NEW_ROUND cannot become hidden-ID knowledge after
++-- the shuffle. Only actual new-blind public observations start the ledger.
++G.GAME.round=3;h.facing='front';h.area=G.hand;G.hand.cards={h}
++B.test_observed('NEW_ROUND')
++h.facing='back';h.area=G.discard;G.hand.cards={};G.discard.cards={h,a}
++assert(#B.test_observed('SELECTING_HAND').visibility.known_unavailable==0)
++'''
++        program=harness.replace('BRIDGE_SOURCE',source).replace('NOMINAL_FUNCTION',nominal).replace('SORT_FUNCTION',sorting).replace('CALLBACK_FUNCTIONS',callbacks).encode()
++        lua=C.CDLL(LUA);lua.luaL_newstate.restype=C.c_void_p
++        lua.luaL_openlibs.argtypes=[C.c_void_p];lua.luaL_loadstring.argtypes=[C.c_void_p,C.c_char_p]
++        lua.lua_pcall.argtypes=[C.c_void_p,C.c_int,C.c_int,C.c_int]
++        lua.lua_tolstring.argtypes=[C.c_void_p,C.c_int,C.c_void_p];lua.lua_tolstring.restype=C.c_char_p
++        lua.lua_close.argtypes=[C.c_void_p];state=lua.luaL_newstate()
++        try:
++            lua.luaL_openlibs(state);status=lua.luaL_loadstring(state,program)
++            if status==0:status=lua.lua_pcall(state,0,0,0)
++            if status:self.fail(lua.lua_tolstring(state,-1,None).decode())
++        finally:lua.lua_close(state)
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/tests/test_mouth_adapter.py
+@@ -0,0 +1,57 @@
++"""The Mouth constraint comes from its public label, never a guessed history."""
++from copy import deepcopy
++import sys
++from pathlib import Path
++import unittest
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from engine_adapter import _make_state, choose, SnapshotError, POKER_HAND_SYMBOLS
++from test_integration_audit import snapshot, ROOT
++
++
++class MouthAdapterTests(unittest.TestCase):
++    def case(self, *, played=1, label='Play only 1 hand type this round [Pair]'):
++        s = snapshot()
++        s['state'].update(hands_played=played, discards_left=0,
++            blind={'name': 'The Mouth', 'disabled': False, 'debuff_text': label, 'target_score': 10000, 'score': 0},
++            hand=[{'id': f'c{i}', 'rank_id': rank, 'suit': suit} for i, (rank, suit) in enumerate(
++                [(14, 'Hearts'), (14, 'Clubs'), (2, 'Hearts'), (4, 'Hearts'), (6, 'Hearts'), (8, 'Hearts')])])
++        return s
++
++    def test_first_hand_is_unrestricted(self):
++        s = self.case(played=0, label='Play only 1 hand type this round')
++        self.assertEqual(_make_state(s, ROOT)[1].forbidden_hands, [])
++        self.assertEqual(choose(s, ROOT)['evaluation']['hand'], 'Flush')
++
++    def test_locked_public_type_constrains_native_selection(self):
++        s = self.case()
++        before = deepcopy(s)
++        # last_hand_played may describe an intervening invalid human play.
++        # Only the boss's still-visible locked type is authoritative.
++        s['state']['last_hand_played'] = 'Flush'
++        result = choose(s, ROOT)
++        self.assertEqual(result['evaluation']['hand'], 'Pair')
++        self.assertEqual(result['bridge_action']['type'], 'play_cards')
++        before['state']['last_hand_played'] = 'Flush'
++        self.assertEqual(s, before)
++
++    def test_missing_localized_or_invalid_labels_stop_without_guessing(self):
++        for label in ('Play only 1 hand type this round', None, '[Par]', '[Pair] stale text', '[Unknown]'):
++            with self.subTest(label=label), self.assertRaises(SnapshotError):
++                choose(self.case(label=label), ROOT)
++        for count in (None, True, -1):
++            with self.subTest(count=count), self.assertRaises(SnapshotError):
++                choose(self.case(played=count), ROOT)
++
++    def test_disabled_boss_and_royal_alias(self):
++        s = self.case(label='[Royal Flush]')
++        forbidden = _make_state(s, ROOT)[1].forbidden_hands
++        self.assertNotIn('ROYAL_FLUSH', forbidden)
++        self.assertNotIn('STRAIGHT_FLUSH', forbidden)
++        self.assertEqual(len(forbidden), len(set(POKER_HAND_SYMBOLS.values()))-2)
++        s['state']['blind'].update(disabled=True, debuff_text=None)
++        self.assertEqual(_make_state(s, ROOT)[1].forbidden_hands, [])
++
++
++if __name__ == '__main__':
++    unittest.main()

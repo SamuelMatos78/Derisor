@@ -1,0 +1,2169 @@
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/README.md
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/README.md
+@@ -97,6 +97,8 @@
+ 
+ Castle usa o efeito de chips existente no C com o acumulado observado em `visible_properties.extra.chips`, inclusive zero. O incremento `extra.chip_mod` não é usado como bônus atual; crescimento real é relido depois do descarte. O snapshot atual não fornece o naipe-alvo, portanto a política não otimiza descartes para esse crescimento nem deduz o naipe. `tests/fixtures/castle-api.json` reproduz a partida com Castle e Joker Stencil; há controles de bônus zero/acumulado, cópia, debuff e regras de descarte no Lua do Balatro instalado.
+ 
++Fortune Teller usa `state.tarot_usage` como total de Tarôs usados na run, inclusive antes de adquirir o coringa. A ponte Lua lê `G.GAME.consumeable_usage_total.tarot` e publica `tarot_usage_scope="run"`; o adaptador exige essa indicação e um contador inteiro não negativo. Campos antigos de rodada e `ability.mult` não representam esse total. O efeito C `JOCKER_TAROT_MULT` acrescenta o bônus corrente e o incremento de um Tarô usado como preparação, incluindo cópias Blueprint/Brainstorm. Planetas e Espectrais não aumentam o contador. O catálogo usa `api_required_state` para validar a origem do dado. Depois de atualizar o módulo Lua instalado, reabra o Balatro para carregá-lo; reiniciar só a API não recarrega esse módulo.
++
+ Verificação, na raiz desta ponte:
+ 
+     DERRISOR_ROOT="/caminho/para/Derisor" python3 -m unittest discover -s tests -v
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/bridge.lua
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/bridge.lua
+@@ -688,8 +688,13 @@
+     for key, info in pairs((game and game.hands) or {}) do
+         if type(info) == 'table' and type(info.level) == 'number' then state.poker_hand_levels[tostring(key)] = info.level end
+     end
+-    local tarot_usage = safe_number(current and current.tarot_usage) or safe_number(game and game.tarot_usage)
+-    state.tarot_usage = tarot_usage or 0
++    -- Fortune Teller uses this run-wide counter, including Tarots used before
++    -- the Joker was acquired. Missing totals mean no consumables were used;
++    -- a present malformed counter remains absent for Python to reject.
++    local usage = game and game.consumeable_usage_total
++    if usage == nil then state.tarot_usage = 0
++    elseif type(usage) == 'table' then state.tarot_usage = safe_number(usage.tarot) end
++    state.tarot_usage_scope = 'run'
+     if blind and blind.name == 'The Psychic' and not blind.disabled then state.required_play_count = 5 else state.required_play_count = 0 end
+     return state
+ end
+@@ -708,6 +713,7 @@
+         poker_hand_levels = state.poker_hand_levels, required_play_count = state.required_play_count,
+         hand_limit = state.hand_limit, joker_limit = state.joker_limit,
+         consumable_limit = state.consumable_limit, tarot_usage = state.tarot_usage,
++        tarot_usage_scope = state.tarot_usage_scope,
+         deck_key = state.deck_key, deck_name = state.deck_name,
+     }, actions = actions})
+     if action_signature ~= Bridge.previous_action_signature then
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/engine_adapter.py
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/engine_adapter.py
+@@ -224,6 +224,10 @@
+         spec = (catalog_row or {}).get("pairplay", {}).get("jocker")
+         if not isinstance(spec, dict):
+             raise SnapshotError(f"joker fora do subconjunto do motor C: {name!r}")
++        for key, expected in catalog_row.get("pairplay", {}).get("api_required_state", {}).items():
++            if state.get(key) != expected:
++                raise SnapshotError(f"{name}: a API precisa informar {key}={expected!r}; "
++                                    "reabra o jogo para carregar a ponte Lua atualizada")
+         fields = dict(spec)
+         ranks = fields.pop("ranks", None)
+         if ranks is not None:
+@@ -287,7 +291,8 @@
+         discard=counter("discards_left"),
+         cards_in_hands_regular=counter("hand_limit", 8),
+         max_items=counter("consumable_limit", 2),
+-        tarot_usage=counter("tarot_usage", 0),
++        tarot_usage=(counter("tarot_usage") if state.get("tarot_usage_scope") == "run"
++                     else counter("tarot_usage", 0)),
+         jockers=jockers, items=items,
+         poker_hands={POKER_HAND_SYMBOLS[key]: int(value) for key, value in poker_hands.items()
+                      if key in POKER_HAND_SYMBOLS and type(value) is int and value >= 1},
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_installed_game_rules.py
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_installed_game_rules.py
+@@ -17,6 +17,11 @@
+         start = code.index("function Card:calculate_joker(context)")
+         end = code.index("\nfunction Card:", start + 1)
+         function = code[start:end]
++        with zipfile.ZipFile(GAME) as game:
++            misc = game.read("functions/misc_functions.lua").decode()
++        usage_start = misc.index("function set_consumeable_usage(card)")
++        usage_end = misc.index("\nfunction ", usage_start + 1)
++        usage_function = misc[usage_start:usage_end]
+         harness = r"""
+ Card={}
+ function localize(_) return '' end
+@@ -80,8 +85,25 @@
+ discard.other_card=playing(2,'Spades')
+ castle:calculate_joker(discard)
+ assert(castle.ability.extra.chips==30, 'Wrong-suit discard does not grow Castle')
++assert(joker('Fortune Teller',1):calculate_joker(main)==nil, 'No Tarot total means zero bonus')
++G.GAME.consumeable_usage_total={tarot=5,planet=0,spectral=0,tarot_planet=5,all=5}
++assert(joker('Fortune Teller',1):calculate_joker(main).mult_mod==5, 'Fortune uses run total before acquisition')
++COUNTER_FUNCTION
++G.PROFILES={[1]={consumeable_usage={}}};G.SETTINGS={profile=1}
++G.GAME.consumeable_usage={};G.E_MANAGER={add_event=function() end}
++function Event(e) return e end
++function G:save_settings() end
++local function use(set)
++ set_consumeable_usage({ability={consumeable=true,set=set},
++   config={center_key='test_'..set,center={order=1,set=set,discovered=true}}})
++end
++use('Tarot')
++assert(G.GAME.consumeable_usage_total.tarot==6, 'Tarot increments run total')
++use('Planet');use('Spectral')
++assert(G.GAME.consumeable_usage_total.tarot==6, 'Other consumables do not increment Tarot total')
++assert(joker('Fortune Teller',1):calculate_joker(main).mult_mod==6, 'Fortune immediately sees updated total')
+ """
+-        program = harness.replace("SOURCE", function).encode()
++        program = harness.replace("SOURCE", function).replace("COUNTER_FUNCTION", usage_function).encode()
+         lua = C.CDLL(LUA)
+         lua.luaL_newstate.restype = C.c_void_p
+         lua.luaL_openlibs.argtypes = [C.c_void_p]
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_integration_audit.py
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_integration_audit.py
+@@ -27,6 +27,46 @@
+ 
+ 
+ class IntegrationAuditTests(unittest.TestCase):
++    def test_real_fortune_counter_five_to_six_matches_justice_preparation(self):
++        fixture=json.loads((Path(__file__).parent/"fixtures/fortune-teller-api.json").read_text())
++        before,after=fixture["before"],fixture["after"]
++        _,old,_,_=_make_state(before,ROOT)
++        _,new,_,_=_make_state(after,ROOT)
++        self.assertEqual((old.tarot_usage,new.tarot_usage),(5,6))
++        planned=choose(before,ROOT)
++        observed=choose(after,ROOT)
++        self.assertEqual(planned["bridge_action"],{
++            "type":"use_consumable","id":"consumables:353","cards":["hand:802"]})
++        self.assertEqual(observed["bridge_action"]["type"],"play_cards")
++        self.assertEqual(planned["evaluation"]["expected_score"],1496)
++        self.assertEqual(observed["evaluation"]["expected_score"],1496)
++        self.assertEqual(planned["evaluation"]["permanent_mult"],1)
++        self.assertEqual(observed["evaluation"]["permanent_mult"],0)
++        self.assertEqual((old.hands,old.discard),(new.hands,new.discard))
++
++    def test_fortune_uses_verified_run_counter_not_zero_joker_mult(self):
++        snap = snapshot()
++        snap["state"]["hand"] = snap["state"]["hand"][:1]
++        snap["state"]["tarot_usage_scope"] = "run"
++        snap["state"]["jokers"] = [{"id":"fortune","name":"Fortune Teller",
++                                     "visible_properties":{"mult":0,"extra":1}}]
++        for total in (0,5,6):
++            with self.subTest(total=total):
++                snap["state"]["tarot_usage"] = total
++                _, state, _, _ = _make_state(snap, ROOT)
++                self.assertEqual(state.tarot_usage,total)
++                result=choose(snap,ROOT,allow_discard=False)
++                self.assertEqual(result["evaluation"]["expected_score"],16*(1+total))
++
++    def test_fortune_rejects_old_scope_missing_or_invalid_counter(self):
++        for patch_values in ({"tarot_usage":0}, {"tarot_usage_scope":"round","tarot_usage":5},
++                             {"tarot_usage_scope":"run"}, {"tarot_usage_scope":"run","tarot_usage":True},
++                             {"tarot_usage_scope":"run","tarot_usage":-1}):
++            with self.subTest(patch=patch_values):
++                snap=snapshot();snap["state"].update(patch_values)
++                snap["state"]["jokers"]=[{"id":"fortune","name":"Fortune Teller"}]
++                with self.assertRaises(SnapshotError):_make_state(snap,ROOT)
++
+     def test_castle_accumulated_chips_are_observed_including_zero(self):
+         snap = snapshot()
+         snap["state"]["hand"] = snap["state"]["hand"][:1]
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_lua_observation.py
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_lua_observation.py
+@@ -43,6 +43,15 @@
+ G.deck.cards={b,a};G.playing_cards={a,h,b};G.hand.cards={h}
+ local first=B.test_observed('SELECTING_HAND')
+ assert(first.hands_left==4 and first.discards_left==3)
++assert(first.tarot_usage==0 and first.tarot_usage_scope=='run')
++G.GAME.current_round.tarot_usage=99;G.GAME.tarot_usage=99
++G.GAME.consumeable_usage_total={tarot=5,planet=20,spectral=30}
++assert(B.test_observed('SELECTING_HAND').tarot_usage==5)
++G.GAME.consumeable_usage_total.tarot=0
++assert(B.test_observed('SELECTING_HAND').tarot_usage==0)
++G.GAME.consumeable_usage_total.tarot='invalid'
++assert(B.test_observed('SELECTING_HAND').tarot_usage==nil)
++G.GAME.consumeable_usage_total.tarot=5
+ assert(#first.remaining_deck_counts==2)
+ assert(first.remaining_deck_counts[1].rank_id==2)
+ assert(first.remaining_deck_counts[1].stone_count==1)
+--- /home/samuel/Área de trabalho/bots/Derisor/decision.c
++++ /home/samuel/Área de trabalho/bots/Derisor/decision.c
+@@ -476,6 +476,17 @@
+     return true;
+ }
+ 
++static bool tarot_item(int effect) {
++    switch (effect) {
++    case ITEM_LUCKY_TWO: case ITEM_BONUS_TWO: case ITEM_MULT_TWO:
++    case ITEM_WILD: case ITEM_GLASS: case ITEM_STEEL: case ITEM_STONE:
++    case ITEM_GOLD: case ITEM_STRENGTH: case ITEM_DEATH:
++    case ITEM_HEARTS: case ITEM_CLUBS: case ITEM_DIAMONDS: case ITEM_SPADES:
++    case ITEM_HERMIT: case ITEM_TEMPERANCE: return true;
++    default: return false;
++    }
++}
++
+ static bool evaluate_at_hand_level_gain(const Stateg *state, Choice *choice, int level_gain) {
+     if (state->forbidden_hand_types >> POKER_TYPE_COUNT) return false;
+     int count = tam(&choice->selected);
+@@ -500,6 +511,7 @@
+     }
+     const Item *item = choice->item >= 0 ? get(&state->items, choice->item) : NULL;
+     bool planet = item && item->effect == ITEM_PLANET;
++    bool tarot = item && tarot_item(item->effect);
+     if (item) {
+         if (item->effect < 0 || item->effect >= ITEM_EFFECT_COUNT) return false;
+         int targets = item_targets(item->effect);
+@@ -542,6 +554,7 @@
+               jocker->effect == JOCKER_SCORED_RANK_XMULT) && !jocker->rank_mask) ||
+             (jocker->effect == JOCKER_SCORED_RANK_XMULT && jocker->amount <= 0) ||
+             (jocker->effect == JOCKER_SPACE_LEVEL_UP && jocker->amount < 1) ||
++            (jocker->effect == JOCKER_TAROT_MULT && (state->tarot_usage < 0 || jocker->amount < 0)) ||
+             (jocker->effect == JOCKER_FIRST_CARD_RETRIGGER &&
+              (jocker->amount < 1 || jocker->amount > 8 || floor(jocker->amount) != jocker->amount)) ||
+             (jocker->effect == JOCKER_GOLD_CARD_MONEY &&
+@@ -695,6 +708,11 @@
+         stats.mult += mult;
+         switch (jocker->effect) {
+         case JOCKER_FLAT_CHIPS: stats.chips += jocker->amount; break;
++        case JOCKER_TAROT_MULT:
++            stats.mult += jocker->amount * (state->tarot_usage + (int)tarot);
++            if (tarot && !copier(jocker_at(state, choice, index)->effect))
++                stats.permanent_mult += jocker->amount;
++            break;
+         case JOCKER_RANDOM_MULT:
+             if (term_count == 64 || jocker->amount < 0 || jocker->amount > 23 ||
+                 floor(jocker->amount) != jocker->amount) return false;
+--- /home/samuel/Área de trabalho/bots/Derisor/decision.h
++++ /home/samuel/Área de trabalho/bots/Derisor/decision.h
+@@ -36,7 +36,7 @@
+ 
+ enum { JOCKER_NONE, JOCKER_HAND_GROWTH, JOCKER_MONEY_MULT,
+        JOCKER_HELD_LEVEL_MULT, JOCKER_SCORED_LEVEL_MULT, JOCKER_PLANET_GROWTH,
+-       JOCKER_FLAT_CHIPS, JOCKER_COUNT_MULT, JOCKER_DISCARD_CHIPS, JOCKER_DECK_CHIPS, JOCKER_MONEY_CHIPS, JOCKER_HALF_MULT, JOCKER_NO_DISCARD_MULT, JOCKER_SCORED_EVEN_MULT, JOCKER_SCORED_ODD_CHIPS, JOCKER_SCORED_FACE_CHIPS, JOCKER_SCORED_FACE_MULT, JOCKER_SCORED_SUIT_MULT, JOCKER_CONTAINS_MULT, JOCKER_CONTAINS_CHIPS, JOCKER_HELD_LEVEL_XMULT, JOCKER_HELD_RETRIGGER, JOCKER_LAST_RETRIGGER, JOCKER_LOW_RETRIGGER, JOCKER_FACE_RETRIGGER, JOCKER_FIRST_FACE_XMULT, JOCKER_CONTAINS_XMULT, JOCKER_FINAL_HAND_XMULT, JOCKER_BLACKBOARD_XMULT, JOCKER_SWASHBUCKLER_MULT, JOCKER_RAISED_FIST, JOCKER_SCORED_RANK_BONUS, JOCKER_GOLD_CARD_MONEY, JOCKER_PAREIDOLIA, JOCKER_SEEING_DOUBLE_MULT, JOCKER_SPLASH, JOCKER_STENCIL_MULT, JOCKER_FIRST_CARD_RETRIGGER, JOCKER_OOPS_ALL_6S, JOCKER_FOUR_FINGERS, JOCKER_SHORTCUT, JOCKER_SMEARED, JOCKER_BLUEPRINT, JOCKER_BRAINSTORM, JOCKER_SCORED_RANK_XMULT, JOCKER_WEE_CHIPS, JOCKER_HAND_CHIP_GROWTH, JOCKER_RANDOM_MULT, JOCKER_FACE_MONEY, JOCKER_SPACE_LEVEL_UP, JOCKER_EFFECT_COUNT };
++       JOCKER_FLAT_CHIPS, JOCKER_COUNT_MULT, JOCKER_DISCARD_CHIPS, JOCKER_DECK_CHIPS, JOCKER_MONEY_CHIPS, JOCKER_HALF_MULT, JOCKER_NO_DISCARD_MULT, JOCKER_SCORED_EVEN_MULT, JOCKER_SCORED_ODD_CHIPS, JOCKER_SCORED_FACE_CHIPS, JOCKER_SCORED_FACE_MULT, JOCKER_SCORED_SUIT_MULT, JOCKER_CONTAINS_MULT, JOCKER_CONTAINS_CHIPS, JOCKER_HELD_LEVEL_XMULT, JOCKER_HELD_RETRIGGER, JOCKER_LAST_RETRIGGER, JOCKER_LOW_RETRIGGER, JOCKER_FACE_RETRIGGER, JOCKER_FIRST_FACE_XMULT, JOCKER_CONTAINS_XMULT, JOCKER_FINAL_HAND_XMULT, JOCKER_BLACKBOARD_XMULT, JOCKER_SWASHBUCKLER_MULT, JOCKER_RAISED_FIST, JOCKER_SCORED_RANK_BONUS, JOCKER_GOLD_CARD_MONEY, JOCKER_PAREIDOLIA, JOCKER_SEEING_DOUBLE_MULT, JOCKER_SPLASH, JOCKER_STENCIL_MULT, JOCKER_FIRST_CARD_RETRIGGER, JOCKER_OOPS_ALL_6S, JOCKER_FOUR_FINGERS, JOCKER_SHORTCUT, JOCKER_SMEARED, JOCKER_BLUEPRINT, JOCKER_BRAINSTORM, JOCKER_SCORED_RANK_XMULT, JOCKER_WEE_CHIPS, JOCKER_HAND_CHIP_GROWTH, JOCKER_RANDOM_MULT, JOCKER_FACE_MONEY, JOCKER_SPACE_LEVEL_UP, JOCKER_TAROT_MULT, JOCKER_EFFECT_COUNT };
+ enum { TARGET_MULT, TARGET_XMULT };
+ typedef struct {
+     int effect;
+--- /home/samuel/Área de trabalho/bots/Derisor/derrisor_api.c
++++ /home/samuel/Área de trabalho/bots/Derisor/derrisor_api.c
+@@ -32,7 +32,7 @@
+     SYMBOL(ITEM_BONUS_TWO); SYMBOL(ITEM_MULT_TWO); SYMBOL(ITEM_WILD); SYMBOL(ITEM_GLASS); SYMBOL(ITEM_STEEL); SYMBOL(ITEM_STONE); SYMBOL(ITEM_GOLD); SYMBOL(ITEM_STRENGTH); SYMBOL(ITEM_DEATH); SYMBOL(ITEM_HEARTS); SYMBOL(ITEM_CLUBS); SYMBOL(ITEM_DIAMONDS); SYMBOL(ITEM_SPADES); SYMBOL(ITEM_RED_SEAL); SYMBOL(ITEM_GOLD_SEAL); SYMBOL(ITEM_BLUE_SEAL); SYMBOL(ITEM_PURPLE_SEAL); SYMBOL(ITEM_BLACK_HOLE); SYMBOL(ITEM_HERMIT); SYMBOL(ITEM_TEMPERANCE);
+     SYMBOL(JOCKER_NONE); SYMBOL(JOCKER_HAND_GROWTH); SYMBOL(JOCKER_MONEY_MULT);
+     SYMBOL(JOCKER_HELD_LEVEL_MULT); SYMBOL(JOCKER_SCORED_LEVEL_MULT);
+-    SYMBOL(JOCKER_PLANET_GROWTH); SYMBOL(JOCKER_FLAT_CHIPS); SYMBOL(JOCKER_COUNT_MULT); SYMBOL(JOCKER_DISCARD_CHIPS); SYMBOL(JOCKER_DECK_CHIPS); SYMBOL(JOCKER_MONEY_CHIPS); SYMBOL(JOCKER_HALF_MULT); SYMBOL(JOCKER_NO_DISCARD_MULT); SYMBOL(JOCKER_SCORED_EVEN_MULT); SYMBOL(JOCKER_SCORED_ODD_CHIPS); SYMBOL(JOCKER_SCORED_FACE_CHIPS); SYMBOL(JOCKER_SCORED_FACE_MULT); SYMBOL(JOCKER_SCORED_SUIT_MULT); SYMBOL(JOCKER_CONTAINS_MULT); SYMBOL(JOCKER_CONTAINS_CHIPS); SYMBOL(JOCKER_HELD_LEVEL_XMULT); SYMBOL(JOCKER_HELD_RETRIGGER); SYMBOL(JOCKER_LAST_RETRIGGER); SYMBOL(JOCKER_LOW_RETRIGGER); SYMBOL(JOCKER_FACE_RETRIGGER); SYMBOL(JOCKER_FIRST_FACE_XMULT); SYMBOL(JOCKER_CONTAINS_XMULT); SYMBOL(JOCKER_FINAL_HAND_XMULT); SYMBOL(JOCKER_BLACKBOARD_XMULT); SYMBOL(JOCKER_SWASHBUCKLER_MULT); SYMBOL(JOCKER_RAISED_FIST); SYMBOL(JOCKER_SCORED_RANK_BONUS); SYMBOL(JOCKER_GOLD_CARD_MONEY); SYMBOL(JOCKER_PAREIDOLIA); SYMBOL(JOCKER_SEEING_DOUBLE_MULT); SYMBOL(JOCKER_SPLASH); SYMBOL(JOCKER_STENCIL_MULT); SYMBOL(JOCKER_FIRST_CARD_RETRIGGER); SYMBOL(JOCKER_OOPS_ALL_6S); SYMBOL(JOCKER_FOUR_FINGERS); SYMBOL(JOCKER_SHORTCUT); SYMBOL(JOCKER_SMEARED); SYMBOL(JOCKER_BLUEPRINT); SYMBOL(JOCKER_BRAINSTORM); SYMBOL(JOCKER_SCORED_RANK_XMULT); SYMBOL(JOCKER_WEE_CHIPS); SYMBOL(JOCKER_HAND_CHIP_GROWTH); SYMBOL(JOCKER_RANDOM_MULT); SYMBOL(JOCKER_FACE_MONEY); SYMBOL(JOCKER_SPACE_LEVEL_UP); SYMBOL(TARGET_MULT); SYMBOL(TARGET_XMULT);
++    SYMBOL(JOCKER_PLANET_GROWTH); SYMBOL(JOCKER_FLAT_CHIPS); SYMBOL(JOCKER_COUNT_MULT); SYMBOL(JOCKER_DISCARD_CHIPS); SYMBOL(JOCKER_DECK_CHIPS); SYMBOL(JOCKER_MONEY_CHIPS); SYMBOL(JOCKER_HALF_MULT); SYMBOL(JOCKER_NO_DISCARD_MULT); SYMBOL(JOCKER_SCORED_EVEN_MULT); SYMBOL(JOCKER_SCORED_ODD_CHIPS); SYMBOL(JOCKER_SCORED_FACE_CHIPS); SYMBOL(JOCKER_SCORED_FACE_MULT); SYMBOL(JOCKER_SCORED_SUIT_MULT); SYMBOL(JOCKER_CONTAINS_MULT); SYMBOL(JOCKER_CONTAINS_CHIPS); SYMBOL(JOCKER_HELD_LEVEL_XMULT); SYMBOL(JOCKER_HELD_RETRIGGER); SYMBOL(JOCKER_LAST_RETRIGGER); SYMBOL(JOCKER_LOW_RETRIGGER); SYMBOL(JOCKER_FACE_RETRIGGER); SYMBOL(JOCKER_FIRST_FACE_XMULT); SYMBOL(JOCKER_CONTAINS_XMULT); SYMBOL(JOCKER_FINAL_HAND_XMULT); SYMBOL(JOCKER_BLACKBOARD_XMULT); SYMBOL(JOCKER_SWASHBUCKLER_MULT); SYMBOL(JOCKER_RAISED_FIST); SYMBOL(JOCKER_SCORED_RANK_BONUS); SYMBOL(JOCKER_GOLD_CARD_MONEY); SYMBOL(JOCKER_PAREIDOLIA); SYMBOL(JOCKER_SEEING_DOUBLE_MULT); SYMBOL(JOCKER_SPLASH); SYMBOL(JOCKER_STENCIL_MULT); SYMBOL(JOCKER_FIRST_CARD_RETRIGGER); SYMBOL(JOCKER_OOPS_ALL_6S); SYMBOL(JOCKER_FOUR_FINGERS); SYMBOL(JOCKER_SHORTCUT); SYMBOL(JOCKER_SMEARED); SYMBOL(JOCKER_BLUEPRINT); SYMBOL(JOCKER_BRAINSTORM); SYMBOL(JOCKER_SCORED_RANK_XMULT); SYMBOL(JOCKER_WEE_CHIPS); SYMBOL(JOCKER_HAND_CHIP_GROWTH); SYMBOL(JOCKER_RANDOM_MULT); SYMBOL(JOCKER_FACE_MONEY); SYMBOL(JOCKER_SPACE_LEVEL_UP); SYMBOL(JOCKER_TAROT_MULT); SYMBOL(TARGET_MULT); SYMBOL(TARGET_XMULT);
+     SYMBOL(HIGH_CARD); SYMBOL(PAIR); SYMBOL(TWO_PAIR); SYMBOL(THREE_OF_A_KIND);
+     SYMBOL(STRAIGHT); SYMBOL(FLUSH); SYMBOL(FULL_HOUSE); SYMBOL(FOUR_OF_A_KIND);
+     SYMBOL(STRAIGHT_FLUSH); SYMBOL(ROYAL_FLUSH); SYMBOL(FIVE_OF_A_KIND);
+--- /home/samuel/Área de trabalho/bots/Derisor/docs/pairplay-variables.md
++++ /home/samuel/Área de trabalho/bots/Derisor/docs/pairplay-variables.md
+@@ -1,4 +1,6 @@
+ # Pairplay: variáveis e valores disponíveis
++
++Fortune Teller usa `JOCKER_TAROT_MULT`, com `amount=1`. `GameState.tarot_usage` é o total de Tarôs usados na run, inclusive antes de comprar o coringa. A ponte retorna esse inteiro em `state.tarot_usage`, lendo `G.GAME.consumeable_usage_total.tarot`, e identifica a origem com `state.tarot_usage_scope="run"`. O catálogo exige esse marcador por `pairplay.api_required_state`; o contador antigo de rodada não é aceito como substituto. O C inclui o incremento do Tarô usado como preparação antes de pontuar e respeita as cópias e a ordem dos coringas. Planetas e Espectrais não incrementam Fortune Teller. O resultado observado é relido após o uso, sem transformar expectativa em contador real. Atualizações do módulo Lua só entram após reabrir o jogo.
+ 
+ Para The Eye, `GameState.forbidden_hands` é uma lista de símbolos de mãos, por exemplo `["PAIR", "TWO_PAIR"]`. O C aplica a proibição ao tipo exato classificado antes da comparação existente; Pair não bloqueia Full House. Royal Flush e Straight Flush compartilham a categoria Straight Flush da regra do jogo. A máscara C correspondente é `Stateg.forbidden_hand_types`; `drs_forbidden_hand_types` a valida na FFI.
+ 
+--- /home/samuel/Área de trabalho/bots/Derisor/human_data/jokers/jokers.json
++++ /home/samuel/Área de trabalho/bots/Derisor/human_data/jokers/jokers.json
+@@ -272,7 +272,17 @@
+     "rarity": "common",
+     "cost": 6,
+     "description": "+1 Mult per card used this run (Currently )",
+-    "unlock_requirement": "Available from start."
++    "unlock_requirement": "Available from start.",
++    "pairplay": {
++      "jocker": {
++        "effect": "JOCKER_TAROT_MULT",
++        "amount": 1
++      },
++      "api_required_state": {
++        "tarot_usage_scope": "run"
++      },
++      "observation": "Uses the public run-wide Tarot usage count, including Tarots used before acquiring this Joker. Tarot preparation increments it before scoring; Planets and Spectrals do not."
++    }
+   },
+   {
+     "name": "Gluttonous Joker",
+--- /home/samuel/Área de trabalho/bots/Derisor/pairplay/README.md
++++ /home/samuel/Área de trabalho/bots/Derisor/pairplay/README.md
+@@ -73,6 +73,10 @@
+ 
+ Castle maps its current `visible_properties.extra.chips` to the existing C flat-chip effect, including zero. `extra.chip_mod` is the discard increment and is not substituted for the accumulated bonus. The next snapshot supplies any actual growth. The current API snapshot does not expose Castle's target suit; the policy does not optimize discards for Castle growth or infer that suit. Blueprint can copy the current chip bonus; debuffs and occupied Joker slots retain their existing handling.
+ 
++Fortune Teller uses the API's run-wide `tarot_usage`, sourced from `G.GAME.consumeable_usage_total.tarot`, with `tarot_usage_scope="run"`. The count includes Tarots used before buying the Joker; `ability.mult` and round counters are not substitutes. C adds one Mult per used Tarot and includes the extra Mult when the immediate preparation uses a Tarot. Planets and Spectrals do not increment this bonus. The catalog requires the scope marker so an older Lua module cannot silently supply zero. Reopen Balatro after installing the updated Lua module; the displayed Joker bonus should match the API count.
++
++The optional legacy BalatroBot transport does not expose this counter and requires an explicit `config.state.tarot_usage` when Fortune Teller is present; it never substitutes zero for an unobserved total. The default Derisor Bridge transport reads the real count automatically.
++
+ ## Temporary The Eye history in the orchestrator
+ 
+ The Eye uses a local record at `.build/pairplay-hand-history.json` (override with `--hand-history PATH`). It records types for the current blind, scoped by endpoint, API session and ante. Start Pairplay before playing the first hand of this boss. It writes a pending type before dispatch, marks the API acknowledgement, and confirms the type when public `hands_played` advances. A bounded run or process restart can resume that pending confirmation. Rejected actions, discards, consumables, and Joker swaps do not add played types.
+--- /home/samuel/Área de trabalho/bots/Derisor/tests/c/extensions_checks.c
++++ /home/samuel/Área de trabalho/bots/Derisor/tests/c/extensions_checks.c
+@@ -267,4 +267,17 @@
+     middle_multiplier_checks();
+     default_planet_checks();
+     space_checks();
+-}
++    Stateg fortune = {.hands=1,.tarot_usage=5};
++    put_card(&fortune,14);
++    Jocker teller = {.effect=JOCKER_TAROT_MULT,.amount=1};
++    Item magician = {.effect=ITEM_LUCKY_TWO};
++    add(&fortune.jockers,&teller,sizeof(teller));
++    add(&fortune.items,&magician,sizeof(magician));
++    Choice use;
++    select_one(&use,0);use.item=0;use.lucky_first=0;
++    assert(evaluate_action(&fortune,&use));
++    close_to(use.stats.expected_score,176);
++    close_to(apply_choice(&fortune,&use,0,0),112);
++    assert(fortune.tarot_usage==6);
++    choice_clear(&use);state_clear(&fortune);
++}
+--- /home/samuel/Área de trabalho/bots/Derisor/tests/test_math_audit.py
++++ /home/samuel/Área de trabalho/bots/Derisor/tests/test_math_audit.py
+@@ -283,5 +283,39 @@
+             self.score(d.GameState(1, [card()], poker_hands={"HIGH_CARD": 32767},
+                                    jockers=[j("Space Joker")]))
+ 
++class FortuneTellerTests(unittest.TestCase):
++    def test_current_run_count_and_blueprint_copy_the_same_bonus(self):
++        state=d.GameState(100,[card()],tarot_usage=5,jockers=[j("Fortune Teller")])
++        self.assertEqual(d.evaluate(state,[0])["evaluation"]["expected_score"],96)
++        copied=replace(state,jockers=[j("Blueprint"),j("Fortune Teller")])
++        self.assertEqual(d.evaluate(copied,[0])["evaluation"]["expected_score"],176)
++        self.assertEqual(d.evaluate(replace(state,tarot_usage=0),[0])["evaluation"]["expected_score"],16)
++
++    def test_tarot_prep_increments_before_score_and_planets_spectrals_do_not(self):
++        state=d.GameState(100,[card()],money=4,tarot_usage=5,jockers=[j("Fortune Teller")])
++        cases=(("ITEM_HERMIT",{},112),("ITEM_PLANET",{},182),("ITEM_BLACK_HOLE",{},182),
++               ("ITEM_RED_SEAL",{"lucky_first":0},162),
++               ("ITEM_GOLD_SEAL",{"lucky_first":0},96))
++        for effect,kwargs,score in cases:
++            with self.subTest(effect=effect):
++                prepared=replace(state,items=[d.Item("item",effect=effect)])
++                stats=d.evaluate(prepared,[0],item=0,**kwargs)["evaluation"]
++                self.assertEqual(stats["expected_score"],score)
++                self.assertEqual(stats["permanent_mult"],1 if effect=="ITEM_HERMIT" else 0)
++        self.assertEqual(state.tarot_usage,5)
++
++    def test_lucky_tarot_and_copies_use_the_updated_count_in_each_outcome(self):
++        state=d.GameState(200,[card()],tarot_usage=5,jockers=[j("Fortune Teller")],
++                          items=[d.Item("magician",effect="ITEM_LUCKY_TWO")])
++        stats=d.evaluate(state,[0],item=0,lucky_first=0)["evaluation"]
++        self.assertEqual(stats["expected_score"],.8*112+.2*432)
++        self.assertAlmostEqual(stats["win_probability"],.2)
++        self.assertEqual(stats["permanent_mult"],1)
++        copied=replace(state,jockers=[j("Blueprint"),j("Fortune Teller")],
++                       items=[d.Item("hermit",effect="ITEM_HERMIT")])
++        stats=d.evaluate(copied,[0],item=0)["evaluation"]
++        self.assertEqual(stats["expected_score"],208)
++        self.assertEqual(stats["permanent_mult"],1)
++
+ IDS = count()
+ 
+--- /home/samuel/.local/share/Steam/steamapps/compatdata/2379780/pfx/drive_c/users/steamuser/AppData/Roaming/Balatro/Mods/derisor-bridge/bridge.lua
++++ /home/samuel/.local/share/Steam/steamapps/compatdata/2379780/pfx/drive_c/users/steamuser/AppData/Roaming/Balatro/Mods/derisor-bridge/bridge.lua
+@@ -688,8 +688,13 @@
+     for key, info in pairs((game and game.hands) or {}) do
+         if type(info) == 'table' and type(info.level) == 'number' then state.poker_hand_levels[tostring(key)] = info.level end
+     end
+-    local tarot_usage = safe_number(current and current.tarot_usage) or safe_number(game and game.tarot_usage)
+-    state.tarot_usage = tarot_usage or 0
++    -- Fortune Teller uses this run-wide counter, including Tarots used before
++    -- the Joker was acquired. Missing totals mean no consumables were used;
++    -- a present malformed counter remains absent for Python to reject.
++    local usage = game and game.consumeable_usage_total
++    if usage == nil then state.tarot_usage = 0
++    elseif type(usage) == 'table' then state.tarot_usage = safe_number(usage.tarot) end
++    state.tarot_usage_scope = 'run'
+     if blind and blind.name == 'The Psychic' and not blind.disabled then state.required_play_count = 5 else state.required_play_count = 0 end
+     return state
+ end
+@@ -708,6 +713,7 @@
+         poker_hand_levels = state.poker_hand_levels, required_play_count = state.required_play_count,
+         hand_limit = state.hand_limit, joker_limit = state.joker_limit,
+         consumable_limit = state.consumable_limit, tarot_usage = state.tarot_usage,
++        tarot_usage_scope = state.tarot_usage_scope,
+         deck_key = state.deck_key, deck_name = state.deck_name,
+     }, actions = actions})
+     if action_signature ~= Bridge.previous_action_signature then
+--- /home/samuel/Área de trabalho/bots/Derisor/pairplay/balatrobot.py
++++ /home/samuel/Área de trabalho/bots/Derisor/pairplay/balatrobot.py
+@@ -363,6 +363,11 @@
+                   items=items, poker_hands=poker_hands, lucky_money_denominator=15,
+                   required_play_count=required_play_count, max_jokers=joker_limit)
+     values.update(state_config)
++    if any(j.effect == "JOCKER_TAROT_MULT" for j in jokers):
++        if "tarot_usage" not in state_config:
++            raise InvalidState("BalatroBot does not expose the run-wide Tarot count for Fortune Teller; "
++                               "set config.state.tarot_usage explicitly")
++        values["tarot_usage"] = _int(values["tarot_usage"], "config.state.tarot_usage", minimum=0)
+ 
+     # Preserve only the count of the remaining deck. The cards array can contain
+     # ordered future identities; its contents and API seed are deliberately
+--- /home/samuel/Área de trabalho/bots/Derisor/tests/test_balatrobot.py
++++ /home/samuel/Área de trabalho/bots/Derisor/tests/test_balatrobot.py
+@@ -51,6 +51,16 @@
+ 
+ 
+ class BalatroBotAdapterTests(unittest.TestCase):
++    def test_fortune_legacy_transport_requires_explicit_tarot_total(self):
++        api=game_state()
++        api["jokers"]=area([{"id":18,"label":"Fortune Teller","set":"JOKER",
++            "value":{"effect":"+5 Mult"},"modifier":{},"cost":{"sell":3}}],5)
++        with self.assertRaisesRegex(InvalidState,"tarot_usage"):
++            to_engine_state(api)
++        state,_=to_engine_state(api,{"state":{"tarot_usage":5}})
++        self.assertEqual(state.tarot_usage,5)
++        with self.assertRaises(InvalidState):
++            to_engine_state(api,{"state":{"tarot_usage":True}})
+     def test_state_conversion_filters_seed_future_blinds_and_ordered_deck(self):
+         api = game_state()
+         state, context = to_engine_state(api)
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/fixtures/fortune-teller-api.json
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/fixtures/fortune-teller-api.json
+@@ -0,0 +1,1763 @@
++{
++  "before": {
++    "action_revision": 4,
++    "actions_available": [
++      {
++        "choices": [],
++        "parameters": {
++          "cards": {
++            "item_ids": [
++              "hand:766",
++              "hand:775",
++              "hand:784",
++              "hand:793",
++              "hand:802",
++              "hand:811",
++              "hand:820",
++              "hand:829",
++              "hand:838"
++            ],
++            "maximum": 5,
++            "minimum": 1,
++            "type": "array"
++          }
++        },
++        "preconditions": [
++          "selection is validated with the same game callback used by the Play button"
++        ],
++        "type": "play_cards"
++      },
++      {
++        "choices": [],
++        "parameters": {
++          "cards": {
++            "item_ids": [
++              "hand:766",
++              "hand:775",
++              "hand:784",
++              "hand:793",
++              "hand:802",
++              "hand:811",
++              "hand:820",
++              "hand:829",
++              "hand:838"
++            ],
++            "maximum": 9,
++            "minimum": 1,
++            "type": "array"
++          }
++        },
++        "preconditions": [
++          "requires at least one discard and an unused discard"
++        ],
++        "type": "discard_cards"
++      },
++      {
++        "choices": [],
++        "parameters": {
++          "cards": {
++            "item_ids": [
++              "hand:766",
++              "hand:775",
++              "hand:784",
++              "hand:793",
++              "hand:802",
++              "hand:811",
++              "hand:820",
++              "hand:829",
++              "hand:838"
++            ],
++            "maximum": 5,
++            "minimum": 0,
++            "type": "array"
++          }
++        },
++        "preconditions": [
++          "changes only the current visible selection"
++        ],
++        "type": "select_cards"
++      },
++      {
++        "choices": [
++          {
++            "id": "consumables:353",
++            "name": "Justice",
++            "required_selection": 1
++          }
++        ],
++        "parameters": {
++          "cards": {
++            "item_ids": [
++              "hand:766",
++              "hand:775",
++              "hand:784",
++              "hand:793",
++              "hand:802",
++              "hand:811",
++              "hand:820",
++              "hand:829",
++              "hand:838"
++            ],
++            "optional": true,
++            "type": "array"
++          },
++          "id": {
++            "item_ids": [
++              {
++                "id": "consumables:353",
++                "name": "Justice",
++                "required_selection": 1
++              }
++            ],
++            "type": "string"
++          }
++        },
++        "preconditions": [
++          "each item is checked by Card:can_use_consumeable before execution"
++        ],
++        "type": "use_consumable"
++      },
++      {
++        "choices": [],
++        "parameters": {
++          "area": "hand",
++          "order": [
++            "hand:766",
++            "hand:775",
++            "hand:784",
++            "hand:793",
++            "hand:802",
++            "hand:811",
++            "hand:820",
++            "hand:829",
++            "hand:838"
++          ]
++        },
++        "preconditions": [
++          "order is a complete permutation of current hand IDs"
++        ],
++        "type": "reorder_cards"
++      },
++      {
++        "choices": [],
++        "parameters": {
++          "order": [
++            "jokers:321",
++            "jokers:329",
++            "jokers:337",
++            "jokers:345"
++          ]
++        },
++        "preconditions": [
++          "order is a complete permutation of owned jokers"
++        ],
++        "type": "reorder_jokers"
++      }
++    ],
++    "bridge_version": "1.0.0",
++    "connected": true,
++    "diagnostics": {
++      "errors": 0,
++      "loaded": true
++    },
++    "schema_version": 1,
++    "session_id": "8aacc53222222116d9dfe229c89e6425",
++    "state": {
++      "ante": 5,
++      "bankruptcy_floor": 0,
++      "blind": {
++        "block_play": false,
++        "boss": false,
++        "debuff_text": "",
++        "disabled": false,
++        "name": "Big Blind",
++        "on_deck": "Big",
++        "score": 0,
++        "target_score": 16500
++      },
++      "busy": false,
++      "consumable_limit": 2,
++      "consumables": [
++        {
++          "area": "consumables",
++          "center_key": "c_justice",
++          "chips": 0,
++          "cost": 3,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "consumables:353",
++          "index": 0,
++          "name": "Justice",
++          "perishable": false,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Tarot",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        }
++      ],
++      "deck_count": 45,
++      "deck_key": "b_blue",
++      "deck_name": "Blue Deck",
++      "discard_count": 0,
++      "discards_left": 4,
++      "discards_used": 0,
++      "hand": [
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 11,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:766",
++          "index": 0,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "Ace",
++          "rank_id": 14,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Spades",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 10,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:775",
++          "index": 1,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "King",
++          "rank_id": 13,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Hearts",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 10,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:784",
++          "index": 2,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "Queen",
++          "rank_id": 12,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Hearts",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 9,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:793",
++          "index": 3,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "9",
++          "rank_id": 9,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Clubs",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 6,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:802",
++          "index": 4,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "6",
++          "rank_id": 6,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Clubs",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 6,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:811",
++          "index": 5,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "6",
++          "rank_id": 6,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Diamonds",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 5,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:820",
++          "index": 6,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "5",
++          "rank_id": 5,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Diamonds",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 4,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:829",
++          "index": 7,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "4",
++          "rank_id": 4,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Hearts",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 3,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:838",
++          "index": 8,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "3",
++          "rank_id": 3,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Clubs",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        }
++      ],
++      "hand_limit": 9,
++      "hand_score": {
++        "chips": 0,
++        "mult": 0,
++        "name": ""
++      },
++      "hands_left": 6,
++      "hands_played": 0,
++      "joker_limit": 5,
++      "jokers": [
++        {
++          "area": "jokers",
++          "center_key": "j_swashbuckler",
++          "chips": 0,
++          "cost": 4,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "jokers:321",
++          "index": 0,
++          "name": "Swashbuckler",
++          "perishable": false,
++          "rental": false,
++          "sell_value": 2,
++          "set": "Joker",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 9,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "jokers",
++          "center_key": "j_fortune_teller",
++          "chips": 0,
++          "cost": 6,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "jokers:329",
++          "index": 1,
++          "name": "Fortune Teller",
++          "perishable": false,
++          "rental": false,
++          "sell_value": 3,
++          "set": "Joker",
++          "visible_properties": {
++            "d_size": 0,
++            "extra": 1,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "jokers",
++          "center_key": "j_gros_michel",
++          "chips": 0,
++          "cost": 5,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "jokers:337",
++          "index": 2,
++          "name": "Gros Michel",
++          "perishable": false,
++          "rental": false,
++          "sell_value": 2,
++          "set": "Joker",
++          "visible_properties": {
++            "d_size": 0,
++            "extra": {
++              "mult": 15,
++              "odds": 6
++            },
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "jokers",
++          "center_key": "j_stencil",
++          "chips": 0,
++          "cost": 8,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "jokers:345",
++          "index": 3,
++          "name": "Joker Stencil",
++          "perishable": false,
++          "rental": false,
++          "sell_value": 4,
++          "set": "Joker",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 2
++          }
++        }
++      ],
++      "modifiers": {},
++      "money": 1,
++      "pack": {
++        "cards": [],
++        "choices_left": 1
++      },
++      "phase": "SELECTING_HAND",
++      "play_count": 0,
++      "poker_hand_levels": {
++        "Five of a Kind": 1,
++        "Flush": 1,
++        "Flush Five": 1,
++        "Flush House": 1,
++        "Four of a Kind": 2,
++        "Full House": 4,
++        "High Card": 1,
++        "Pair": 1,
++        "Straight": 3,
++        "Straight Flush": 1,
++        "Three of a Kind": 1,
++        "Two Pair": 2
++      },
++      "remaining_deck_counts": [
++        {
++          "count": 1,
++          "rank_id": 2,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 2,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 2,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 2,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 3,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 3,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 3,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 4,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 4,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 2,
++          "rank_id": 4,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 5,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 5,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 5,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 6,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 6,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 7,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 7,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 7,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 7,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 8,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 8,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 8,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 8,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 9,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 9,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 9,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 10,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 10,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 10,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 10,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 2,
++          "rank_id": 11,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 11,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 11,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 11,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 12,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 12,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 12,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 13,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 13,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 13,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 14,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 14,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 14,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        }
++      ],
++      "required_play_count": 0,
++      "selected_cards": [],
++      "shop": {
++        "boosters": [],
++        "consumables": [],
++        "jokers": [],
++        "vouchers": []
++      },
++      "stage": "RUN",
++      "state_complete": true,
++      "tarot_usage": 5,
++      "tarot_usage_scope": "run",
++      "tutorial_complete": true,
++      "vouchers": [
++        {
++          "id": "v_grabber",
++          "name": "Grabber"
++        },
++        {
++          "id": "v_magic_trick",
++          "name": "Magic Trick"
++        },
++        {
++          "id": "v_paint_brush",
++          "name": "Paint Brush"
++        },
++        {
++          "id": "v_wasteful",
++          "name": "Wasteful"
++        }
++      ]
++    },
++    "state_revision": 4,
++    "updated_at": "2026-10-25T04:04:13Z",
++    "updated_unix": 1792901053
++  },
++  "after": {
++    "action_revision": 8,
++    "actions_available": [
++      {
++        "choices": [],
++        "parameters": {
++          "cards": {
++            "item_ids": [
++              "hand:766",
++              "hand:775",
++              "hand:784",
++              "hand:793",
++              "hand:802",
++              "hand:811",
++              "hand:820",
++              "hand:829",
++              "hand:838"
++            ],
++            "maximum": 5,
++            "minimum": 1,
++            "type": "array"
++          }
++        },
++        "preconditions": [
++          "selection is validated with the same game callback used by the Play button"
++        ],
++        "type": "play_cards"
++      },
++      {
++        "choices": [],
++        "parameters": {
++          "cards": {
++            "item_ids": [
++              "hand:766",
++              "hand:775",
++              "hand:784",
++              "hand:793",
++              "hand:802",
++              "hand:811",
++              "hand:820",
++              "hand:829",
++              "hand:838"
++            ],
++            "maximum": 9,
++            "minimum": 1,
++            "type": "array"
++          }
++        },
++        "preconditions": [
++          "requires at least one discard and an unused discard"
++        ],
++        "type": "discard_cards"
++      },
++      {
++        "choices": [],
++        "parameters": {
++          "cards": {
++            "item_ids": [
++              "hand:766",
++              "hand:775",
++              "hand:784",
++              "hand:793",
++              "hand:802",
++              "hand:811",
++              "hand:820",
++              "hand:829",
++              "hand:838"
++            ],
++            "maximum": 5,
++            "minimum": 0,
++            "type": "array"
++          }
++        },
++        "preconditions": [
++          "changes only the current visible selection"
++        ],
++        "type": "select_cards"
++      },
++      {
++        "choices": [],
++        "parameters": {
++          "area": "hand",
++          "order": [
++            "hand:766",
++            "hand:775",
++            "hand:784",
++            "hand:793",
++            "hand:802",
++            "hand:811",
++            "hand:820",
++            "hand:829",
++            "hand:838"
++          ]
++        },
++        "preconditions": [
++          "order is a complete permutation of current hand IDs"
++        ],
++        "type": "reorder_cards"
++      },
++      {
++        "choices": [],
++        "parameters": {
++          "order": [
++            "jokers:321",
++            "jokers:329",
++            "jokers:337",
++            "jokers:345"
++          ]
++        },
++        "preconditions": [
++          "order is a complete permutation of owned jokers"
++        ],
++        "type": "reorder_jokers"
++      }
++    ],
++    "bridge_version": "1.0.0",
++    "connected": true,
++    "diagnostics": {
++      "errors": 0,
++      "loaded": true
++    },
++    "schema_version": 1,
++    "session_id": "8aacc53222222116d9dfe229c89e6425",
++    "state": {
++      "ante": 5,
++      "bankruptcy_floor": 0,
++      "blind": {
++        "block_play": false,
++        "boss": false,
++        "debuff_text": "",
++        "disabled": false,
++        "name": "Big Blind",
++        "on_deck": "Big",
++        "score": 0,
++        "target_score": 16500
++      },
++      "busy": false,
++      "consumable_limit": 2,
++      "consumables": [],
++      "deck_count": 45,
++      "deck_key": "b_blue",
++      "deck_name": "Blue Deck",
++      "discard_count": 0,
++      "discards_left": 4,
++      "discards_used": 0,
++      "hand": [
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 11,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:766",
++          "index": 0,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "Ace",
++          "rank_id": 14,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Spades",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 10,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:775",
++          "index": 1,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "King",
++          "rank_id": 13,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Hearts",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 10,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:784",
++          "index": 2,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "Queen",
++          "rank_id": 12,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Hearts",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 9,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:793",
++          "index": 3,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "9",
++          "rank_id": 9,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Clubs",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "m_glass",
++          "chips": 6,
++          "cost": 1,
++          "debuffed": false,
++          "enhancement_key": "m_glass",
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:802",
++          "index": 4,
++          "name": "Glass Card",
++          "perishable": false,
++          "rank": "6",
++          "rank_id": 6,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Enhanced",
++          "suit": "Clubs",
++          "visible_properties": {
++            "d_size": 0,
++            "extra": 4,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 2
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 6,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:811",
++          "index": 5,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "6",
++          "rank_id": 6,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Diamonds",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 5,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:820",
++          "index": 6,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "5",
++          "rank_id": 5,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Diamonds",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 4,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:829",
++          "index": 7,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "4",
++          "rank_id": 4,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Hearts",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "hand",
++          "center_key": "c_base",
++          "chips": 3,
++          "cost": 1,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "hand:838",
++          "index": 8,
++          "name": "ERROR",
++          "perishable": false,
++          "rank": "3",
++          "rank_id": 3,
++          "rental": false,
++          "sell_value": 1,
++          "set": "Default",
++          "suit": "Clubs",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        }
++      ],
++      "hand_limit": 9,
++      "hand_score": {
++        "chips": 0,
++        "mult": 0,
++        "name": ""
++      },
++      "hands_left": 6,
++      "hands_played": 0,
++      "joker_limit": 5,
++      "jokers": [
++        {
++          "area": "jokers",
++          "center_key": "j_swashbuckler",
++          "chips": 0,
++          "cost": 4,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "jokers:321",
++          "index": 0,
++          "name": "Swashbuckler",
++          "perishable": false,
++          "rental": false,
++          "sell_value": 2,
++          "set": "Joker",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 9,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "jokers",
++          "center_key": "j_fortune_teller",
++          "chips": 0,
++          "cost": 6,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "jokers:329",
++          "index": 1,
++          "name": "Fortune Teller",
++          "perishable": false,
++          "rental": false,
++          "sell_value": 3,
++          "set": "Joker",
++          "visible_properties": {
++            "d_size": 0,
++            "extra": 1,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "jokers",
++          "center_key": "j_gros_michel",
++          "chips": 0,
++          "cost": 5,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "jokers:337",
++          "index": 2,
++          "name": "Gros Michel",
++          "perishable": false,
++          "rental": false,
++          "sell_value": 2,
++          "set": "Joker",
++          "visible_properties": {
++            "d_size": 0,
++            "extra": {
++              "mult": 15,
++              "odds": 6
++            },
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 1
++          }
++        },
++        {
++          "area": "jokers",
++          "center_key": "j_stencil",
++          "chips": 0,
++          "cost": 8,
++          "debuffed": false,
++          "eternal": false,
++          "highlighted": false,
++          "id": "jokers:345",
++          "index": 3,
++          "name": "Joker Stencil",
++          "perishable": false,
++          "rental": false,
++          "sell_value": 4,
++          "set": "Joker",
++          "visible_properties": {
++            "d_size": 0,
++            "h_mult": 0,
++            "h_size": 0,
++            "mult": 0,
++            "p_dollars": 0,
++            "perma_bonus": 0,
++            "t_mult": 0,
++            "x_mult": 2
++          }
++        }
++      ],
++      "modifiers": {},
++      "money": 1,
++      "pack": {
++        "cards": [],
++        "choices_left": 1
++      },
++      "phase": "SELECTING_HAND",
++      "play_count": 0,
++      "poker_hand_levels": {
++        "Five of a Kind": 1,
++        "Flush": 1,
++        "Flush Five": 1,
++        "Flush House": 1,
++        "Four of a Kind": 2,
++        "Full House": 4,
++        "High Card": 1,
++        "Pair": 1,
++        "Straight": 3,
++        "Straight Flush": 1,
++        "Three of a Kind": 1,
++        "Two Pair": 2
++      },
++      "remaining_deck_counts": [
++        {
++          "count": 1,
++          "rank_id": 2,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 2,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 2,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 2,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 3,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 3,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 3,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 4,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 4,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 2,
++          "rank_id": 4,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 5,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 5,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 5,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 6,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 6,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 7,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 7,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 7,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 7,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 8,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 8,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 8,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 8,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 9,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 9,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 9,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 10,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 10,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 10,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 10,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 2,
++          "rank_id": 11,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 11,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 11,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 11,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 12,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 12,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 12,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 13,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 13,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        },
++        {
++          "count": 1,
++          "rank_id": 13,
++          "stone_count": 0,
++          "suit": "Spades"
++        },
++        {
++          "count": 1,
++          "rank_id": 14,
++          "stone_count": 0,
++          "suit": "Hearts"
++        },
++        {
++          "count": 1,
++          "rank_id": 14,
++          "stone_count": 0,
++          "suit": "Clubs"
++        },
++        {
++          "count": 1,
++          "rank_id": 14,
++          "stone_count": 0,
++          "suit": "Diamonds"
++        }
++      ],
++      "required_play_count": 0,
++      "selected_cards": [],
++      "shop": {
++        "boosters": [],
++        "consumables": [],
++        "jokers": [],
++        "vouchers": []
++      },
++      "stage": "RUN",
++      "state_complete": true,
++      "tarot_usage": 6,
++      "tarot_usage_scope": "run",
++      "tutorial_complete": true,
++      "vouchers": [
++        {
++          "id": "v_grabber",
++          "name": "Grabber"
++        },
++        {
++          "id": "v_magic_trick",
++          "name": "Magic Trick"
++        },
++        {
++          "id": "v_paint_brush",
++          "name": "Paint Brush"
++        },
++        {
++          "id": "v_wasteful",
++          "name": "Wasteful"
++        }
++      ]
++    },
++    "state_revision": 10,
++    "updated_at": "2026-10-25T04:06:08Z",
++    "updated_unix": 1792901168
++  }
++}

@@ -1,0 +1,2648 @@
+{
+  "before": {
+    "action_revision": 3744,
+    "actions_available": [
+      {
+        "choices": [],
+        "parameters": {
+          "cards": {
+            "item_ids": [
+              "hand:130066",
+              "hand:129976",
+              "hand:130101",
+              "hand:130096",
+              "hand:129901",
+              "hand:129966",
+              "hand:130026",
+              "hand:129896"
+            ],
+            "maximum": 5,
+            "minimum": 1,
+            "type": "array"
+          }
+        },
+        "preconditions": [
+          "selection is validated with the same game callback used by the Play button"
+        ],
+        "type": "play_cards"
+      },
+      {
+        "choices": [],
+        "parameters": {
+          "cards": {
+            "item_ids": [
+              "hand:130066",
+              "hand:129976",
+              "hand:130101",
+              "hand:130096",
+              "hand:129901",
+              "hand:129966",
+              "hand:130026",
+              "hand:129896"
+            ],
+            "maximum": 8,
+            "minimum": 1,
+            "type": "array"
+          }
+        },
+        "preconditions": [
+          "requires at least one discard and an unused discard"
+        ],
+        "type": "discard_cards"
+      },
+      {
+        "choices": [],
+        "parameters": {
+          "cards": {
+            "item_ids": [
+              "hand:130066",
+              "hand:129976",
+              "hand:130101",
+              "hand:130096",
+              "hand:129901",
+              "hand:129966",
+              "hand:130026",
+              "hand:129896"
+            ],
+            "maximum": 5,
+            "minimum": 0,
+            "type": "array"
+          }
+        },
+        "preconditions": [
+          "changes only the current visible selection"
+        ],
+        "type": "select_cards"
+      },
+      {
+        "choices": [],
+        "parameters": {
+          "area": "hand",
+          "order": [
+            "hand:130066",
+            "hand:129976",
+            "hand:130101",
+            "hand:130096",
+            "hand:129901",
+            "hand:129966",
+            "hand:130026",
+            "hand:129896"
+          ]
+        },
+        "preconditions": [
+          "order is a complete permutation of current hand IDs"
+        ],
+        "type": "reorder_cards"
+      }
+    ],
+    "bridge_version": "1.0.0",
+    "connected": true,
+    "diagnostics": {
+      "errors": 0,
+      "loaded": true
+    },
+    "schema_version": 1,
+    "session_id": "211535e2ce8ec4cc7136e7620768625a",
+    "state": {
+      "ante": 1,
+      "bankruptcy_floor": 0,
+      "blind": {
+        "block_play": false,
+        "boss": false,
+        "debuff_text": "",
+        "disabled": false,
+        "name": "Small Blind",
+        "on_deck": "Small",
+        "score": 0,
+        "target_score": 300
+      },
+      "busy": false,
+      "consumable_limit": 2,
+      "consumables": [],
+      "deck_count": 44,
+      "discard_count": 0,
+      "discards_left": 4,
+      "discards_used": 0,
+      "hand": [
+        {
+          "area": "hand",
+          "center_key": "c_base",
+          "chips": 11,
+          "cost": 1,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "hand:130066",
+          "index": 0,
+          "name": "ERROR",
+          "perishable": false,
+          "rank": "Ace",
+          "rank_id": 14,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Default",
+          "suit": "Hearts",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "hand",
+          "center_key": "c_base",
+          "chips": 5,
+          "cost": 1,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "hand:129976",
+          "index": 1,
+          "name": "ERROR",
+          "perishable": false,
+          "rank": "5",
+          "rank_id": 5,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Default",
+          "suit": "Diamonds",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "hand",
+          "center_key": "c_base",
+          "chips": 4,
+          "cost": 1,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "hand:130101",
+          "index": 2,
+          "name": "ERROR",
+          "perishable": false,
+          "rank": "4",
+          "rank_id": 4,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Default",
+          "suit": "Spades",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "hand",
+          "center_key": "c_base",
+          "chips": 3,
+          "cost": 1,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "hand:130096",
+          "index": 3,
+          "name": "ERROR",
+          "perishable": false,
+          "rank": "3",
+          "rank_id": 3,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Default",
+          "suit": "Spades",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "hand",
+          "center_key": "c_base",
+          "chips": 3,
+          "cost": 1,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "hand:129901",
+          "index": 4,
+          "name": "ERROR",
+          "perishable": false,
+          "rank": "3",
+          "rank_id": 3,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Default",
+          "suit": "Clubs",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "hand",
+          "center_key": "c_base",
+          "chips": 3,
+          "cost": 1,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "hand:129966",
+          "index": 5,
+          "name": "ERROR",
+          "perishable": false,
+          "rank": "3",
+          "rank_id": 3,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Default",
+          "suit": "Diamonds",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "hand",
+          "center_key": "c_base",
+          "chips": 2,
+          "cost": 1,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "hand:130026",
+          "index": 6,
+          "name": "ERROR",
+          "perishable": false,
+          "rank": "2",
+          "rank_id": 2,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Default",
+          "suit": "Hearts",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "hand",
+          "center_key": "c_base",
+          "chips": 2,
+          "cost": 1,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "hand:129896",
+          "index": 7,
+          "name": "ERROR",
+          "perishable": false,
+          "rank": "2",
+          "rank_id": 2,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Default",
+          "suit": "Clubs",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        }
+      ],
+      "hand_limit": 8,
+      "hand_score": {
+        "chips": 0,
+        "mult": 0,
+        "name": ""
+      },
+      "hands_left": 4,
+      "hands_played": 0,
+      "joker_limit": 5,
+      "jokers": [],
+      "modifiers": {
+        "no_blind_reward": {
+          "Small": true
+        }
+      },
+      "money": 4,
+      "pack": {
+        "cards": [],
+        "choices_left": 0
+      },
+      "phase": "SELECTING_HAND",
+      "play_count": 0,
+      "poker_hand_levels": {
+        "Five of a Kind": 1,
+        "Flush": 1,
+        "Flush Five": 1,
+        "Flush House": 1,
+        "Four of a Kind": 1,
+        "Full House": 1,
+        "High Card": 1,
+        "Pair": 1,
+        "Straight": 1,
+        "Straight Flush": 1,
+        "Three of a Kind": 1,
+        "Two Pair": 1
+      },
+      "required_play_count": 0,
+      "selected_cards": [],
+      "shop": {
+        "boosters": [],
+        "consumables": [],
+        "jokers": [],
+        "vouchers": []
+      },
+      "stage": "RUN",
+      "state_complete": true,
+      "tarot_usage": 0,
+      "tutorial_complete": true,
+      "vouchers": []
+    },
+    "state_revision": 5168,
+    "updated_at": "2026-10-25T00:58:26Z",
+    "updated_unix": 1792889906
+  },
+  "checks": [
+    {
+      "label": "rank",
+      "snapshot": {
+        "action_revision": 3745,
+        "actions_available": [
+          {
+            "choices": [],
+            "parameters": {
+              "cards": {
+                "item_ids": [
+                  "hand:130066",
+                  "hand:129976",
+                  "hand:130101",
+                  "hand:129901",
+                  "hand:129966",
+                  "hand:130096",
+                  "hand:130026",
+                  "hand:129896"
+                ],
+                "maximum": 5,
+                "minimum": 1,
+                "type": "array"
+              }
+            },
+            "preconditions": [
+              "selection is validated with the same game callback used by the Play button"
+            ],
+            "type": "play_cards"
+          },
+          {
+            "choices": [],
+            "parameters": {
+              "cards": {
+                "item_ids": [
+                  "hand:130066",
+                  "hand:129976",
+                  "hand:130101",
+                  "hand:129901",
+                  "hand:129966",
+                  "hand:130096",
+                  "hand:130026",
+                  "hand:129896"
+                ],
+                "maximum": 8,
+                "minimum": 1,
+                "type": "array"
+              }
+            },
+            "preconditions": [
+              "requires at least one discard and an unused discard"
+            ],
+            "type": "discard_cards"
+          },
+          {
+            "choices": [],
+            "parameters": {
+              "cards": {
+                "item_ids": [
+                  "hand:130066",
+                  "hand:129976",
+                  "hand:130101",
+                  "hand:129901",
+                  "hand:129966",
+                  "hand:130096",
+                  "hand:130026",
+                  "hand:129896"
+                ],
+                "maximum": 5,
+                "minimum": 0,
+                "type": "array"
+              }
+            },
+            "preconditions": [
+              "changes only the current visible selection"
+            ],
+            "type": "select_cards"
+          },
+          {
+            "choices": [],
+            "parameters": {
+              "area": "hand",
+              "order": [
+                "hand:130066",
+                "hand:129976",
+                "hand:130101",
+                "hand:129901",
+                "hand:129966",
+                "hand:130096",
+                "hand:130026",
+                "hand:129896"
+              ]
+            },
+            "preconditions": [
+              "order is a complete permutation of current hand IDs"
+            ],
+            "type": "reorder_cards"
+          }
+        ],
+        "bridge_version": "1.0.0",
+        "connected": true,
+        "diagnostics": {
+          "errors": 0,
+          "loaded": true
+        },
+        "schema_version": 1,
+        "session_id": "211535e2ce8ec4cc7136e7620768625a",
+        "state": {
+          "ante": 1,
+          "bankruptcy_floor": 0,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Small Blind",
+            "on_deck": "Small",
+            "score": 0,
+            "target_score": 300
+          },
+          "busy": false,
+          "consumable_limit": 2,
+          "consumables": [],
+          "deck_count": 44,
+          "discard_count": 0,
+          "discards_left": 4,
+          "discards_used": 0,
+          "hand": [
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 11,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130066",
+              "index": 0,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "Ace",
+              "rank_id": 14,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 5,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129976",
+              "index": 1,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "5",
+              "rank_id": 5,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 4,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130101",
+              "index": 2,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "4",
+              "rank_id": 4,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129901",
+              "index": 3,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129966",
+              "index": 4,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130096",
+              "index": 5,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130026",
+              "index": 6,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129896",
+              "index": 7,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            }
+          ],
+          "hand_limit": 8,
+          "hand_score": {
+            "chips": 0,
+            "mult": 0,
+            "name": ""
+          },
+          "hands_left": 4,
+          "hands_played": 0,
+          "joker_limit": 5,
+          "jokers": [],
+          "modifiers": {
+            "no_blind_reward": {
+              "Small": true
+            }
+          },
+          "money": 4,
+          "pack": {
+            "cards": [],
+            "choices_left": 0
+          },
+          "phase": "SELECTING_HAND",
+          "play_count": 0,
+          "poker_hand_levels": {
+            "Five of a Kind": 1,
+            "Flush": 1,
+            "Flush Five": 1,
+            "Flush House": 1,
+            "Four of a Kind": 1,
+            "Full House": 1,
+            "High Card": 1,
+            "Pair": 1,
+            "Straight": 1,
+            "Straight Flush": 1,
+            "Three of a Kind": 1,
+            "Two Pair": 1
+          },
+          "required_play_count": 0,
+          "selected_cards": [],
+          "shop": {
+            "boosters": [],
+            "consumables": [],
+            "jokers": [],
+            "vouchers": []
+          },
+          "stage": "RUN",
+          "state_complete": true,
+          "tarot_usage": 0,
+          "tutorial_complete": true,
+          "vouchers": []
+        },
+        "state_revision": 5169,
+        "updated_at": "2026-10-25T00:58:26Z",
+        "updated_unix": 1792889906
+      },
+      "result": {
+        "schema_version": 1,
+        "request_id": "e4c57961b40b89d4438efce8ed899727",
+        "status": "completed",
+        "ok": true,
+        "action": {
+          "area": "hand",
+          "order": [
+            "hand:130066",
+            "hand:129976",
+            "hand:130101",
+            "hand:129901",
+            "hand:129966",
+            "hand:130096",
+            "hand:130026",
+            "hand:129896"
+          ],
+          "type": "reorder_cards"
+        },
+        "message": "order applied",
+        "state_revision_before": 5168,
+        "action_revision_before": 3744,
+        "state_revision_after": 5169,
+        "action_revision_after": 3745,
+        "game_state": {
+          "ante": 1,
+          "bankruptcy_floor": 0,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Small Blind",
+            "on_deck": "Small",
+            "score": 0,
+            "target_score": 300
+          },
+          "busy": false,
+          "consumable_limit": 2,
+          "consumables": [],
+          "deck_count": 44,
+          "discard_count": 0,
+          "discards_left": 4,
+          "discards_used": 0,
+          "hand": [
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 11,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130066",
+              "index": 0,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "Ace",
+              "rank_id": 14,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 5,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129976",
+              "index": 1,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "5",
+              "rank_id": 5,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 4,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130101",
+              "index": 2,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "4",
+              "rank_id": 4,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129901",
+              "index": 3,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129966",
+              "index": 4,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130096",
+              "index": 5,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130026",
+              "index": 6,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129896",
+              "index": 7,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            }
+          ],
+          "hand_limit": 8,
+          "hand_score": {
+            "chips": 0,
+            "mult": 0,
+            "name": ""
+          },
+          "hands_left": 4,
+          "hands_played": 0,
+          "joker_limit": 5,
+          "jokers": [],
+          "modifiers": {
+            "no_blind_reward": {
+              "Small": true
+            }
+          },
+          "money": 4,
+          "pack": {
+            "cards": [],
+            "choices_left": 0
+          },
+          "phase": "SELECTING_HAND",
+          "play_count": 0,
+          "poker_hand_levels": {
+            "Five of a Kind": 1,
+            "Flush": 1,
+            "Flush Five": 1,
+            "Flush House": 1,
+            "Four of a Kind": 1,
+            "Full House": 1,
+            "High Card": 1,
+            "Pair": 1,
+            "Straight": 1,
+            "Straight Flush": 1,
+            "Three of a Kind": 1,
+            "Two Pair": 1
+          },
+          "required_play_count": 0,
+          "selected_cards": [],
+          "shop": {
+            "boosters": [],
+            "consumables": [],
+            "jokers": [],
+            "vouchers": []
+          },
+          "stage": "RUN",
+          "state_complete": true,
+          "tarot_usage": 0,
+          "tutorial_complete": true,
+          "vouchers": []
+        }
+      }
+    },
+    {
+      "label": "suit",
+      "snapshot": {
+        "action_revision": 3746,
+        "actions_available": [
+          {
+            "choices": [],
+            "parameters": {
+              "cards": {
+                "item_ids": [
+                  "hand:130066",
+                  "hand:130026",
+                  "hand:129901",
+                  "hand:129896",
+                  "hand:129976",
+                  "hand:129966",
+                  "hand:130101",
+                  "hand:130096"
+                ],
+                "maximum": 5,
+                "minimum": 1,
+                "type": "array"
+              }
+            },
+            "preconditions": [
+              "selection is validated with the same game callback used by the Play button"
+            ],
+            "type": "play_cards"
+          },
+          {
+            "choices": [],
+            "parameters": {
+              "cards": {
+                "item_ids": [
+                  "hand:130066",
+                  "hand:130026",
+                  "hand:129901",
+                  "hand:129896",
+                  "hand:129976",
+                  "hand:129966",
+                  "hand:130101",
+                  "hand:130096"
+                ],
+                "maximum": 8,
+                "minimum": 1,
+                "type": "array"
+              }
+            },
+            "preconditions": [
+              "requires at least one discard and an unused discard"
+            ],
+            "type": "discard_cards"
+          },
+          {
+            "choices": [],
+            "parameters": {
+              "cards": {
+                "item_ids": [
+                  "hand:130066",
+                  "hand:130026",
+                  "hand:129901",
+                  "hand:129896",
+                  "hand:129976",
+                  "hand:129966",
+                  "hand:130101",
+                  "hand:130096"
+                ],
+                "maximum": 5,
+                "minimum": 0,
+                "type": "array"
+              }
+            },
+            "preconditions": [
+              "changes only the current visible selection"
+            ],
+            "type": "select_cards"
+          },
+          {
+            "choices": [],
+            "parameters": {
+              "area": "hand",
+              "order": [
+                "hand:130066",
+                "hand:130026",
+                "hand:129901",
+                "hand:129896",
+                "hand:129976",
+                "hand:129966",
+                "hand:130101",
+                "hand:130096"
+              ]
+            },
+            "preconditions": [
+              "order is a complete permutation of current hand IDs"
+            ],
+            "type": "reorder_cards"
+          }
+        ],
+        "bridge_version": "1.0.0",
+        "connected": true,
+        "diagnostics": {
+          "errors": 0,
+          "loaded": true
+        },
+        "schema_version": 1,
+        "session_id": "211535e2ce8ec4cc7136e7620768625a",
+        "state": {
+          "ante": 1,
+          "bankruptcy_floor": 0,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Small Blind",
+            "on_deck": "Small",
+            "score": 0,
+            "target_score": 300
+          },
+          "busy": false,
+          "consumable_limit": 2,
+          "consumables": [],
+          "deck_count": 44,
+          "discard_count": 0,
+          "discards_left": 4,
+          "discards_used": 0,
+          "hand": [
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 11,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130066",
+              "index": 0,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "Ace",
+              "rank_id": 14,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130026",
+              "index": 1,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129901",
+              "index": 2,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129896",
+              "index": 3,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 5,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129976",
+              "index": 4,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "5",
+              "rank_id": 5,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129966",
+              "index": 5,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 4,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130101",
+              "index": 6,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "4",
+              "rank_id": 4,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130096",
+              "index": 7,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            }
+          ],
+          "hand_limit": 8,
+          "hand_score": {
+            "chips": 0,
+            "mult": 0,
+            "name": ""
+          },
+          "hands_left": 4,
+          "hands_played": 0,
+          "joker_limit": 5,
+          "jokers": [],
+          "modifiers": {
+            "no_blind_reward": {
+              "Small": true
+            }
+          },
+          "money": 4,
+          "pack": {
+            "cards": [],
+            "choices_left": 0
+          },
+          "phase": "SELECTING_HAND",
+          "play_count": 0,
+          "poker_hand_levels": {
+            "Five of a Kind": 1,
+            "Flush": 1,
+            "Flush Five": 1,
+            "Flush House": 1,
+            "Four of a Kind": 1,
+            "Full House": 1,
+            "High Card": 1,
+            "Pair": 1,
+            "Straight": 1,
+            "Straight Flush": 1,
+            "Three of a Kind": 1,
+            "Two Pair": 1
+          },
+          "required_play_count": 0,
+          "selected_cards": [],
+          "shop": {
+            "boosters": [],
+            "consumables": [],
+            "jokers": [],
+            "vouchers": []
+          },
+          "stage": "RUN",
+          "state_complete": true,
+          "tarot_usage": 0,
+          "tutorial_complete": true,
+          "vouchers": []
+        },
+        "state_revision": 5170,
+        "updated_at": "2026-10-25T00:58:26Z",
+        "updated_unix": 1792889906
+      },
+      "result": {
+        "schema_version": 1,
+        "request_id": "fb68972d36f90487fe7239a5e9ac8eb5",
+        "status": "completed",
+        "ok": true,
+        "action": {
+          "area": "hand",
+          "order": [
+            "hand:130066",
+            "hand:130026",
+            "hand:129901",
+            "hand:129896",
+            "hand:129976",
+            "hand:129966",
+            "hand:130101",
+            "hand:130096"
+          ],
+          "type": "reorder_cards"
+        },
+        "message": "order applied",
+        "state_revision_before": 5169,
+        "action_revision_before": 3745,
+        "state_revision_after": 5170,
+        "action_revision_after": 3746,
+        "game_state": {
+          "ante": 1,
+          "bankruptcy_floor": 0,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Small Blind",
+            "on_deck": "Small",
+            "score": 0,
+            "target_score": 300
+          },
+          "busy": false,
+          "consumable_limit": 2,
+          "consumables": [],
+          "deck_count": 44,
+          "discard_count": 0,
+          "discards_left": 4,
+          "discards_used": 0,
+          "hand": [
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 11,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130066",
+              "index": 0,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "Ace",
+              "rank_id": 14,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130026",
+              "index": 1,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129901",
+              "index": 2,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129896",
+              "index": 3,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 5,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129976",
+              "index": 4,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "5",
+              "rank_id": 5,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129966",
+              "index": 5,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 4,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130101",
+              "index": 6,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "4",
+              "rank_id": 4,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130096",
+              "index": 7,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            }
+          ],
+          "hand_limit": 8,
+          "hand_score": {
+            "chips": 0,
+            "mult": 0,
+            "name": ""
+          },
+          "hands_left": 4,
+          "hands_played": 0,
+          "joker_limit": 5,
+          "jokers": [],
+          "modifiers": {
+            "no_blind_reward": {
+              "Small": true
+            }
+          },
+          "money": 4,
+          "pack": {
+            "cards": [],
+            "choices_left": 0
+          },
+          "phase": "SELECTING_HAND",
+          "play_count": 0,
+          "poker_hand_levels": {
+            "Five of a Kind": 1,
+            "Flush": 1,
+            "Flush Five": 1,
+            "Flush House": 1,
+            "Four of a Kind": 1,
+            "Full House": 1,
+            "High Card": 1,
+            "Pair": 1,
+            "Straight": 1,
+            "Straight Flush": 1,
+            "Three of a Kind": 1,
+            "Two Pair": 1
+          },
+          "required_play_count": 0,
+          "selected_cards": [],
+          "shop": {
+            "boosters": [],
+            "consumables": [],
+            "jokers": [],
+            "vouchers": []
+          },
+          "stage": "RUN",
+          "state_complete": true,
+          "tarot_usage": 0,
+          "tutorial_complete": true,
+          "vouchers": []
+        }
+      }
+    },
+    {
+      "label": "restore",
+      "snapshot": {
+        "action_revision": 3747,
+        "actions_available": [
+          {
+            "choices": [],
+            "parameters": {
+              "cards": {
+                "item_ids": [
+                  "hand:130066",
+                  "hand:129976",
+                  "hand:130101",
+                  "hand:130096",
+                  "hand:129901",
+                  "hand:129966",
+                  "hand:130026",
+                  "hand:129896"
+                ],
+                "maximum": 5,
+                "minimum": 1,
+                "type": "array"
+              }
+            },
+            "preconditions": [
+              "selection is validated with the same game callback used by the Play button"
+            ],
+            "type": "play_cards"
+          },
+          {
+            "choices": [],
+            "parameters": {
+              "cards": {
+                "item_ids": [
+                  "hand:130066",
+                  "hand:129976",
+                  "hand:130101",
+                  "hand:130096",
+                  "hand:129901",
+                  "hand:129966",
+                  "hand:130026",
+                  "hand:129896"
+                ],
+                "maximum": 8,
+                "minimum": 1,
+                "type": "array"
+              }
+            },
+            "preconditions": [
+              "requires at least one discard and an unused discard"
+            ],
+            "type": "discard_cards"
+          },
+          {
+            "choices": [],
+            "parameters": {
+              "cards": {
+                "item_ids": [
+                  "hand:130066",
+                  "hand:129976",
+                  "hand:130101",
+                  "hand:130096",
+                  "hand:129901",
+                  "hand:129966",
+                  "hand:130026",
+                  "hand:129896"
+                ],
+                "maximum": 5,
+                "minimum": 0,
+                "type": "array"
+              }
+            },
+            "preconditions": [
+              "changes only the current visible selection"
+            ],
+            "type": "select_cards"
+          },
+          {
+            "choices": [],
+            "parameters": {
+              "area": "hand",
+              "order": [
+                "hand:130066",
+                "hand:129976",
+                "hand:130101",
+                "hand:130096",
+                "hand:129901",
+                "hand:129966",
+                "hand:130026",
+                "hand:129896"
+              ]
+            },
+            "preconditions": [
+              "order is a complete permutation of current hand IDs"
+            ],
+            "type": "reorder_cards"
+          }
+        ],
+        "bridge_version": "1.0.0",
+        "connected": true,
+        "diagnostics": {
+          "errors": 0,
+          "loaded": true
+        },
+        "schema_version": 1,
+        "session_id": "211535e2ce8ec4cc7136e7620768625a",
+        "state": {
+          "ante": 1,
+          "bankruptcy_floor": 0,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Small Blind",
+            "on_deck": "Small",
+            "score": 0,
+            "target_score": 300
+          },
+          "busy": false,
+          "consumable_limit": 2,
+          "consumables": [],
+          "deck_count": 44,
+          "discard_count": 0,
+          "discards_left": 4,
+          "discards_used": 0,
+          "hand": [
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 11,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130066",
+              "index": 0,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "Ace",
+              "rank_id": 14,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 5,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129976",
+              "index": 1,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "5",
+              "rank_id": 5,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 4,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130101",
+              "index": 2,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "4",
+              "rank_id": 4,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130096",
+              "index": 3,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129901",
+              "index": 4,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129966",
+              "index": 5,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130026",
+              "index": 6,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129896",
+              "index": 7,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            }
+          ],
+          "hand_limit": 8,
+          "hand_score": {
+            "chips": 0,
+            "mult": 0,
+            "name": ""
+          },
+          "hands_left": 4,
+          "hands_played": 0,
+          "joker_limit": 5,
+          "jokers": [],
+          "modifiers": {
+            "no_blind_reward": {
+              "Small": true
+            }
+          },
+          "money": 4,
+          "pack": {
+            "cards": [],
+            "choices_left": 0
+          },
+          "phase": "SELECTING_HAND",
+          "play_count": 0,
+          "poker_hand_levels": {
+            "Five of a Kind": 1,
+            "Flush": 1,
+            "Flush Five": 1,
+            "Flush House": 1,
+            "Four of a Kind": 1,
+            "Full House": 1,
+            "High Card": 1,
+            "Pair": 1,
+            "Straight": 1,
+            "Straight Flush": 1,
+            "Three of a Kind": 1,
+            "Two Pair": 1
+          },
+          "required_play_count": 0,
+          "selected_cards": [],
+          "shop": {
+            "boosters": [],
+            "consumables": [],
+            "jokers": [],
+            "vouchers": []
+          },
+          "stage": "RUN",
+          "state_complete": true,
+          "tarot_usage": 0,
+          "tutorial_complete": true,
+          "vouchers": []
+        },
+        "state_revision": 5171,
+        "updated_at": "2026-10-25T00:58:26Z",
+        "updated_unix": 1792889906
+      },
+      "result": {
+        "schema_version": 1,
+        "request_id": "4ba5dad44b8a66496c81e5dd23906909",
+        "status": "completed",
+        "ok": true,
+        "action": {
+          "area": "hand",
+          "order": [
+            "hand:130066",
+            "hand:129976",
+            "hand:130101",
+            "hand:130096",
+            "hand:129901",
+            "hand:129966",
+            "hand:130026",
+            "hand:129896"
+          ],
+          "type": "reorder_cards"
+        },
+        "message": "order applied",
+        "state_revision_before": 5170,
+        "action_revision_before": 3746,
+        "state_revision_after": 5171,
+        "action_revision_after": 3747,
+        "game_state": {
+          "ante": 1,
+          "bankruptcy_floor": 0,
+          "blind": {
+            "block_play": false,
+            "boss": false,
+            "debuff_text": "",
+            "disabled": false,
+            "name": "Small Blind",
+            "on_deck": "Small",
+            "score": 0,
+            "target_score": 300
+          },
+          "busy": false,
+          "consumable_limit": 2,
+          "consumables": [],
+          "deck_count": 44,
+          "discard_count": 0,
+          "discards_left": 4,
+          "discards_used": 0,
+          "hand": [
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 11,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130066",
+              "index": 0,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "Ace",
+              "rank_id": 14,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 5,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129976",
+              "index": 1,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "5",
+              "rank_id": 5,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 4,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130101",
+              "index": 2,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "4",
+              "rank_id": 4,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130096",
+              "index": 3,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Spades",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129901",
+              "index": 4,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 3,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129966",
+              "index": 5,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "3",
+              "rank_id": 3,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Diamonds",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:130026",
+              "index": 6,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Hearts",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            },
+            {
+              "area": "hand",
+              "center_key": "c_base",
+              "chips": 2,
+              "cost": 1,
+              "debuffed": false,
+              "eternal": false,
+              "highlighted": false,
+              "id": "hand:129896",
+              "index": 7,
+              "name": "ERROR",
+              "perishable": false,
+              "rank": "2",
+              "rank_id": 2,
+              "rental": false,
+              "sell_value": 1,
+              "set": "Default",
+              "suit": "Clubs",
+              "visible_properties": {
+                "d_size": 0,
+                "h_mult": 0,
+                "h_size": 0,
+                "mult": 0,
+                "p_dollars": 0,
+                "perma_bonus": 0,
+                "t_mult": 0,
+                "x_mult": 1
+              }
+            }
+          ],
+          "hand_limit": 8,
+          "hand_score": {
+            "chips": 0,
+            "mult": 0,
+            "name": ""
+          },
+          "hands_left": 4,
+          "hands_played": 0,
+          "joker_limit": 5,
+          "jokers": [],
+          "modifiers": {
+            "no_blind_reward": {
+              "Small": true
+            }
+          },
+          "money": 4,
+          "pack": {
+            "cards": [],
+            "choices_left": 0
+          },
+          "phase": "SELECTING_HAND",
+          "play_count": 0,
+          "poker_hand_levels": {
+            "Five of a Kind": 1,
+            "Flush": 1,
+            "Flush Five": 1,
+            "Flush House": 1,
+            "Four of a Kind": 1,
+            "Full House": 1,
+            "High Card": 1,
+            "Pair": 1,
+            "Straight": 1,
+            "Straight Flush": 1,
+            "Three of a Kind": 1,
+            "Two Pair": 1
+          },
+          "required_play_count": 0,
+          "selected_cards": [],
+          "shop": {
+            "boosters": [],
+            "consumables": [],
+            "jokers": [],
+            "vouchers": []
+          },
+          "stage": "RUN",
+          "state_complete": true,
+          "tarot_usage": 0,
+          "tutorial_complete": true,
+          "vouchers": []
+        }
+      }
+    }
+  ]
+}

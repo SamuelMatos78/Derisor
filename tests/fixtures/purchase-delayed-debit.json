@@ -1,0 +1,736 @@
+{
+  "source": "Buyer/results/d0000000-d000001/D0000000/events.jsonl; public API observations",
+  "buy": {
+    "type": "buy_item",
+    "id": "jokers:2994",
+    "name": "Throwback",
+    "kind": "Joker",
+    "cost": 6
+  },
+  "before": {
+    "session_id": "41e84c540c031e87a78c6dcc0bd8c400",
+    "action_revision": 126,
+    "state": {
+      "consumables": [],
+      "jokers": [
+        {
+          "area": "jokers",
+          "center_key": "j_raised_fist",
+          "chips": 0,
+          "cost": 5,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2056",
+          "index": 0,
+          "name": "Raised Fist",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 2,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "jokers",
+          "center_key": "j_splash",
+          "chips": 0,
+          "cost": 3,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2155",
+          "index": 1,
+          "name": "Splash",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "jokers",
+          "center_key": "j_wily",
+          "chips": 0,
+          "cost": 4,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2543",
+          "index": 2,
+          "name": "Wily Joker",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 2,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        }
+      ],
+      "money": 6,
+      "phase": "SHOP",
+      "shop": {
+        "boosters": [
+          {
+            "area": "boosters",
+            "center_key": "p_celestial_jumbo_1",
+            "chips": 0,
+            "cost": 6,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "boosters:3008",
+            "index": 0,
+            "name": "Jumbo Celestial Pack",
+            "pack": {
+              "choose": 1,
+              "kind": "Celestial",
+              "size": 5
+            },
+            "perishable": false,
+            "rental": false,
+            "sell_value": 3,
+            "set": "Booster",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 5,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "boosters",
+            "center_key": "p_arcana_normal_2",
+            "chips": 0,
+            "cost": 4,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "boosters:3013",
+            "index": 1,
+            "name": "Arcana Pack",
+            "pack": {
+              "choose": 1,
+              "kind": "Arcana",
+              "size": 3
+            },
+            "perishable": false,
+            "rental": false,
+            "sell_value": 2,
+            "set": "Booster",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 3,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ],
+        "consumables": [],
+        "jokers": [
+          {
+            "area": "jokers",
+            "center_key": "j_throwback",
+            "chips": 0,
+            "cost": 6,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "jokers:2994",
+            "index": 0,
+            "name": "Throwback",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 3,
+            "set": "Joker",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 0.25,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1.25
+            }
+          },
+          {
+            "area": "jokers",
+            "center_key": "c_devil",
+            "chips": 0,
+            "cost": 3,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "jokers:2998",
+            "index": 1,
+            "name": "The Devil",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Tarot",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ],
+        "vouchers": [
+          {
+            "area": "vouchers",
+            "center_key": "v_crystal_ball",
+            "chips": 0,
+            "cost": 10,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "vouchers:3003",
+            "index": 0,
+            "name": "Crystal Ball",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 5,
+            "set": "Voucher",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 3,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "attached": {
+    "session_id": "41e84c540c031e87a78c6dcc0bd8c400",
+    "action_revision": 127,
+    "state": {
+      "consumables": [],
+      "jokers": [
+        {
+          "area": "jokers",
+          "center_key": "j_raised_fist",
+          "chips": 0,
+          "cost": 5,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2056",
+          "index": 0,
+          "name": "Raised Fist",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 2,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "jokers",
+          "center_key": "j_splash",
+          "chips": 0,
+          "cost": 3,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2155",
+          "index": 1,
+          "name": "Splash",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "jokers",
+          "center_key": "j_wily",
+          "chips": 0,
+          "cost": 4,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2543",
+          "index": 2,
+          "name": "Wily Joker",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 2,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "jokers",
+          "center_key": "j_throwback",
+          "chips": 0,
+          "cost": 6,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2994",
+          "index": 3,
+          "name": "Throwback",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 3,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "extra": 0.25,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1.25
+          }
+        }
+      ],
+      "money": 6,
+      "phase": "SHOP",
+      "shop": {
+        "boosters": [
+          {
+            "area": "boosters",
+            "center_key": "p_celestial_jumbo_1",
+            "chips": 0,
+            "cost": 6,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "boosters:3008",
+            "index": 0,
+            "name": "Jumbo Celestial Pack",
+            "pack": {
+              "choose": 1,
+              "kind": "Celestial",
+              "size": 5
+            },
+            "perishable": false,
+            "rental": false,
+            "sell_value": 3,
+            "set": "Booster",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 5,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "boosters",
+            "center_key": "p_arcana_normal_2",
+            "chips": 0,
+            "cost": 4,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "boosters:3013",
+            "index": 1,
+            "name": "Arcana Pack",
+            "pack": {
+              "choose": 1,
+              "kind": "Arcana",
+              "size": 3
+            },
+            "perishable": false,
+            "rental": false,
+            "sell_value": 2,
+            "set": "Booster",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 3,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ],
+        "consumables": [],
+        "jokers": [
+          {
+            "area": "jokers",
+            "center_key": "c_devil",
+            "chips": 0,
+            "cost": 3,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "jokers:2998",
+            "index": 0,
+            "name": "The Devil",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Tarot",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ],
+        "vouchers": [
+          {
+            "area": "vouchers",
+            "center_key": "v_crystal_ball",
+            "chips": 0,
+            "cost": 10,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "vouchers:3003",
+            "index": 0,
+            "name": "Crystal Ball",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 5,
+            "set": "Voucher",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 3,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "settled": {
+    "session_id": "41e84c540c031e87a78c6dcc0bd8c400",
+    "action_revision": 128,
+    "state": {
+      "consumables": [],
+      "jokers": [
+        {
+          "area": "jokers",
+          "center_key": "j_raised_fist",
+          "chips": 0,
+          "cost": 5,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2056",
+          "index": 0,
+          "name": "Raised Fist",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 2,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "jokers",
+          "center_key": "j_splash",
+          "chips": 0,
+          "cost": 3,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2155",
+          "index": 1,
+          "name": "Splash",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 1,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "jokers",
+          "center_key": "j_wily",
+          "chips": 0,
+          "cost": 4,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2543",
+          "index": 2,
+          "name": "Wily Joker",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 2,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1
+          }
+        },
+        {
+          "area": "jokers",
+          "center_key": "j_throwback",
+          "chips": 0,
+          "cost": 6,
+          "debuffed": false,
+          "eternal": false,
+          "highlighted": false,
+          "id": "jokers:2994",
+          "index": 3,
+          "name": "Throwback",
+          "perishable": false,
+          "rental": false,
+          "sell_value": 3,
+          "set": "Joker",
+          "visible_properties": {
+            "d_size": 0,
+            "extra": 0.25,
+            "h_mult": 0,
+            "h_size": 0,
+            "mult": 0,
+            "p_dollars": 0,
+            "perma_bonus": 0,
+            "t_mult": 0,
+            "x_mult": 1.25
+          }
+        }
+      ],
+      "money": 0,
+      "phase": "SHOP",
+      "shop": {
+        "boosters": [
+          {
+            "area": "boosters",
+            "center_key": "p_celestial_jumbo_1",
+            "chips": 0,
+            "cost": 6,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "boosters:3008",
+            "index": 0,
+            "name": "Jumbo Celestial Pack",
+            "pack": {
+              "choose": 1,
+              "kind": "Celestial",
+              "size": 5
+            },
+            "perishable": false,
+            "rental": false,
+            "sell_value": 3,
+            "set": "Booster",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 5,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          },
+          {
+            "area": "boosters",
+            "center_key": "p_arcana_normal_2",
+            "chips": 0,
+            "cost": 4,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "boosters:3013",
+            "index": 1,
+            "name": "Arcana Pack",
+            "pack": {
+              "choose": 1,
+              "kind": "Arcana",
+              "size": 3
+            },
+            "perishable": false,
+            "rental": false,
+            "sell_value": 2,
+            "set": "Booster",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 3,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ],
+        "consumables": [],
+        "jokers": [
+          {
+            "area": "jokers",
+            "center_key": "c_devil",
+            "chips": 0,
+            "cost": 3,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "jokers:2998",
+            "index": 0,
+            "name": "The Devil",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 1,
+            "set": "Tarot",
+            "visible_properties": {
+              "d_size": 0,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ],
+        "vouchers": [
+          {
+            "area": "vouchers",
+            "center_key": "v_crystal_ball",
+            "chips": 0,
+            "cost": 10,
+            "debuffed": false,
+            "eternal": false,
+            "highlighted": false,
+            "id": "vouchers:3003",
+            "index": 0,
+            "name": "Crystal Ball",
+            "perishable": false,
+            "rental": false,
+            "sell_value": 5,
+            "set": "Voucher",
+            "visible_properties": {
+              "d_size": 0,
+              "extra": 3,
+              "h_mult": 0,
+              "h_size": 0,
+              "mult": 0,
+              "p_dollars": 0,
+              "perma_bonus": 0,
+              "t_mult": 0,
+              "x_mult": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+}

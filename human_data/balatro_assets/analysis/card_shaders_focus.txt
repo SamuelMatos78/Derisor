@@ -1,0 +1,203 @@
+4340-function Card:draw(layer)
+4341-    layer = layer or 'both'
+4342-
+4343-    self.hover_tilt = 1
+4344-    
+4345-    if not self.states.visible then return end
+4346-    
+4347-    if (layer == 'shadow' or layer == 'both') then
+4348:        self.ARGS.send_to_shader = self.ARGS.send_to_shader or {}
+4349:        self.ARGS.send_to_shader[1] = math.min(self.VT.r*3, 1) + G.TIMERS.REAL/(28) + (self.juice and self.juice.r*20 or 0) + self.tilt_var.amt
+4350:        self.ARGS.send_to_shader[2] = G.TIMERS.REAL
+4351-
+4352-        for k, v in pairs(self.children) do
+4353-            v.VT.scale = self.VT.scale
+4354-        end
+4355-    end
+4356-
+4357-    G.shared_shadow = self.sprite_facing == 'front' and self.children.center or self.children.back
+4358-
+4359-    --Draw the shadow
+4360-    if not self.no_shadow and G.SETTINGS.GRAPHICS.shadows == 'On' and((layer == 'shadow' or layer == 'both') and (self.ability.effect ~= 'Glass Card' and not self.greyed) and ((self.area and self.area ~= G.discard and self.area.config.type ~= 'deck') or not self.area or self.states.drag.is)) then
+4361-        self.shadow_height = 0*(0.08 + 0.4*math.sqrt(self.velocity.x^2)) + ((((self.highlighted and self.area == G.play) or self.states.drag.is) and 0.35) or (self.area and self.area.config.type == 'title_2') and 0.04 or 0.1)
+4362:        G.shared_shadow:draw_shader('dissolve', self.shadow_height)
+4363-    end
+4364-
+4365-    if (layer == 'card' or layer == 'both') and self.area ~= G.hand then 
+4366-        if self.children.focused_ui then self.children.focused_ui:draw() end
+4367-    end
+4368-    
+4369-    if (layer == 'card' or layer == 'both') then
+4370-        -- for all hover/tilting:
+--
+4397-            else
+4398-                self.children.buy_button.states.visible = false
+4399-            end
+4400-        end
+4401-        if self.children.use_button and self.highlighted then self.children.use_button:draw() end
+4402-
+4403-        if self.vortex then
+4404-            if self.facing == 'back' then 
+4405:                self.children.back:draw_shader('vortex')
+4406-            else
+4407:                self.children.center:draw_shader('vortex')
+4408-                if self.children.front then 
+4409:                    self.children.front:draw_shader('vortex')
+4410-                end
+4411-            end
+4412-
+4413:            love.graphics.setShader()
+4414-        elseif self.sprite_facing == 'front' then 
+4415-            --Draw the main part of the card
+4416-            if (self.edition and self.edition.negative) or (self.ability.name == 'Antimatter' and (self.config.center.discovered or self.bypass_discovery_center)) then
+4417:                self.children.center:draw_shader('negative', nil, self.ARGS.send_to_shader)
+4418-                if self.children.front and self.ability.effect ~= 'Stone Card' then
+4419:                    self.children.front:draw_shader('negative', nil, self.ARGS.send_to_shader)
+4420-                end
+4421-            elseif not self.greyed then
+4422:                self.children.center:draw_shader('dissolve')
+4423-                --If the card has a front, draw that next
+4424-                if self.children.front and self.ability.effect ~= 'Stone Card' then
+4425:                    self.children.front:draw_shader('dissolve')
+4426-                end
+4427-            end
+4428-
+4429-            --If the card is not yet discovered
+4430-            if not self.config.center.discovered and (self.ability.consumeable or self.config.center.unlocked) and not self.config.center.demo and not self.bypass_discovery_center then
+4431-                local shared_sprite = (self.ability.set == 'Edition' or self.ability.set == 'Joker') and G.shared_undiscovered_joker or G.shared_undiscovered_tarot
+4432-                local scale_mod = -0.05 + 0.05*math.sin(1.8*G.TIMERS.REAL)
+4433-                local rotate_mod = 0.03*math.sin(1.219*G.TIMERS.REAL)
+4434-
+4435-                shared_sprite.role.draw_major = self
+4436:                shared_sprite:draw_shader('dissolve', nil, nil, nil, self.children.center, scale_mod, rotate_mod)
+4437-            end
+4438-
+4439-            if self.ability.name == 'Invisible Joker' and (self.config.center.discovered or self.bypass_discovery_center) then
+4440:                self.children.center:draw_shader('voucher', nil, self.ARGS.send_to_shader)
+4441-            end
+4442-
+4443-            --If the card has any edition/seal, add that here
+4444-            if self.edition or self.seal or self.ability.eternal or self.ability.rental or self.ability.perishable or self.sticker or ((self.sticker_run and self.sticker_run ~= 'NONE') and G.SETTINGS.run_stake_stickers) or (self.ability.set == 'Spectral') or self.debuff or self.greyed or (self.ability.name == 'The Soul') or (self.ability.set == 'Voucher') or (self.ability.set == 'Booster') or self.config.center.soul_pos or self.config.center.demo then
+4445-                
+4446-                if (self.ability.set == 'Voucher' or self.config.center.demo) and (self.ability.name ~= 'Antimatter' or not (self.config.center.discovered or self.bypass_discovery_center)) then
+4447:                    self.children.center:draw_shader('voucher', nil, self.ARGS.send_to_shader)
+4448-                end
+4449-                if self.ability.set == 'Booster' or self.ability.set == 'Spectral' then
+4450:                    self.children.center:draw_shader('booster', nil, self.ARGS.send_to_shader)
+4451-                end
+4452-                if self.edition and self.edition.holo then
+4453:                    self.children.center:draw_shader('holo', nil, self.ARGS.send_to_shader)
+4454-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+4455:                        self.children.front:draw_shader('holo', nil, self.ARGS.send_to_shader)
+4456-                    end
+4457-                end
+4458-                if self.edition and self.edition.foil then
+4459:                    self.children.center:draw_shader('foil', nil, self.ARGS.send_to_shader)
+4460-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+4461:                        self.children.front:draw_shader('foil', nil, self.ARGS.send_to_shader)
+4462-                    end
+4463-                end
+4464-                if self.edition and self.edition.polychrome then
+4465:                    self.children.center:draw_shader('polychrome', nil, self.ARGS.send_to_shader)
+4466-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+4467:                        self.children.front:draw_shader('polychrome', nil, self.ARGS.send_to_shader)
+4468-                    end
+4469-                end
+4470-                if (self.edition and self.edition.negative) or (self.ability.name == 'Antimatter' and (self.config.center.discovered or self.bypass_discovery_center)) then
+4471:                    self.children.center:draw_shader('negative_shine', nil, self.ARGS.send_to_shader)
+4472-                end
+4473-                if self.seal then
+4474-                    G.shared_seals[self.seal].role.draw_major = self
+4475:                    G.shared_seals[self.seal]:draw_shader('dissolve', nil, nil, nil, self.children.center)
+4476:                    if self.seal == 'Gold' then G.shared_seals[self.seal]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center) end
+4477-                end
+4478-                if self.ability.eternal then
+4479-                    G.shared_sticker_eternal.role.draw_major = self
+4480:                    G.shared_sticker_eternal:draw_shader('dissolve', nil, nil, nil, self.children.center)
+4481:                    G.shared_sticker_eternal:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+4482-                end
+4483-                if self.ability.perishable then
+4484-                    G.shared_sticker_perishable.role.draw_major = self
+4485:                    G.shared_sticker_perishable:draw_shader('dissolve', nil, nil, nil, self.children.center)
+4486:                    G.shared_sticker_perishable:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+4487-                end
+4488-                if self.ability.rental then
+4489-                    G.shared_sticker_rental.role.draw_major = self
+4490:                    G.shared_sticker_rental:draw_shader('dissolve', nil, nil, nil, self.children.center)
+4491:                    G.shared_sticker_rental:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+4492-                end
+4493-                if self.sticker and G.shared_stickers[self.sticker] then
+4494-                    G.shared_stickers[self.sticker].role.draw_major = self
+4495:                    G.shared_stickers[self.sticker]:draw_shader('dissolve', nil, nil, nil, self.children.center)
+4496:                    G.shared_stickers[self.sticker]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+4497-                elseif (self.sticker_run and G.shared_stickers[self.sticker_run]) and G.SETTINGS.run_stake_stickers then
+4498-                    G.shared_stickers[self.sticker_run].role.draw_major = self
+4499:                    G.shared_stickers[self.sticker_run]:draw_shader('dissolve', nil, nil, nil, self.children.center)
+4500:                    G.shared_stickers[self.sticker_run]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+4501-                end
+4502-
+4503-                if self.ability.name == 'The Soul' and (self.config.center.discovered or self.bypass_discovery_center) then
+4504-                    local scale_mod = 0.05 + 0.05*math.sin(1.8*G.TIMERS.REAL) + 0.07*math.sin((G.TIMERS.REAL - math.floor(G.TIMERS.REAL))*math.pi*14)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^3
+4505-                    local rotate_mod = 0.1*math.sin(1.219*G.TIMERS.REAL) + 0.07*math.sin((G.TIMERS.REAL)*math.pi*5)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^2
+4506-    
+4507-                    G.shared_soul.role.draw_major = self
+4508:                    G.shared_soul:draw_shader('dissolve',0, nil, nil, self.children.center,scale_mod, rotate_mod,nil, 0.1 + 0.03*math.sin(1.8*G.TIMERS.REAL),nil, 0.6)
+4509:                    G.shared_soul:draw_shader('dissolve', nil, nil, nil, self.children.center, scale_mod, rotate_mod)
+4510-                end
+4511-
+4512-                if self.config.center.soul_pos and (self.config.center.discovered or self.bypass_discovery_center) then
+4513-                    local scale_mod = 0.07 + 0.02*math.sin(1.8*G.TIMERS.REAL) + 0.00*math.sin((G.TIMERS.REAL - math.floor(G.TIMERS.REAL))*math.pi*14)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^3
+4514-                    local rotate_mod = 0.05*math.sin(1.219*G.TIMERS.REAL) + 0.00*math.sin((G.TIMERS.REAL)*math.pi*5)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^2
+4515-    
+4516-                    if self.ability.name == 'Hologram' then
+4517-                        self.hover_tilt = self.hover_tilt*1.5
+4518:                        self.children.floating_sprite:draw_shader('hologram', nil, self.ARGS.send_to_shader, nil, self.children.center, 2*scale_mod, 2*rotate_mod)
+4519-                        self.hover_tilt = self.hover_tilt/1.5
+4520-                    else
+4521:                        self.children.floating_sprite:draw_shader('dissolve',0, nil, nil, self.children.center,scale_mod, rotate_mod,nil, 0.1 + 0.03*math.sin(1.8*G.TIMERS.REAL),nil, 0.6)
+4522:                        self.children.floating_sprite:draw_shader('dissolve', nil, nil, nil, self.children.center, scale_mod, rotate_mod)
+4523-                    end
+4524-                    
+4525-                end
+4526-                if self.debuff then
+4527:                    self.children.center:draw_shader('debuff', nil, self.ARGS.send_to_shader)
+4528-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+4529:                        self.children.front:draw_shader('debuff', nil, self.ARGS.send_to_shader)
+4530-                    end
+4531-                end
+4532-                if self.greyed then
+4533:                    self.children.center:draw_shader('played', nil, self.ARGS.send_to_shader)
+4534-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+4535:                        self.children.front:draw_shader('played', nil, self.ARGS.send_to_shader)
+4536-                    end
+4537-                end
+4538-            end 
+4539-        elseif self.sprite_facing == 'back' then
+4540-            local overlay = G.C.WHITE
+4541-            if self.area and self.area.config.type == 'deck' and self.rank > 3 then
+4542-                self.back_overlay = self.back_overlay or {}
+4543-                self.back_overlay[1] = 0.5 + ((#self.area.cards - self.rank)%7)/50
+--
+4545-                self.back_overlay[3] = 0.5 + ((#self.area.cards - self.rank)%7)/50
+4546-                self.back_overlay[4] = 1
+4547-                overlay = self.back_overlay
+4548-            end
+4549-
+4550-            if self.area and self.area.config.type == 'deck' then
+4551-                self.children.back:draw(overlay)
+4552-            else
+4553:                self.children.back:draw_shader('dissolve')
+4554-            end
+4555-
+4556-            if self.sticker and G.shared_stickers[self.sticker] then
+4557-                G.shared_stickers[self.sticker].role.draw_major = self
+4558:                G.shared_stickers[self.sticker]:draw_shader('dissolve', nil, nil, true, self.children.center)
+4559:                if self.sticker == 'Gold' then G.shared_stickers[self.sticker]:draw_shader('voucher', nil, self.ARGS.send_to_shader, true, self.children.center) end
+4560-            end
+4561-        end
+4562-
+4563-        for k, v in pairs(self.children) do
+4564-            if k ~= 'focused_ui' and k ~= "front" and k ~= "back" and k ~= "soul_parts" and k ~= "center" and k ~= 'floating_sprite' and k~= "shadow" and k~= "use_button" and k ~= 'buy_button' and k ~= 'buy_and_use_button' and k~= "debuff" and k ~= 'price' and k~= 'particles' and k ~= 'h_popup' then v:draw() end
+4565-        end
+4566-
+4567-        if (layer == 'card' or layer == 'both') and self.area == G.hand then 

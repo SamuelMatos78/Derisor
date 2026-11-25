@@ -1,0 +1,75 @@
+[
+  {
+    "money": 83,
+    "action_revision": 780,
+    "old_plan": "jokers:12088:jokers:11253",
+    "new_plan": "jokers:12088:jokers:11253",
+    "new_items": [
+      {
+        "id": "jokers:12088",
+        "name": "Scary Face",
+        "kind": "Joker",
+        "cost": 4
+      }
+    ],
+    "reroll": {
+      "recommended": false,
+      "reason": "buy observed plan first"
+    },
+    "native_calls": 64
+  },
+  {
+    "money": 81,
+    "action_revision": 785,
+    "old_plan": "save",
+    "new_plan": "save",
+    "new_items": [],
+    "reroll": {
+      "recommended": true,
+      "coverage": "Planet search only; other offers unvalued",
+      "scope": "conditional ordinary shop generation; changing pools/tags limit estimates",
+      "cost": 5,
+      "reserve": 25,
+      "surplus": 56,
+      "remaining_shop_opportunities": 10,
+      "budget_remaining": 5.6,
+      "targets": [
+        {
+          "name": "Earth",
+          "probability_per_slot": 0.015873015873015872,
+          "delta_score_per_hand_after_purchase": 15.3125
+        },
+        {
+          "name": "Jupiter",
+          "probability_per_slot": 0.015873015873015872,
+          "delta_score_per_hand_after_purchase": 117.125
+        },
+        {
+          "name": "Mars",
+          "probability_per_slot": 0.015873015873015872,
+          "delta_score_per_hand_after_purchase": 51.5
+        },
+        {
+          "name": "Mercury",
+          "probability_per_slot": 0.015873015873015872,
+          "delta_score_per_hand_after_purchase": 246.71875
+        },
+        {
+          "name": "Uranus",
+          "probability_per_slot": 0.015873015873015872,
+          "delta_score_per_hand_after_purchase": 150.65625
+        },
+        {
+          "name": "Venus",
+          "probability_per_slot": 0.015873015873015872,
+          "delta_score_per_hand_after_purchase": 82.78125
+        }
+      ],
+      "probability_useful_first_slot": 0.09523809523809523,
+      "projected_first_slot_score_per_hand": 5591.822420634921,
+      "probability_scope": "first slot only; no independent-slot or run-win assumption",
+      "reason": "bounded surplus exploration"
+    },
+    "native_calls": 96
+  }
+]

@@ -1,0 +1,246 @@
+[
+  {
+    "case": "early-80",
+    "scope": "controlled scenario; not live offers",
+    "seconds": 0.004695697003626265,
+    "status": "evaluated",
+    "recommended_purchase": "save",
+    "reroll": {
+      "recommended": false,
+      "reason": "reroll exceeds allocated surplus",
+      "cost": 5,
+      "reserve": 25,
+      "remaining_shop_opportunities": 24,
+      "minimum_cash_for_budget": 145,
+      "budget_remaining": 2.2916666666666665,
+      "budget_allows_reroll": false,
+      "net_benefit_before_budget": true,
+      "mean_useful_item_cost": 3.0,
+      "probability_useful_first_slot": 1.0,
+      "expected_one_reroll_spend": 8.0
+    },
+    "pricing": {
+      "modifiers": {
+        "discount_percent": 0,
+        "inflation": 0,
+        "edition_rate": 1,
+        "source": "observed API pricing modifiers",
+        "assumptions": []
+      },
+      "categories": {
+        "Planet": {
+          "mass": 1.0,
+          "conditional_mean_price": 3.0
+        }
+      },
+      "covered_slot_mass": 1.0,
+      "mean_price_conditional_on_covered_items": 3.0,
+      "scope": "ordinary first-slot marginal; Joker editions included; rental/coupon/tag frequencies and packs excluded; no affordability or scoring benefit implied"
+    }
+  },
+  {
+    "case": "late-80",
+    "scope": "controlled scenario; not live offers",
+    "seconds": 0.0037448590010171756,
+    "status": "evaluated",
+    "recommended_purchase": "save",
+    "reroll": {
+      "recommended": true,
+      "reason": "bounded surplus exploration",
+      "cost": 5,
+      "reserve": 25,
+      "remaining_shop_opportunities": 6,
+      "minimum_cash_for_budget": 55,
+      "budget_remaining": 9.166666666666666,
+      "budget_allows_reroll": true,
+      "net_benefit_before_budget": true,
+      "mean_useful_item_cost": 3.0,
+      "probability_useful_first_slot": 1.0,
+      "expected_one_reroll_spend": 8.0
+    },
+    "pricing": {
+      "modifiers": {
+        "discount_percent": 0,
+        "inflation": 0,
+        "edition_rate": 1,
+        "source": "observed API pricing modifiers",
+        "assumptions": []
+      },
+      "categories": {
+        "Planet": {
+          "mass": 1.0,
+          "conditional_mean_price": 3.0
+        }
+      },
+      "covered_slot_mass": 1.0,
+      "mean_price_conditional_on_covered_items": 3.0,
+      "scope": "ordinary first-slot marginal; Joker editions included; rental/coupon/tag frequencies and packs excluded; no affordability or scoring benefit implied"
+    }
+  },
+  {
+    "case": "late-25pct",
+    "scope": "controlled scenario; not live offers",
+    "seconds": 0.0031122710061026737,
+    "status": "evaluated",
+    "recommended_purchase": "save",
+    "reroll": {
+      "recommended": true,
+      "reason": "bounded surplus exploration",
+      "cost": 5,
+      "reserve": 25,
+      "remaining_shop_opportunities": 6,
+      "minimum_cash_for_budget": 55,
+      "budget_remaining": 9.166666666666666,
+      "budget_allows_reroll": true,
+      "net_benefit_before_budget": true,
+      "mean_useful_item_cost": 2.0,
+      "probability_useful_first_slot": 1.0,
+      "expected_one_reroll_spend": 7.0
+    },
+    "pricing": {
+      "modifiers": {
+        "discount_percent": 25,
+        "inflation": 0,
+        "edition_rate": 1,
+        "source": "observed API pricing modifiers",
+        "assumptions": []
+      },
+      "categories": {
+        "Planet": {
+          "mass": 1.0,
+          "conditional_mean_price": 2.0
+        }
+      },
+      "covered_slot_mass": 1.0,
+      "mean_price_conditional_on_covered_items": 2.0,
+      "scope": "ordinary first-slot marginal; Joker editions included; rental/coupon/tag frequencies and packs excluded; no affordability or scoring benefit implied"
+    }
+  },
+  {
+    "case": "late-50pct",
+    "scope": "controlled scenario; not live offers",
+    "seconds": 0.0022636389985564165,
+    "status": "evaluated",
+    "recommended_purchase": "save",
+    "reroll": {
+      "recommended": true,
+      "reason": "bounded surplus exploration",
+      "cost": 5,
+      "reserve": 25,
+      "remaining_shop_opportunities": 6,
+      "minimum_cash_for_budget": 55,
+      "budget_remaining": 9.166666666666666,
+      "budget_allows_reroll": true,
+      "net_benefit_before_budget": true,
+      "mean_useful_item_cost": 1.0,
+      "probability_useful_first_slot": 1.0,
+      "expected_one_reroll_spend": 6.0
+    },
+    "pricing": {
+      "modifiers": {
+        "discount_percent": 50,
+        "inflation": 0,
+        "edition_rate": 1,
+        "source": "observed API pricing modifiers",
+        "assumptions": []
+      },
+      "categories": {
+        "Planet": {
+          "mass": 1.0,
+          "conditional_mean_price": 1.0
+        }
+      },
+      "covered_slot_mass": 1.0,
+      "mean_price_conditional_on_covered_items": 1.0,
+      "scope": "ordinary first-slot marginal; Joker editions included; rental/coupon/tag frequencies and packs excluded; no affordability or scoring benefit implied"
+    }
+  },
+  {
+    "case": "late-astronomer",
+    "scope": "controlled scenario; not live offers",
+    "seconds": 0.00299826300033601,
+    "status": "evaluated",
+    "recommended_purchase": "save",
+    "reroll": {
+      "recommended": true,
+      "reason": "bounded surplus exploration",
+      "cost": 5,
+      "reserve": 25,
+      "remaining_shop_opportunities": 6,
+      "minimum_cash_for_budget": 55,
+      "budget_remaining": 9.166666666666666,
+      "budget_allows_reroll": true,
+      "net_benefit_before_budget": true,
+      "mean_useful_item_cost": 0.0,
+      "probability_useful_first_slot": 1.0,
+      "expected_one_reroll_spend": 5.0
+    },
+    "pricing": {
+      "modifiers": {
+        "discount_percent": 0,
+        "inflation": 0,
+        "edition_rate": 1,
+        "source": "observed API pricing modifiers",
+        "assumptions": []
+      },
+      "categories": {
+        "Planet": {
+          "mass": 1.0,
+          "conditional_mean_price": 0.0
+        }
+      },
+      "covered_slot_mass": 1.0,
+      "mean_price_conditional_on_covered_items": 0.0,
+      "scope": "ordinary first-slot marginal; Joker editions included; rental/coupon/tag frequencies and packs excluded; no affordability or scoring benefit implied"
+    }
+  },
+  {
+    "case": "archived-81",
+    "scope": "unaltered public archived shop; old Bridge price assumptions reported",
+    "seconds": 9.08729916899756,
+    "status": "evaluated",
+    "recommended_purchase": "save",
+    "reroll": {
+      "recommended": true,
+      "reason": "bounded surplus exploration",
+      "cost": 5,
+      "reserve": 25,
+      "remaining_shop_opportunities": 10,
+      "minimum_cash_for_budget": 75,
+      "budget_remaining": 5.6,
+      "budget_allows_reroll": true,
+      "net_benefit_before_budget": true,
+      "mean_useful_item_cost": 3.0,
+      "probability_useful_first_slot": 0.09523809523809523,
+      "expected_one_reroll_spend": 5.285714285714286
+    },
+    "pricing": {
+      "modifiers": {
+        "discount_percent": 0,
+        "edition_rate": 1,
+        "inflation": 0,
+        "source": "vanilla reference derived from public vouchers",
+        "assumptions": [
+          "No unreported price modifiers; old Bridge does not publish direct pricing."
+        ]
+      },
+      "categories": {
+        "Joker": {
+          "mass": 0.7142857142857134,
+          "conditional_mean_price": 5.08286206896552
+        },
+        "Tarot": {
+          "mass": 0.14285714285714288,
+          "conditional_mean_price": 3.0
+        },
+        "Planet": {
+          "mass": 0.14285714285714285,
+          "conditional_mean_price": 3.0
+        }
+      },
+      "covered_slot_mass": 0.9999999999999976,
+      "mean_price_conditional_on_covered_items": 4.48775862068967,
+      "scope": "ordinary first-slot marginal; Joker editions included; rental/coupon/tag frequencies and packs excluded; no affordability or scoring benefit implied"
+    }
+  }
+]

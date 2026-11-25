@@ -1,0 +1,543 @@
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/README.md
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/README.md
+@@ -95,6 +95,8 @@
+ 
+ Space Joker agora chega ao efeito nativo `JOCKER_SPACE_LEVEL_UP`; o denominador vem de `visible_properties.extra`. O C calcula a distribuição conjunta de chips/Mult por contagem de upgrades antes da pontuação, sem mudar a busca ou suas prioridades. Blueprint/Brainstorm e Oops! All 6s são considerados nessa contagem. Constellation usa o efeito C existente de crescimento por Planeta, lendo `x_mult` e `extra` atuais; upgrades Space não acionam esse crescimento. O fixture `tests/fixtures/space-joker-api.json` reproduz a partida com esses dois coringas e The Hierophant. Níveis realizados são relidos após a ação.
+ 
++Castle usa o efeito de chips existente no C com o acumulado observado em `visible_properties.extra.chips`, inclusive zero. O incremento `extra.chip_mod` não é usado como bônus atual; crescimento real é relido depois do descarte. O snapshot atual não fornece o naipe-alvo, portanto a política não otimiza descartes para esse crescimento nem deduz o naipe. `tests/fixtures/castle-api.json` reproduz a partida com Castle e Joker Stencil; há controles de bônus zero/acumulado, cópia, debuff e regras de descarte no Lua do Balatro instalado.
++
+ Verificação, na raiz desta ponte:
+ 
+     DERRISOR_ROOT="/caminho/para/Derisor" python3 -m unittest discover -s tests -v
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_installed_game_rules.py
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_installed_game_rules.py
+@@ -60,6 +60,26 @@
+ assert(constellation:calculate_joker(main).Xmult_mod==1.2, 'Constellation current multiplier')
+ constellation:calculate_joker(before)
+ assert(constellation.ability.x_mult==1.2, 'Space is not a Planet use')
++local castle=joker('Castle',{chips=0,chip_mod=3})
++assert(castle:calculate_joker(main)==nil, 'Castle zero is no chip bonus')
++castle.ability.extra.chips=27
++assert(castle:calculate_joker(main).chip_mod==27, 'Castle scores the accumulator, not chip_mod')
++G.GAME.current_round={castle_card={suit='Hearts'}}
++local discarded=playing(2,'Hearts')
++local discard={discard=true,other_card=discarded}
++castle:calculate_joker(discard)
++assert(castle.ability.extra.chips==30, 'Castle matching discard adds 3')
++assert(castle:calculate_joker(main).chip_mod==30, 'Castle scores updated current chips')
++discard.blueprint=true
++castle:calculate_joker(discard)
++assert(castle.ability.extra.chips==30, 'Blueprint does not grow the accumulator')
++discard.blueprint=nil
++discarded.debuff=true
++castle:calculate_joker(discard)
++assert(castle.ability.extra.chips==30, 'Debuffed discard does not grow Castle')
++discard.other_card=playing(2,'Spades')
++castle:calculate_joker(discard)
++assert(castle.ability.extra.chips==30, 'Wrong-suit discard does not grow Castle')
+ """
+         program = harness.replace("SOURCE", function).encode()
+         lua = C.CDLL(LUA)
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_integration_audit.py
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/test_integration_audit.py
+@@ -27,6 +27,57 @@
+ 
+ 
+ class IntegrationAuditTests(unittest.TestCase):
++    def test_castle_accumulated_chips_are_observed_including_zero(self):
++        snap = snapshot()
++        snap["state"]["hand"] = snap["state"]["hand"][:1]
++        snap["state"]["jokers"] = [{"id": "castle", "name": "Castle", "chips": 999,
++            "visible_properties": {"extra": {"chips": 0, "chip_mod": 3}}},
++            {"id": "stencil", "name": "Joker Stencil", "visible_properties": {"x_mult": 4}}]
++        for current in (0, 27, 30):
++            with self.subTest(current=current):
++                snap["state"]["jokers"][0]["visible_properties"]["extra"]["chips"] = current
++                _, state, _, _ = _make_state(snap, ROOT)
++                self.assertEqual((state.jockers[0].effect, state.jockers[0].amount),
++                                 ("JOCKER_FLAT_CHIPS", current))
++                # Castle occupies a slot even at zero; Stencil has x4.
++                result = choose(snap, ROOT, allow_discard=False)
++                self.assertEqual(result["evaluation"]["expected_score"], (16 + current) * 4)
++
++    def test_castle_missing_or_invalid_accumulator_never_uses_chip_mod(self):
++        for properties in ({}, {"extra": {"chip_mod": 3}}, {"extra": {"chips": None}},
++                           {"extra": {"chips": True}}, {"extra": {"chips": -3}},
++                           {"extra": {"chips": "27"}}, {"extra": {"chips": float("nan")}}):
++            with self.subTest(properties=properties):
++                snap = snapshot()
++                snap["state"]["jokers"] = [{"id": "castle", "name": "Castle",
++                                             "visible_properties": properties}]
++                with self.assertRaisesRegex(SnapshotError, "Castle"):
++                    _make_state(snap, ROOT)
++
++    def test_castle_blueprint_copies_current_chips_and_debuff_removes_them(self):
++        snap = snapshot()
++        snap["state"]["hand"] = snap["state"]["hand"][:1]
++        snap["state"]["jokers"] = [{"id": "copy", "name": "Blueprint"},
++            {"id": "castle", "name": "Castle", "debuffed": False,
++             "visible_properties": {"extra": {"chips": 27, "chip_mod": 3}}}]
++        for debuffed, score in ((False, 70), (True, 16)):
++            with self.subTest(debuffed=debuffed):
++                snap["state"]["jokers"][1]["debuffed"] = debuffed
++                self.assertEqual(choose(snap, ROOT, allow_discard=False)
++                                 ["evaluation"]["expected_score"], score)
++
++    def test_live_castle_snapshot_reaches_c_with_current_values(self):
++        snap = json.loads((Path(__file__).parent / "fixtures/castle-api.json").read_text())
++        _, state, _, _ = _make_state(snap, ROOT)
++        self.assertEqual((state.jockers[0].effect, state.jockers[0].amount),
++                         ("JOCKER_FLAT_CHIPS", 0))
++        self.assertEqual((state.hands, state.discard), (6, 3))
++        result = choose(snap, ROOT)
++        self.assertEqual(result["bridge_action"]["type"], "play_cards")
++        self.assertEqual(result["evaluation"]["hand"], "Pair")
++        # Pair of fours: (10 base + 4 + 4) * 2 Mult * 4 Stencil.
++        self.assertEqual(result["evaluation"]["expected_score"], 144)
++
+     def test_live_space_joker_uses_public_odds_and_reaches_c(self):
+         snap = json.loads((Path(__file__).parent / "fixtures/space-joker-api.json").read_text())
+         _, state, _, _ = _make_state(snap, ROOT)
+--- /home/samuel/Área de trabalho/bots/Derisor/docs/pairplay-variables.md
++++ /home/samuel/Área de trabalho/bots/Derisor/docs/pairplay-variables.md
+@@ -1,4 +1,6 @@
+ # Pairplay: variáveis e valores disponíveis
++
++Castle usa o efeito existente `JOCKER_FLAT_CHIPS`: `amount` recebe o acumulado em `visible_properties.extra.chips`, inclusive zero. `extra.chip_mod=3` é o incremento por descarte elegível, não o bônus atual. O crescimento é reconhecido ao reler o estado depois do descarte. O snapshot atual não expõe o naipe-alvo do Castle; a política não escolhe descartes para cultivar esse bônus nem inventa o naipe. Blueprint copia o bônus corrente de chips, e um Castle debuffado não fornece bônus. O espaço ocupado pelo Castle é preservado, inclusive para Joker Stencil.
+ 
+ Space Joker usa `JOCKER_SPACE_LEVEL_UP`, com `amount=4` como denominador padrão. A ponte lê o denominador atual em `visible_properties.extra`. O C agrega contagens de ativações, incluindo Blueprint/Brainstorm e Oops! All 6s, antes de pontuar. A atualização de chips e Mult pertence ao mesmo resultado aleatório; a expectativa respeita essa correlação e o arredondamento de cada resultado. As prioridades de seleção permanecem iguais.
+ 
+--- /home/samuel/Área de trabalho/bots/Derisor/human_data/jokers/jokers.json
++++ /home/samuel/Área de trabalho/bots/Derisor/human_data/jokers/jokers.json
+@@ -1056,7 +1056,20 @@
+     "rarity": "uncommon",
+     "cost": 6,
+     "description": "This Joker gains +3 Chips per discarded card, suit changes every round (Currently + Chips)",
+-    "unlock_requirement": "Available from start."
++    "unlock_requirement": "Available from start.",
++    "pairplay": {
++      "jocker": {
++        "effect": "JOCKER_FLAT_CHIPS",
++        "amount": 0
++      },
++      "observation": "Current accumulated Chips are read from visible_properties.extra.chips, including zero. Discard growth is re-observed after the action; no target suit or future Chips are inferred.",
++      "api_fields": {
++        "amount": [
++          "extra",
++          "chips"
++        ]
++      }
++    }
+   },
+   {
+     "name": "Ceremonial Dagger",
+--- /home/samuel/Área de trabalho/bots/Derisor/pairplay/README.md
++++ /home/samuel/Área de trabalho/bots/Derisor/pairplay/README.md
+@@ -70,3 +70,5 @@
+ Space Joker uses the public `visible_properties.extra` denominator (normally 4). C aggregates the distribution of hand-level upgrade counts before scoring, including Blueprint/Brainstorm copies and Oops! All 6s. Each count shares its upgraded chips and Mult; Lucky/Misprint and flooring are evaluated conditionally before averaging. The selection criteria stay unchanged. `hand_level_upgrade_trials`, `expected_hand_level_upgrades` and `minimum_hand_level_upgrades` describe this distribution. `score_components_scope` marks chips/Mult as conditional on the smallest supported upgrade count; their product is not the overall expected score. The next API snapshot supplies the actual levels, never the expected upgrade.
+ 
+ Constellation reads its current `x_mult` and Planet increment `extra` through the catalog. Space upgrades do not count as Planet uses. The offline C `apply_choice` helper has no Space-outcome argument and rejects applying those unresolved outcomes without mutation; live API play re-observes the real result instead.
++
++Castle maps its current `visible_properties.extra.chips` to the existing C flat-chip effect, including zero. `extra.chip_mod` is the discard increment and is not substituted for the accumulated bonus. The next snapshot supplies any actual growth. The current API snapshot does not expose Castle's target suit; the policy does not optimize discards for Castle growth or infer that suit. Blueprint can copy the current chip bonus; debuffs and occupied Joker slots retain their existing handling.
+--- /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/fixtures/castle-api.json
++++ /home/samuel/Área de trabalho/capangas/derisor-bridge/tests/fixtures/castle-api.json
+@@ -0,0 +1,399 @@
++{
++  "schema_version": 1,
++  "state": {
++    "ante": 3,
++    "bankruptcy_floor": 0,
++    "blind": {
++      "block_play": false,
++      "boss": false,
++      "debuff_text": "",
++      "disabled": false,
++      "name": "Small Blind",
++      "on_deck": "Small",
++      "score": 0,
++      "target_score": 2000
++    },
++    "busy": false,
++    "consumable_limit": 2,
++    "consumables": [],
++    "deck_count": 45,
++    "discard_count": 0,
++    "discards_left": 3,
++    "discards_used": 0,
++    "hand": [
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 11,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176143",
++        "index": 0,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "Ace",
++        "rank_id": 14,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Diamonds",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 10,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176153",
++        "index": 1,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "King",
++        "rank_id": 13,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Diamonds",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 10,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176158",
++        "index": 2,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "Queen",
++        "rank_id": 12,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Diamonds",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 10,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176278",
++        "index": 3,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "Jack",
++        "rank_id": 11,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Spades",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 9,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176203",
++        "index": 4,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "9",
++        "rank_id": 9,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Hearts",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 7,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176193",
++        "index": 5,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "7",
++        "rank_id": 7,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Hearts",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 6,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176123",
++        "index": 6,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "6",
++        "rank_id": 6,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Diamonds",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 4,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:180374",
++        "index": 7,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "4",
++        "rank_id": 4,
++        "rental": false,
++        "seal": "Gold",
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Spades",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "hand",
++        "center_key": "c_base",
++        "chips": 4,
++        "cost": 1,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "hand:176178",
++        "index": 8,
++        "name": "ERROR",
++        "perishable": false,
++        "rank": "4",
++        "rank_id": 4,
++        "rental": false,
++        "sell_value": 1,
++        "set": "Default",
++        "suit": "Hearts",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      }
++    ],
++    "hand_limit": 9,
++    "hand_score": {
++      "chips": 0,
++      "mult": 0,
++      "name": ""
++    },
++    "hands_left": 6,
++    "hands_played": 0,
++    "joker_limit": 5,
++    "jokers": [
++      {
++        "area": "jokers",
++        "center_key": "j_castle",
++        "chips": 0,
++        "cost": 0,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:179779",
++        "index": 0,
++        "name": "Castle",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 3,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "extra": {
++            "chip_mod": 3,
++            "chips": 0
++          },
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 1
++        }
++      },
++      {
++        "area": "jokers",
++        "center_key": "j_stencil",
++        "chips": 0,
++        "cost": 8,
++        "debuffed": false,
++        "eternal": false,
++        "highlighted": false,
++        "id": "jokers:177210",
++        "index": 1,
++        "name": "Joker Stencil",
++        "perishable": false,
++        "rental": false,
++        "sell_value": 4,
++        "set": "Joker",
++        "visible_properties": {
++          "d_size": 0,
++          "h_mult": 0,
++          "h_size": 0,
++          "mult": 0,
++          "p_dollars": 0,
++          "perma_bonus": 0,
++          "t_mult": 0,
++          "x_mult": 4
++        }
++      }
++    ],
++    "modifiers": {},
++    "money": 0,
++    "pack": {
++      "cards": [],
++      "choices_left": 1
++    },
++    "phase": "SELECTING_HAND",
++    "play_count": 0,
++    "poker_hand_levels": {
++      "Five of a Kind": 1,
++      "Flush": 1,
++      "Flush Five": 1,
++      "Flush House": 1,
++      "Four of a Kind": 1,
++      "Full House": 1,
++      "High Card": 1,
++      "Pair": 1,
++      "Straight": 1,
++      "Straight Flush": 1,
++      "Three of a Kind": 1,
++      "Two Pair": 2
++    },
++    "required_play_count": 0,
++    "selected_cards": [],
++    "shop": {
++      "boosters": [],
++      "consumables": [],
++      "jokers": [],
++      "vouchers": []
++    },
++    "stage": "RUN",
++    "state_complete": true,
++    "tarot_usage": 0,
++    "tutorial_complete": true,
++    "vouchers": [
++      {
++        "id": "v_grabber",
++        "name": "Grabber"
++      },
++      {
++        "id": "v_paint_brush",
++        "name": "Paint Brush"
++      }
++    ]
++  }
++}

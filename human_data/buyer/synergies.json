@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "relations": [
+    {
+      "source": "Clever Joker",
+      "target": "TWO_PAIR",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Crafty Joker",
+      "target": "FLUSH",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Crazy Joker",
+      "target": "STRAIGHT",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Devious Joker",
+      "target": "STRAIGHT",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Droll Joker",
+      "target": "FLUSH",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Gluttonous Joker",
+      "target": 1,
+      "relation": "REQUIRES_RANK_OR_SUIT",
+      "condition": "JOCKER_SCORED_SUIT_MULT",
+      "quantification": "native scored/held activation",
+      "source_reference": "catalog + native effect",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Greedy Joker",
+      "target": 2,
+      "relation": "REQUIRES_RANK_OR_SUIT",
+      "condition": "JOCKER_SCORED_SUIT_MULT",
+      "quantification": "native scored/held activation",
+      "source_reference": "catalog + native effect",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Jolly Joker",
+      "target": "PAIR",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Mad Joker",
+      "target": "TWO_PAIR",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Runner",
+      "target": "STRAIGHT",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Scholar",
+      "target": [
+        14
+      ],
+      "relation": "REQUIRES_RANK_OR_SUIT",
+      "condition": "JOCKER_SCORED_RANK_BONUS",
+      "quantification": "native scored/held activation",
+      "source_reference": "catalog + native effect",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Shoot the Moon",
+      "target": 12,
+      "relation": "REQUIRES_RANK_OR_SUIT",
+      "condition": "JOCKER_HELD_LEVEL_MULT",
+      "quantification": "native scored/held activation",
+      "source_reference": "catalog + native effect",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Sly Joker",
+      "target": "PAIR",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Walkie Talkie",
+      "target": [
+        10,
+        4
+      ],
+      "relation": "REQUIRES_RANK_OR_SUIT",
+      "condition": "JOCKER_SCORED_RANK_BONUS",
+      "quantification": "native scored/held activation",
+      "source_reference": "catalog + native effect",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Wily Joker",
+      "target": "THREE_OF_A_KIND",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Wrathful Joker",
+      "target": 3,
+      "relation": "REQUIRES_RANK_OR_SUIT",
+      "condition": "JOCKER_SCORED_SUIT_MULT",
+      "quantification": "native scored/held activation",
+      "source_reference": "catalog + native effect",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Zany Joker",
+      "target": "THREE_OF_A_KIND",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Fibonacci",
+      "target": [
+        14,
+        2,
+        3,
+        5,
+        8
+      ],
+      "relation": "REQUIRES_RANK_OR_SUIT",
+      "condition": "JOCKER_SCORED_RANK_BONUS",
+      "quantification": "native scored/held activation",
+      "source_reference": "catalog + native effect",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Spare Trousers",
+      "target": "TWO_PAIR",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Baron",
+      "target": 13,
+      "relation": "REQUIRES_RANK_OR_SUIT",
+      "condition": "JOCKER_HELD_LEVEL_XMULT",
+      "quantification": "native scored/held activation",
+      "source_reference": "catalog + native effect",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "The Duo",
+      "target": "PAIR",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "The Family",
+      "target": "FOUR_OF_A_KIND",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "The Order",
+      "target": "STRAIGHT",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "The Tribe",
+      "target": "FLUSH",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "The Trio",
+      "target": "THREE_OF_A_KIND",
+      "relation": "REQUIRES_HAND",
+      "condition": "contains the required pattern when scored",
+      "quantification": "native counterfactual score",
+      "source_reference": "human_data/jokers/jokers.json + installed card.lua",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Triboulet",
+      "target": [
+        12,
+        13
+      ],
+      "relation": "REQUIRES_RANK_OR_SUIT",
+      "condition": "JOCKER_SCORED_RANK_XMULT",
+      "quantification": "native scored/held activation",
+      "source_reference": "catalog + native effect",
+      "confidence": "game_rule",
+      "implementation": "native_C"
+    },
+    {
+      "source": "Mime",
+      "target": "ENCHANT_STEEL",
+      "relation": "BENEFITS_FROM",
+      "condition": "held retriggers",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Baron",
+      "target": "Mime",
+      "relation": "BENEFITS_FROM",
+      "condition": "held Kings",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "The Family",
+      "target": "Death",
+      "relation": "BENEFITS_FROM",
+      "condition": "duplication changes Four of a Kind probability",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "The Tribe",
+      "target": "The Sun",
+      "relation": "BENEFITS_FROM",
+      "condition": "suit conversion changes Flush probability",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Blueprint",
+      "target": "right_neighbor",
+      "relation": "COPIES",
+      "condition": "legal current order",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Brainstorm",
+      "target": "leftmost_joker",
+      "relation": "COPIES",
+      "condition": "legal current order",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Joker Stencil",
+      "target": "occupied_joker_slot",
+      "relation": "CONFLICTS_WITH",
+      "condition": "each non-Stencil reduces empty slots",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Showman",
+      "target": "eligible_pools",
+      "relation": "ENABLES",
+      "condition": "duplicates allowed",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Astronomer",
+      "target": "Planet",
+      "relation": "REDUCES_COST",
+      "condition": "observed free Planet prices",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Steel Joker",
+      "target": "ENCHANT_STEEL",
+      "relation": "SCALES_WITH",
+      "condition": "full-run deck count",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Hologram",
+      "target": "cards_added",
+      "relation": "SCALES_WITH",
+      "condition": "+.25 per card added",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Constellation",
+      "target": "Planet",
+      "relation": "SCALES_WITH",
+      "condition": "+.1 per Planet used",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Ramen",
+      "target": "discarded_cards",
+      "relation": "CONFLICTS_WITH",
+      "condition": "-.01 per discarded card",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Bull",
+      "target": "money",
+      "relation": "RESOURCE_DEPENDENCY",
+      "condition": "+2 chips per dollar",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    },
+    {
+      "source": "Bootstraps",
+      "target": "money",
+      "relation": "RESOURCE_DEPENDENCY",
+      "condition": "+2 Mult per complete $5",
+      "quantification": "counterfactual C score / finite-deck probability delta; no fixed bonus",
+      "source_reference": "installed card.lua / get_current_pool",
+      "confidence": "game_rule",
+      "implementation": "modelled"
+    }
+  ]
+}

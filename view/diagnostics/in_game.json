@@ -1,0 +1,646 @@
+{
+  "schema_version": 1,
+  "layout": "balatro_play_1366x768",
+  "image_size": [
+    1366,
+    768
+  ],
+  "viewport": [
+    0,
+    0,
+    1366,
+    768
+  ],
+  "play_layout_confirmed": true,
+  "regions": {
+    "blind_name": [
+      65,
+      57,
+      351,
+      105
+    ],
+    "blind_description": [
+      67,
+      107,
+      346,
+      159
+    ],
+    "target_chips": [
+      215,
+      165,
+      335,
+      225
+    ],
+    "round_score": [
+      212,
+      284,
+      335,
+      329
+    ],
+    "hand_name": [
+      67,
+      343,
+      349,
+      414
+    ],
+    "hand_chips": [
+      142,
+      416,
+      187,
+      474
+    ],
+    "hand_multiplier": [
+      224,
+      416,
+      279,
+      474
+    ],
+    "hands_left": [
+      193,
+      522,
+      240,
+      565
+    ],
+    "discards_left": [
+      286,
+      522,
+      332,
+      565
+    ],
+    "money": [
+      231,
+      589,
+      299,
+      637
+    ],
+    "ante": [
+      183,
+      682,
+      221,
+      723
+    ],
+    "round": [
+      278,
+      682,
+      335,
+      723
+    ],
+    "jokers": [
+      365,
+      20,
+      980,
+      200
+    ],
+    "joker_count": [
+      376,
+      196,
+      427,
+      220
+    ],
+    "consumables": [
+      987,
+      30,
+      1265,
+      196
+    ],
+    "consumable_count": [
+      1217,
+      196,
+      1263,
+      221
+    ],
+    "played_cards": [
+      370,
+      228,
+      1125,
+      430
+    ],
+    "hand": [
+      360,
+      430,
+      1125,
+      635
+    ],
+    "hand_count": [
+      718,
+      612,
+      775,
+      637
+    ],
+    "deck": [
+      1124,
+      550,
+      1258,
+      724
+    ],
+    "deck_count": [
+      1180,
+      723,
+      1245,
+      750
+    ],
+    "play_button": [
+      519,
+      638,
+      669,
+      729
+    ],
+    "discard_button": [
+      818,
+      638,
+      971,
+      729
+    ],
+    "sort_buttons": [
+      674,
+      639,
+      815,
+      729
+    ]
+  },
+  "counters": {
+    "target_chips": 22000,
+    "round_score": 4242,
+    "hands_left": 3,
+    "discards_left": 3,
+    "money": 3,
+    "ante": 5,
+    "round": 12,
+    "hand_chips": 0,
+    "hand_multiplier": 0,
+    "hand_count": {
+      "current": 9,
+      "capacity": 9
+    },
+    "joker_count": {
+      "current": 6,
+      "capacity": 6
+    },
+    "consumable_count": {
+      "current": 0,
+      "capacity": 2
+    },
+    "deck_count": {
+      "current": 26,
+      "capacity": 52
+    }
+  },
+  "chips_missing": 17758,
+  "readings": {
+    "target_chips": {
+      "value": 22000,
+      "status": "read",
+      "votes": 2,
+      "candidates": [
+        "22,000",
+        "22,000",
+        "",
+        ""
+      ]
+    },
+    "round_score": {
+      "value": 4242,
+      "status": "read",
+      "votes": 4,
+      "candidates": [
+        "4242",
+        "4242",
+        "4242",
+        "4,242"
+      ]
+    },
+    "hands_left": {
+      "value": 3,
+      "status": "read",
+      "votes": 5,
+      "candidates": [
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    "discards_left": {
+      "value": 3,
+      "status": "read",
+      "votes": 4,
+      "candidates": [
+        "3",
+        "3",
+        "3",
+        "3",
+        ""
+      ]
+    },
+    "money": {
+      "value": 3,
+      "status": "single_reading",
+      "votes": 1,
+      "candidates": [
+        "$3",
+        "33",
+        "33",
+        ""
+      ]
+    },
+    "ante": {
+      "value": 5,
+      "status": "read",
+      "votes": 2,
+      "candidates": [
+        "5",
+        "5"
+      ]
+    },
+    "round": {
+      "value": 12,
+      "status": "read",
+      "votes": 4,
+      "candidates": [
+        "12",
+        "12",
+        "12",
+        "12"
+      ]
+    },
+    "hand_chips": {
+      "value": 0,
+      "status": "single_reading",
+      "votes": 1,
+      "candidates": [
+        "",
+        "0"
+      ]
+    },
+    "hand_multiplier": {
+      "value": 0,
+      "status": "single_reading",
+      "votes": 1,
+      "candidates": [
+        "",
+        "0"
+      ]
+    },
+    "hand_count": {
+      "value": {
+        "current": 9,
+        "capacity": 9
+      },
+      "status": "read",
+      "votes": 3,
+      "candidates": [
+        "9/98",
+        "9/9",
+        "9/9",
+        "9/9"
+      ]
+    },
+    "joker_count": {
+      "value": {
+        "current": 6,
+        "capacity": 6
+      },
+      "status": "read",
+      "votes": 4,
+      "candidates": [
+        "6/6",
+        "6/6",
+        "6/6",
+        "6/6"
+      ]
+    },
+    "consumable_count": {
+      "value": {
+        "current": 0,
+        "capacity": 2
+      },
+      "status": "read",
+      "votes": 4,
+      "candidates": [
+        "0/2",
+        "0/2",
+        "0/2",
+        "0/2"
+      ]
+    },
+    "deck_count": {
+      "value": {
+        "current": 26,
+        "capacity": 52
+      },
+      "status": "read",
+      "votes": 2,
+      "candidates": [
+        "26/52",
+        "",
+        "26/52",
+        ""
+      ]
+    }
+  },
+  "cards": [
+    {
+      "position": 1,
+      "box": [
+        372,
+        443,
+        486,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "A",
+      "suit": "S",
+      "score": 0.8391,
+      "back_score": 0.1606,
+      "ambiguous_identity": false,
+      "alternatives": [
+        {
+          "rank": "A",
+          "suit": "S",
+          "score": 0.8391
+        },
+        {
+          "rank": "A",
+          "suit": "C",
+          "score": 0.7922
+        },
+        {
+          "rank": "4",
+          "suit": "S",
+          "score": 0.7583
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "box": [
+        450,
+        443,
+        564,
+        626
+      ],
+      "visibility": "face_down",
+      "rank": null,
+      "suit": null,
+      "score": 0.6754,
+      "back_score": 0.6754,
+      "ambiguous_identity": false,
+      "alternatives": []
+    },
+    {
+      "position": 3,
+      "box": [
+        529,
+        443,
+        643,
+        626
+      ],
+      "visibility": "face_down",
+      "rank": null,
+      "suit": null,
+      "score": 0.6147,
+      "back_score": 0.6147,
+      "ambiguous_identity": false,
+      "alternatives": []
+    },
+    {
+      "position": 4,
+      "box": [
+        607,
+        443,
+        721,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "3",
+      "suit": "S",
+      "score": 0.9192,
+      "back_score": 0.2659,
+      "ambiguous_identity": false,
+      "alternatives": [
+        {
+          "rank": "3",
+          "suit": "S",
+          "score": 0.9192
+        },
+        {
+          "rank": "8",
+          "suit": "S",
+          "score": 0.8603
+        },
+        {
+          "rank": "3",
+          "suit": "C",
+          "score": 0.8549
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "box": [
+        686,
+        443,
+        800,
+        626
+      ],
+      "visibility": "face_down",
+      "rank": null,
+      "suit": null,
+      "score": 0.6925,
+      "back_score": 0.6925,
+      "ambiguous_identity": false,
+      "alternatives": []
+    },
+    {
+      "position": 6,
+      "box": [
+        765,
+        443,
+        879,
+        626
+      ],
+      "visibility": "face_down",
+      "rank": null,
+      "suit": null,
+      "score": 0.7251,
+      "back_score": 0.7251,
+      "ambiguous_identity": false,
+      "alternatives": []
+    },
+    {
+      "position": 7,
+      "box": [
+        843,
+        443,
+        957,
+        626
+      ],
+      "visibility": "face_down",
+      "rank": null,
+      "suit": null,
+      "score": 0.685,
+      "back_score": 0.685,
+      "ambiguous_identity": false,
+      "alternatives": []
+    },
+    {
+      "position": 8,
+      "box": [
+        922,
+        443,
+        1036,
+        626
+      ],
+      "visibility": "face_down",
+      "rank": null,
+      "suit": null,
+      "score": 0.7223,
+      "back_score": 0.7223,
+      "ambiguous_identity": false,
+      "alternatives": []
+    },
+    {
+      "position": 9,
+      "box": [
+        1001,
+        443,
+        1115,
+        626
+      ],
+      "visibility": "face_down",
+      "rank": null,
+      "suit": null,
+      "score": 0.785,
+      "back_score": 0.785,
+      "ambiguous_identity": false,
+      "alternatives": []
+    }
+  ],
+  "jokers": [
+    {
+      "name": "Joker",
+      "edition": "normal",
+      "score": 0.9403,
+      "inliers": 42,
+      "box": [
+        369,
+        35,
+        493,
+        200
+      ],
+      "margin": 0.0004,
+      "status": "ambiguous",
+      "alternatives": [
+        {
+          "name": "Glass Joker",
+          "edition": "normal",
+          "score": 0.9399
+        },
+        {
+          "name": "Faceless Joker",
+          "edition": "normal",
+          "score": 0.8878
+        },
+        {
+          "name": "Stone Joker",
+          "edition": "normal",
+          "score": 0.7374
+        }
+      ]
+    },
+    {
+      "name": "Blue Joker",
+      "edition": "negative",
+      "score": 0.8702,
+      "inliers": 9,
+      "box": [
+        465,
+        36,
+        586,
+        192
+      ],
+      "margin": 0.2602,
+      "status": "matched",
+      "alternatives": [
+        {
+          "name": "Cloud 9",
+          "edition": "normal",
+          "score": 0.61
+        }
+      ]
+    },
+    {
+      "name": "Castle",
+      "edition": "normal",
+      "score": 0.9538,
+      "inliers": 67,
+      "box": [
+        563,
+        30,
+        683,
+        192
+      ],
+      "margin": null,
+      "status": "matched",
+      "alternatives": []
+    },
+    {
+      "name": "Dusk",
+      "edition": "normal",
+      "score": 0.9654,
+      "inliers": 26,
+      "box": [
+        660,
+        31,
+        780,
+        195
+      ],
+      "margin": null,
+      "status": "matched",
+      "alternatives": []
+    },
+    {
+      "name": "Hologram",
+      "edition": "normal",
+      "score": 0.8891,
+      "inliers": 28,
+      "box": [
+        756,
+        23,
+        885,
+        187
+      ],
+      "margin": null,
+      "status": "matched",
+      "alternatives": []
+    },
+    {
+      "name": "Rocket",
+      "edition": "normal",
+      "score": 0.9589,
+      "inliers": 60,
+      "box": [
+        854,
+        31,
+        972,
+        195
+      ],
+      "margin": null,
+      "status": "matched",
+      "alternatives": []
+    }
+  ],
+  "warnings": [
+    "money: single_reading",
+    "hand_chips: single_reading",
+    "hand_multiplier: single_reading",
+    "Ambiguous joker candidate: Joker; inspect alternatives before acting."
+  ],
+  "notes": [
+    "Similarity scores are not calibrated probabilities.",
+    "Card boxes are approximate slots in the unselected hand fan.",
+    "Joker edition compares normal vs negative only; foil/holo/polychrome are not classified.",
+    "A face-down card never exposes a guessed rank or suit."
+  ]
+}

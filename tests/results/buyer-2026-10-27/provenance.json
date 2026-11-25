@@ -1,0 +1,212 @@
+{
+  "game_sha256": "0d75fe164accf3312734d4b37ac98788dd15f0b8e4f9bb8b7f90c4e59de93f47",
+  "source": "installed Balatro.exe Lua",
+  "references_unavailable": "Fandom URLs returned HTTP 402",
+  "game_version": "1.0.1o-FULL",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "native_library_sha256": "07b10368311027e1fa22da0d3c6ecf19147e860f9fbd0d26dfb37445bdedfd12",
+  "source_changes": [
+    {
+      "project": "engine",
+      "path": "Buyer/README.md",
+      "before_sha256": null,
+      "sha256": "b2364a9289f18613e0c663592549777fb29c76e64990b79be536d23c566c1dc9"
+    },
+    {
+      "project": "engine",
+      "path": "Buyer/README.pt-BR.md",
+      "before_sha256": null,
+      "sha256": "c792694253e1f7cf9da85c7f2926604d08772687c1748dce812d252729a2b652"
+    },
+    {
+      "project": "engine",
+      "path": "Buyer/__init__.py",
+      "before_sha256": null,
+      "sha256": "132a1aff1cc6cdd46590427a246c957490d18ad47a54da74cc88e7cd09ac0b2d"
+    },
+    {
+      "project": "engine",
+      "path": "Buyer/__main__.py",
+      "before_sha256": null,
+      "sha256": "3c8ad739520f16b40e11f0f55dab26b265a06fb4ae2d3961b0695ec7d66831b2"
+    },
+    {
+      "project": "engine",
+      "path": "Buyer/benchmark.py",
+      "before_sha256": null,
+      "sha256": "2a117ac519cec14f8216ffb1847fe1428394f7f932f08bf4a303a94783be251b"
+    },
+    {
+      "project": "engine",
+      "path": "Buyer/evaluate.py",
+      "before_sha256": null,
+      "sha256": "3eedfbcdacc96bb55fb188833d5eecbea9fbbdf482510011796f658bcecf2f76"
+    },
+    {
+      "project": "engine",
+      "path": "Buyer/history.py",
+      "before_sha256": null,
+      "sha256": "6c19371040f4a0da65024b238018211627cc5f6ccd7b87e1d336528c0a8e060f"
+    },
+    {
+      "project": "engine",
+      "path": "Buyer/model.py",
+      "before_sha256": null,
+      "sha256": "10453047ba70db14198ab6e6f92d58ebc1e210c64cbf1aad1bc805453d3a86a6"
+    },
+    {
+      "project": "engine",
+      "path": "Buyer/probability.py",
+      "before_sha256": null,
+      "sha256": "87a7409a79370ecf5b41265a108d6de2004546e4f1038a6a3e5a671605143548"
+    },
+    {
+      "project": "engine",
+      "path": "Buyer/purchase.py",
+      "before_sha256": "8606b79482dbdaeb93df2f22d3a38b1e0260de1de8a3c7d5896e482bc3865300",
+      "sha256": "2fe5aa4e24f9d595e07b8c6582443ec2f82133a6ec8a087a28b3bb10389c5ec0"
+    },
+    {
+      "project": "engine",
+      "path": "Makefile",
+      "before_sha256": "1ca52f5492640fd080dd53c3a292ee1340e2a217c120ab27e87861918922b775",
+      "sha256": "d7ee8be904afbb7736512815aa0034a7c9913db789c8ed66e116e9cd5ea150dd"
+    },
+    {
+      "project": "engine",
+      "path": "README.md",
+      "before_sha256": "149de850f17ddbfa90db8c754e1bcd43b366ee5c6e2d12ab3dfedd2ce4feab3d",
+      "sha256": "7c80c0ade5d89538fd06fbedfc10de68a31f5bf30a0755fb110945620756b70b"
+    },
+    {
+      "project": "engine",
+      "path": "decision.c",
+      "before_sha256": "f6a9f73e22fbab77014baa6d8349e89903b52ffc36b8e522c17e0933c168ee56",
+      "sha256": "eec1fc3904232a40047718d3fa390dc3a215cb525bf8da859bc5ac16938f6d28"
+    },
+    {
+      "project": "engine",
+      "path": "decision.h",
+      "before_sha256": "32b7ab0f5bf67fe791c722989ca4d8fe5bdd210e86a5b57aa3c737ee86d80355",
+      "sha256": "7c9b8ca047a949d24f4d05cba8af9f0b21a701056471debd52101ccd23a19deb"
+    },
+    {
+      "project": "engine",
+      "path": "derrisor.py",
+      "before_sha256": "12e6a1a74fc25f7a5657b9ddc7dba781d57df4d4dfa0f307d56f39f2c4b8ae3f",
+      "sha256": "7efc569dddc252cfa6d6fc3445065bb01854c2e479e6ad965d648c32ed9abca3"
+    },
+    {
+      "project": "engine",
+      "path": "derrisor_api.c",
+      "before_sha256": "fb9fb180a746cabe37771395af0648d6646bec150010027b5a1447ec42db36d3",
+      "sha256": "f4d3c140cfa6a62e3ce0d30ed63e75d6887ed707d7cd75acb8467b06ec751f9b"
+    },
+    {
+      "project": "engine",
+      "path": "derrisor_api.h",
+      "before_sha256": "015d2d32a650bb03bb530e812ee1150a5befc689fce3ca01ef0974f66cd2414e",
+      "sha256": "6b226d6fb5598b269fc9b904f80920295e3ad7503c2e0677f753872f1d520697"
+    },
+    {
+      "project": "engine",
+      "path": "docs/buyer-audit.pt-BR.md",
+      "before_sha256": null,
+      "sha256": "f2274ae6c1e60b4bf2341760b2d9178bd6060ce1c937ccc45b3aca802a21745b"
+    },
+    {
+      "project": "engine",
+      "path": "docs/buyer-math.md",
+      "before_sha256": null,
+      "sha256": "aec600448c70d371ad708d8f4c872dc4160e456894cde93796e2126c5d7bb6e9"
+    },
+    {
+      "project": "engine",
+      "path": "docs/buyer-math.pt-BR.md",
+      "before_sha256": null,
+      "sha256": "1830963f5617707923cd5f7cc506427616d05ce999d2d8c07d589bd92c9c6ba9"
+    },
+    {
+      "project": "engine",
+      "path": "human_data/buyer/coverage.json",
+      "before_sha256": null,
+      "sha256": "4a6e6279260514e1f5081c76017edf5f733ff1c2c57e3d3b274110d4bf9b8d1d"
+    },
+    {
+      "project": "engine",
+      "path": "human_data/buyer/rules.json",
+      "before_sha256": null,
+      "sha256": "4b89490ef8f7fbccab846640d428b503642a69b65b84daf4eb6e0d1b6a6f3cc7"
+    },
+    {
+      "project": "engine",
+      "path": "human_data/buyer/synergies.json",
+      "before_sha256": null,
+      "sha256": "f726b31b40b0b096aae35595df25f46fb6a73846c3a14474b5abf0c8eec83224"
+    },
+    {
+      "project": "engine",
+      "path": "pairplay/README.md",
+      "before_sha256": "52dcf536a45216736e971946b65d83738c291931cf0a3a2b0edadc090a4fce8e",
+      "sha256": "de98019f7b01d33654898249274d8eaf74e302146bf17bde6c0a5893948845d6"
+    },
+    {
+      "project": "engine",
+      "path": "pairplay/README.pt-BR.md",
+      "before_sha256": "265bbb85b01e71842acfd13f6870e028faf0fc87d20a38c8075131348a9d129b",
+      "sha256": "39f932a6872cfa91d9c4c020fffe8e97b933e5ab7b108190dd2c55ebea556870"
+    },
+    {
+      "project": "engine",
+      "path": "pairplay/__main__.py",
+      "before_sha256": "eab5ac12a1aafb2914ae2c693a849213c55b6f0a80023c1257af51b380ee54eb",
+      "sha256": "128f4cb2e265d74d5d5b13bdea40f2ec11ccc9e7bdbc29867f56f4b60c22d2bb"
+    },
+    {
+      "project": "engine",
+      "path": "tests/c/api_checks.c",
+      "before_sha256": "32a07fe33f38101741a275a841537e7675fac2314e293d67fec6a541bfa18f32",
+      "sha256": "c8fd14c883b7c3eb2f4aee6041404e6b114c98f93cd6783cacbb438fd5873d57"
+    },
+    {
+      "project": "engine",
+      "path": "tests/fixtures/buyer-shop.json",
+      "before_sha256": null,
+      "sha256": "2e558b84b24f064e09057197cc3af56019bea49748cc115cf062382cfbe7ddc0"
+    },
+    {
+      "project": "engine",
+      "path": "tests/test_buyer.py",
+      "before_sha256": null,
+      "sha256": "a9c9ee24dbb690f9e602c6829c8e6723e798cc7c56399a7bd8fc62d5c24220f9"
+    },
+    {
+      "project": "bridge",
+      "path": "README.md",
+      "before_sha256": "f916685bfa16b835e1dd14a4c6a4a634a0aeaa644de9d66ccbcfc3eb76b6801a",
+      "sha256": "4100ebf7f16b7da13541a1b90a14d0e3f2771cc2502f47fb47bec79ee9863225"
+    },
+    {
+      "project": "bridge",
+      "path": "bridge.lua",
+      "before_sha256": "7842374c9284edc03b8e93b341f676637e2e9b09f17de844b7b75daee9af5ae1",
+      "sha256": "167c18efb1fe414898f1c0a84f0638ec813857931e0f7956afc5d75f4edf8bf6"
+    },
+    {
+      "project": "bridge",
+      "path": "engine_adapter.py",
+      "before_sha256": "174d12b066885953051b777fd91f6dbfb2a77813c9d1988d6d55611b686bbe42",
+      "sha256": "32ff9fee606e64bba58d9bac8c1a3972f9d75bdf2829a164f8a6bb81aee52e26"
+    },
+    {
+      "project": "bridge",
+      "path": "tests/test_buyer_observation.py",
+      "before_sha256": null,
+      "sha256": "e49ea21ddc0c112004ade14dee6e31a94c97c9d9f7a0d4c45940647ac3f30f59"
+    }
+  ],
+  "original_sources_backup": "/tmp/derisor-buyer-7euphzsf/before",
+  "modified_native_strategy": "none; additive classification query and already-computed metadata only"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Derisor Bridge",
+  "id": "derisor-bridge",
+  "version": "1.0.0",
+  "description": "Loopback API bridge for visible Balatro game state and validated game actions.",
+  "author": "Derisor"
+}

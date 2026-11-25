@@ -1,0 +1,13 @@
+{
+  "http_read": true,
+  "http_build": true,
+  "http_save_recompile": true,
+  "image": true,
+  "browser": {
+    "loaded": true,
+    "tabs": true,
+    "multi_select": true,
+    "joint_ranking": true,
+    "screenshot": "graph-editor.png"
+  }
+}

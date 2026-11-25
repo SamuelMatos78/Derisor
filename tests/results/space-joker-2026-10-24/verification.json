@@ -1,0 +1,47 @@
+{
+  "cause": "Space Joker had no native C effect; Constellation had no catalog mapping.",
+  "selection_algorithms_and_priorities_changed": false,
+  "checks": {
+    "make check-all": "passed (native C and 35 Python tests)",
+    "make sanitize": "passed (ASan/UBSan native checks and 35 Python tests)",
+    "bridge_unittest_discovery": "passed (36 tests, including installed Balatro Lua)"
+  },
+  "live": {
+    "blind": "Small Blind",
+    "ante": 3,
+    "target_score": 2000,
+    "actions": [
+      {
+        "type": "use_consumable",
+        "name": "The Hierophant",
+        "cards": [
+          "hand:130076",
+          "hand:129946"
+        ]
+      },
+      {
+        "type": "play_cards",
+        "cards": [
+          "hand:130076",
+          "hand:129946",
+          "hand:130111",
+          "hand:130106",
+          "hand:133289"
+        ]
+      }
+    ],
+    "predicted_minimum_score": 5928,
+    "predicted_maximum_score": 6888,
+    "expected_score": 6168.000000000001,
+    "observed_score": 5928,
+    "space_activated": false,
+    "space_real_activation_observed": false,
+    "observed_pair_level_before": 1,
+    "observed_pair_level_after": 1,
+    "hands_spent": 1,
+    "discards_spent": 0,
+    "finished_phase": "ROUND_EVAL",
+    "api_connected": true,
+    "last_error": null
+  }
+}

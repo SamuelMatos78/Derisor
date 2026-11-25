@@ -1,0 +1,13 @@
+test_all_joker_catalog_base_prices_match_installed_game (tests.test_pricing.InstalledPriceFormulaControl.test_all_joker_catalog_base_prices_match_installed_game) ... ok
+test_price_table_matches_actual_installed_set_cost (tests.test_pricing.InstalledPriceFormulaControl.test_price_table_matches_actual_installed_set_cost) ... ok
+test_edition_mass_is_disjoint_and_normalized (tests.test_pricing.PriceControls.test_edition_mass_is_disjoint_and_normalized) ... ok
+test_exact_discount_rounding_and_overrides (tests.test_pricing.PriceControls.test_exact_discount_rounding_and_overrides) ... ok
+test_known_prices_do_not_hide_conservative_budget_gate (tests.test_pricing.PriceControls.test_known_prices_do_not_hide_conservative_budget_gate) ... ok
+test_observed_context_overrides_reference_and_malformed_data_reject (tests.test_pricing.PriceControls.test_observed_context_overrides_reference_and_malformed_data_reject) ... ok
+test_reroll_pays_the_discounted_target_and_reports_its_price (tests.test_pricing.PriceControls.test_reroll_pays_the_discounted_target_and_reports_its_price) ... ok
+test_table_uses_category_probabilities_and_distinct_prices (tests.test_pricing.PriceControls.test_table_uses_category_probabilities_and_distinct_prices) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.089s
+
+OK

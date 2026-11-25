@@ -1,0 +1,70 @@
+--- a/engine_adapter.py
++++ b/engine_adapter.py
+@@ -143,7 +143,6 @@
+         raise SnapshotError("nome público da blind ausente")
+     unmodeled = {
+         "The Flint": "redução das fichas/Mult base antes da pontuação",
+-        "The Arm": "redução do nível da mão antes da pontuação",
+         "The Ox": "zerar dinheiro conforme o histórico de mãos",
+         "The Tooth": "custo em dinheiro por carta jogada",
+         "The Eye": "histórico de tipos de mãos já jogados",
+@@ -286,6 +285,12 @@
+             raise SnapshotError(f"consumível fora do subconjunto do motor C: {name!r}")
+         items.append(drs.Item(id=row["id"], sell_value=sell_value(row),
+                                     eternal=bool(row.get("eternal")), **spec))
++    if blind_name == "The Arm" and not blind.get("disabled"):
++        # debuff_hand lowers the played type before Space Joker/scoring.
++        # This is a one-action projection; reobserve levels after the action.
++        if any(item.effect == "ITEM_PLANET" for item in items):
++            raise SnapshotError("The Arm: Planet preparation needs a post-use snapshot before scoring")
++        poker_hands = {name: max(1, level - 1) for name, level in poker_hands.items()}
+     if any(v.get("id") == "v_observatory" for v in state.get("vouchers", []) if isinstance(v, dict)):
+         if any(item.effect == "ITEM_PLANET" for item in items):
+             raise SnapshotError("Observatory: xMult dos planetas mantidos não está representado no contrato C")
+--- /dev/null
++++ b/tests/test_arm.py
+@@ -0,0 +1,34 @@
++"""The Arm lowers native levels once, with the game's level-one floor."""
++from copy import deepcopy
++from pathlib import Path
++import sys
++import unittest
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from engine_adapter import _make_state,choose,SnapshotError
++from test_integration_audit import snapshot,ROOT
++
++class ArmTransportTests(unittest.TestCase):
++    def arm(self,level=1):
++        s=snapshot();s['state']['blind']['name']='The Arm'
++        s['state']['hand']=s['state']['hand'][:1]
++        s['state']['poker_hand_levels']['High Card']=level
++        return s
++
++    def test_level_one_is_not_reduced_below_one(self):
++        s=self.arm();before=deepcopy(s)
++        _,game,_,_=_make_state(s,ROOT)
++        self.assertEqual(game.poker_hands['HIGH_CARD'],1)
++        self.assertEqual(choose(s,ROOT,allow_discard=False)['evaluation']['expected_score'],16)
++        self.assertEqual(s,before)
++
++    def test_level_three_is_scored_as_level_two_without_mutating_observation(self):
++        s=self.arm(3);_,game,_,_=_make_state(s,ROOT)
++        self.assertEqual(game.poker_hands['HIGH_CARD'],2)
++        self.assertEqual(choose(s,ROOT,allow_discard=False)['evaluation']['expected_score'],52)
++        self.assertEqual(s['state']['poker_hand_levels']['High Card'],3)
++        s['state']['blind']['disabled']=True
++        self.assertEqual(choose(s,ROOT,allow_discard=False)['evaluation']['expected_score'],108)
++
++    def test_planet_preparation_is_not_scored_with_the_wrong_level_order(self):
++        s=self.arm();s['state']['consumables']=[{'id':'pluto','name':'Pluto'}]
++        with self.assertRaisesRegex(SnapshotError,'Planet preparation'):_make_state(s,ROOT)
+--- a/README.md
++++ b/README.md
+@@ -135,3 +135,7 @@
+ `evaluation_scope=visible_cards_only_lower_bound` identifica o caso. `minimum_score` é o limite inferior. Valor esperado completo, máximo, dinheiro esperado e Rainhas retidas ficam nulos; os números referentes apenas ao subconjunto visível recebem prefixo `visible_cards_`. Os slots retornam às posições originais da mão. O registro compara o resultado real com o mínimo, sem contabilizá-lo como previsão exata. O fixture Wheel testa todos os 52 valores/naipes com oito encantamentos e carta comum (468 configurações sintéticas), ações sem cartas ocultas e rejeições conservadoras.
+ 
+ Na leitura IPC, uma janela sem `state.json` durante substituição por rename no Windows é tratada por até três leituras, separadas por 10 ms. Não há reutilização de estado antigo, repetição de POST, tolerância a JSON inválido ou a heartbeat vencido.
++
++## The Arm
++
++O adaptador projeta cada nível como `max(1, nível observado - 1)` para a próxima decisão, pois `Blind:debuff_hand` aplica a redução antes dos coringas de fase `before` e da pontuação. O C continua calculando a mão; a observação original não é alterada e a próxima leitura da API traz o nível realizado. Boss desativada usa os níveis originais. Preparação com Planeta ainda retido é rejeitada explicitamente para evitar inverter a ordem de uso/redução. Os testes incluem mínimo 1, nível 3→2 (108→52 pontos no controle de Ás) e a rejeição dessa preparação.

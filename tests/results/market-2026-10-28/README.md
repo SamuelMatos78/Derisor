@@ -1,0 +1,9 @@
+# Joint market and seed-runner audit — 2026-10-28
+
+The mandatory interest reserve, remaining-shop budget split and default two-reroll cap were removed. Current and regenerated upper rows use the same joint transaction planner. Only the upper row renews; fixed packs/vouchers remain. Pack forecasts pay once and optimize up to the actual pick count after revelation. Native scoring/FFI sources and binary are unchanged.
+
+165 installed project tests, native controls and 80 installed Bridge tests pass. Sanitizers cover the native controls and the 158-test player/Buyer checkpoint; benchmark lifecycle additions have independent mocks/Lua routing controls. Exact probability, affordability, pack size/choice, duplicate/Showman, Telescope/Omen, price and fresh-Joker controls are separate from performance.
+
+The full archived public $81 shop includes both packs and two renewed slots and recommends a pack. Its corrected fresh-Joker replay took 227.795 s and 51,820 KiB peak RSS, with 26,160/80,000 native calls. This is a costly offline conditional projection, not evidence of improved live win rate. Earlier development logs are retained and labelled; they are not final-quality results. Outer weighted-error diagnostics were tightened afterward without altering choices or score forecasts. Replays use independent synthetic randomness and no internal game RNG.
+
+The real game was reloaded ONLY at the idle menu, then the updated client performed read-only observation. Derisor is selected, all_unlocked is true, and market/benchmark schemas are active. No purchases or seeded matches were started. The twenty-run script was tested with dry-run, mocks and Lua; no wins/losses are fabricated. See verification.json and the bilingual docs. Skip remains disabled pending its separate opportunity-cost model.

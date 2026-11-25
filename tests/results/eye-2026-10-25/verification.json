@@ -1,0 +1,61 @@
+{
+  "implementation": "Temporary Eye history owned by Pairplay; native exact-hand legality constraint.",
+  "api_and_lua_modified": false,
+  "api_restarted": false,
+  "selection_priorities_changed": false,
+  "checks": {
+    "make check-all": "passed: native checks and 45 Python tests",
+    "make sanitize": "passed: ASan/UBSan native checks and 45 Python tests",
+    "existing_bridge_compatibility": "40 tests passed; API source untouched"
+  },
+  "history": {
+    "schema_version": 1,
+    "context": [
+      "http://127.0.0.1:8765",
+      "9d33fb3264b4dfdefe5b862729e4dbe0",
+      3,
+      "The Eye"
+    ],
+    "confirmed_count": 2,
+    "initial_hand_ids": [
+      "hand:176063",
+      "hand:176083",
+      "hand:176093",
+      "hand:176128",
+      "hand:176168",
+      "hand:176233",
+      "hand:176263",
+      "hand:176273",
+      "hand:180578"
+    ],
+    "hands": [
+      "Two Pair",
+      "Full House"
+    ],
+    "pending": null
+  },
+  "live": {
+    "boss": "The Eye",
+    "blind_ante": 3,
+    "target_score": 4000,
+    "hand_types": [
+      "Two Pair",
+      "Full House"
+    ],
+    "predicted_scores": [
+      2220,
+      2442
+    ],
+    "observed_total": 4662,
+    "hands_spent": 2,
+    "discards_spent": 0,
+    "process_restart_recovered_history": true,
+    "reward_confirmation_recovered_history": true,
+    "finished_phase": "ROUND_EVAL"
+  },
+  "limitations": [
+    "Manual unrecorded plays or missing history after a play pause safely.",
+    "No future distinct-hand planning or new discard strategy.",
+    "API last_error can retain the earlier unsupported-Eye rejection; Eye now decides locally."
+  ]
+}

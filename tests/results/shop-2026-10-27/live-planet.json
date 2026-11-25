@@ -1,0 +1,72 @@
+{
+  "planet_plans": [
+    {
+      "time": "2026-10-27T20:32:10.758892+00:00",
+      "cash_before": 53,
+      "items": [
+        {
+          "id": "jokers:19630",
+          "name": "Saturn",
+          "kind": "Planet",
+          "cost": 3
+        }
+      ],
+      "net_cost": 3,
+      "gain": -95.75,
+      "surplus_gain": 0,
+      "clearance_utility": 2.7460791666666666,
+      "baseline_utility": 2.216483333333333
+    }
+  ],
+  "last_actions": [
+    {
+      "time": "2026-10-27T20:30:58.405692+00:00",
+      "action": {
+        "type": "buy_item",
+        "id": "jokers:18607"
+      }
+    },
+    {
+      "time": "2026-10-27T20:31:28.349532+00:00",
+      "action": {
+        "type": "buy_item",
+        "id": "jokers:19069"
+      }
+    },
+    {
+      "time": "2026-10-27T20:31:30.513884+00:00",
+      "action": {
+        "type": "use_consumable",
+        "id": "consumables:19069"
+      }
+    },
+    {
+      "time": "2026-10-27T20:32:10.868584+00:00",
+      "action": {
+        "type": "buy_item",
+        "id": "jokers:19630"
+      }
+    },
+    {
+      "time": "2026-10-27T20:32:13.034362+00:00",
+      "action": {
+        "type": "use_consumable",
+        "id": "consumables:19630"
+      }
+    }
+  ],
+  "observed_final_levels": {
+    "Five of a Kind": 1,
+    "Flush": 1,
+    "Flush Five": 1,
+    "Flush House": 1,
+    "Four of a Kind": 1,
+    "Full House": 1,
+    "High Card": 1,
+    "Pair": 1,
+    "Straight": 2,
+    "Straight Flush": 1,
+    "Three of a Kind": 1,
+    "Two Pair": 1
+  }
+}

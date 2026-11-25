@@ -1,0 +1,29 @@
+{
+  "files": {
+    "root/derrisor_api.c": "f6f4208fb4bfed71b9ac8173a8cfdc36a7c2c5ac97debbec1e3961658e7c5f56",
+    "root/decision.c": "221ae628494c9947d5b77a44fa64639e279b4a8f15e8c9047cecfb4cb8300f06",
+    "root/derrisor_api.h": "fae58e9afd7e93e0facfb27a54bded8f88010a46e650a8178388992afcadc492",
+    "root/decision.h": "e976493941d4499c9d9097f9dffcd8e2b5f3420b5cea7d55e7a7f58718623aef",
+    "root/derrisor.py": "54d798452b80ded2f64f7dbb78c467b2929d2f296df13317d58c59326e6db9b8",
+    "root/Makefile": "c81646aa9e3e571673b7c26ec2e6b85ca566e9aca56918ebc6634e6b75dec988",
+    "root/Buyer/evaluate.py": "2115aa9896728c9ad8ab769430b3f22284b347469fa97584836fcab828f44e8a",
+    "root/Buyer/README.md": "a995b0b03135d991b2531947095566dc35d227fe9593b67375d9ec731e9e79e0",
+    "root/Buyer/README.pt-BR.md": "a2f71a1bb88aff9836eb6a3fa71eed825d976d4624c645e51c1b63c226bee6b1",
+    "root/Buyer/market.py": "dca563da586b3081e45cb6c3a289f9708f4bbd777f9c045330768a897494c3e3",
+    "root/Buyer/skips.py": "62c531aa840072efc88ed316eebd08e706ca8f9d823183da1f7537a66d650841",
+    "root/human_data/buyer/skips.json": "80e4ef859379cfc49067311171ef978a23e171ba1f7e0b0f2c362749e778b209",
+    "root/human_data/buyer/generated/rounds.h": "ad0c2a069ae6087fda6371f7c5c7747b868c0e51cfd2abff18e143d72c372a6c",
+    "root/human_data/buyer/generated/graph.json": "df53bf07a1faf5883e8d1670115fa17bc882b9e7654f53fec1d810a0fd81ad01",
+    "root/.build/libderrisor.so": "1159578cbc8d1f2dc53fe03226f139c87727efc1c1c3b5e8f197c1fe6415b4d6",
+    "root/.build/libbuyergraph.so": "20209b74c8505dc0b14d8ff0cf31bcd4ec5b41cda08c91f989f3d54e4b9e02b7",
+    "root/docs/series03.md": "05b0126305c9dee14a7da8fa96acd7de048228fd27ab5990e2f8c70db10bed3d",
+    "root/docs/series03.pt-BR.md": "ad844f85f8e518150c4b366361ba9d00dba04d1fcbe6d95d28455bb52f9ade94",
+    "root/tests/test_series03.py": "ebdbeab2989540812056ec2090e841cd6c38808ebc8c353e583e99424f6157aa",
+    "api/README.md": "cd46c496346cb4c93a52d072b6d36caadcb07d645feee6a5dea1f00cf94d6a18",
+    "api/engine_adapter.py": "0561789c3bfb5d623235d3366b926927ce8c3fa012beb9f79ceea11c10e3cc32",
+    "api/server.py": "52370a375dc98ee9573d54dfc1b901ff4cc27c0bfe1199c1dde021db53b2a5ec",
+    "api/tests/test_snapshot_retry.py": "a26d6c693ee764893a41e6e0fd5b021c567f93ff8ac43506987cd7925c3a2264",
+    "api/tests/test_series03.py": "ef0491b519f7b800e16fedf53d1a29756cbe9d1aa2280ffea35cac60c94c8953"
+  },
+  "archive": "/home/samuel/\u00c1rea de trabalho/bots/Derisor/legacy/Buyer/2026-10-29-series03-before-rewards"
+}

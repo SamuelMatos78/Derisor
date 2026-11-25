@@ -1,0 +1,3007 @@
+--- a/Buyer/README.md
++++ b/Buyer/README.md
+@@ -63,10 +63,8 @@
+ 
+ The recorded benchmark separates time/RSS/reproducibility from mathematical controls; it does not establish improved live win rates. A future Skip evaluator can reuse score forecasts, economy, event evolution and horizon; `skip_interface.implemented_decision` is false.
+ 
+-## Surplus reinvestment and bounded rerolls
++## Rerolls and packs
+ 
+-`--live --auto-buy` prioritizes a positive native score gain per played hand over terminal cash when the purchase retains maximum interest and later rounds remain, after survival/horizon utility. With no preferred purchase, it may spend a share of surplus cash on rerolls, limited to two confirmed rerolls per shop visit in the current process. Price, charge and new offer IDs are observed before another action.
++Buyer evaluates the whole renewed row, shared-budget joint purchases and available booster packs. There is no mandatory interest reserve or default two-reroll cap. Actual rates include owned vouchers. Packs are paid once and respect pick counts; rerolls replace only the upper row.
+ 
+-Search values eligible Planets only; C projections pay both reroll and purchase costs. Newly displayed Jokers receive ordinary purchase analysis. Booster purchases and reroll-targeted Joker search remain unsupported. Defaults live in `human_data/buyer/rules.json.shop_policy`; Buyer options include `reinvest_surplus` and `max_rerolls_per_shop`. The report/terminal shows gains, budgets and refusals. See [formulas and limits](../docs/buyer-math.md#surplus-reinvestment-and-bounded-shop-rerolls).
+-
+-Price variations live in `human_data/buyer/prices.json`; individual Joker base prices remain in the catalog. `pricing` reports weighted means and modifiers. `reroll.net_benefit_before_budget` and `budget_allows_reroll` separate predicted gain from the conservative reserve gate. Search pays the Planet price after discounts/Astronomer rather than a generic all-item average.
++[Model, assumptions, costs and limitations](../docs/buyer-market.md).
+--- a/Buyer/README.pt-BR.md
++++ b/Buyer/README.pt-BR.md
+@@ -63,10 +63,8 @@
+ 
+ O benchmark mede custo, memória e repetibilidade, separadamente dos controles numéricos. Não comprova aumento de taxa de vitória ao vivo. A interface para Skip permite reutilizar projeções e economia; a decisão de Skip permanece ausente.
+ 
+-## Reinvestimento e rerroll limitado
++## Reroll e packs
+ 
+-`--live --auto-buy` prioriza ganho de pontos por mão jogada sobre caixa terminal quando a compra preserva os juros máximos e há progressão restante, após os critérios de sobrevivência/utilidade. Sem compra vantajosa, pode rerrolar com uma fração do excedente alocada às oportunidades restantes; o padrão limita a duas rerrolagens confirmadas por loja no processo atual. Preço, cobrança e novos IDs são observados antes da próxima ação.
++O Buyer compara a fileira inteira, compras conjuntas com saldo compartilhado e os packs disponíveis. Não há reserva de juros obrigatória nem limite padrão de duas trocas. Os pesos reais já incorporam os vouchers possuídos. Packs são pagos uma vez e respeitam a quantidade de escolhas; apenas a fileira superior é renovada pelo reroll.
+ 
+-A busca valoriza apenas Planetas elegíveis, usando o C e pagando rerroll/compra nos cenários. Coringas que aparecerem são avaliados normalmente após a troca da loja. Não compra pacotes nem modela busca por coringas como alvo de rerroll. `human_data/buyer/rules.json.shop_policy` contém os padrões; `reinvest_surplus` e `max_rerolls_per_shop` são opções Buyer. Ganhos, orçamento e recusas aparecem no relatório/terminal. Consulte [fórmulas e limites](../docs/buyer-math.pt-BR.md#reinvestir-excedente-e-rerrolar-com-orçamento).
+-
+-Preços e variações ficam em `human_data/buyer/prices.json`; preços-base individuais de coringas ficam no catálogo. O relatório `pricing` mostra médias ponderadas e modificadores. `reroll.net_benefit_before_budget` e `budget_allows_reroll` separam ganho previsto da reserva conservadora. A busca paga o preço do Planeta após descontos/Astronomer; não usa uma média genérica de todos os itens como custo do alvo.
++[Modelo, hipóteses, custos e limitações](../docs/buyer-market.pt-BR.md).
+--- a/Buyer/evaluate.py
++++ b/Buyer/evaluate.py
+@@ -83,7 +83,7 @@
+     return d.decide_blind(state,**kwargs)
+ 
+ 
+-def _deferred_tarot(config,held,bag,budget):
++def _one_deferred_tarot(config,held,bag,budget):
+     pending=config.get("transform")
+     if not pending:return held,bag,None
+     op=pending["operation"];name=pending["name"]
+@@ -119,6 +119,17 @@
+     bag=[mapping[c.id] for c in bag if c.id in mapping]
+     config["tarot_usage"]+=1;config["transform"]=None
+     return held,bag,"Tarot applied to simulated held cards using native target policy"
++
++
++def _deferred_tarot(config,held,bag,budget):
++    """Use purchased target Tarots sequentially through the existing C policy."""
++    reasons=[]
++    while config.get('transform'):
++        held,bag,reason=_one_deferred_tarot(config,held,bag,budget)
++        if reason:reasons.append(reason)
++        if config.get('transform'):break
++        if config.get('transform_queue'):config['transform']=config['transform_queue'].pop(0)
++    return held,bag,'; '.join(reasons) if reasons else None
+ 
+ 
+ def _growth_after_hand(config,state,decision):
+@@ -243,8 +254,13 @@
+     """Per-analysis cache keyed by complete relevant configuration content."""
+     def __init__(self):self.cache={};self.calls=0;self.hits=0;self.budget=None
+ 
+-    def evaluate(self,config):
+-        key=configuration_version({k:v for k,v in config.items() if k not in ("offers","version")})
++    def evaluate(self,config,*,formation=True):
++        # Editable pack-hand metadata restricts target selection, which is
++        # performed before this evaluator. It does not change the forecast of
++        # an unchanged resulting deck. Retain every scoring/economic input.
++        inputs={k:v for k,v in config.items() if k not in ('offers','version','prices_paid')}
++        inputs['raw']={k:v for k,v in config['raw'].items() if k not in ('editable_hand_cards','editable_card_ids')}
++        key=configuration_version({'formation':formation,'config':inputs})
+         if key in self.cache:self.hits+=1;return deepcopy(self.cache[key])
+         targets,source=horizon(config)
+         if self.budget is None:self.budget=[0,config["options"].get("max_native_calls",20000)]
+@@ -260,7 +276,7 @@
+         immediate=[r["rounds"][0] for r in runs]
+         probabilities=formation_probabilities(config["deck"],config["hand_size"],
+             jokers=[joker(r,config["deck"],config["raw"],fresh=r.get("_fresh",False)) for r in config["jokers"]],
+-            samples=config["options"].get("formation_samples",32),seed=seed,exact_limit=config["options"].get("exact_limit",128))
++            samples=config["options"].get("formation_samples",32),seed=seed,exact_limit=config["options"].get("exact_limit",128)) if formation else None
+         lower=mean(r["clear_low"] for r in immediate);upper=mean(r["clear_high"] for r in immediate)
+         points=[r["expected_total"] for r in immediate]
+         results={"mean_round_score":mean(points),"median_round_score":median(points),
+--- /dev/null
++++ b/Buyer/market.py
+@@ -0,0 +1,410 @@
++"""Current market offers: public generation, paid options and revealed choices.
++
++Forecasts use synthetic draws independent of the game. All poker scores and
++target preparations use the existing C engine. Rerolls renew only shop_jokers;
++an unopened pack is paid once and its contents are unknown until opened.
++"""
++from collections import Counter
++from copy import deepcopy
++from dataclasses import replace, asdict
++from itertools import combinations
++from math import floor, sqrt, log
++from pathlib import Path
++import json
++import random
++
++import derrisor as d
++from .model import (ROOT, JOKERS, CONSUMABLES, HANDS, RULES, Unsupported,
++                    card, candidate, joker, evolve, normalize, expand_deck)
++from .pricing import context, cost, base_cost, editions
++from .probability import item_distribution
++from .evaluate import Evaluator, _native, _call
++
++DATA=json.loads((ROOT/'human_data/buyer/market.json').read_text())
++PACK_PHASES={'TAROT_PACK','PLANET_PACK','SPECTRAL_PACK','STANDARD_PACK','BUFFOON_PACK'}
++
++
++def progression_left(config):
++    kind=config['next_kind']
++    if kind not in ('Small','Big','Boss'):return True
++    return 3*(config['options'].get('final_ante',8)-config['ante'])+3-('Small','Big','Boss').index(kind)>1
++
++
++def projection_key(config, projection, baseline):
++    """Existing lexicographic objective, without an interest-reserve gate.
++
++    Units stay distinct: immediate clearance, horizon utility, points/hand
++    improvement while progression remains, terminal wealth, terminal cash.
++    This priority does not claim a conversion of dollars to poker points.
++    """
++    enabled=config['options'].get('reinvest_surplus',RULES['shop_policy']['reinvest_surplus'])
++    gain=max(0,projection['mean_score_per_played_hand']-baseline['mean_score_per_played_hand']) if enabled and progression_left(config) else 0
++    return (projection['clear_probability_interval'][0],projection['discounted_clearance_utility'],
++            gain,projection['terminal_liquidation_wealth'],projection['terminal_cash'])
++
++
++def _catalog():
++    result={**JOKERS,**CONSUMABLES}
++    for name, hand in (('Eris','FLUSH_FIVE'),('Ceres','FLUSH_HOUSE'),('Planet X','FIVE_OF_A_KIND')):
++        result[name]=dict(result[name],secret_hand=hand)
++    return result
++
++
++def generation(config, *, reroll=False):
++    """Use actual rates; restore only names in the row removed by a reroll."""
++    result=deepcopy(config['raw'].get('generation',config['analysis'].get('generation',{})))
++    if not isinstance(result.get('eligible'),dict) or (reroll and not result.get('weights')):
++        raise Unsupported('public generation rates and eligible pools are required')
++    result.setdefault('weights',{})
++    result.setdefault('fallbacks',DATA['fallbacks'])
++    if reroll:
++        if result.get('nonordinary_shop_tags'):
++            raise Unsupported('public shop tags alter ordinary generation: '+str(result['nonordinary_shop_tags']))
++        for row in config['offers']:
++            if row.get('shop_area')=='jokers' or ('offers' in config['raw'] and row['kind'] not in ('Voucher','Booster')):
++                if row['kind'] in result['eligible'] and row['name'] not in result['eligible'][row['kind']]:
++                    result['eligible'][row['kind']].append(row['name'])
++    return result
++
++
++def _showman(config):
++    return any(r.get('name')=='Showman' and not r.get('debuffed') for r in config['jokers'])
++
++
++def _pick(weights, rng):
++    total=sum(weights.values())
++    if total<=0:raise Unsupported('empty generation distribution')
++    draw=rng.random()*total
++    for key,weight in sorted(weights.items()):
++        draw-=weight
++        if draw<0:return key
++    return sorted(weights)[-1]
++
++
++def _playing_card(config, rng, *, standard=False):
++    rules=DATA['playing_cards'];vouchers={r.get('id') for r in config['raw'].get('vouchers',[])}
++    illusion='v_illusion' in vouchers
++    enhanced=(standard or illusion) and rng.random()<rules['enhanced_probability']
++    row={'name':'Playing Card','kind':'Playing Card','rank_id':rng.randrange(2,15),
++         'suit':rng.choice(['Hearts','Clubs','Diamonds','Spades'])}
++    if enhanced:row['enhancement_key']=rng.choice(rules['enhancements'])
++    if standard:
++        # _no_neg=true skips the negative interval, extending polychrome.
++        rate=context(config)['edition_rate']*rules['standard_edition_modifier']
++        t=__import__('Buyer.pricing',fromlist=['RULES']).RULES['edition_thresholds']
++        weights={'polychrome':min(1,t['polychrome']*rate)}
++        weights['holo']=max(0,min(1,t['holo']*rate)-weights['polychrome'])
++        weights['foil']=max(0,min(1,t['foil']*rate)-sum(weights.values()))
++        weights['base']=1-sum(weights.values());edition=_pick(weights,rng)
++        if rng.random()<rules['standard_seal_probability']:row['seal']=rng.choice(rules['seals'])
++    elif illusion and rng.random()<rules['illusion_edition_probability']:
++        edition=_pick(rules['illusion_edition_weights'],rng)
++    else:edition='base'
++    if edition!='base':row['edition_key']='e_'+edition
++    return row
++
++
++def _variants(config,name,probability,gen):
++    kind='Joker' if name in JOKERS else CONSUMABLES[name]['type']
++    modifiers=context(config);result=[]
++    weights=editions(modifiers['edition_rate']) if kind=='Joker' else {'base':1}
++    stickers=gen.get('stickers',{})
++    for edition,pedition in weights.items():
++        if not pedition:continue
++        states=[({},1.0)]
++        if kind=='Joker':
++            compat=DATA['joker_compatibility'].get(name,{})
++            ep=DATA['sticker_probabilities'];eternal=ep['eternal'] if stickers.get('eternal') and compat.get('eternal_compat') else 0
++            perishable=ep['perishable'] if stickers.get('perishable') and compat.get('perishable_compat') else 0
++            states=[({},1-eternal-perishable)]+[({'eternal':True},eternal),({'perishable':True,'perish_tally':5},perishable)]
++            if stickers.get('all_eternal') and compat.get('eternal_compat'):states=[({'eternal':True},1)]
++            if stickers.get('rental'):
++                states=[({**flags,**({'rental':True} if rent else {})},p*(ep['rental'] if rent else 1-ep['rental']))
++                        for flags,p in states for rent in (False,True)]
++        for flags,p in states:
++            if not p:continue
++            astro=kind=='Planet' and any(r.get('name')=='Astronomer' and not r.get('debuffed') for r in config['jokers'])
++            price=cost(base_cost(name,kind),modifiers,kind=kind,edition=edition,rental=flags.get('rental',False),astronomer=astro)
++            row={'name':name,'kind':kind,'cost':price,'sell_value':max(1,floor(price/2)),**flags}
++            if edition!='base':row['edition_key']='e_'+edition
++            result.append((row,probability*pedition*p))
++    return result
++
++
++def _options(config,gen,excluded,*,pack_kind=None,slot=0):
++    """Conditional next-slot mass, including duplicate exclusion and specials."""
++    source=deepcopy(gen);weights=source['weights'];vouchers={r.get('id') for r in config['raw'].get('vouchers',[])}
++    mechanism='shop'
++    if pack_kind:
++        mechanism={'Arcana':'tarot_pack','Celestial':'planet_pack','Spectral':'spectral_pack','Buffoon':'joker_pack','Standard':'shop','ArcanaBase':'tarot_pack'}[pack_kind]
++        if pack_kind=='Standard':return [(None,1.0)]
++        if pack_kind=='Arcana' and 'v_omen_globe' in vouchers:
++            # Both ordinary pools are independent of shop category rates.
++            left=_options(config,gen,excluded,pack_kind='ArcanaBase',slot=slot)
++            right=_options(config,gen,excluded,pack_kind='Spectral',slot=slot)
++            p=DATA['omen_globe_spectral_probability']
++            return [(r,w*(1-p)) for r,w in left]+[(r,w*p) for r,w in right]
++    if pack_kind=='ArcanaBase':mechanism='tarot_pack'
++    owned=[r.get('name') for r in config['jokers']+config['raw'].get('consumables',[])]
++    dist=item_distribution(_catalog(),source,mechanism=mechanism,owned=owned,displayed=excluded,
++        showman=_showman(config),played_hands=[HANDS.get(h,h) for h in config['analysis'].get('played_hand_types',[])])
++    ordinary=dist.get('unconditional_individual',dist.get('individual',{}))
++    if pack_kind=='Celestial' and slot==0 and gen.get('telescope_hand') and 'v_telescope' in vouchers:
++        name=next((n for n,r in CONSUMABLES.items() if r.get('pairplay',{}).get('item',{}).get('hand')==HANDS.get(gen['telescope_hand'],gen['telescope_hand'])),None)
++        if name:ordinary={name:1.0}
++    output=[]
++    for name,p in ordinary.items():
++        if not p:continue
++        if name in ('The Soul','Black Hole'):
++            output.append(({'name':name,'kind':'Spectral','cost':0},p));continue
++        output.extend(_variants(config,name,p,gen))
++    if not pack_kind and weights.get('Playing Card',0):
++        # Card fronts/enhancements are drawn lazily from their verified model.
++        output.append((None,weights['Playing Card']/sum(weights.values())))
++    if not output:raise Unsupported('no modelled public generation outcomes')
++    if abs(sum(p for _,p in output)-1)>1e-8:raise Unsupported('public generation probability mass is incomplete')
++    return output
++
++
++def _identity(row,counts):
++    signature=json.dumps({k:v for k,v in row.items() if k not in ('id','cost','sell_value')},sort_keys=True,separators=(',',':'))
++    counts[signature]+=1
++    row['id']='forecast:'+signature+':'+str(counts[signature])
++    return row
++
++
++def worlds(config, *, slots, pack_kind=None):
++    """Exact small finite layouts; otherwise IID synthetic full-layout samples."""
++    gen={'weights':{},'eligible':{}} if pack_kind=='Standard' else generation(config,reroll=not pack_kind)
++    limit=config['options'].get('offer_exact_limit',DATA['computation']['offer_exact_limit'])
++    exact=[];expanded=0
++    def visit(rows,excluded,probability,counts):
++        nonlocal expanded
++        if len(rows)==slots:
++            exact.append((rows,probability));return
++        options=_options(config,gen,excluded,pack_kind=pack_kind,slot=len(rows))
++        if any(r is None for r,_ in options):raise OverflowError
++        for row,p in options:
++            expanded+=1
++            if expanded>limit:raise OverflowError
++            nextcounts=counts.copy()
++            row=_identity(deepcopy(row),nextcounts)
++            visit(rows+[row],excluded+[row['name']],probability*p,nextcounts)
++    try:
++        visit([],[],1.0,Counter())
++        return exact,True
++    except OverflowError:
++        pass
++    samples=config['options'].get('offer_samples',DATA['computation']['offer_samples'])
++    rng=random.Random(config['options'].get('market_seed',DATA['computation']['market_seed']))
++    output=[]
++    for _ in range(samples):
++        rows=[];counts=Counter()
++        for slot in range(slots):
++            options=_options(config,gen,[r['name'] for r in rows],pack_kind=pack_kind,slot=slot)
++            i=_pick({i:p for i,(_,p) in enumerate(options)},rng)
++            row=deepcopy(options[i][0])
++            if row is None:
++                row=_playing_card(config,rng,standard=pack_kind=='Standard')
++                row['cost']=cost(1,context(config),kind='Playing Card',edition=str(row.get('edition_key','base')).removeprefix('e_'))
++                row['sell_value']=max(1,floor(row['cost']/2))
++            rows.append(_identity(row,counts))
++        output.append((rows,1/samples))
++    return output,False
++
++
++def pack_spec(offer):
++    """Public shape only; never inspect an unopened pack's future contents."""
++    spec=offer.get('pack')
++    if spec is None:spec=DATA['packs'].get(offer.get('center_key'))
++    if spec is None:
++        matches=[v for v in DATA['packs'].values() if v['name']==offer.get('name')]
++        spec=matches[0] if matches else None
++    if not isinstance(spec,dict) or spec.get('kind') not in ('Arcana','Celestial','Spectral','Buffoon','Standard'):
++        raise Unsupported('public pack kind/size/choices metadata is missing')
++    if type(spec.get('size')) is not int or type(spec.get('choose')) is not int or not 1<=spec['choose']<=spec['size']<=8:
++        raise Unsupported('invalid public pack size or number of choices')
++    return spec
++
++
++def _attach_hand(config, rows):
++    """Match only currently face-up hand facts to the anonymous owned multiset."""
++    result=deepcopy(config);available=list(range(len(result['deck'])));held=[]
++    for row in rows:
++        if row.get('face_down') or row.get('hidden'):raise Unsupported('pack target card is not publicly visible')
++        value=card(row,row['id'])
++        index=next((i for i in available if replace(result['deck'][i],id=value.id)==value),None)
++        if index is None:raise Unsupported('public pack hand contradicts full deck composition')
++        available.remove(index);result['deck'][index]=value;held.append(value)
++    result['raw']['editable_card_ids']=[c.id for c in held]
++    result['raw']['editable_hand_cards']=held
++    return result
++
++
++def _targeted_offer(config,row,evaluator):
++    name=row['name'];operation=RULES['tarot_transforms'].get(name,DATA['pack_direct_effects'].get(name))
++    if not operation:return row
++    if operation['op'] in ('cash_double','sell_total','all_planets'):return row
++    held=config['raw'].get('editable_hand_cards',[])
++    if not held:raise Unsupported('pack effect requires a public or synthetic pack hand')
++    spec=CONSUMABLES.get(name,{}).get('pairplay',{}).get('item')
++    if spec:
++        state=_native(config,held,[],config['hands'],config['discards'],config['target'])
++        state.items=[d.Item('pack-target',**spec)]
++        decision=_call(state,evaluator.budget,allow_discard=False)
++        if decision['action']['type'] not in ('USE_CONSUMABLE','USE_PLANET'):
++            raise Unsupported('native current-hand target policy does not use this pack effect')
++        row={**row,'targets':[t['id'] for t in decision['action'].get('targets',[])]}
++    elif operation['op']=='destroy':
++        count=min(operation['count'],len(held)-1);best=None
++        for selected in combinations(held,count):
++            ids={c.id for c in selected};rest=[c for c in held if c.id not in ids]
++            r=_call(_native(config,rest,[],config['hands'],0,config['target']),evaluator.budget,allow_discard=False)
++            key=(r['evaluation']['expected_awarded_score'],tuple(sorted(ids)))
++            if best is None or key>best[0]:best=(key,ids)
++        if best:row={**row,'targets':sorted(best[1])}
++    else:raise Unsupported('no native pack target policy')
++    if not row.get('targets'):raise Unsupported('pack effect has no modelled legal targets')
++    return row
++
++
++def best_observed(config, offers, evaluator, baseline, *, choices=None, pack=False, excluded=None):
++    """Choose feasible purchases/choices after seeing a complete offer layout.
++
++    Shared money, slots, replacement sales, order and combined effects are
++    applied to copied configurations. A pack choice costs zero; pack cost is
++    paid by the caller. Unknown options remain skippable exclusions.
++    """
++    excluded=excluded if excluded is not None else Counter()
++    seen={};initial_sales={r['id'] for r in config['jokers']}
++    def visit(current,remaining,left):
++        key=(tuple(r['id'] for r in remaining),json.dumps(current,sort_keys=True,default=str))
++        if key in seen:return seen[key]
++        projection=evaluator.evaluate(current,formation=False)
++        best=(current,projection,[])
++        if left<=0:return best
++        for index,original in enumerate(remaining):
++            row=deepcopy(original)
++            if pack:row.update(cost=0,_pack_use=True)
++            alternatives=[None]
++            if not pack and row.get('kind')=='Joker':
++                alternatives += [j['id'] for j in current['jokers'] if j['id'] in initial_sales and not j.get('eternal')]
++            for sell in alternatives:
++                try:
++                    if pack:row=_targeted_offer(current,row,evaluator)
++                    changed=candidate(current,row,sell=sell)
++                    result=visit(changed,remaining[:index]+remaining[index+1:],left-1)
++                    if projection_key(config,result[1],baseline)>projection_key(config,best[1],baseline):
++                        effective={**row,'cost':changed.get('prices_paid',{}).get(row['id'],row['cost'])}
++                        best=(result[0],result[1],[{'row':effective,'sell':sell}]+result[2])
++                except (Unsupported,d.Error,ValueError) as error:
++                    if 'budget' in str(error):raise
++                    excluded[row.get('name','unknown')+': '+str(error)]+=1
++        seen[key]=best
++        return best
++    return visit(config,list(offers),len(offers) if choices is None else choices)
++
++
++def _mixture(values, exact, baseline, alpha, iid):
++    keys=('mean_round_score','mean_score_per_played_hand','discounted_clearance_utility','terminal_cash',
++          'terminal_liquidation_wealth','cash_after_purchase','next_interest','clearance_margin')
++    total=sum(p for _,p in values)
++    result={k:sum(p*r[k] for r,p in values)/total for k in keys}
++    for key in ('clear_probability_interval','model_clear_probability_interval'):
++        result[key]=[sum(p*r[key][i] for r,p in values)/total for i in range(2)]
++    result['surplus_reinvestment_gain']=max(0,result['mean_score_per_played_hand']-baseline['mean_score_per_played_hand'])
++    result['offer_distribution_exact']=exact;result['offer_scenarios']=len(values)
++    squared_weights=sum(p*p for _,p in values)/(total*total)
++    result['offer_effective_sample_size']=None if exact else 1/squared_weights
++    result['offer_probability_error']=0 if exact else min(1,sqrt(log(2/alpha)*squared_weights/2))
++    result['offer_confidence_level']=1-alpha
++    result['probability_interval_scope']='weighted conditional player-model intervals; outer offer integration error is reported separately'
++    if not exact and iid and len(values)>1:
++        n=len(values);mu=result['mean_score_per_played_hand']
++        result['offer_score_standard_error']=sqrt(sum((r['mean_score_per_played_hand']-mu)**2 for r,_ in values)/(n*(n-1)))
++    else:result['offer_score_standard_error']=0 if exact else None
++    return result
++
++
++def forecast(config, evaluator, baseline, *, offer=None):
++    """E[value of legal choices AFTER revelation], minus actual paid costs.
++
++    Fixed current packs/vouchers are never regenerated by a reroll. Every
++    world may buy multiple revealed items subject to its same shared cash.
++    No mandatory interest reserve or default reroll-count cap is imposed.
++    """
++    pack=offer is not None
++    if pack:
++        spec=pack_spec(offer);slots=spec['size'];paid_cost=offer['cost'];choices=spec['choose']
++    else:
++        gen=generation(config,reroll=True);slots=gen.get('slots_per_reroll');paid_cost=config['analysis'].get('reroll_cost');choices=None
++    if type(slots) is not int or not 1<=slots<=8:raise Unsupported('observed renewed slot count is missing or invalid')
++    if type(paid_cost) is not int or paid_cost<0:raise Unsupported('observed market cost is missing or invalid')
++    if config['money']-paid_cost<config['cash_floor']:raise Unsupported('market action is unaffordable')
++    if not pack and 'max_rerolls_per_shop' in config['options'] and config['options'].get('rerolls_used',0)>=config['options']['max_rerolls_per_shop']:
++        raise Unsupported('explicit user reroll limit reached')
++    paid=deepcopy(config);paid['money']-=paid_cost
++    layouts,exact=worlds(config,slots=slots,pack_kind=spec['kind'] if pack else None)
++    layouts_exact=exact
++    values=[];excluded=Counter();selected=Counter();beneficial=spend=sale_income=0.0
++    sale_prices={j['id']:j.get('sell_value',0) for j in config['jokers']}
++    for number,(rows,probability) in enumerate(layouts):
++        current=deepcopy(paid)
++        if pack and spec['kind'] in ('Arcana','Spectral'):
++            rng=random.Random(f"{config['options'].get('market_seed',0)}:pack-hand:{number}")
++            available=current['analysis'].get('available_deck')
++            if available:
++                pool=expand_deck(available,prefix='public-pack-hand')
++                sample=rng.sample(pool,min(current['hand_size'],len(pool)))
++                current=_attach_hand(current,[asdict(c) for c in sample])
++            else:
++                sample=rng.sample(current['deck'],min(current['hand_size'],len(current['deck'])))
++                current['raw']['editable_hand_cards']=sample
++                current['raw']['editable_card_ids']=[c.id for c in sample]
++            exact=False
++        retained=[] if pack else [row for row in config['offers'] if row['kind']!='Booster' and
++            row.get('shop_area')!='jokers' and (row['kind']=='Voucher' or 'offers' not in config['raw'])]
++        _,projection,steps=best_observed(current,rows+retained,evaluator,baseline,choices=choices,pack=pack,excluded=excluded)
++        values.append((projection,probability))
++        spend+=probability*(paid_cost+sum(step['row']['cost'] for step in steps))
++        sale_income+=probability*sum(sale_prices.get(step['sell'],0) for step in steps)
++        beneficial+=probability*bool(steps)
++        for step in steps:selected[step['row']['name']]+=probability
++    total=sum(p for _,p in values)
++    spend/=total;beneficial/=total;sale_income/=total
++    selected={k:v/total for k,v in selected.items()}
++    prediction=_mixture(values,exact,baseline,config['options'].get('confidence_alpha',DATA['computation']['confidence_alpha']),iid=not layouts_exact)
++    return {'status':'evaluated','cost':paid_cost,'slots':slots,'choices':choices,'prediction':prediction,
++            'selected_items_expected_count':dict(selected),'probability_any_purchase':beneficial,
++            'expected_total_spend':spend,'expected_sale_income':sale_income,'expected_net_spend':spend-sale_income,
++            'mean_purchase_price':(spend-paid_cost)/sum(selected.values()) if selected else None,
++            'excluded_choices':dict(excluded),
++            'information_scope':'public pools; synthetic joint offers; choices optimized only after revelation',
++            'renewed_areas':[] if pack else ['jokers'],
++            'retained_areas':[] if pack else ['boosters','vouchers','consumables'],
++            'scope':'one paid reveal then feasible supported purchases/choices; later paid pack reveals are re-evaluated from the next real snapshot; unknown effects may be skipped'}
++
++
++def analyze_pack(snapshot):
++    """Value only revealed choices, with no second pack charge or storage slot."""
++    config=normalize(snapshot);game=config['raw'];rows=game.get('pack',{}).get('cards')
++    choices=game.get('pack',{}).get('choices_left')
++    if game.get('phase') not in PACK_PHASES or not isinstance(rows,list) or type(choices) is not int or choices<1:
++        raise Unsupported('open pack choices are missing or invalid')
++    config=_attach_hand(config,game.get('hand',[]))
++    options=[]
++    for row in rows:
++        if row.get('face_down') or row.get('hidden'):continue
++        value=deepcopy(row);value['name']=row.get('name');value['kind']=row.get('kind',row.get('set'))
++        if value['kind'] in ('Default','Enhanced'):value['kind']='Playing Card'
++        value['cost']=0;options.append(value)
++    evaluator=Evaluator();baseline=evaluator.evaluate(config,formation=False);excluded=Counter()
++    _,projection,steps=best_observed(config,options,evaluator,baseline,choices=choices,pack=True,excluded=excluded)
++    first=steps[0]['row'] if steps else None
++    action={'type':'choose_pack_item','id':first['id']} if first else {'type':'skip_pack'}
++    if first and first.get('targets'):
++        if game.get('shop_analysis',{}).get('market_schema_version')!=1:
++            raise Unsupported('Reopen Balatro to load native pack target selection before using this choice')
++        action['cards']=first['targets']
++    return {'status':'evaluated','action':action,'choices_left':choices,'baseline':baseline,
++            'prediction':projection,'excluded_choices':dict(excluded),'pack_cost_already_paid':True}
+--- a/Buyer/model.py
++++ b/Buyer/model.py
+@@ -163,7 +163,9 @@
+     for name,low,high in (("samples",1,4096),("formation_samples",1,4096),("max_rounds",1,24),
+                           ("max_offers",1,128),("max_pairs",0,128),("max_native_calls",1,200000),
+                           ("exact_limit",0,100000),("max_reorders",1,128),("max_rerolls_per_shop",0,32),
+-                          ("rerolls_used",0,100000),("reroll_spent",0,1000000)):
++                          ("rerolls_used",0,100000),("reroll_spent",0,1000000),
++                          ("offer_samples",1,4096),("offer_exact_limit",0,100000),
++                          ("max_market_native_calls",1,1000000)):
+         if name in options:
+             v=number(options[name],name,integer=True,minimum=low)
+             if v>high:raise ValueError(f"{name} exceeds {high}")
+@@ -275,7 +277,7 @@
+ 
+ def candidate(config,offer,*,sell=None):
+     """Apply one purchase to a deep copy, accounting for sale, slots and cash."""
+-    out=deepcopy(config);row=deepcopy(offer);price=row["cost"]
++    out=deepcopy(config);row=deepcopy(offer);row["_fresh"]=True;price=row["cost"]
+     if out["economy"].get("inflation"):
+         raise Unsupported("inflation reprices Joker resale values; this counterfactual price model is not implemented")
+     if sell is not None:
+@@ -304,7 +306,7 @@
+         joker(row,out["deck"],out["raw"],fresh=True)
+         if row.get("name")=="Credit Card" and not row.get("debuffed"):out["cash_floor"]-=20
+     elif kind=="Planet":
+-        if len(config["raw"].get("consumables",[]))>=config["raw"].get("consumable_limit",2):
++        if not row.get("_pack_use") and len(config["raw"].get("consumables",[]))>=config["raw"].get("consumable_limit",2):
+             raise Unsupported("no temporary consumable slot for Planet purchase")
+         spec=CONSUMABLES.get(row["name"],{}).get("pairplay",{}).get("item")
+         if not spec or spec["effect"]!="ITEM_PLANET":raise Unsupported("unknown Planet")
+@@ -312,7 +314,7 @@
+         if hand=="STRAIGHT_FLUSH":out["levels"]["ROYAL_FLUSH"]=out["levels"][hand]
+         evolve(out,"planets_used");out["planets_used"]+=1
+     elif kind=="Tarot":
+-        if (len(config["raw"].get("consumables",[]))+int(bool(config.get("transform")))
++        if not row.get("_pack_use") and (len(config["raw"].get("consumables",[]))+int(bool(config.get("transform")))+len(config.get("transform_queue",[]))
+                 >=config["raw"].get("consumable_limit",2)):
+             raise Unsupported("no consumable slot for Tarot purchase")
+         operation=RULES["tarot_transforms"].get(row["name"])
+@@ -327,13 +329,31 @@
+             out["deck"]=transform(out["deck"],operation,row["targets"])
+             evolve(out,"glass_destroyed",removed)
+         else:
+-            if out.get("transform"):raise Unsupported("two deferred Tarot target policies are not yet modelled")
+-            out["transform"]={"operation":operation,"name":row["name"]};deferred=True
++            pending={"operation":operation,"name":row["name"]}
++            if out.get('transform'):out.setdefault('transform_queue',[]).append(pending)
++            else:out['transform']=pending
++            deferred=True
+         if not deferred:out["tarot_usage"]+=1
++    elif kind=="Spectral" and row.get("_pack_use"):
++        from .market import DATA
++        operation=DATA['pack_direct_effects'].get(row['name'])
++        if operation is None:raise Unsupported('Spectral effect is not represented by the native projection')
++        if operation['op']=='all_planets':
++            for hand in set(HANDS.values()):out['levels'][hand]=out['levels'].get(hand,1)+operation['levels']
++        elif operation['op']=='seal':
++            targets=set(row.get('targets',[]))
++            if not targets or not targets<=set(config['raw'].get('editable_card_ids',[])):
++                raise Unsupported('Spectral targets must be visible pack-hand cards')
++            out['deck']=[replace(c,seal=operation['value']) if c.id in targets else c for c in out['deck']]
++        else:raise Unsupported('Spectral operation is not supported')
+     elif kind in ("Default","Enhanced","Playing Card"):
+         out["deck"].append(card(row,f"bought-{row['id']}"));evolve(out,"cards_added");out["cards_added"]+=1
+     elif kind=="Voucher" and row["name"] in ("Seed Money","Money Tree"):
+         out["economy"]["interest_cap"]=50 if row["name"]=="Seed Money" else 100
+     else:raise Unsupported("purchase type has no verified marginal model")
++    if row.get('_pack_use') and 'editable_hand_cards' in out['raw']:
++        mapping={c.id:c for c in out['deck']}
++        out['raw']['editable_hand_cards']=[mapping[c.id] for c in out['raw']['editable_hand_cards'] if c.id in mapping]
++        out['raw']['editable_card_ids']=[c.id for c in out['raw']['editable_hand_cards']]
+     out["rental_count"]=sum(bool(r.get("rental")) for r in out["jokers"])
+     return out
+--- a/Buyer/pricing.py
++++ b/Buyer/pricing.py
+@@ -84,7 +84,7 @@
+     """Per-item variations and probability-weighted ordinary FIRST-slot prices.
+ 
+     Edition-adjusted Joker means exclude rentals/coupons/tags. These rows
+-    explain prices; only already-supported Planet gains enter reroll choices.
++    explain marginal prices; the joint market forecast values supported purchases.
+     """
+     modifiers = context(config)
+     astro = any(r.get('name') == 'Astronomer' and not r.get('debuffed') for r in config['jokers'])
+@@ -114,6 +114,21 @@
+         group['weighted_price'] += probability*mean
+         mass += probability
+         expected += probability*mean
++    card_mass=distribution.get('category',{}).get('Playing Card',0)
++    if card_mass:
++        # Only Illusion adds editions to ordinary playing-card shop offers.
++        from .market import DATA
++        rules=DATA['playing_cards'];owned={r.get('id') for r in config['raw'].get('vouchers',[])}
++        weights={'base':1.0}
++        if 'v_illusion' in owned:
++            weights={'base':1-rules['illusion_edition_probability'],
++                     **{ed:p*rules['illusion_edition_probability'] for ed,p in rules['illusion_edition_weights'].items()}}
++        variants={ed:cost(1,modifiers,kind='Playing Card',edition=ed) for ed in RULES['edition_extra_cost']}
++        average=sum(p*variants[ed] for ed,p in weights.items())
++        rows.append({'name':'Playing Card','kind':'Playing Card','probability_per_slot':card_mass,
++                     'base_cost':1,'edition_prices':variants,'edition_probabilities':weights,'mean_ordinary_price':average})
++        categories['Playing Card']={'mass':card_mass,'weighted_price':card_mass*average}
++        mass+=card_mass;expected+=card_mass*average
+     for group in categories.values():
+         group['conditional_mean_price'] = group.pop('weighted_price') / group['mass']
+     return {'modifiers': modifiers, 'items': rows, 'categories': categories,
+--- a/Buyer/probability.py
++++ b/Buyer/probability.py
+@@ -116,6 +116,11 @@
+                     fallback=generation.get("fallbacks",{}).get("Joker")
+                     if fallback:report["individual"][fallback]=report["individual"].get(fallback,0)+p_cat*p_rare
+                     else:report["status"]="empty_rarity_pool_without_fallback"
++        elif category=='Playing Card':
++            report['pool_sizes'][category]=52
++            report['playing_cards']={'probability_per_slot':p_cat,
++                'fronts':'uniform vanilla 52-card fronts',
++                'modifiers':'owned Illusion; see public market generation model'}
+         else:
+             report["pool_sizes"][category]=len(eligible)
+             for name in eligible:report["individual"][name]=p_cat/len(eligible)
+--- a/Buyer/purchase.py
++++ b/Buyer/purchase.py
+@@ -7,8 +7,9 @@
+ from .evaluate import Evaluator
+ from .history import PerformanceHistory
+ from .probability import item_distribution, waiting_cost
+-from .shop_search import reinvestment_gain, planet_search, reserve, reroll_distribution
++from .shop_search import reinvestment_gain, reroll_search, reroll_distribution
+ from .pricing import price_table
++from .market import DATA, forecast, projection_key, best_observed
+ 
+ 
+ def synergy_relations(source=None,target=None,relation=None):
+@@ -35,14 +36,14 @@
+     projection=deepcopy(projection)
+     projection["surplus_reinvestment_gain"]=reinvestment_gain(config,projection,baseline)
+     delta=projection["mean_round_score"]-baseline["mean_round_score"]
+-    old_p=baseline["hand_formation"]["probabilities"];new_p=projection["hand_formation"]["probabilities"]
++    old_p=baseline["hand_formation"]["probabilities"];new_p=(projection.get("hand_formation") or {}).get("probabilities")
+     return {"plan_id":identifier,"action":"save" if not items else "buy",
+             "items":[{"id":r["id"],"name":r.get("name"),"kind":r.get("kind"),"cost":config.get("prices_paid",{}).get(r["id"],r["cost"])} for r in items],
+             "sell_ids":list(sales),"net_cost":baseline["cash_after_purchase"]-config["money"],
+             "delta_score":delta,"score_gain_ratio":projection["mean_round_score"]/max(baseline["mean_round_score"],1e-12),
+             "delta_clearance_utility":projection["discounted_clearance_utility"]-baseline["discounted_clearance_utility"],
+             "interest_lost_next_round":baseline["next_interest"]-projection["next_interest"],
+-            "delta_hand_probability":{h:new_p.get(h,0)-old_p.get(h,0) for h in sorted(set(new_p)|set(old_p))},
++            "delta_hand_probability":({h:new_p.get(h,0)-old_p.get(h,0) for h in sorted(set(new_p)|set(old_p))} if new_p is not None else None),
+             "prediction":projection,"dominated":False,
+             "target_policy":"native C preparation on simulated held cards" if config.get("transform") else None,
+             "coverage":"modelled scoring and declared progression; see report limitations"}
+@@ -71,10 +72,24 @@
+                 "buylist":[{"plan_id":"save","action":"save","items":[],"sell_ids":[],"reason":str(error)}],
+                 "excluded":[]}
+     plans=[_plan(config,[],[],baseline,baseline,"save")]
++    market_evaluator=Evaluator();market_evaluator.budget=[0,options.get("max_market_native_calls",DATA["computation"]["max_market_native_calls"])]
++    pack_reports=[]
+     evaluated=[];max_offers=options.get("max_offers",32)
+     if type(max_offers) is not int or max_offers<1:raise ValueError("max_offers must be positive")
+     offers=config["offers"][:max_offers]
+     for offer in offers:
++        if offer.get('kind')=='Booster':
++            try:
++                report=forecast(config,market_evaluator,baseline,offer=offer)
++                report['offer_id']=offer['id'];pack_reports.append(report)
++                prediction={**report['prediction'],'hand_formation':None}
++                paid=dict(config,money=config['money']-offer['cost'])
++                plan=_plan(paid,[offer],[],prediction,baseline,offer['id'])
++                plan.update(action='open_pack',pack=report)
++                plans.append(plan)
++            except (Unsupported,d.Error,ValueError,TypeError,KeyError) as error:
++                excluded.append({'id':offer['id'],'name':offer.get('name'),'reasons':[str(error)]})
++            continue
+         legal=False;errors=[]
+         alternatives=[None]+[r["id"] for r in config["jokers"] if not r.get("eternal")]
+         for sell in alternatives:
+@@ -94,7 +109,7 @@
+         for other in offers:
+             if pairs>=pair_budget:break
+             ids=(str(offer["id"]),str(other["id"]))
+-            if ids[0]==ids[1] or ids in seen:continue
++            if ids[0]==ids[1] or ids in seen or other.get("kind")=="Booster":continue
+             seen.add(ids);pairs+=1
+             try:
+                 combined=candidate(changed,other)
+@@ -105,10 +120,33 @@
+                 plans.append(plan)
+             except (Unsupported,d.Error,ValueError,TypeError,KeyError) as error:
+                 excluded.append({"id":"pair:"+":".join(ids),"reasons":[str(error)]})
++    # Compare a regenerated row against the SAME feasible joint planner on
++    # its already observed counterpart. Otherwise rolling can be preferred
++    # forever just because the forecast buys two cards while live buys one.
++    upper=[r for r in offers if r.get('shop_area')=='jokers' or
++           ('offers' in config['raw'] and r['kind'] not in ('Booster','Voucher'))]
++    source=config['raw'].get('generation',config['analysis'].get('generation',{}))
++    if len(upper)>1 and source.get('slots_per_reroll'):
++        try:
++            changed,projection,steps=best_observed(config,upper,market_evaluator,baseline)
++            if steps:
++                items=[step['row'] for step in steps];sales=[step['sell'] for step in steps if step['sell']]
++                identifier='joint:'+':'.join(item['id'] for item in items)
++                plan=_plan(changed,items,sales,projection,baseline,identifier)
++                prices={item['id']:item['cost'] for item in plan['items']}
++                ordered=[]
++                for step in steps:
++                    if step['sell']:ordered.append({'type':'sell_item','id':step['sell']})
++                    row=step['row'];ordered.append({'type':'buy_item','id':row['id'],'name':row['name'],
++                                                   'kind':row['kind'],'cost':prices[row['id']]})
++                plan['execution_steps']=ordered;plans.append(plan)
++        except (Unsupported,d.Error,ValueError) as error:
++            excluded.append({'id':'joint-observed-row','reasons':[str(error)]})
+     for plan in plans:
+         plan["dominated"]=any(_dominates(other["prediction"],plan["prediction"]) for other in plans if other is not plan)
+     plans.sort(key=lambda row:(not row["dominated"],*_key(row)),reverse=True)
+-    reroll=planet_search(config,evaluator,baseline) if plans[0]["action"]=="save" else {"recommended":False,"reason":"buy observed plan first"}
++    reroll=reroll_search(config,market_evaluator,baseline,plans[0]['prediction'])
++    recommended_action='reroll_shop' if reroll.get('recommended') else plans[0]['action']
+     recent=PerformanceHistory(state.get("history",config["raw"].get("history",[]))).metrics(config["version"])
+     recent["estimated_clearance_margin"]=(recent["median_hand_score"]*config["hands"]/config["target"]-1
+                                           if recent["median_hand_score"] is not None else None)
+@@ -144,13 +182,17 @@
+         if spec.get("effect")=="JOCKER_NONE" and not (spec.get("mult") or spec.get("xmult") or row.get("name") in RULES["joker_profiles"]):
+             limits.append(f"{row.get('name')}: neutral current scoring; unmodelled resource/generation benefits omitted.")
+     return {"schema_version":1,"status":"evaluated","buylist":plans,"recommended":plans[0]["plan_id"],
++            "recommended_action":recommended_action,"packs":pack_reports,
+             "baseline":baseline,"pareto_frontier":[p["plan_id"] for p in plans if not p["dominated"]],
+             "excluded":excluded,"configuration_version":config["version"],"recent_performance":recent,
+             "generation":distribution,"pricing":pricing,"waiting":wait,"limitations":limits,"reroll":reroll,
+-            "shop_policy":{"interest_reserve":reserve(config),"reinvestment":"positive score gain from surplus, after survival and horizon utility"},
++            "shop_policy":{"mandatory_interest_reserve":0,"interest_cap_reference":config["economy"].get("interest_cap",25),
++                           "reroll_limit":"explicit user option only; no default cap",
++                           "priority":"clearance, horizon utility, score growth, terminal wealth/cash; costs and interest projected"},
+             "coverage":{"offers_evaluated":len(offers),"offers_omitted_by_budget":max(0,len(config["offers"])-len(offers)),
+                         "two_item_sets_tried":pairs,"pair_budget":pair_budget,"native_scenario_calls":evaluator.calls,"cache_hits":evaluator.hits},
+             "native_budget":{"used":evaluator.budget[0],"limit":evaluator.budget[1],"exhausted":evaluator.budget[0]>=evaluator.budget[1]},
++            "market_native_budget":{"used":market_evaluator.budget[0],"limit":market_evaluator.budget[1]},
+             "rules_source":"human_data/buyer/rules.json + installed Lua; scoring in existing C",
+             "skip_interface":{"forecast":"baseline","economy":"prediction.terminal_cash","horizon":"horizon_targets","implemented_decision":False},
+             }
+--- a/Buyer/shop_search.py
++++ b/Buyer/shop_search.py
+@@ -1,139 +1,29 @@
+-"""Bounded surplus reinvestment; native scoring, public shop pools only."""
+-from copy import deepcopy
+-from math import isfinite
+-
+-import derrisor as d
+-from .model import CONSUMABLES, HANDS, JOKERS, RULES, Unsupported, candidate
++"""Market evaluation without compulsory savings or a default reroll cap."""
++from .model import RULES, Unsupported
++from .market import forecast, generation, projection_key, progression_left, _catalog, _showman
+ from .probability import item_distribution
+-from .pricing import ordinary_cost
+ 
+ 
+-def reserve(config):
+-    """Keep the observed balance needed for maximum interest, in dollars."""
+-    economy = config["economy"]
+-    return max(0, economy.get("interest_cap", 25)) if not economy.get("no_interest") else 0
+-
+-
+-def remaining_shops(config):
+-    kind = config["next_kind"]
+-    if kind not in ("Small", "Big", "Boss"):
+-        return None
+-    return max(1, 3 * (config["options"].get("final_ante", 8) - config["ante"])
+-               + 3 - ("Small", "Big", "Boss").index(kind))
+-
+-
+-def reinvestment_gain(config, projection, baseline):
+-    enabled = config["options"].get("reinvest_surplus", RULES["shop_policy"]["reinvest_surplus"])
+-    if (not enabled or remaining_shops(config) in (None, 1)
+-            or config["money"] < reserve(config)):
+-        return 0
+-    return max(0, projection["mean_score_per_played_hand"] - baseline["mean_score_per_played_hand"])
++def reinvestment_gain(config,projection,baseline):
++    enabled=config['options'].get('reinvest_surplus',RULES['shop_policy']['reinvest_surplus'])
++    return max(0,projection['mean_score_per_played_hand']-baseline['mean_score_per_played_hand']) if enabled and progression_left(config) else 0
+ 
+ 
+ def reroll_distribution(config):
+-    """Remove current offers before forming the public regeneration pool."""
+-    generation = deepcopy(config["raw"].get("generation", config["analysis"].get("generation", {})))
+-    if not isinstance(generation.get("eligible"), dict):
+-        raise ValueError("eligible generation pool is unavailable")
+-    # Reroll removes the old shop_jokers first. Restore those names to the
+-    # denominator, without assuming that the old displayed set stays excluded.
+-    for row in config["offers"]:
+-        if row.get("shop_area") == "jokers" or "offers" in config["raw"]:
+-            kind = row.get("kind")
+-            if kind in generation["eligible"]:
+-                pool = generation["eligible"][kind]
+-                if row["name"] not in pool:
+-                    pool.append(row["name"])
+-    catalog = {**JOKERS, **CONSUMABLES}
+-    for name, hand in (("Eris", "FLUSH_FIVE"), ("Ceres", "FLUSH_HOUSE"), ("Planet X", "FIVE_OF_A_KIND")):
+-        if name in catalog:
+-            catalog[name] = dict(catalog[name], secret_hand=hand)
+-    return item_distribution(catalog, generation,
+-        owned=[r.get("name") for r in config["jokers"] + config["raw"].get("consumables", [])],
+-        showman=any(r.get("name") == "Showman" and not r.get("debuffed") for r in config["jokers"]),
+-        played_hands=[HANDS.get(h, h) for h in config["analysis"].get("played_hand_types", [])])
++    source=generation(config,reroll=True)
++    return item_distribution(_catalog(),source,
++        owned=[r.get('name') for r in config['jokers']+config['raw'].get('consumables',[])],
++        showman=_showman(config),played_hands=config['analysis'].get('played_hand_types',[]))
+ 
+ 
+-def planet_search(config, evaluator, baseline):
+-    """One reroll proposal; new offers are always reobserved before buying.
+-
+-    This is a declared exploration policy, not an optimal stopping theorem.
+-    Only Planet benefits are valued. Other outcomes retain the paid baseline.
+-    No unseen Joker price, edition, sticker or resource benefit is assumed.
+-    """
+-    options = config["options"]
+-    cost = config["analysis"].get("reroll_cost")
+-    result = {"recommended": False, "coverage": "Planet search only; other offers unvalued",
+-              "scope": "conditional ordinary shop generation; changing pools/tags limit estimates"}
+-    if not options.get("reinvest_surplus", RULES["shop_policy"]["reinvest_surplus"]):
+-        return {**result, "reason": "surplus reinvestment disabled"}
+-    if options.get("rerolls_used", 0) >= options.get("max_rerolls_per_shop", RULES["shop_policy"]["max_rerolls_per_shop"]):
+-        return {**result, "reason": "shop reroll limit reached"}
+-    shops = remaining_shops(config)
+-    if shops is None or type(cost) is not int or cost < 0:
+-        return {**result, "reason": "missing public reroll cost or remaining progression"}
+-    surplus = max(0, config["money"] - reserve(config))
+-    budget = max(0, surplus / shops - options.get("reroll_spent", 0))
+-    result.update(cost=cost, reserve=reserve(config), surplus=surplus,
+-                  remaining_shop_opportunities=shops, budget_remaining=budget,
+-                  minimum_cash_for_budget=reserve(config)+shops*(cost+options.get("reroll_spent",0)))
+-    budget_allowed = cost <= budget and config["money"] - cost >= reserve(config)
+-    result["budget_allows_reroll"] = budget_allowed
+-    if config["economy"].get("inflation"):
+-        return {**result, "reason": "inflation prices are not modelled"}
++def reroll_search(config,evaluator,baseline,reference):
++    """Compare a paid full-row forecast with the best observed purchase plan."""
+     try:
+-        distribution = reroll_distribution(config)
+-    except ValueError as error:
+-        return {**result, "reason": str(error)}
+-    paid = deepcopy(config)
+-    paid["money"] -= cost
+-    try:
+-        paid_projection = evaluator.evaluate(paid)
+-    except (Unsupported, d.Error, ValueError) as error:
+-        return {**result, "reason": str(error)}
+-    useful = []
+-    expected_purchase_cost = 0.0
+-    expected = {key: paid_projection[key] for key in
+-                ("mean_score_per_played_hand", "discounted_clearance_utility")}
+-    expected_clear = paid_projection["clear_probability_interval"][0]
+-    for name, probability in sorted(distribution.get("individual", {}).items()):
+-        spec = CONSUMABLES.get(name, {}).get("pairplay", {}).get("item", {})
+-        if probability <= 0 or spec.get("effect") != "ITEM_PLANET":
+-            continue
+-        try:
+-            price = ordinary_cost(config, name, "Planet")
+-            offer = {"id": "search:" + name, "name": name, "kind": "Planet", "cost": price}
+-            changed = candidate(paid, offer)
+-            if changed["money"] < reserve(config):
+-                continue
+-            prediction = evaluator.evaluate(changed)
+-        except (Unsupported, d.Error, ValueError):
+-            continue
+-        gain = prediction["mean_score_per_played_hand"] - paid_projection["mean_score_per_played_hand"]
+-        if (gain <= 1e-9 or prediction["clear_probability_interval"][0] < expected_clear
+-                or prediction["discounted_clearance_utility"] < paid_projection["discounted_clearance_utility"]):
+-            continue
+-        useful.append({"name": name, "probability_per_slot": probability, "purchase_cost": price,
+-                       "delta_score_per_hand_after_purchase": gain})
+-        expected_purchase_cost += probability * price
+-        for key in expected:
+-            expected[key] += probability * (prediction[key] - paid_projection[key])
+-    result.update(targets=useful, probability_useful_first_slot=sum(r["probability_per_slot"] for r in useful),
+-                  projected_first_slot_score_per_hand=expected["mean_score_per_played_hand"],
+-                  probability_scope="first slot only; no independent-slot or run-win assumption")
+-    # Money-sensitive Joker losses from paying the reroll and the Planet are
+-    # already present in native projections. Do not exchange dollars for Chips.
+-    result["net_benefit_before_budget"] = bool(useful and expected_clear >= baseline["clear_probability_interval"][0]
+-        and expected["discounted_clearance_utility"] >= baseline["discounted_clearance_utility"]
+-        and isfinite(expected["mean_score_per_played_hand"])
+-        and expected["mean_score_per_played_hand"] > baseline["mean_score_per_played_hand"] + 1e-9)
+-    result["recommended"] = result["net_benefit_before_budget"] and budget_allowed
+-    probability = result["probability_useful_first_slot"]
+-    result.update(expected_first_slot_purchase_spend=expected_purchase_cost,
+-                  mean_useful_item_cost=expected_purchase_cost/probability if probability else None,
+-                  expected_one_reroll_spend=cost+expected_purchase_cost,
+-                  stationary_first_slot_search_spend=cost/probability + expected_purchase_cost/probability if probability else None,
+-                  search_spend_assumption="stationary independent FIRST slot, constant reroll price; excludes ramp and other slots, diagnostic only")
+-    result["reason"] = ("reroll exceeds allocated surplus" if not budget_allowed else
+-                         "bounded surplus exploration" if result["recommended"] else "no supported net benefit")
++        result=forecast(config,evaluator,baseline)
++    except (Unsupported,ValueError,TypeError,KeyError) as error:
++        return {'status':'unavailable','recommended':False,'reason':str(error)}
++    result['recommended']=projection_key(config,result['prediction'],baseline)>projection_key(config,reference,baseline)
++    result['reason']='predicted joint-shop benefit after costs' if result['recommended'] else 'observed plan is at least as good after costs'
++    result['projected_shop_score_per_hand']=result['prediction']['mean_score_per_played_hand']
++    result['mandatory_interest_reserve']=0
+     return result
+--- a/Makefile
++++ b/Makefile
+@@ -29,7 +29,7 @@
+ 	./.build/api-checks
+ 
+ check-python: all
+-	$(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden tests.test_pricing
++	$(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden tests.test_pricing tests.test_market tests.test_seed_benchmark
+ 
+ # Visual integration is separate so the C/FFI baseline needs no OpenCV/Tesseract.
+ check-pair: all
+@@ -44,7 +44,7 @@
+ 	$(CC) $(CPPFLAGS) -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer $(API_CHECKS) derrisor_api.c $(CORE) $(LDLIBS) -o .build/api-sanitize
+ 	ASAN_OPTIONS=detect_leaks=0 ./.build/api-sanitize
+ 	$(CC) $(CPPFLAGS) -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O1 -fsanitize=undefined -fno-sanitize-recover=all -fPIC -shared derrisor_api.c $(CORE) $(LDLIBS) -o .build/libderrisor-ubsan.so
+-	DERRISOR_LIBRARY="$(CURDIR)/.build/libderrisor-ubsan.so" $(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden tests.test_pricing
++	DERRISOR_LIBRARY="$(CURDIR)/.build/libderrisor-ubsan.so" $(PYTHON) -m unittest -v tests.test_python tests.test_math_audit tests.test_eye tests.test_buyer tests.test_shopping tests.test_quality tests.test_hidden tests.test_pricing tests.test_market tests.test_seed_benchmark
+ 
+ clean:
+ 	rm -rf .build
+--- /dev/null
++++ b/docs/buyer-market.md
+@@ -0,0 +1,37 @@
++# Buyer: joint rerolls and booster packs
++
++A reroll pays to reveal the whole upper row. There is no compulsory interest reserve, remaining-shop cash allocation or default two-reroll cap. Observed prices, shared cash/credit, capacity and future interest are evaluated in the resulting configurations. `max_rerolls_per_shop` applies only when explicitly supplied by the user.
++
++## Joint offers and value
++
++For public information I and q observed slots, `P(x | I) = product_j P(x_j | x_1,...,x_(j-1), I)`. Generation excludes duplicates, except verified Showman/fallback rules. API rates already include owned vouchers and are never multiplied again. Magic Trick/Illusion playing cards, eligible Tarots, Jokers, Planets and Spectrals enter the joint layout.
++
++`F_R(s) = sum_x P(x | I) * F(π(x), pay_reroll(s))`. The policy π chooses legal transactions **after** revelation, with shared money, slots and replacement sales. The same joint planner evaluates the already visible row, preventing an unfair comparison of multiple future purchases with just one current purchase.
++
++F retains the existing lexicographic objective: immediate clearance, horizon utility, points-per-hand growth while progression remains, terminal wealth and terminal cash. Dollars are not converted into poker points. A strategic improvement may spend money: expected gross spend, sale income, net spend, next interest and terminal cash remain separate. The legacy `surplus_reinvestment_gain` field no longer requires cash above the interest cap. These are conditional forecasts, not guarantees of profit or run victory.
++
++One paid revelation and its supported purchases are forecast. Existing vouchers/packs are retained rather than regenerated. Supported fixed vouchers/consumables remain options; additional paid pack revelations are reconsidered from the next real snapshot. This is not an optimal policy for every future shop sequence. The C scorer/search/priorities are preserved.
++
++## Packs
++
++`F_pack(s) = sum_x P_pack(x | I) * F(π_m(x), pay_pack(s))`. Public metadata gives n visible candidates and at most m picks. Pack cost is paid once; picks are not separate purchases. Revealed decisions use visible cards and remaining choices. Immediate pack consumables do not require inventory storage slots.
++
++All 32 vanilla prototypes are in `human_data/buyer/market.json`. Buffoon uses Joker rarity/edition/sticker pools; Celestial uses Planets and Telescope's first slot; Arcana uses Tarots and owned Omen Globe's mixture; Spectral uses its own ordinary/special pool; Standard has its own front/enhancement/edition/seal generation. No unopened contents or game RNG are inspected.
++
++Prospective Arcana/Spectral target hands are synthetic public-composition draws. After opening, only actual visible hand cards are targets. Supported target choices reuse C; purchased target Tarots can be applied sequentially in simulations. The API applies target IDs before native legality checks and restores prior selection on rejection.
++
++## Statistical and implementation limits
++
++Small layout spaces are enumerated. Others use IID synthetic joint layouts, independent of the game RNG. Computation defaults are 32 offer samples, 512 enumeration nodes and 80,000 native calls; these are calculation limits, not financial rules. Exhaustion is reported unavailable without a partial-optimum claim.
++
++The outer bounded-probability error is `epsilon = min(1, sqrt(log(2/alpha)/(2N)))`, default alpha .05. Enumerated layouts with sampled target hands use the weighted bound `epsilon = sqrt(log(2/alpha) * sum(w_i²)/2)` for normalized weights; one sample per stratum has no estimated score standard error. IID layouts use their score dispersion. These diagnostics do not cover omitted effects, unknown bosses or inner player-model error; inner conditional probability intervals are recorded separately.
++
++Unmodelled choices are explicitly skippable exclusions, not zero-effect purchases. Some Tarot generators, Spectral effects and shop tags remain outside the projection. The policy may sell previously owned items but does not resell a freshly obtained item within the same plan. Inflation resale dynamics remain unsupported. Exact controls verify 10% targets across two independent slots (19%), shared affordability, the 16/52/108-point upgrade example (mean 23.4), and five-card packs limited to two free picks after one pack charge.
++
++## Running
++
++```sh
++python -u -m pairplay --live --auto-buy --record Buyer/results/live.jsonl
++```
++
++Reopen Balatro to load updated pack targeting and `shop_analysis.market_schema_version=1`. Active I/O stays API-only. Skip remains disabled; its future value must include the forgone shop and survival until the next available shop as well as its visible reward.
+--- /dev/null
++++ b/docs/buyer-market.pt-BR.md
+@@ -0,0 +1,39 @@
++# Buyer: reroll e packs
++
++O reroll é uma opção paga para revelar a fileira superior inteira. Não existe reserva obrigatória de juros, divisão do caixa por lojas restantes nem limite padrão de duas trocas. Preço observado, saldo, crédito, capacidade e interesse futuro entram nas configurações avaliadas. Um limite `max_rerolls_per_shop` só se aplica quando fornecido explicitamente pelo usuário.
++
++## Ofertas conjuntas e comparação
++
++Com informação pública I e q slots observados, uma oferta ordenada x tem probabilidade `P(x | I) = produto_j P(x_j | x_1,...,x_(j-1), I)`. Duplicatas são excluídas durante a geração, com as exceções de Showman e os fallbacks verificados do jogo. Os pesos publicados pela API já incluem vouchers comprados: não multiplicamos suas taxas outra vez. Cartas comuns/encantadas habilitadas por Magic Trick/Illusion e os Tarôs elegíveis entram como resultados, junto de Jokers, Planetas e Espectrais.
++
++`F_R(s) = soma_x P(x | I) * F(π(x), pagar_reroll(s))`. π escolhe compras legais **depois** da revelação. Pode comprar vários itens, em ordens diferentes, e substituir coringas vendáveis; todo o conjunto usa o mesmo saldo e os mesmos slots. O mesmo planejador é aplicado à fileira já visível, evitando rerrolar repetidamente por comparar duas compras futuras com uma compra atual.
++
++F mantém a comparação lexicográfica existente: chance de fechar a blind imediata, utilidade no horizonte, crescimento de pontos por mão enquanto há progressão, patrimônio e caixa terminal. Não converte dólares em fichas. Portanto vantagem estratégica prevista pode consumir dinheiro: `expected_total_spend`, `expected_sale_income`, `expected_net_spend`, `next_interest` e `terminal_cash` permitem conferir esse custo. Não é promessa de lucro financeiro ou vitória de run. O campo legado `surplus_reinvestment_gain` passou a registrar crescimento sem exigir excedente acima dos juros.
++
++A projeção é de uma revelação paga e das compras suportadas em seguida. Packs e vouchers existentes não são regenerados. Vouchers e consumíveis fixos suportados permanecem opções; novas revelações pagas de packs são reavaliadas quando a próxima observação real chegar. Não se afirma uma política ótima de toda a sequência futura de lojas. O pontuador, a busca e as prioridades do motor C não foram alterados.
++
++## Compra e escolhas de packs
++
++`F_pack(s) = soma_x P_pack(x | I) * F(π_m(x), pagar_pack(s))`, com tamanho n e até m escolhas publicados no pack. Não se soma o benefício das n cartas nem se cobra cada escolha como outra compra. Depois de aberto, a decisão usa apenas cartas visíveis e `choices_left`; o custo já foi pago. Não há exigência de slot de consumível para usar imediatamente um Planeta/Tarô do pack.
++
++Os 32 protótipos vanilla são dados em `human_data/buyer/market.json`. Buffoon usa Jokers e suas raridades/edições/stickers; Celestial usa Planetas e o primeiro slot de Telescope; Arcana usa Tarôs e a mistura de Omen Globe quando adquirido; Spectral usa seu pool e especiais; Standard gera ranks/naipes, encantamentos, edições e selos pela regra própria. Não há conteúdo pré-selecionado consultado antes da compra.
++
++A mão-alvo de Arcana/Spectral é amostrada sinteticamente da composição pública disponível. Com o pack aberto, apenas cartas realmente visíveis podem ser alvos. Os alvos de efeitos suportados são escolhidos pelo C; duas cartas de Tarô compradas podem ser aplicadas em sequência na mão simulada. A ponte seleciona os IDs antes de validar o callback nativo do pack e restaura a seleção anterior se a operação for rejeitada.
++
++## Exatidão, custos e limites
++
++Espaços pequenos são enumerados; os demais usam layouts sintéticos IID com seed independente do jogo. `computation` no JSON configura 32 amostras, limite de enumeração 512 e orçamento de 80.000 chamadas nativas. São limites de cálculo, não regras de reserva financeira. Uma avaliação interrompida pelo orçamento é marcada indisponível, sem apresentar ótimo parcial.
++
++Para a integração externa de probabilidades limitadas, `ε = sqrt(log(2/α)/(2N))`, limitado a um; α padrão 0,05. `offer_probability_error` e `offer_confidence_level` descrevem esse erro sob o modelo fixado. Quando layouts enumerados recebem mãos-alvo amostradas, usa-se o limite ponderado `ε = sqrt(log(2/α) * soma(w_i²) / 2)`, com pesos normalizados; um único sorteio por estrato não fornece erro padrão de pontos. Para layouts IID, o erro padrão usa sua dispersão. Esses diagnósticos não cobrem efeitos omitidos, regras futuras de bosses ou erro do modelo interno do baralho. Os intervalos do jogador e a integração das ofertas são registrados separadamente.
++
++Efeitos ainda sem projeção podem ser recusados como escolhas, com motivo explícito: isso estima uma política suportada que pode deixar o item, sem declarar que seu efeito vale zero. Nem todos os Tarôs geradores, efeitos de Espectrais ou tags de loja têm modelo. Não se vende um item recém-obtido dentro do mesmo plano; compras/vendas de itens já possuídos são consideradas. Inflação segue excluída da simulação de revenda. Esses limites permanecem nos relatórios.
++
++Os controles exatos incluem: alvo de 10% em dois slots dá 19% de pelo menos um encontro no caso independente declarado; o caso 0/1/2 upgrades produz 16/52/108 pontos e média 23,4; pack de cinco cartas com duas escolhas usa no máximo duas; preços e dinheiro são pagos uma única vez. Benchmarks de custo e replays não são evidência de aumento da taxa de vitória.
++
++## Execução
++
++```sh
++python -u -m pairplay --live --auto-buy --record Buyer/results/live.jsonl
++```
++
++Reabra Balatro após instalar o Lua atualizado para ativar alvos de packs e os metadados de mercado. A API anuncia `shop_analysis.market_schema_version=1`. A entrada e a execução continuam pela API, sem OCR ou mouse. Skip permanece desativado; sua avaliação futura deverá incluir a loja perdida e a sobrevivência até a próxima loja, além da recompensa visível.
+--- a/docs/buyer-math.md
++++ b/docs/buyer-math.md
+@@ -151,31 +151,9 @@
+ 
+ Common seeded draw streams reduce comparison noise without equating draws after deck edits. Event streams are separate from synthetic shuffles. Fixed seeds and complete JSON reports permit exact reproduction on the same native build/Python PRNG. Benchmark RSS includes the process, native library and catalogs; timings do not claim superiority over a specialized alternative or improved live victory rate.
+ 
+-## Surplus reinvestment and bounded shop rerolls
++## Current market model
+ 
+-Survival and horizon utility remain the first purchase priorities. A positive native score gain per played hand now precedes terminal wealth when the purchase leaves the maximum-interest balance intact and there are later rounds in the declared run. This is an explicit reinvestment heuristic: it prevents short-horizon utility saturation from treating all surplus cash as more valuable than growth. It does not force a useless Planet purchase or change C scoring. A final Boss with all modelled targets already safe still favours SAVE.
+-
+-The reserve is the observed interest cap (zero when interest is disabled). If `B` is cash, `R` the reserve and `h` the remaining standard Blind opportunities, the current exploration allocation is `max(0, (B-R)/h - reroll_spent)`. A reroll must fit that allocation and leave room for a useful Planet without consuming the reserve. The executor defaults to at most two confirmed rerolls per shop visit in the current process. It reobserves the cost, new IDs and exact charge before considering another action; it never repeats an unconfirmed reroll.
+-
+-Search currently values **Planets only**, with the existing C scorer and public eligible generation pool. Each counterfactual pays the observed reroll cost and the ordinary Planet price after discounts, rounding and Astronomer. `human_data/buyer/prices.json` supplies category base prices, edition premiums and discount rules; individual Joker base prices remain in `human_data/jokers/jokers.json`. Current offers always use their observed price. Inflation still blocks purchase valuation because it also reprices resale values; a price table alone does not model that progression. Other outcomes retain the paid baseline. The report uses the first-slot mixture `Q_paid + sum(p_i * max(0, Q_i-Q_paid))`; it does not multiply independent slot probabilities or promise an item. Money-sensitive Joker losses are included. Unknown tag overrides and changing pools limit the projection; this is a bounded exploration policy, not optimal stopping or a calibrated run-win estimate. Newly observed Jokers still receive normal purchase analysis after a reroll.
+-
+-Rules/defaults live in `human_data/buyer/rules.json.shop_policy`. Buyer options `reinvest_surplus` and `max_rerolls_per_shop` override the defaults; the executor supplies `rerolls_used` and `reroll_spent`. `prediction.surplus_reinvestment_gain`, `shop_policy` and `reroll` expose the comparison and reasons in both the terminal and full records. The same `--live --auto-buy` command enables this path. Booster packs, reroll-targeted Joker search and blind skipping remain outside this implementation.
+-
+-`Q` is the mean of each scenario’s immediate round score divided by its played-hand count. It avoids rewarding additional hands/overkill: 128 points in two hands is 64 per hand; a 112-point one-hand win is stronger under this reinvestment criterion. The original `delta_score` remains the difference of stopped round totals.
+-
+-
+-## Prices and the reserve diagnostic
+-
+-Ordinary cost is `max(1, floor((base + inflation + edition_extra + 0.5) * (100-discount)/100))`. Astronomer makes Planets free; rental overrides the price to $1; coupons apply $0 last. Edition extras are Foil $2, Holographic $3 and Polychrome/Negative $5. Planet/Tarot bases are $3 and Spectral $4. Booster bases $4/$6/$8 are reference data, not newly supported purchases.
+-
+-`pricing.items` lists eligible-item variations. `pricing.categories` reports means weighted by public generation probabilities, including ordinary Joker editions. This is not an unweighted catalog average or a strategic benefit estimate. Rental/coupon/tag frequencies and packs are excluded. The useful-target mean is separate: `reroll.mean_useful_item_cost`, restricted to the Planets the current search can value.
+-
+-The updated Bridge publishes observed discount, inflation and edition rate in `shop_analysis.pricing`; reopening Balatro loads that Lua addition. Older modules report an explicit vanilla reference derived from public vouchers, assuming no unreported modifiers. Present offer prices remain authoritative.
+-
+-`net_benefit_before_budget` reports predicted benefit after paying reroll/purchase and preserving the interest reserve. `budget_allows_reroll` is the additional allocation gate across shops. `minimum_cash_for_budget = R + h*(reroll_cost + reroll_spent)` makes its conservatism visible: Ante 1, 24 opportunities, $25 reserve and $5 reroll require $145. At $80 a positive gain can still be blocked. This change measures that gate without retuning it from a single run.
+-
+-`expected_one_reroll_spend = reroll_cost + sum(p_i * price_i)` pays the reroll in all outcomes and buys only useful first-slot outcomes. `stationary_first_slot_search_spend = (reroll_cost + sum(p_i * price_i))/sum(p_i)` is a hypothetical repeated-search diagnostic with independent first slots, a fixed pool and constant reroll price. It never controls execution: actual rerolls have rising prices, changing pools and multiple slots.
+-
++The compulsory reserve and one-slot estimate have been replaced. See [joint rerolls, packs, equations and limits](buyer-market.md).
+ 
+ | Item/variation | No discount | 25% discount | 50% discount |
+ | --- | ---: | ---: | ---: |
+--- a/docs/buyer-math.pt-BR.md
++++ b/docs/buyer-math.pt-BR.md
+@@ -148,31 +148,9 @@
+ 
+ As mesmas seeds sintéticas reduzem ruído nas comparações; eventos e embaralhamentos usam fluxos separados. Alterar o baralho não garante a mesma mão subsequente. JSON completo, build nativo e versão Python permitem reprodução. RSS do benchmark inclui processo, biblioteca C e catálogos. Medidas de custo não provam vantagem contra controles especializados nem ganho de taxa de vitória real.
+ 
+-## Reinvestir excedente e rerrolar com orçamento
++## Mercado atual
+ 
+-Sobrevivência e utilidade no horizonte continuam primeiro. Um ganho positivo de pontos por mão jogada calculado pelo C agora precede patrimônio terminal quando a compra preserva o saldo de juros máximos e há rodadas posteriores na run declarada. É uma heurística explícita de reinvestimento: evita que a saturação do horizonte curto prefira sempre acumular caixa excedente. Não obriga comprar Planeta sem benefício nem altera a pontuação C. Na última boss declarada, se todos os alvos modelados já são seguros, economizar continua preferido.
+-
+-A reserva é o teto de juros observado (zero se juros estão desativados). Com caixa `B`, reserva `R` e `h` oportunidades de blinds restantes, a alocação atual de exploração é `max(0, (B-R)/h - reroll_spent)`. O preço do reroll precisa caber nessa alocação e a compra hipotética de um Planeta útil também deve preservar a reserva. O padrão limita a duas rerrolagens confirmadas por visita à loja no processo atual. O executor observa preço, IDs novos e cobrança exata antes de outra ação; não repete rerroll não confirmado.
+-
+-A busca atualmente valoriza **somente Planetas**, com o C existente e o pool público elegível. Cada cenário paga o preço observado do reroll e o preço ordinário do Planeta calculado com desconto, arredondamento e Astronomer. A tabela `human_data/buyer/prices.json` contém preços-base por categoria, adicionais de edição e regras de desconto; os preços-base de cada coringa continuam em `human_data/jokers/jokers.json`. Ofertas presentes usam sempre o preço real observado. Inflação ainda bloqueia a avaliação de compras por alterar também preços de revenda; uma tabela de preços não resolve essa dinâmica. Outros resultados mantêm a referência após pagar o reroll. A mistura é do primeiro espaço: `Q_pago + soma(p_i * max(0, Q_i-Q_pago))`. Não presume independência entre espaços nem posse garantida do item. Inclui perda de pontuação em coringas dependentes de dinheiro. Tags não expostas e mudanças de pool limitam a projeção; é uma política de exploração limitada, sem alegação de rerroll ótimo ou taxa calibrada de vitória. Coringas que aparecerem continuam recebendo a avaliação normal de compra.
+-
+-Regras/padrões ficam em `human_data/buyer/rules.json.shop_policy`. As opções Buyer `reinvest_surplus` e `max_rerolls_per_shop` sobrescrevem os padrões; o executor fornece `rerolls_used` e `reroll_spent`. `prediction.surplus_reinvestment_gain`, `shop_policy` e `reroll` mostram ganhos, orçamento e motivos no terminal e nos registros completos. O comando `--live --auto-buy` já ativa esse caminho. Pacotes, busca por coringas como alvo de rerroll e pular blinds continuam fora desta implementação.
+-
+-`Q` é a média dos pontos da rodada divididos pelas mãos jogadas em cada cenário. Evita premiar mãos adicionais/excesso: 128 pontos em duas mãos são 64 por mão; vencer com uma mão de 112 é superior neste critério de reinvestimento. `delta_score` continua sendo a diferença dos totais de rodada que param ao vencer.
+-
+-
+-## Preços e diagnóstico da reserva
+-
+-O custo ordinário é `max(1, floor((base + inflação + adicional_edição + 0.5) * (100-desconto)/100))`. Astronomer torna Planetas grátis; rental fixa a compra em $1; cupom aplica $0 depois dessas regras. Os adicionais são Foil $2, Holographic $3, Polychrome/Negative $5. Planeta/Tarô têm base $3 e Spectral $4; a tabela de pacotes ($4/$6/$8) é apenas referência e não os torna candidatos de compra.
+-
+-`pricing.items` traz variações por item elegível. `pricing.categories` mostra médias ponderadas pela distribuição pública de geração, incluindo as edições ordinárias de coringas. Isso não é média simples do catálogo nem benefício estratégico: rental, cupons, tags e pacotes não têm frequência estimada nessa média. O preço médio de alvos úteis é calculado separadamente em `reroll.mean_useful_item_cost`; é esse conjunto que o modelo de reroll consegue valorizar atualmente.
+-
+-A ponte nova publica `shop_analysis.pricing` com desconto, inflação e taxa de edição observados. O jogo precisa ser reaberto para carregar essa leitura Lua. No módulo anterior, o relatório declara um modelo vanilla derivado dos vouchers públicos, sem modificadores não informados. Não confunde essa referência com uma leitura direta. Os preços reais das ofertas permanecem autoritativos.
+-
+-`net_benefit_before_budget` mostra benefício previsto depois de pagar reroll e compra e preservar a reserva; `budget_allows_reroll` é o bloqueio adicional de alocação entre lojas. `minimum_cash_for_budget = R + h*(preço_reroll + reroll_spent)` expõe a causa: Ante 1, 24 oportunidades, reserva $25 e troca $5 exigem $145. Com $80, um ganho positivo ainda pode ser bloqueado por essa heurística. Esta alteração mede o conservadorismo; não reduz o limiar sem evidência de partidas adicionais.
+-
+-`expected_one_reroll_spend = preço_reroll + soma(p_i * preço_i)` paga a troca em todos os casos e compra somente alvos úteis do primeiro espaço. `stationary_first_slot_search_spend = (preço_reroll + soma(p_i * preço_i))/soma(p_i)` é um diagnóstico hipotético até achar um alvo, sob primeiro espaço independente, pool constante e custo de reroll constante. Não é usado para executar ações: o jogo aumenta o custo de rerolls, muda pools e oferece mais espaços.
+-
++A política de reserva e a estimativa de apenas um slot foram substituídas. Consulte [reroll conjunto, packs, fórmulas e limites](buyer-market.pt-BR.md).
+ 
+ | Item/variação | Sem desconto | Desconto 25% | Desconto 50% |
+ | --- | ---: | ---: | ---: |
+--- /dev/null
++++ b/docs/seed-benchmark.md
+@@ -0,0 +1,17 @@
++# Red Deck benchmark: D0000000–D0000019
++
++The runner schedules **20 literal seeds**, with decimal suffixes 0000000 through 0000019, Red Deck, stake 1 and the all-unlocked Derisor profile. Dynamic generation restrictions still apply. This records the requested protocol without claiming compliance with unspecified community rules.
++
++From the main menu with the updated Lua bridge loaded:
++
++```sh
++python -u -m pairplay.benchmark --output Buyer/results/d0000000-d0000019
++```
++
++Seed entry and deck selection use normal native callbacks. The entered label remains benchmark metadata; no internal RNG/seed or future draw order is exposed to the scorer. Active runs are never replaced. Invoking the benchmark from the menu starts fresh runs and replaces the Derisor profile run save, like the normal New Run button. Subsequent owned attempts may return to the menu after a terminal result or recorded agent failure; abandonment requires the exact run ID started by the runner.
++
++`--dry-run` lists the seeds without connecting. `--resume` preserves finished attempts and rejects mismatched code/profile/sampling settings. Per-seed directories retain public events, terminal output, performance and Eye histories, and a result file. The manifest records code/native hashes, parameters, wins, actual losses, agent failures and pending runs.
++
++`game_win_rate = wins/(wins+losses)` excludes unresolved attempts; `strict_success_rate = wins/attempts` includes agent failures in the denominator. Both are reported, with no fabricated results for unplayed seeds. `--buyer-offer-samples` overrides forecast sampling and records the change; `--timeout` optionally limits each attempt (default zero: unlimited).
++
++The 20-match series has **not** been run during preparation. Seed routing, lifecycle, resume, ownership checks and outcome accounting were tested with mocks/Lua. Skip remains disabled pending a separate implementation that accounts for the forgone shop and survival until the next shop; a boss is not skipped without an actual game-supported condition.
+--- /dev/null
++++ b/docs/seed-benchmark.pt-BR.md
+@@ -0,0 +1,29 @@
++# Benchmark Red Deck: D0000000–D0000019
++
++O script agenda **20 seeds literais**, de D0000000 a D0000019, com sufixos decimais de sete dígitos. Usa Red Deck, stake 1 e perfil Derisor com todos os itens desbloqueados. As regras dinâmicas de elegibilidade continuam sendo as do jogo. Esta é a configuração solicitada, sem alegação de cumprir outros requisitos não informados de benchmarks da comunidade.
++
++Com Balatro no **menu principal**, perfil Derisor selecionado e Lua atualizado:
++
++```sh
++python -u -m pairplay.benchmark --output Buyer/results/d0000000-d0000019
++```
++
++O início usa o callback nativo com a seed informada e Red Deck. A seed é entrada do benchmark e rótulo do histórico; ela não é publicada como observação estratégica nem enviada ao pontuador. Não há leitura do RNG, sequência futura ou save para antecipar cartas.
++
++O script não substitui uma run ativa. Invocar o benchmark no menu inicia partidas novas e substitui o save do perfil Derisor, como o botão Nova Partida. Os resultados das tentativas anteriores são registrados antes de avançar para a próxima seed. Uma falha do agente pode encerrar a tentativa e avançar pela função nativa de voltar ao menu, validando o `run_id` que o próprio script iniciou; isso é registrado como falha, não como derrota normal ou Skip.
++
++Para conferir a lista sem conectar ao jogo:
++
++```sh
++python -m pairplay.benchmark --dry-run
++```
++
++Cada seed recebe `events.jsonl`, `terminal.jsonl`, `performance.json`, histórico próprio da Eye e `result.json`. O diretório principal contém `manifest.json`, hashes da biblioteca C/código/parâmetros, protocolo e resumo. O console informa o caminho do log ao começar cada tentativa. A série pode ser retomada com `--resume`; código, perfil e parâmetros devem permanecer compatíveis para não misturar versões no mesmo resultado.
++
++O resumo separa vitórias, derrotas reais, falhas do agente e partidas pendentes. `game_win_rate = vitórias/(vitórias+derrotas)`; `strict_success_rate = vitórias/tentativas`, incluindo falhas no denominador. Não são atribuídos resultados a seeds ainda não jogadas. Interrupção ou mudança externa de identidade da run não provoca abandono de uma partida alheia.
++
++O padrão usa a amostragem do Buyer em `human_data/buyer/market.json`. `--buyer-offer-samples 8` reduz o custo de cálculo e aumenta o erro amostral; o valor fica registrado no protocolo. `--timeout SEGUNDOS` é um limite opcional por tentativa; zero, padrão, não impõe limite. Compras complexas podem levar minutos: o replay público completo com 32 amostras foi medido separadamente, sem confundir custo offline com taxa de vitória.
++
++**A série não foi executada durante a preparação do script.** Foram testados a lista de seeds, o transporte do início, os callbacks, a identidade de run, a retomada e a classificação de resultados com API simulada e Lua.
++
++Skip permanece desativado. A próxima implementação deverá comparar sua recompensa com a blind e a loja perdidas, crescimento/juros/recompensas omitidos e a chance de vencer a próxima blind antes de acessar outra loja. Boss não recebe Skip por regra inventada; só uma condição efetivamente autorizada pelo jogo poderia permiti-lo.
+--- /dev/null
++++ b/human_data/buyer/market.json
+@@ -0,0 +1,913 @@
++{
++  "schema_version": 1,
++  "source": "Installed Balatro 1.0.1o-FULL; create_card_for_shop, Card.open, get_current_pool, create_card, Card.set_cost; no RNG or future offers inspected",
++  "computation": {
++    "offer_samples": 32,
++    "offer_exact_limit": 512,
++    "max_market_native_calls": 80000,
++    "market_seed": 0,
++    "confidence_alpha": 0.05
++  },
++  "packs": {
++    "p_arcana_normal_1": {
++      "name": "Arcana Pack",
++      "kind": "Arcana",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_arcana_normal_2": {
++      "name": "Arcana Pack",
++      "kind": "Arcana",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_arcana_normal_3": {
++      "name": "Arcana Pack",
++      "kind": "Arcana",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_arcana_normal_4": {
++      "name": "Arcana Pack",
++      "kind": "Arcana",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_arcana_jumbo_1": {
++      "name": "Jumbo Arcana Pack",
++      "kind": "Arcana",
++      "size": 5,
++      "choose": 1,
++      "base_cost": 6
++    },
++    "p_arcana_jumbo_2": {
++      "name": "Jumbo Arcana Pack",
++      "kind": "Arcana",
++      "size": 5,
++      "choose": 1,
++      "base_cost": 6
++    },
++    "p_arcana_mega_1": {
++      "name": "Mega Arcana Pack",
++      "kind": "Arcana",
++      "size": 5,
++      "choose": 2,
++      "base_cost": 8
++    },
++    "p_arcana_mega_2": {
++      "name": "Mega Arcana Pack",
++      "kind": "Arcana",
++      "size": 5,
++      "choose": 2,
++      "base_cost": 8
++    },
++    "p_celestial_normal_1": {
++      "name": "Celestial Pack",
++      "kind": "Celestial",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_celestial_normal_2": {
++      "name": "Celestial Pack",
++      "kind": "Celestial",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_celestial_normal_3": {
++      "name": "Celestial Pack",
++      "kind": "Celestial",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_celestial_normal_4": {
++      "name": "Celestial Pack",
++      "kind": "Celestial",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_celestial_jumbo_1": {
++      "name": "Jumbo Celestial Pack",
++      "kind": "Celestial",
++      "size": 5,
++      "choose": 1,
++      "base_cost": 6
++    },
++    "p_celestial_jumbo_2": {
++      "name": "Jumbo Celestial Pack",
++      "kind": "Celestial",
++      "size": 5,
++      "choose": 1,
++      "base_cost": 6
++    },
++    "p_celestial_mega_1": {
++      "name": "Mega Celestial Pack",
++      "kind": "Celestial",
++      "size": 5,
++      "choose": 2,
++      "base_cost": 8
++    },
++    "p_celestial_mega_2": {
++      "name": "Mega Celestial Pack",
++      "kind": "Celestial",
++      "size": 5,
++      "choose": 2,
++      "base_cost": 8
++    },
++    "p_spectral_normal_1": {
++      "name": "Spectral Pack",
++      "kind": "Spectral",
++      "size": 2,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_spectral_normal_2": {
++      "name": "Spectral Pack",
++      "kind": "Spectral",
++      "size": 2,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_spectral_jumbo_1": {
++      "name": "Jumbo Spectral Pack",
++      "kind": "Spectral",
++      "size": 4,
++      "choose": 1,
++      "base_cost": 6
++    },
++    "p_spectral_mega_1": {
++      "name": "Mega Spectral Pack",
++      "kind": "Spectral",
++      "size": 4,
++      "choose": 2,
++      "base_cost": 8
++    },
++    "p_standard_normal_1": {
++      "name": "Standard Pack",
++      "kind": "Standard",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_standard_normal_2": {
++      "name": "Standard Pack",
++      "kind": "Standard",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_standard_normal_3": {
++      "name": "Standard Pack",
++      "kind": "Standard",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_standard_normal_4": {
++      "name": "Standard Pack",
++      "kind": "Standard",
++      "size": 3,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_standard_jumbo_1": {
++      "name": "Jumbo Standard Pack",
++      "kind": "Standard",
++      "size": 5,
++      "choose": 1,
++      "base_cost": 6
++    },
++    "p_standard_jumbo_2": {
++      "name": "Jumbo Standard Pack",
++      "kind": "Standard",
++      "size": 5,
++      "choose": 1,
++      "base_cost": 6
++    },
++    "p_standard_mega_1": {
++      "name": "Mega Standard Pack",
++      "kind": "Standard",
++      "size": 5,
++      "choose": 2,
++      "base_cost": 8
++    },
++    "p_standard_mega_2": {
++      "name": "Mega Standard Pack",
++      "kind": "Standard",
++      "size": 5,
++      "choose": 2,
++      "base_cost": 8
++    },
++    "p_buffoon_normal_1": {
++      "name": "Buffoon Pack",
++      "kind": "Buffoon",
++      "size": 2,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_buffoon_normal_2": {
++      "name": "Buffoon Pack",
++      "kind": "Buffoon",
++      "size": 2,
++      "choose": 1,
++      "base_cost": 4
++    },
++    "p_buffoon_jumbo_1": {
++      "name": "Jumbo Buffoon Pack",
++      "kind": "Buffoon",
++      "size": 4,
++      "choose": 1,
++      "base_cost": 6
++    },
++    "p_buffoon_mega_1": {
++      "name": "Mega Buffoon Pack",
++      "kind": "Buffoon",
++      "size": 4,
++      "choose": 2,
++      "base_cost": 8
++    }
++  },
++  "joker_compatibility": {
++    "Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Greedy Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Lusty Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Wrathful Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Gluttonous Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Jolly Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Zany Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Mad Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Crazy Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Droll Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Sly Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Wily Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Clever Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Devious Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Crafty Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Half Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Joker Stencil": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Four Fingers": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Mime": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Credit Card": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Ceremonial Dagger": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Banner": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Mystic Summit": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Marble Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Loyalty Card": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "8 Ball": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Misprint": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Dusk": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Raised Fist": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Chaos the Clown": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Fibonacci": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Steel Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Scary Face": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Abstract Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Delayed Gratification": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Hack": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Pareidolia": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Gros Michel": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Even Steven": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Odd Todd": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Scholar": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Business Card": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Supernova": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Ride the Bus": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Space Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Egg": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Burglar": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Blackboard": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Runner": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Ice Cream": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "DNA": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Splash": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Blue Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Sixth Sense": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Constellation": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Hiker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Faceless Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Green Joker": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Superposition": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "To Do List": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Cavendish": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Card Sharp": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Red Card": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Madness": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Square Joker": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Seance": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Riff-raff": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Vampire": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Shortcut": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Hologram": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Vagabond": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Baron": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Cloud 9": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Rocket": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Obelisk": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Midas Mask": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Luchador": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Photograph": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Gift Card": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Turtle Bean": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Erosion": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Reserved Parking": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Mail-In Rebate": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "To the Moon": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Hallucination": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Fortune Teller": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Juggler": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Drunkard": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Stone Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Golden Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Lucky Cat": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Baseball Card": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Bull": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Diet Cola": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Trading Card": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Flash Card": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Popcorn": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Spare Trousers": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Ancient Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Ramen": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Walkie Talkie": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Seltzer": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Castle": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Smiley Face": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Campfire": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Golden Ticket": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Mr. Bones": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Acrobat": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Sock and Buskin": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Swashbuckler": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Troubadour": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Certificate": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Smeared Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Throwback": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Hanging Chad": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Rough Gem": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Bloodstone": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Arrowhead": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Onyx Agate": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Glass Joker": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Showman": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Flower Pot": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Blueprint": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Wee Joker": {
++      "eternal_compat": true,
++      "perishable_compat": false
++    },
++    "Merry Andy": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Oops! All 6s": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "The Idol": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Seeing Double": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Matador": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Hit the Road": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "The Duo": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "The Trio": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "The Family": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "The Order": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "The Tribe": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Stuntman": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Invisible Joker": {
++      "eternal_compat": false,
++      "perishable_compat": true
++    },
++    "Brainstorm": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Satellite": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Shoot the Moon": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Driver's License": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Cartomancer": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Astronomer": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Burnt Joker": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Bootstraps": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Canio": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Triboulet": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Yorick": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Chicot": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    },
++    "Perkeo": {
++      "eternal_compat": true,
++      "perishable_compat": true
++    }
++  },
++  "playing_cards": {
++    "enhanced_probability": 0.4,
++    "illusion_edition_probability": 0.2,
++    "illusion_edition_weights": {
++      "foil": 0.5,
++      "holo": 0.35,
++      "polychrome": 0.15
++    },
++    "standard_edition_modifier": 2,
++    "standard_seal_probability": 0.2,
++    "seals": [
++      "Red",
++      "Blue",
++      "Gold",
++      "Purple"
++    ],
++    "enhancements": [
++      "m_bonus",
++      "m_mult",
++      "m_wild",
++      "m_glass",
++      "m_steel",
++      "m_stone",
++      "m_gold",
++      "m_lucky"
++    ]
++  },
++  "sticker_probabilities": {
++    "eternal": 0.3,
++    "perishable": 0.3,
++    "rental": 0.3
++  },
++  "omen_globe_spectral_probability": 0.2,
++  "pack_direct_effects": {
++    "Black Hole": {
++      "op": "all_planets",
++      "levels": 3
++    },
++    "Talisman": {
++      "op": "seal",
++      "value": "SEAL_GOLD",
++      "count": 1
++    },
++    "Deja Vu": {
++      "op": "seal",
++      "value": "SEAL_RED",
++      "count": 1
++    },
++    "Trance": {
++      "op": "seal",
++      "value": "SEAL_BLUE",
++      "count": 1
++    },
++    "Medium": {
++      "op": "seal",
++      "value": "SEAL_PURPLE",
++      "count": 1
++    }
++  },
++  "fallbacks": {
++    "Joker": "Joker",
++    "Tarot": "Strength",
++    "Planet": "Pluto",
++    "Spectral": "Incantation"
++  },
++  "ordinary_generation_excludes_tags": [
++    "tag_uncommon",
++    "tag_rare",
++    "tag_negative",
++    "tag_foil",
++    "tag_holo",
++    "tag_polychrome",
++    "tag_coupon"
++  ]
++}
+--- a/human_data/buyer/rules.json
++++ b/human_data/buyer/rules.json
+@@ -382,6 +382,7 @@
+   },
+   "shop_policy": {
+     "reinvest_surplus": true,
+-    "max_rerolls_per_shop": 2
++    "mandatory_interest_reserve": false,
++    "reroll_model": "joint observed slot count; paid feasible purchases; no default count cap"
+   }
+ }
+--- a/pairplay/README.md
++++ b/pairplay/README.md
+@@ -111,14 +111,18 @@
+ 
+ `evaluation_scope=visible_cards_only_lower_bound` distinguishes these decisions. `minimum_score` remains the lower bound; full-hand expected score, maximum score, expected money and held-Queen count are null. Their visible-subset values use the `visible_cards_` prefix. Card slots are translated back to the original public hand positions. Records must compare actual points against the lower bound, not claim an exact expected-score match.
+ 
+-## Surplus reinvestment and bounded rerolls
++## Purchases, rerolls and packs
+ 
+-`--live --auto-buy` prioritizes a positive native score gain per played hand over terminal cash when the purchase retains maximum interest and later rounds remain, after survival/horizon utility. With no preferred purchase, it may spend a share of surplus cash on rerolls, limited to two confirmed rerolls per shop visit in the current process. Price, charge and new offer IDs are observed before another action.
++`--live --auto-buy` evaluates all renewed upper slots, joint purchases and booster packs without a compulsory reserve or default two-reroll cap. Tarot/playing-card rates reflect owned vouchers. Existing packs/vouchers remain after rerolls; revealed pack choices incur no second charge.
+ 
+-Search values eligible Planets only; C projections pay both reroll and purchase costs. Newly displayed Jokers receive ordinary purchase analysis. Booster purchases and reroll-targeted Joker search remain unsupported. Defaults live in `human_data/buyer/rules.json.shop_policy`; Buyer options include `reinvest_surplus` and `max_rerolls_per_shop`. The report/terminal shows gains, budgets and refusals. See [formulas and limits](../docs/buyer-math.md#surplus-reinvestment-and-bounded-shop-rerolls).
++See [the model and its limits](../docs/buyer-market.md). Reopen the game to load pack targeting and `shop_analysis.market_schema_version=1`.
+ 
+ The Arm uses `max(1, observed hand level - 1)` in the transport input for one decision; actual levels are reobserved after play. Held Planet preparation remains an explicit unsupported case. C scoring is unchanged.
+ 
+ ## Face-down cards: Rank/Suit and probabilities
+ 
+ Updated Lua publishes `visibility.schema_version=1`, enabling joint current-card inference in C. `--hidden-sort rank` (default) or `--hidden-sort suit` observes native sorting before the decision. Reopen Balatro to load the update. Fully hidden hands can receive a probabilistic action without actual hidden identities; the original scorer and lexicographic priority are reused. See [model, limits and records](../docs/hidden-cards.md). The previous lower-bound section describes compatibility with older Lua modules.
++
++## Twenty-seed Red Deck benchmark
++
++`python -u -m pairplay.benchmark` schedules D0000000 through D0000019 from the main menu. It records real outcomes and per-run histories; Skip stays disabled. See [protocol, resume and limits](../docs/seed-benchmark.md).
+--- a/pairplay/README.pt-BR.md
++++ b/pairplay/README.pt-BR.md
+@@ -92,14 +92,18 @@
+ 
+ Na leitura IPC, uma janela sem `state.json` durante substituição por rename no Windows é tratada por até três leituras, separadas por 10 ms. Não há reutilização de estado antigo, repetição de POST, tolerância a JSON inválido ou a heartbeat vencido.
+ 
+-## Reinvestimento e rerroll limitado
++## Compras, reroll e packs
+ 
+-`--live --auto-buy` prioriza ganho de pontos por mão jogada sobre caixa terminal quando a compra preserva os juros máximos e há progressão restante, após os critérios de sobrevivência/utilidade. Sem compra vantajosa, pode rerrolar com uma fração do excedente alocada às oportunidades restantes; o padrão limita a duas rerrolagens confirmadas por loja no processo atual. Preço, cobrança e novos IDs são observados antes da próxima ação.
++`--live --auto-buy` avalia todos os slots superiores atuais, compras conjuntas e packs. Não há reserva obrigatória nem limite padrão de duas trocas. Pesos de Tarôs e cartas de jogar refletem vouchers já adquiridos. Packs/voucher expostos permanecem após reroll; escolhas de pack são avaliadas depois de abertas, sem nova cobrança.
+ 
+-A busca valoriza apenas Planetas elegíveis, usando o C e pagando rerroll/compra nos cenários. Coringas que aparecerem são avaliados normalmente após a troca da loja. Não compra pacotes nem modela busca por coringas como alvo de rerroll. `human_data/buyer/rules.json.shop_policy` contém os padrões; `reinvest_surplus` e `max_rerolls_per_shop` são opções Buyer. Ganhos, orçamento e recusas aparecem no relatório/terminal. Consulte [fórmulas e limites](../docs/buyer-math.pt-BR.md#reinvestir-excedente-e-rerrolar-com-orçamento).
++Leia [o modelo e seus limites](../docs/buyer-market.pt-BR.md). Reabra o jogo para carregar alvos de packs e `shop_analysis.market_schema_version=1`.
+ 
+ The Arm usa `max(1, nível observado da mão - 1)` na entrada do adaptador para uma decisão; os níveis reais são relidos após jogar. Preparação com Planeta ainda retido permanece um caso explicitamente não suportado. A pontuação C não foi alterada.
+ 
+ ## Cartas fechadas: Rank/Suit e probabilidades
+ 
+ Com o Lua atualizado, `visibility.schema_version=1` ativa a inferência conjunta no C. `--hidden-sort rank` (padrão) e `--hidden-sort suit` observam os botões nativos antes da decisão. Reabra Balatro para carregar a atualização. A mão totalmente fechada passa a receber uma ação probabilística sem consultar identidades reais; o pontuador e a prioridade lexicográfica existentes são reutilizados. Leia [modelo, limites e registros](../docs/hidden-cards.pt-BR.md). A seção anterior de limites inferiores descreve a compatibilidade com módulos Lua antigos.
++
++## Benchmark Red Deck com 20 seeds
++
++`python -u -m pairplay.benchmark` agenda D0000000 até D0000019 a partir do menu principal. Registra resultados reais e históricos por run; Skip continua desativado. Consulte [protocolo, retomada e limites](../docs/seed-benchmark.pt-BR.md).
+--- a/pairplay/__main__.py
++++ b/pairplay/__main__.py
+@@ -111,7 +111,7 @@
+     shopping = None
+     if getattr(args,"auto_buy",False):
+         from .shopping import AutoBuyer
+-        shopping=AutoBuyer()
++        shopping=AutoBuyer(options={'offer_samples':args.buyer_offer_samples} if getattr(args,'buyer_offer_samples',None) is not None else None)
+     while True:
+         snapshot = client.state()
+         game = snapshot.get("state")
+@@ -148,6 +148,9 @@
+                 time.sleep(args.poll_interval)
+                 continue
+ 
++        if game.get('run_outcome')=='win':
++            log.event('stopped',reason='run won',run_id=game.get('run_id'))
++            break
+         if phase == "GAME_OVER":
+             log.event("stopped", reason="game over")
+             break
+@@ -331,11 +334,14 @@
+     parser.add_argument("--performance-history",type=Path,
+                         default=Path(__file__).resolve().parents[1]/"Buyer/results/performance.json",
+                         help="Persistent observed hand scores and scoring-version markers")
++    parser.add_argument('--buyer-offer-samples',type=int,help='Override public market forecast sample count (1..4096)')
+     parser.add_argument("--fewest-cards", action="store_true")
+     parser.add_argument("--no-discard", action="store_true")
+     args = parser.parse_args()
+     if not math.isfinite(args.poll_interval) or args.poll_interval <= 0:
+         parser.error("--poll-interval must be a finite positive number")
++    if args.buyer_offer_samples is not None and not 1<=args.buyer_offer_samples<=4096:
++        parser.error('--buyer-offer-samples must be in 1..4096')
+     if args.max_actions < 0 or args.max_plays < 0:
+         parser.error("--max-actions and --max-plays cannot be negative")
+     if args.auto_buy and (args.stop_at_shop or args.transport!="derisor-bridge" or args.replay or args.state):
+--- /dev/null
++++ b/pairplay/benchmark.py
+@@ -0,0 +1,187 @@
++"""Twenty explicit Red Deck seeds, API-only, with one factual record per run.
++
++This module is a lifecycle harness, not a strategy: pairplay/C/Buyer play the
++run. It does not implement Skip. Entered seed labels never reach the scorer.
++"""
++import argparse
++from datetime import datetime,timezone
++import hashlib
++import json
++import os
++import math
++from pathlib import Path
++import subprocess
++import sys
++import time
++
++from .derisor_bridge import DerisorBridgeClient
++
++ROOT=Path(__file__).resolve().parents[1]
++SEEDS=tuple(f'D{i:07d}' for i in range(20))
++
++
++def fingerprints():
++    """Hash a closed set of agent inputs, never paths supplied by a manifest."""
++    sources=sorted(list((ROOT/'Buyer').glob('*.py'))+list((ROOT/'pairplay').glob('*.py'))+
++                   list((ROOT/'human_data').rglob('*.json'))+[ROOT/'derrisor.py',ROOT/'.build/libderrisor.so'])
++    return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
++
++
++def summarize(rows):
++    wins=sum(r.get('status')=='win' for r in rows)
++    losses=sum(r.get('status')=='loss' for r in rows)
++    failures=sum(r.get('status') in ('agent_error','timeout','interrupted') for r in rows)
++    attempted=sum(r.get('status')!='pending' for r in rows)
++    return {'scheduled':len(rows),'attempted':attempted,'wins':wins,'losses':losses,'agent_failures':failures,
++            'game_win_rate':wins/(wins+losses) if wins+losses else None,
++            'strict_success_rate':wins/attempted if attempted else None,
++            'pending':sum(r.get('status')=='pending' for r in rows)}
++
++
++def hand_summary(path):
++    """Keep real observed outcomes and counts; no forecast is a game result."""
++    result={'truncated_records':0,'play_actions':0,'discard_actions':0,'purchases':0,'rerolls':0,'pack_choices':0,
++            'max_ante_observed':0,'last_observed':None,'pauses':[]}
++    if not path.exists():return result
++    for line in path.open(encoding='utf-8'):
++        try:row=json.loads(line)
++        except json.JSONDecodeError:
++            result['truncated_records']+=1;continue
++        if row['kind']=='snapshot':
++            game=row['snapshot']['state']
++            result['max_ante_observed']=max(result['max_ante_observed'],game.get('ante') or 0)
++            result['last_observed']={k:game.get(k) for k in ('phase','ante','money','blind','run_outcome')}
++        elif row['kind']=='api_action':
++            kind=(row.get('action') or {}).get('type')
++            field={'play_cards':'play_actions','discard_cards':'discard_actions','buy_item':'purchases',
++                   'reroll_shop':'rerolls','choose_pack_item':'pack_choices'}.get(kind)
++            if field:result[field]+=1
++        elif row['kind']=='paused':result['pauses'].append(row.get('reason'))
++    return result
++
++
++class Runner:
++    def __init__(self,output,*,endpoint='http://127.0.0.1:8765',resume=False,
++                 offer_samples=None,timeout=0,client=None,play=None):
++        self.output=Path(output);self.endpoint=endpoint;self.resume=resume
++        self.offer_samples=offer_samples;self.timeout=timeout
++        self.client=client or DerisorBridgeClient(endpoint);self.play=play or self._play
++        self.manifest=None
++
++    def _save(self):
++        self.output.mkdir(parents=True,exist_ok=True)
++        self.manifest['summary']=summarize(self.manifest['runs'])
++        tmp=self.output/'manifest.tmp'
++        tmp.write_text(json.dumps(self.manifest,ensure_ascii=False,indent=2)+'\n')
++        os.replace(tmp,self.output/'manifest.json')
++
++    def _wait(self,predicate,seconds=30):
++        end=time.monotonic()+seconds
++        while True:
++            state=self.client.state()
++            if predicate(state):return state
++            if time.monotonic()>=end:raise RuntimeError('Timed out waiting for the game transition; no replacement action sent')
++            time.sleep(.2)
++
++    def _play(self,folder):
++        command=[sys.executable,'-u','-m','pairplay','--live','--auto-buy','--endpoint',self.endpoint,
++                 '--record',str(folder/'events.jsonl'),'--performance-history',str(folder/'performance.json'),
++                 '--hand-history',str(folder/'eye-history.json')]
++        if self.offer_samples is not None:command+=['--buyer-offer-samples',str(self.offer_samples)]
++        with (folder/'terminal.jsonl').open('a',encoding='utf-8') as log:
++            result=subprocess.run(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,
++                                  timeout=self.timeout or None,check=False)
++        return result.returncode
++
++    def run(self):
++        state=self.client.state();game=state['state']
++        if game.get('benchmark_schema_version')!=1:
++            raise RuntimeError('Reopen Balatro with the updated Bridge before running seeded benchmarks')
++        if game.get('profile_name')!='Derisor':raise RuntimeError('Select the Derisor profile in the main menu before this benchmark')
++        if game.get('profile_all_unlocked') is not True:raise RuntimeError('The benchmark requires all_unlocked in the selected Derisor profile')
++        path=self.output/'manifest.json'
++        if path.exists():
++            if not self.resume:raise RuntimeError('Benchmark results already exist; use --resume to preserve them')
++            self.manifest=json.loads(path.read_text())
++            if fingerprints()!=self.manifest['sources']:
++                raise RuntimeError('Agent code changed; use a new output directory for a comparable benchmark')
++            if self.offer_samples is None:self.offer_samples=self.manifest.get('offer_samples')
++            elif self.offer_samples!=self.manifest.get('offer_samples'):raise RuntimeError('Offer sampling differs from the existing protocol')
++            if (self.manifest.get('seeds')!=list(SEEDS) or self.manifest.get('deck')!='b_red'
++                    or [r.get('seed') for r in self.manifest.get('runs',[])]!=list(SEEDS)):
++                raise RuntimeError('Existing manifest has a different seed/deck protocol')
++        else:
++            if game['phase']!='MENU':raise RuntimeError('Start this benchmark from the main menu; the current run was not changed')
++            if self.offer_samples is None:
++                self.offer_samples=json.loads((ROOT/'human_data/buyer/market.json').read_text())['computation']['offer_samples']
++            self.manifest={'schema_version':1,'created_utc':datetime.now(timezone.utc).isoformat(),
++                'deck':'b_red','stake':1,'seeds':list(SEEDS),'skip_policy':'disabled',
++                'profile_id':game.get('profile_id'),'profile_name':game.get('profile_name'),'all_unlocked':True,
++                'offer_samples':self.offer_samples,'timeout_seconds':self.timeout,
++                'sources':fingerprints(),
++                'runs':[{'seed':seed,'status':'pending'} for seed in SEEDS]}
++            self._save()
++        for index,row in enumerate(self.manifest['runs']):
++            if row['status'] not in ('pending','running'):continue
++            state=self.client.state();game=state['state'];folder=self.output/row['seed'];folder.mkdir(exist_ok=True)
++            if game.get('profile_id')!=self.manifest['profile_id']:raise RuntimeError('Profile changed during the benchmark')
++            if row['status']=='running':
++                if not row.get('run_id') or game.get('run_id')!=row['run_id']:
++                    raise RuntimeError('Interrupted run identity is unavailable; resolve the current run before resuming')
++            else:
++                if game['phase']!='MENU':raise RuntimeError('Expected main menu before the next seed; no active run was overwritten')
++                state=self._wait(lambda s:s['state']['phase']=='MENU' and not s['state']['busy'])
++                # Invoking this seeded benchmark from the menu explicitly
++                # starts fresh runs, like selecting New Run in the game.
++                action={'type':'start_run','stake':1,'deck':'b_red','seed':row['seed'],'replace_saved':True}
++                self.client.dispatch(action,state['action_revision'])
++                state=self._wait(lambda s:s['state']['phase']!='MENU' and s['state'].get('run_id') and not s['state']['busy'])
++                game=state['state']
++                if game.get('deck_key')!='b_red':raise RuntimeError('Observed deck is not Red Deck; the run was not played')
++                row.update(status='running',run_id=game['run_id'],started_utc=datetime.now(timezone.utc).isoformat())
++                self._save()
++            print(json.dumps({'kind':'benchmark_run','seed':row['seed'],'run_id':row['run_id'],'terminal_log':str(folder/'terminal.jsonl')}),flush=True)
++            start=time.monotonic();code=None
++            try:
++                code=self.play(folder)
++            except subprocess.TimeoutExpired:
++                row['status']='timeout'
++            except KeyboardInterrupt:
++                row['last_interruption_utc']=datetime.now(timezone.utc).isoformat();self._save();raise
++            final=self.client.state();game=final['state']
++            if game.get('run_id')!=row['run_id']:
++                raise RuntimeError('Benchmark run changed outside the runner; no outcome or menu action was guessed')
++            outcome=game.get('run_outcome')
++            row.update(status=outcome if outcome in ('win','loss') else row['status'] if row['status']=='timeout' else 'agent_error',
++                       return_code=code,seconds=time.monotonic()-start,
++                       finished_utc=datetime.now(timezone.utc).isoformat(),history=hand_summary(folder/'events.jsonl'))
++            (folder/'result.json').write_text(json.dumps(row,ensure_ascii=False,indent=2)+'\n');self._save()
++            print(json.dumps({'seed':row['seed'],'status':row['status'],'summary':self.manifest['summary']}),flush=True)
++            # A failed benchmark attempt may be conceded, but only the run
++            # started by this harness is eligible for explicit abandonment.
++            action={'type':'return_to_menu','run_id':row['run_id']}
++            if outcome not in ('win','loss'):action['abandon']=True
++            self.client.dispatch(action,final['action_revision'])
++            self._wait(lambda s:s['state']['phase']=='MENU' and not s['state']['busy'])
++        return self.manifest
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output',type=Path,default=ROOT/'Buyer/results/d0000000-d0000019')
++    parser.add_argument('--endpoint',default=os.environ.get('DERISOR_BRIDGE_URL','http://127.0.0.1:8765'))
++    parser.add_argument('--resume',action='store_true')
++    parser.add_argument('--buyer-offer-samples',type=int)
++    parser.add_argument('--timeout',type=float,default=0,help='Per-seed wall-clock limit; 0 is unlimited')
++    parser.add_argument('--dry-run',action='store_true',help='Print the protocol without connecting or starting games')
++    args=parser.parse_args()
++    if not math.isfinite(args.timeout) or args.timeout<0 or (args.buyer_offer_samples is not None and not 1<=args.buyer_offer_samples<=4096):parser.error('invalid timeout/sample count')
++    if args.dry_run:
++        print(json.dumps({'deck':'b_red','stake':1,'seeds':SEEDS,'skip_policy':'disabled'},indent=2));return
++    try:
++        Runner(args.output,endpoint=args.endpoint,resume=args.resume,
++               offer_samples=args.buyer_offer_samples,timeout=args.timeout).run()
++    except (RuntimeError,OSError,ValueError) as error:raise SystemExit(str(error)) from error
++
++
++if __name__=='__main__':main()
+--- a/pairplay/shopping.py
++++ b/pairplay/shopping.py
+@@ -4,6 +4,7 @@
+ import time
+ 
+ from .balatrobot import InvalidState
++from Buyer.market import PACK_PHASES
+ 
+ 
+ def _offers(game):
+@@ -36,9 +37,10 @@
+     Acknowledgment is not completion: the offered card must disappear and a
+     newly bought consumable must be identified before its use is proposed.
+     """
+-    def __init__(self, *, timeout=30):
++    def __init__(self, *, timeout=30, options=None):
+         self.steps=deque();self.pending=None;self.proposed=None;self.timeout=timeout
+         self.rerolls_used=0;self.reroll_spent=0
++        self.options=dict(options or {})
+ 
+     def _confirmed(self,snapshot):
+         pending=self.pending;step=pending['step'];game=snapshot['state'];kind=step['type']
+@@ -47,12 +49,24 @@
+         if snapshot['action_revision']==pending['revision']:return False
+         if kind=='cash_out':return game['phase']!=pending['phase']
+         if kind=='select_blind':return game['phase']!='BLIND_SELECT'
++        if kind=='buy_item' and step.get('kind')=='Booster':
++            return game['phase'] in PACK_PHASES and bool(game.get('pack',{}).get('cards'))
++        if kind in ('choose_pack_item','skip_pack'):
++            if game['phase']=='SHOP':return True
++            if game['phase']!=pending['phase']:
++                raise InvalidState('Pack phase changed before selection confirmation')
++            if kind=='skip_pack':return False
++            ids={r['id'] for r in game.get('pack',{}).get('cards',[])}
++            return step['id'] not in ids and game.get('pack',{}).get('choices_left')==pending['pack_choices_before']-1
+         if game['phase']!='SHOP':raise InvalidState('Auto-buy shop changed before transaction confirmation')
+         if kind=='sell_item':return step['id'] not in {r['id'] for r in game.get('jokers',[])}
+         if kind=='use_consumable':return step['id'] not in {r['id'] for r in game.get('consumables',[])}
+         if kind=='reroll_shop':
+             ids={r['id'] for r in _reroll_rows(game)}
+             if not ids or ids & pending['reroll_ids_before']:return False
++            retained={area:[r['id'] for r in game.get('shop',{}).get(area,[])] for area in ('boosters','vouchers','consumables')}
++            if retained!=pending['retained_shop_before']:
++                raise InvalidState('Reroll changed a retained pack/voucher area unexpectedly')
+             if game['money']!=pending['money_before']-step['cost']:
+                 raise InvalidState('Auto-buy reroll charge differs from the observed price')
+             return True
+@@ -92,6 +106,12 @@
+                 entries=[r for r in snapshot.get('actions_available',[]) if r.get('type')=='select_blind']
+                 if not entries:raise InvalidState('API did not offer the next Blind selection')
+                 step={'type':'select_blind','blind':entries[0].get('parameters',{}).get('blind')}
++        elif phase in PACK_PHASES:
++            if self.steps:raise InvalidState('Opened a pack with an unfinished direct purchase plan')
++            from Buyer.market import analyze_pack
++            report=analyze_pack(snapshot)
++            log.event('pack_decision',report=report)
++            step=report['action']
+         elif phase=='SHOP':
+             if not self.steps:
+                 from Buyer.purchase import analyze_shop
+@@ -102,6 +122,10 @@
+                 def supported(row):
+                     name=canonical_consumable(row.get('name'));op=RULES['tarot_transforms'].get(name,{})
+                     kind=row.get('kind',row.get('set'))
++                    if kind=='Booster':
++                        from Buyer.market import pack_spec
++                        if pack_spec(row)['kind'] in ('Arcana','Spectral') and raw.get('shop_analysis',{}).get('market_schema_version')!=1:
++                            excluded.append(row['id']);return False
+                     if kind in ('Tarot','Planet') and not CONSUMABLES.get(name,{}).get('pairplay',{}).get('item'):
+                         excluded.append(row['id']);return False
+                     if row.get('targets') and op.get('op') not in ('cash_double','sell_total'):
+@@ -109,23 +133,28 @@
+                     return True
+                 if 'offers' in raw:raw['offers']=[r for r in raw['offers'] if supported(r)]
+                 else:raw['shop']={area:[r for r in rows if supported(r)] for area,rows in raw.get('shop',{}).items()}
+-                prepared['buyer']={**prepared.get('buyer',{}),'rerolls_used':self.rerolls_used,'reroll_spent':self.reroll_spent}
++                prepared['buyer']={**prepared.get('buyer',{}),**self.options,'rerolls_used':self.rerolls_used,'reroll_spent':self.reroll_spent}
++                log.event('buyer_evaluation',renewed_slots=raw.get('shop_analysis',{}).get('generation',{}).get('slots_per_reroll'),
++                          observed_offers=sum(len(rows) for rows in raw.get('shop',{}).values()) if 'shop' in raw else len(raw.get('offers',[])))
+                 report=analyze_shop({**prepared,'history':list(history)})
+                 log.event('buyer_decision',report=report,execution_excluded_ids=excluded)
+                 if report.get('status')!='evaluated':
+                     raise InvalidState('Auto-buy cannot evaluate this shop: '+report.get('reason',report.get('status','invalid report')))
+                 plan=report['buylist'][0]
+-                if plan['action']=='save':
++                if report.get('recommended_action')=='reroll_shop' or plan['action']=='save':
+                     reroll=report.get('reroll',{})
+                     offered=any(r.get('type')=='reroll_shop' for r in snapshot.get('actions_available',[]))
+                     step={'type':'reroll_shop','cost':reroll['cost']} if reroll.get('recommended') and offered else {'type':'cash_out'}
+                 else:
+-                    self.steps.extend({'type':'sell_item','id':i} for i in plan['sell_ids'])
+-                    for item in plan['items']:
+-                        operation=RULES['tarot_transforms'].get(item['name'],{})
+-                        self.steps.append({'type':'buy_item','id':item['id'],'name':item['name'],
+-                            'kind':item['kind'],'cost':item['cost'],'use_after_buy':item['kind']=='Planet' or
+-                            operation.get('op') in ('cash_double','sell_total')})
++                    ordered=plan.get('execution_steps')
++                    if ordered is None:
++                        ordered=[{'type':'sell_item','id':i} for i in plan['sell_ids']]+[{'type':'buy_item',**item} for item in plan['items']]
++                    for step in ordered:
++                        step=dict(step)
++                        if step['type']=='buy_item':
++                            operation=RULES['tarot_transforms'].get(step['name'],{})
++                            step['use_after_buy']=step['kind']=='Planet' or operation.get('op') in ('cash_double','sell_total')
++                        self.steps.append(step)
+                     if not self.steps:raise InvalidState('Buyer returned an empty purchase plan')
+                     step=self.steps[0]
+             else:step=self.steps[0]
+@@ -136,7 +165,7 @@
+                 raise InvalidState('Auto-buy offer or price changed; the remaining plan was not executed')
+         if step['type']=='reroll_shop' and game.get('shop_analysis',{}).get('reroll_cost')!=step['cost']:
+             raise InvalidState('Auto-buy reroll price changed before execution')
+-        action={k:step[k] for k in ('type','id','blind') if k in step}
++        action={k:step[k] for k in ('type','id','blind','cards') if k in step}
+         self.proposed=step
+         return _legal(snapshot,action)
+ 
+@@ -150,5 +179,7 @@
+             'jokers_before':{r['id'] for r in snapshot['state'].get('jokers',[])},
+             'consumables_before':{r['id'] for r in snapshot['state'].get('consumables',[])},
+             'money_before':snapshot['state']['money'],
+-            'reroll_ids_before':{r['id'] for r in _reroll_rows(snapshot['state'])}}
++            'reroll_ids_before':{r['id'] for r in _reroll_rows(snapshot['state'])},
++            'retained_shop_before':{area:[r['id'] for r in snapshot['state'].get('shop',{}).get(area,[])] for area in ('boosters','vouchers','consumables')},
++            'pack_choices_before':snapshot['state'].get('pack',{}).get('choices_left')}
+         self.proposed=None
+--- a/tests/test_buyer.py
++++ b/tests/test_buyer.py
+@@ -154,7 +154,7 @@
+         changed=item_distribution(catalog,generation)
+         self.assertGreater(changed["category"]["Tarot"],out["category"]["Tarot"])
+         generation["weights"]["Playing Card"]=4
+-        self.assertIn("Playing Card",item_distribution(catalog,generation)["unresolved_category_mass"])
++        self.assertAlmostEqual(item_distribution(catalog,generation)["playing_cards"]["probability_per_slot"],4/37.6)
+ 
+     def test_showman_and_secret_planets_observe_eligibility(self):
+         catalog={**JOKERS,**CONSUMABLES}
+@@ -192,12 +192,15 @@
+         old['eternal']=False;old['edition_key']='negative'
+         self.assertEqual(analyze_shop(s)['recommended'],'save')
+ 
+-    def test_interest_and_save_when_all_modelled_blinds_are_already_safe(self):
++    def test_interest_is_projected_without_mandatory_savings(self):
+         self.assertEqual(interest(24,{}),4)
+         self.assertEqual(interest(100,{}),5)
+         self.assertEqual(interest(100,{'no_interest':True}),0)
+         r=analyze_shop(state(target_score=10,offers=[offer(price=5,mult=20)]))
+-        self.assertEqual(r['recommended'],'save')
++        best=r['buylist'][0]
++        self.assertEqual(best['action'],'buy')
++        self.assertGreater(best['interest_lost_next_round'],0)
++        self.assertGreater(best['prediction']['surplus_reinvestment_gain'],0)
+ 
+     def test_progression_degradation_and_early_late_horizons(self):
+         deck=[card(r,i%4) for i,r in enumerate((2,3,4,5,6))]
+--- /dev/null
++++ b/tests/test_market.py
+@@ -0,0 +1,308 @@
++"""Manually calculable joint-offer controls; no game actions in these tests."""
++from copy import deepcopy
++from dataclasses import replace
++from pathlib import Path
++import json
++import re
++import unittest
++import zipfile
++from unittest.mock import Mock
++
++from Buyer.model import normalize, candidate
++from Buyer.evaluate import Evaluator
++from Buyer.market import (forecast, worlds, analyze_pack, best_observed,
++                         generation, DATA, pack_spec, _mixture)
++from Buyer.purchase import analyze_shop
++from Buyer.pricing import price_table
++from Buyer.shop_search import reroll_distribution
++from pairplay.shopping import AutoBuyer
++from pairplay.balatrobot import InvalidState
++from tests import test_shopping as shopping
++
++
++def state(*, money=80, slots=2):
++    s=shopping.SurplusShoppingTests().shop(money=money,ante=1)
++    s['state']['shop_analysis']['generation']={
++        'weights':{'Planet':.1,'Spectral':.9},
++        'eligible':{'Planet':['Pluto'],'Spectral':['Aura']},'slots_per_reroll':slots}
++    s['state']['shop_analysis']['market_schema_version']=1
++    s['state']['shop_analysis']['pricing']={'schema_version':1,'discount_percent':0,'inflation':0,'edition_rate':1}
++    return s
++
++
++def compute(s,offer=None):
++    config=normalize(s);engine=Evaluator();baseline=engine.evaluate(config)
++    return forecast(config,engine,baseline,offer=offer)
++
++
++class JointRerollTests(unittest.TestCase):
++    def test_weighted_pack_hand_strata_do_not_claim_iid_score_precision(self):
++        a={'mean_round_score':16,'mean_score_per_played_hand':16,'discounted_clearance_utility':1,
++           'terminal_cash':10,'terminal_liquidation_wealth':10,'cash_after_purchase':10,
++           'next_interest':2,'clearance_margin':.5,'clear_probability_interval':[1,1],
++           'model_clear_probability_interval':[1,1]}
++        b={**a,'mean_round_score':52,'mean_score_per_played_hand':52}
++        r=_mixture([(a,.9),(b,.1)],False,a,.05,iid=False)
++        self.assertAlmostEqual(r['mean_score_per_played_hand'],19.6)
++        self.assertIsNone(r['offer_score_standard_error'])
++        self.assertAlmostEqual(r['offer_effective_sample_size'],1/.82)
++        self.assertEqual(r['offer_probability_error'],1)
++
++    def test_two_slots_value_shared_affordable_purchases_and_exact_probability(self):
++        s=state();before=deepcopy(s);r=compute(s)
++        self.assertTrue(r['prediction']['offer_distribution_exact'])
++        self.assertAlmostEqual(r['probability_any_purchase'],.19)
++        self.assertAlmostEqual(r['selected_items_expected_count']['Pluto'],.2)
++        # 0/1/2 upgrades score 16/52/108; masses .81/.18/.01.
++        self.assertAlmostEqual(r['prediction']['mean_score_per_played_hand'],23.4)
++        self.assertAlmostEqual(r['expected_total_spend'],5+.2*3)
++        self.assertEqual(s,before)
++
++    def test_one_two_and_three_slots_are_distinct(self):
++        predictions=[compute(state(slots=n)) for n in (1,2,3)]
++        self.assertAlmostEqual(predictions[0]['probability_any_purchase'],.1)
++        self.assertAlmostEqual(predictions[2]['probability_any_purchase'],1-.9**3)
++        self.assertTrue(all(a['prediction']['mean_score_per_played_hand']<b['prediction']['mean_score_per_played_hand']
++                            for a,b in zip(predictions,predictions[1:])))
++
++    def test_no_compulsory_interest_balance_or_default_two_reroll_cap(self):
++        s=state(money=20);s['buyer']={'rerolls_used':3,'reroll_spent':18}
++        r=analyze_shop(s)
++        self.assertEqual(r['recommended_action'],'reroll_shop')
++        self.assertEqual(r['reroll']['mandatory_interest_reserve'],0)
++        self.assertLess(r['reroll']['prediction']['next_interest'],r['baseline']['next_interest'])
++
++    def test_joint_plan_cannot_pay_for_each_slot_from_the_same_money(self):
++        s=state(money=8)
++        s['state']['shop_analysis']['generation'].update(weights={'Planet':1})
++        r=compute(s)
++        self.assertEqual(r['selected_items_expected_count']['Pluto'],1)
++        self.assertEqual(r['expected_total_spend'],8)
++        self.assertEqual(r['prediction']['mean_score_per_played_hand'],52)
++
++    def test_voucher_modified_rates_and_card_generation_are_used_once(self):
++        s=state();g=s['state']['shop_analysis']['generation']
++        g.update(weights={'Playing Card':4,'Tarot':32,'Planet':4},eligible={'Tarot':['Strength'],'Planet':['Pluto']})
++        s['state']['vouchers']=[{'id':'v_magic_trick'},{'id':'v_tarot_tycoon'}]
++        config=normalize(s)
++        self.assertEqual(generation(config,reroll=True)['weights'],g['weights'])
++        layouts,exact=worlds(config,slots=2)
++        self.assertFalse(exact)
++        names=[r['kind'] for rows,_ in layouts for r in rows]
++        self.assertIn('Playing Card',names);self.assertIn('Tarot',names)
++        s['state']['shop_analysis']['generation']['weights']['Playing Card']=0
++        layouts,_=worlds(normalize(s),slots=2)
++        self.assertNotIn('Playing Card',[r['kind'] for rows,_ in layouts for r in rows])
++
++    def test_illusion_playing_card_prices_are_part_of_the_weighted_table(self):
++        s=state();s['state']['vouchers']=[{'id':'v_illusion'}]
++        s['state']['shop_analysis']['generation'].update(weights={'Playing Card':1})
++        c=normalize(s);table=price_table(c,reroll_distribution(c))
++        self.assertEqual(table['covered_slot_mass'],1)
++        self.assertAlmostEqual(table['categories']['Playing Card']['conditional_mean_price'],1.56)
++
++    def test_reroll_does_not_restore_or_generate_pack_and_voucher_offers(self):
++        s=state();s['state']['offers']=[
++            {'id':'upper','name':'Mercury','kind':'Planet','cost':3},
++            {'id':'pack','name':'Mega Celestial Pack','kind':'Booster','cost':8},
++            {'id':'voucher','name':'Seed Money','kind':'Voucher','cost':10}]
++        g=generation(normalize(s),reroll=True)
++        self.assertIn('Mercury',g['eligible']['Planet'])
++        self.assertNotIn('Mega Celestial Pack',g['eligible']['Planet'])
++        r=compute(s)
++        self.assertEqual(r['renewed_areas'],['jokers'])
++        self.assertIn('boosters',r['retained_areas'])
++
++    def test_explicit_user_disable_and_missing_slots_are_reported(self):
++        s=state();s['buyer']={'max_rerolls_per_shop':0}
++        self.assertIn('explicit user',analyze_shop(s)['reroll']['reason'])
++        s=state();del s['state']['shop_analysis']['generation']['slots_per_reroll']
++        self.assertIn('slot',analyze_shop(s)['reroll']['reason'])
++
++    def test_equal_observed_two_card_plan_is_bought_instead_of_rolling_again(self):
++        s=state();s['state']['shop_analysis']['generation'].update(weights={'Planet':1})
++        s['state']['offers']=[{'id':str(i),'name':'Pluto','kind':'Planet','cost':3} for i in range(2)]
++        r=analyze_shop(s)
++        self.assertFalse(r['reroll']['recommended'])
++        self.assertEqual(len(r['buylist'][0]['items']),2)
++        self.assertEqual(r['buylist'][0]['prediction']['mean_score_per_played_hand'],108)
++
++    def test_two_target_tarots_use_the_native_policy_sequentially(self):
++        s=state();s['state'].update(full_deck=[{'rank_id':14,'suit':'Hearts'}, {'rank_id':14,'suit':'Clubs'}],hand_limit=2)
++        s['state']['shop_analysis']['next_blind']['score']=10000
++        c=normalize(s)
++        for i,name in enumerate(('The Empress','The Hierophant')):
++            c=candidate(c,{'id':str(i),'name':name,'kind':'Tarot','cost':3})
++        r=Evaluator().evaluate(c)
++        # C puts Mult on both Aces, then Bonus on one: (10+22+30)*(2+4).
++        self.assertEqual(r['mean_score_per_played_hand'],372)
++
++    def test_supported_joker_purchase_can_make_search_worthwhile(self):
++        s=state();s['state']['jokers']=[{'id':'bull','name':'Bull','visible_properties':{'extra':2}}]
++        g=s['state']['shop_analysis']['generation'];g.update(weights={'Joker':1},eligible={'Joker':['Joker']})
++        r=analyze_shop(s)
++        self.assertTrue(r['reroll']['recommended'])
++        self.assertGreater(r['reroll']['selected_items_expected_count'].get('Joker',0),0)
++
++    def test_generated_growth_jokers_start_with_their_actual_fresh_values(self):
++        s=state();g=s['state']['shop_analysis']['generation']
++        g.update(weights={'Joker':1},eligible={'Joker':['Ice Cream']})
++        s['state']['shop_analysis']['pricing']['edition_rate']=0
++        r=compute(s)
++        self.assertGreater(r['selected_items_expected_count'].get('Ice Cream',0),0)
++        self.assertGreaterEqual(r['prediction']['mean_score_per_played_hand'],116)
++
++    def test_duplicate_exclusion_changes_joint_mass_and_showman_restores_duplicates(self):
++        s=state();g=s['state']['shop_analysis']['generation']
++        g.update(weights={'Planet':1},eligible={'Planet':['Pluto','Mercury']})
++        layouts,exact=worlds(normalize(s),slots=2)
++        self.assertTrue(exact)
++        self.assertEqual(len(layouts),2)
++        self.assertTrue(all({r['name'] for r in rows}=={'Pluto','Mercury'} for rows,_ in layouts))
++        s['state']['jokers']=[{'id':'showman','name':'Showman'}]
++        layouts,_=worlds(normalize(s),slots=2)
++        self.assertAlmostEqual(sum(p for rows,p in layouts if all(r['name']=='Pluto' for r in rows)),.25)
++
++
++class PackValuationTests(unittest.TestCase):
++    def pack_case(self,choose=1):
++        s=state();s['state']['shop_analysis']['generation'].update(weights={'Planet':1})
++        offer={'id':'pack','name':'test pack','kind':'Booster','cost':4,
++               'pack':{'kind':'Celestial','size':5,'choose':choose}}
++        return s,offer
++
++    def test_pack_cost_is_paid_once_and_only_allowed_choices_are_used(self):
++        s,offer=self.pack_case(1);one=compute(s,offer)
++        offer['pack']['choose']=2;two=compute(s,offer)
++        self.assertEqual(one['expected_total_spend'],4)
++        self.assertEqual(two['expected_total_spend'],4)
++        self.assertEqual(one['selected_items_expected_count']['Pluto'],1)
++        self.assertEqual(two['selected_items_expected_count']['Pluto'],2)
++        self.assertEqual(one['prediction']['mean_score_per_played_hand'],52)
++        self.assertEqual(two['prediction']['mean_score_per_played_hand'],108)
++
++    def test_public_booster_catalog_has_real_buffoon_and_mega_shapes(self):
++        self.assertEqual(len(DATA['packs']),32)
++        normal=pack_spec({'center_key':'p_buffoon_normal_1'})
++        mega=pack_spec({'center_key':'p_celestial_mega_1'})
++        self.assertEqual((normal['size'],normal['choose']),(2,1))
++        self.assertEqual((mega['size'],mega['choose']),(5,2))
++
++    def test_pack_plan_can_beat_an_observed_single_planet(self):
++        s,offer=self.pack_case(2);s['state']['offers']=[offer,{'id':'p','name':'Pluto','kind':'Planet','cost':3}]
++        s['buyer']={'max_rerolls_per_shop':0}
++        r=analyze_shop(s)
++        self.assertEqual(r['buylist'][0]['action'],'open_pack')
++        self.assertEqual(r['buylist'][0]['net_cost'],4)
++
++    def test_revealed_planet_bypasses_storage_capacity_and_second_charge(self):
++        s,_=self.pack_case();s['state'].update(phase='PLANET_PACK',money=0,hand=[],consumable_limit=0,
++            pack={'choices_left':2,'cards':[{'id':'a','name':'Pluto','set':'Planet'},{'id':'b','name':'Pluto','set':'Planet'}]})
++        before=deepcopy(s);r=analyze_pack(s)
++        self.assertEqual(r['action']['type'],'choose_pack_item')
++        self.assertEqual(r['prediction']['mean_score_per_played_hand'],108)
++        self.assertEqual(r['prediction']['cash_after_purchase'],0)
++        self.assertEqual(s,before)
++
++    def test_pack_tarot_targets_are_visible_cards_and_native_selected(self):
++        s,_=self.pack_case();s['state'].update(phase='TAROT_PACK',consumable_limit=0,
++            full_deck=[{'rank_id':14,'suit':'Hearts'},{'rank_id':2,'suit':'Clubs'}],
++            hand=[{'id':'visible-ace','rank_id':14,'suit':'Hearts'},{'id':'visible-two','rank_id':2,'suit':'Clubs'}],
++            pack={'choices_left':1,'cards':[{'id':'empress','name':'The Empress','set':'Tarot'}]})
++        r=analyze_pack(s)
++        self.assertEqual(r['action']['type'],'choose_pack_item')
++        self.assertTrue(set(r['action']['cards'])<={'visible-ace','visible-two'})
++        self.assertTrue(r['action']['cards'])
++
++    def test_unknown_effect_is_a_skippable_choice_with_explicit_coverage(self):
++        s,_=self.pack_case();s['state'].update(phase='SPECTRAL_PACK',hand=[],
++            pack={'choices_left':1,'cards':[{'id':'aura','name':'Aura','set':'Spectral'}]})
++        r=analyze_pack(s)
++        self.assertEqual(r['action'],{'type':'skip_pack'})
++        self.assertTrue(r['excluded_choices'])
++
++    def test_spectral_black_hole_applies_three_levels_without_inventory_space(self):
++        s,_=self.pack_case();s['state'].update(phase='SPECTRAL_PACK',hand=[],consumable_limit=0,
++            pack={'choices_left':1,'cards':[{'id':'hole','name':'Black Hole','set':'Spectral'}]})
++        r=analyze_pack(s)
++        self.assertEqual(r['action']['id'],'hole')
++        self.assertEqual(r['prediction']['mean_score_per_played_hand'],184)
++
++    def test_buffoon_and_standard_pack_generation_have_separate_models(self):
++        s,_=self.pack_case();g=s['state']['shop_analysis']['generation']
++        g.update(weights={'Joker':1},eligible={'Joker':['Joker']})
++        s['state']['shop_analysis']['pricing']['edition_rate']=0
++        buffoon={'id':'buf','cost':4,'pack':{'kind':'Buffoon','size':2,'choose':1}}
++        r=compute(s,buffoon)
++        self.assertEqual(r['prediction']['mean_score_per_played_hand'],80)
++        self.assertEqual(sum(r['selected_items_expected_count'].values()),1)
++        standard={'id':'std','cost':4,'pack':{'kind':'Standard','size':5,'choose':2}}
++        s['buyer']={'offer_samples':4}
++        r=compute(s,standard)
++        self.assertEqual(r['expected_total_spend'],4)
++        self.assertLessEqual(sum(r['selected_items_expected_count'].values()),2)
++
++    def test_telescope_guarantees_only_first_slot_and_omen_requires_ownership(self):
++        s=state();g=s['state']['shop_analysis']['generation']
++        g.update(weights={'Planet':1},eligible={'Planet':['Pluto','Mercury']},telescope_hand='High Card',
++                 special_allowed={'The Soul':False,'Black Hole':True})
++        s['state']['vouchers']=[{'id':'v_telescope'}]
++        layouts,_=worlds(normalize(s),slots=2,pack_kind='Celestial')
++        self.assertTrue(all(rows[0]['name']=='Pluto' for rows,_ in layouts))
++        self.assertAlmostEqual(sum(p for rows,p in layouts if rows[1]['name']=='Black Hole'),.003)
++        g.update(eligible={'Tarot':['The Empress'],'Spectral':['Talisman']},special_allowed={'The Soul':False,'Black Hole':False})
++        layouts,_=worlds(normalize(s),slots=1,pack_kind='Arcana')
++        self.assertTrue(all(rows[0]['kind']=='Tarot' for rows,_ in layouts))
++        s['state']['vouchers']=[{'id':'v_omen_globe'}]
++        layouts,_=worlds(normalize(s),slots=1,pack_kind='Arcana')
++        self.assertAlmostEqual(sum(p for rows,p in layouts if rows[0]['kind']=='Spectral'),.2)
++
++
++GAME=Path.home()/'.local/share/Steam/steamapps/common/Balatro/Balatro.exe'
++
++
++@unittest.skipUnless(GAME.is_file(),'installed vanilla game unavailable')
++class InstalledPackCatalogTests(unittest.TestCase):
++    def test_all_pack_shapes_and_base_costs_match_installed_game(self):
++        with zipfile.ZipFile(GAME) as source:
++            text=source.read('game.lua').decode()
++        found={}
++        for line in text.splitlines():
++            key=re.match(r'\s*(p_\w+)\s*=',line)
++            if not key:continue
++            def q(field):
++                value=re.search(field+r'''\s*=\s*(['"])(.*?)\1''',line)
++                return value[2] if value else None
++            def n(field):
++                value=re.search(field+r'\s*=\s*(\d+)',line)
++                return int(value[1]) if value else None
++            if q('set')=='Booster':
++                found[key[1]]={'name':q('name'),'kind':q('kind'),'size':n('extra'),'choose':n('choose'),'base_cost':n('cost')}
++        self.assertEqual(DATA['packs'],found)
++
++
++class MarketExecutionTests(unittest.TestCase):
++    def test_pack_purchase_waits_for_revealed_contents_before_choice(self):
++        s=state();s['state']['offers']=[{'id':'pack','name':'Celestial Pack','kind':'Booster','cost':4,
++                                     'pack':{'kind':'Celestial','size':3,'choose':1}}]
++        s['state']['shop_analysis']['generation'].update(weights={'Planet':1})
++        s['buyer']={'max_rerolls_per_shop':0}
++        s['actions_available']=[{'type':'buy_item','parameters':{'id':{'item_ids':['pack']}}}]
++        bot=AutoBuyer();self.assertEqual(bot.next_action(s,Mock()),{'type':'buy_item','id':'pack'});bot.sent(s)
++        self.assertIsNone(bot.next_action(s,Mock()))
++        opened=deepcopy(s);opened['action_revision']=2;opened['state'].update(phase='PLANET_PACK',money=76,hand=[],
++            pack={'choices_left':1,'cards':[{'id':'planet','name':'Pluto','set':'Planet'}]})
++        opened['actions_available']=[{'type':'choose_pack_item','parameters':{'id':{'item_ids':[{'id':'planet'}]}}}]
++        self.assertEqual(bot.next_action(opened,Mock()),{'type':'choose_pack_item','id':'planet'})
++
++    def test_reroll_confirmation_checks_that_pack_ids_were_retained(self):
++        s=state();s['state']['shop']={'jokers':[],'boosters':[{'id':'fixed-pack'}],'vouchers':[]}
++        s['state']['offers']=[]
++        bot=AutoBuyer();self.assertEqual(bot.next_action(s,Mock()),{'type':'reroll_shop'});bot.sent(s)
++        after=deepcopy(s);after['action_revision']=2;after['state']['money']-=5
++        after['state']['shop']['jokers']=[{'id':'new-row'}]
++        after['state']['shop']['boosters']=[{'id':'unexpected-new-pack'}]
++        with self.assertRaisesRegex(InvalidState,'retained'):bot.next_action(after,Mock())
++
++
++if __name__=='__main__':unittest.main()
+--- a/tests/test_pricing.py
++++ b/tests/test_pricing.py
+@@ -69,21 +69,18 @@
+         report = analyze_shop(s)
+         r = report['reroll']
+         self.assertTrue(r['recommended'])
+-        self.assertEqual(r['targets'][0]['purchase_cost'], 1)
+-        self.assertEqual(r['mean_useful_item_cost'], 1)
+-        self.assertEqual(r['expected_one_reroll_spend'], 6)
++        self.assertEqual(r['mean_purchase_price'], 1)
++        self.assertEqual(r['selected_items_expected_count']['Pluto'], 2)
++        self.assertEqual(r['expected_total_spend'], 7)
+         self.assertEqual(s, before)
+ 
+-    def test_known_prices_do_not_hide_conservative_budget_gate(self):
+-        s = shopping_tests.SurplusShoppingTests().shop(ante=1)
+-        report = analyze_shop(s)
+-        r = report['reroll']
+-        self.assertTrue(r['net_benefit_before_budget'])
+-        self.assertFalse(r['budget_allows_reroll'])
+-        self.assertFalse(r['recommended'])
+-        self.assertEqual(r['minimum_cash_for_budget'], 145)
+-        self.assertEqual(r['mean_useful_item_cost'], 3)
+-        self.assertEqual(r['reason'], 'reroll exceeds allocated surplus')
++    def test_known_prices_have_no_artificial_reserve_gate(self):
++        s=shopping_tests.SurplusShoppingTests().shop(ante=1)
++        r=analyze_shop(s)['reroll']
++        self.assertTrue(r['recommended'])
++        self.assertEqual(r['mandatory_interest_reserve'],0)
++        self.assertEqual(r['mean_purchase_price'],3)
++        self.assertNotIn('budget_allows_reroll',r)
+ 
+ 
+ GAME = Path.home()/'.local/share/Steam/steamapps/common/Balatro/Balatro.exe'
+--- /dev/null
++++ b/tests/test_seed_benchmark.py
+@@ -0,0 +1,88 @@
++"""Seed/lifecycle/result controls with a fake API; never start real matches."""
++from copy import deepcopy
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++from unittest.mock import patch
++
++from pairplay.benchmark import SEEDS,Runner,summarize,hand_summary
++
++
++class FakeGame:
++    def __init__(self):
++        self.actions=[];self.revision=1
++        self.game={'benchmark_schema_version':1,'profile_id':2,'profile_name':'Derisor',
++                   'phase':'MENU','busy':False,'deck_key':'b_red','profile_all_unlocked':True}
++
++    def state(self):
++        return {'action_revision':self.revision,'state':deepcopy(self.game)}
++
++    def dispatch(self,action,revision):
++        assert revision==self.revision
++        self.actions.append(action);self.revision+=1
++        if action['type']=='start_run':
++            self.game.update(phase='BLIND_SELECT',run_id='owned:'+action['seed'],run_outcome=None)
++        elif action['type']=='return_to_menu':self.game.update(phase='MENU',run_id=None,run_outcome=None)
++        return {'ok':True}
++
++
++class SeedBenchmarkTests(unittest.TestCase):
++    def test_twenty_literal_decimal_labels_and_distinct_failure_metrics(self):
++        self.assertEqual(len(SEEDS),20)
++        self.assertEqual(SEEDS[0],'D0000000');self.assertEqual(SEEDS[-1],'D0000019')
++        self.assertEqual(SEEDS[10],'D0000010')
++        s=summarize([{'status':k} for k in ('win','loss','agent_error','pending')])
++        self.assertEqual((s['wins'],s['losses'],s['agent_failures']),(1,1,1))
++        self.assertEqual(s['game_win_rate'],.5);self.assertEqual(s['strict_success_rate'],1/3)
++
++    def test_only_owned_failed_attempt_is_abandoned_and_not_counted_as_game_loss(self):
++        game=FakeGame();plays=0
++        def play(folder):
++            nonlocal plays
++            plays+=1
++            game.game.update(phase='ROUND_EVAL',run_outcome='win') if plays==1 else game.game.update(phase='SELECTING_HAND',run_outcome=None)
++            return 0 if plays==1 else 2
++        with TemporaryDirectory() as folder,patch('pairplay.benchmark.SEEDS',SEEDS[:2]):
++            report=Runner(folder,client=game,play=play).run()
++            self.assertEqual(report['summary']['wins'],1)
++            self.assertEqual(report['summary']['losses'],0)
++            self.assertEqual(report['summary']['agent_failures'],1)
++            self.assertTrue((Path(folder)/SEEDS[0]/'result.json').is_file())
++        starts=[a for a in game.actions if a['type']=='start_run']
++        self.assertEqual([a['seed'] for a in starts],list(SEEDS[:2]))
++        self.assertTrue(all(a['deck']=='b_red' and a['stake']==1 for a in starts))
++        self.assertTrue(starts[0]['replace_saved']);self.assertTrue(starts[1]['replace_saved'])
++        aborted=[a for a in game.actions if a.get('abandon')]
++        self.assertEqual(aborted,[{'type':'return_to_menu','run_id':'owned:'+SEEDS[1],'abandon':True}])
++
++    def test_active_human_run_and_old_bridge_are_untouched(self):
++        for phase,schema in [('SELECTING_HAND',1),('MENU',None)]:
++            game=FakeGame();game.game.update(phase=phase,benchmark_schema_version=schema)
++            with TemporaryDirectory() as folder,self.assertRaises(RuntimeError):
++                Runner(folder,client=game,play=lambda _:0).run()
++            self.assertEqual(game.actions,[])
++
++    def test_changed_run_identity_never_gets_an_abandon_action(self):
++        game=FakeGame()
++        def play(_):game.game['run_id']='someone-else';return 2
++        with TemporaryDirectory() as folder,patch('pairplay.benchmark.SEEDS',SEEDS[:1]),self.assertRaises(RuntimeError):
++            Runner(folder,client=game,play=play).run()
++        self.assertEqual([a['type'] for a in game.actions],['start_run'])
++
++    def test_resume_preserves_finished_results_and_rejects_new_sampling_policy(self):
++        game=FakeGame()
++        def play(_):game.game.update(run_outcome='loss',phase='GAME_OVER');return 0
++        with TemporaryDirectory() as folder,patch('pairplay.benchmark.SEEDS',SEEDS[:1]):
++            first=Runner(folder,client=game,play=play).run();count=len(game.actions)
++            again=Runner(folder,client=game,play=play,resume=True).run()
++            self.assertEqual(first,again);self.assertEqual(len(game.actions),count)
++            with self.assertRaises(RuntimeError):Runner(folder,client=game,play=play,resume=True,offer_samples=8).run()
++
++    def test_interrupted_json_line_is_recorded_without_inventing_actions(self):
++        with TemporaryDirectory() as folder:
++            path=Path(folder)/'events.jsonl';path.write_text('{"kind":"api_action","action":{"type":"play_cards"}}\n{"partial"')
++            r=hand_summary(path)
++            self.assertEqual(r['play_actions'],1);self.assertEqual(r['truncated_records'],1)
++
++
++if __name__=='__main__':unittest.main()
+--- a/tests/test_shopping.py
++++ b/tests/test_shopping.py
+@@ -122,39 +122,44 @@
+         self.assertEqual(best['delta_score'],-16)
+         self.assertEqual(best['prediction']['surplus_reinvestment_gain'],48)
+ 
+-    def test_real_81_dollar_shop_proposes_a_five_dollar_reroll(self):
++    def test_real_81_dollar_shop_includes_observed_packs_and_both_reroll_slots(self):
+         import json
+         from Buyer.purchase import analyze_shop
+         s=json.loads((Path(__file__).parent/'fixtures/surplus-shop-api.json').read_text())
++        # Small deterministic offer sample for this contract regression;
++        # full-default timing/quality is recorded separately in market results.
++        s['buyer']={**s.get('buyer',{}),'offer_samples':4}
+         before=deepcopy(s);report=analyze_shop(s)
+-        self.assertEqual(report['recommended'],'save')
+-        self.assertTrue(report['reroll']['recommended'])
++        self.assertEqual(report['reroll']['slots'],2)
+         self.assertEqual(report['reroll']['cost'],5)
+-        self.assertEqual(report['reroll']['reserve'],25)
+-        self.assertAlmostEqual(report['reroll']['budget_remaining'],5.6)
+-        self.assertTrue(any(r['name']=='Mercury' for r in report['reroll']['targets']))
++        self.assertEqual(report['reroll']['mandatory_interest_reserve'],0)
++        self.assertEqual({p['offer_id'] for p in report['packs']},
++                         {p['id'] for p in s['state']['shop']['boosters']})
++        self.assertTrue(all(p['expected_total_spend']==p['cost'] for p in report['packs']))
+         self.assertEqual(s,before)
+ 
+     def test_surplus_buys_and_uses_a_useful_planet_even_when_short_horizon_clears(self):
+         s=self.shop(offers=[{'id':'p','name':'Pluto','kind':'Planet','cost':3}])
++        s['buyer']={'max_rerolls_per_shop':0}
+         s['actions_available'].append({'type':'buy_item','parameters':{'id':{'item_ids':['p']}}})
+         bot=AutoBuyer();log=Mock()
+         self.assertEqual(bot.next_action(s,log),{'type':'buy_item','id':'p'})
+         report=log.event.call_args.kwargs['report']
+         self.assertGreater(report['buylist'][0]['prediction']['surplus_reinvestment_gain'],0)
+-        self.assertEqual(report['shop_policy']['interest_reserve'],25)
++        self.assertEqual(report['shop_policy']['mandatory_interest_reserve'],0)
+         s['state']['money']=25
+-        self.assertEqual(AutoBuyer().next_action(s,Mock()),{'type':'cash_out'})
++        self.assertEqual(AutoBuyer().next_action(s,Mock()),{'type':'buy_item','id':'p'})
+ 
+     def test_reroll_is_confirmed_once_then_new_offer_is_reassessed(self):
+         s=self.shop();bot=AutoBuyer();log=Mock();before=deepcopy(s)
+         self.assertEqual(bot.next_action(s,log),{'type':'reroll_shop'})
+-        self.assertEqual(log.event.call_args.kwargs['report']['reroll']['probability_useful_first_slot'],1)
++        self.assertEqual(log.event.call_args.kwargs['report']['reroll']['probability_any_purchase'],1)
+         bot.sent(s);self.assertIsNone(bot.next_action(s,log))
+         after=deepcopy(s);after['action_revision']=2;after['state']['money']=75
+         after['state']['shop_analysis']['reroll_cost']=6
+         after['state']['offers']=[{'id':'p','name':'Pluto','kind':'Planet','cost':3}]
+         after['actions_available'].append({'type':'buy_item','parameters':{'id':{'item_ids':['p']}}})
++        after['buyer']={'max_rerolls_per_shop':1}
+         self.assertEqual(bot.next_action(after,log),{'type':'buy_item','id':'p'})
+         self.assertEqual((bot.rerolls_used,bot.reroll_spent),(1,5))
+         self.assertEqual(s,before)
+@@ -165,15 +170,15 @@
+         after['state']['offers']=[{'id':'new','name':'Mercury','kind':'Planet','cost':3}]
+         with self.assertRaisesRegex(InvalidState,'charge differs'):bot.next_action(after,Mock())
+ 
+-    def test_no_reroll_without_advertised_legality_or_allocated_surplus(self):
++    def test_no_reroll_without_legality_but_no_automatic_interest_floor(self):
+         s=self.shop();s['actions_available']=[{'type':'cash_out'}]
+         self.assertEqual(AutoBuyer().next_action(s,Mock()),{'type':'cash_out'})
+         s=self.shop(money=30)
+-        self.assertEqual(AutoBuyer().next_action(s,Mock()),{'type':'cash_out'})
++        self.assertEqual(AutoBuyer().next_action(s,Mock()),{'type':'reroll_shop'})
+ 
+     def test_budget_limit_and_missing_pool_are_explicit(self):
+         from Buyer.purchase import analyze_shop
+-        s=self.shop();s['buyer']={'rerolls_used':2}
++        s=self.shop();s['buyer']={'rerolls_used':2,'max_rerolls_per_shop':2}
+         self.assertIn('limit',analyze_shop(s)['reroll']['reason'])
+         s=self.shop();del s['state']['shop_analysis']['generation']['eligible']
+         self.assertIn('pool',analyze_shop(s)['reroll']['reason'])
+@@ -188,11 +193,11 @@
+     def test_money_sensitive_reroll_is_not_valued_as_free(self):
+         from Buyer.purchase import analyze_shop
+         s=self.shop(jokers=[{'id':'bull','name':'Bull','visible_properties':{'extra':2}}])
+-        g=s['state']['shop_analysis']['generation'];g['weights']={'Planet':1,'Joker':999}
+-        g['eligible']['Joker']=['Joker']
++        g=s['state']['shop_analysis']['generation'];g['weights']={'Planet':1,'Spectral':999}
++        g['eligible']['Spectral']=['Aura']
+         report=analyze_shop(s)
+         self.assertFalse(report['reroll']['recommended'])
+-        self.assertLess(report['reroll']['projected_first_slot_score_per_hand'],report['baseline']['mean_score_per_played_hand'])
++        self.assertLess(report['reroll']['projected_shop_score_per_hand'],report['baseline']['mean_score_per_played_hand'])
+ 
+ 
+ class ShoppingOrchestratorTests(unittest.TestCase):

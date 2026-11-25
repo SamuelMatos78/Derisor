@@ -1,0 +1,354 @@
+{
+  "cards": [
+    {
+      "position": 1,
+      "box": [
+        372,
+        443,
+        486,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "A",
+      "suit": "C",
+      "score": 0.9047,
+      "back_score": 0.2138,
+      "ambiguous_identity": false,
+      "alternatives": [
+        {
+          "rank": "A",
+          "suit": "C",
+          "score": 0.9047
+        },
+        {
+          "rank": "A",
+          "suit": "S",
+          "score": 0.8537
+        },
+        {
+          "rank": "4",
+          "suit": "C",
+          "score": 0.8418
+        }
+      ],
+      "tooltip": "| Ace of Clubs\nAce of Clubs\n+11 chips",
+      "facts": {
+        "level": 14,
+        "nipe": 1,
+        "chips": 11,
+        "royal": false,
+        "enchant": "ENCHANT_NONE",
+        "edit": "EDIT_NONE",
+        "seal": "SEAL_NONE",
+        "debuffed": false
+      }
+    },
+    {
+      "position": 2,
+      "box": [
+        461,
+        443,
+        575,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "K",
+      "suit": "S",
+      "score": 0.9025,
+      "back_score": 0.1006,
+      "ambiguous_identity": false,
+      "alternatives": [
+        {
+          "rank": "K",
+          "suit": "S",
+          "score": 0.9025
+        },
+        {
+          "rank": "K",
+          "suit": "C",
+          "score": 0.8095
+        },
+        {
+          "rank": "8",
+          "suit": "S",
+          "score": 0.7896
+        }
+      ],
+      "tooltip": "| King of Spades ;\nKing of Spades\n+10 chips",
+      "facts": {
+        "level": 13,
+        "nipe": 3,
+        "chips": 10,
+        "royal": true,
+        "enchant": "ENCHANT_NONE",
+        "edit": "EDIT_NONE",
+        "seal": "SEAL_NONE",
+        "debuffed": false
+      }
+    },
+    {
+      "position": 3,
+      "box": [
+        550,
+        443,
+        664,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "J",
+      "suit": "H",
+      "score": 0.9373,
+      "back_score": 0.1601,
+      "ambiguous_identity": false,
+      "alternatives": [
+        {
+          "rank": "J",
+          "suit": "H",
+          "score": 0.9373
+        },
+        {
+          "rank": "J",
+          "suit": "D",
+          "score": 0.8379
+        },
+        {
+          "rank": "4",
+          "suit": "H",
+          "score": 0.8187
+        }
+      ],
+      "tooltip": "Jack of ;\nJack of Hearts\n\u201c10 chips\n+10 chips",
+      "facts": {
+        "level": 11,
+        "nipe": 0,
+        "chips": 10,
+        "royal": true,
+        "enchant": "ENCHANT_NONE",
+        "edit": "EDIT_NONE",
+        "seal": "SEAL_NONE",
+        "debuffed": false
+      }
+    },
+    {
+      "position": 4,
+      "box": [
+        639,
+        443,
+        753,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "J",
+      "suit": "C",
+      "score": 0.926,
+      "back_score": 0.1558,
+      "ambiguous_identity": false,
+      "alternatives": [
+        {
+          "rank": "J",
+          "suit": "C",
+          "score": 0.926
+        },
+        {
+          "rank": "J",
+          "suit": "S",
+          "score": 0.876
+        },
+        {
+          "rank": "3",
+          "suit": "C",
+          "score": 0.8193
+        }
+      ],
+      "tooltip": "_ Jack of Clubs\nJack of Clubs\n+10 chips",
+      "facts": {
+        "level": 11,
+        "nipe": 1,
+        "chips": 10,
+        "royal": true,
+        "enchant": "ENCHANT_NONE",
+        "edit": "EDIT_NONE",
+        "seal": "SEAL_NONE",
+        "debuffed": false
+      }
+    },
+    {
+      "position": 5,
+      "box": [
+        729,
+        443,
+        843,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "6",
+      "suit": "D",
+      "score": 0.9391,
+      "back_score": 0.2368,
+      "ambiguous_identity": false,
+      "alternatives": [
+        {
+          "rank": "6",
+          "suit": "D",
+          "score": 0.9391
+        },
+        {
+          "rank": "5",
+          "suit": "D",
+          "score": 0.8394
+        },
+        {
+          "rank": "8",
+          "suit": "D",
+          "score": 0.8266
+        }
+      ],
+      "tooltip": "6 of Diamonds,\n6 of Diamonds\n+6 chips",
+      "facts": {
+        "level": 6,
+        "nipe": 2,
+        "chips": 6,
+        "royal": false,
+        "enchant": "ENCHANT_NONE",
+        "edit": "EDIT_NONE",
+        "seal": "SEAL_NONE",
+        "debuffed": false
+      }
+    },
+    {
+      "position": 6,
+      "box": [
+        818,
+        443,
+        932,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "4",
+      "suit": "S",
+      "score": 0.8937,
+      "back_score": 0.1649,
+      "ambiguous_identity": false,
+      "alternatives": [
+        {
+          "rank": "4",
+          "suit": "S",
+          "score": 0.8937
+        },
+        {
+          "rank": "4",
+          "suit": "C",
+          "score": 0.8205
+        },
+        {
+          "rank": "8",
+          "suit": "S",
+          "score": 0.8034
+        }
+      ],
+      "tooltip": "4 of Spades .\n4 of Spades\n+4 chips",
+      "facts": {
+        "level": 4,
+        "nipe": 3,
+        "chips": 4,
+        "royal": false,
+        "enchant": "ENCHANT_NONE",
+        "edit": "EDIT_NONE",
+        "seal": "SEAL_NONE",
+        "debuffed": false
+      }
+    },
+    {
+      "position": 7,
+      "box": [
+        907,
+        443,
+        1021,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "2",
+      "suit": "C",
+      "score": 0.8696,
+      "back_score": 0.1558,
+      "ambiguous_identity": true,
+      "alternatives": [
+        {
+          "rank": "2",
+          "suit": "C",
+          "score": 0.8696
+        },
+        {
+          "rank": "2",
+          "suit": "S",
+          "score": 0.8492
+        },
+        {
+          "rank": "7",
+          "suit": "C",
+          "score": 0.8098
+        }
+      ],
+      "tooltip": "2 of Clubs |\n2 of Cubs\n+2 chips",
+      "facts": {
+        "level": 2,
+        "nipe": 1,
+        "chips": 2,
+        "royal": false,
+        "enchant": "ENCHANT_NONE",
+        "edit": "EDIT_NONE",
+        "seal": "SEAL_NONE",
+        "debuffed": false
+      }
+    },
+    {
+      "position": 8,
+      "box": [
+        997,
+        443,
+        1111,
+        626
+      ],
+      "visibility": "face_up",
+      "rank": "2",
+      "suit": "D",
+      "score": 0.9074,
+      "back_score": 0.1627,
+      "ambiguous_identity": false,
+      "alternatives": [
+        {
+          "rank": "2",
+          "suit": "D",
+          "score": 0.9074
+        },
+        {
+          "rank": "3",
+          "suit": "D",
+          "score": 0.8375
+        },
+        {
+          "rank": "7",
+          "suit": "D",
+          "score": 0.833
+        }
+      ],
+      "tooltip": "| 2 of\n2 of Diamonds\n+2 chips",
+      "facts": {
+        "level": 2,
+        "nipe": 2,
+        "chips": 2,
+        "royal": false,
+        "enchant": "ENCHANT_NONE",
+        "edit": "EDIT_NONE",
+        "seal": "SEAL_NONE",
+        "debuffed": false
+      }
+    }
+  ],
+  "slots": [
+    0,
+    1,
+    4,
+    5
+  ]
+}

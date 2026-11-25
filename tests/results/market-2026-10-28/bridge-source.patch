@@ -1,0 +1,560 @@
+--- a/bridge.lua
++++ b/bridge.lua
+@@ -245,7 +245,7 @@
+     local center = card and card.config and card.config.center
+     if center and type(localize) == 'function' and center.key and center.set then
+         local ok, localized = pcall(localize, {type = 'name_text', set = center.set, key = center.key})
+-        if ok and type(localized) == 'string' and localized ~= '' then return localized end
++        if ok and type(localized) == 'string' and localized ~= '' and localized ~= 'ERROR' and localized ~= 'UNDEFINED' then return localized end
+     end
+     local ability = card and card.ability or {}
+     return safe_string(ability.name, 100) or safe_string(center and center.name, 100) or safe_string(center and center.key, 100) or 'Unknown'
+@@ -316,6 +316,10 @@
+         highlighted = not not (card and card.highlighted),
+         visible_properties = properties,
+     }
++    if (ability.set or center.set)=='Booster' then
++        result.pack={kind=safe_string(center.kind,30),size=safe_number(ability.extra or (center.config or {}).extra),
++            choose=safe_number((center.config or {}).choose) or 1}
++    end
+     return result
+ end
+ 
+@@ -468,6 +472,10 @@
+ 
+ local function actions_for(phase)
+     local actions = array()
++    if phase=='GAME_OVER' or (G and G.GAME and G.GAME.won and phase~='MENU') then
++        actions[#actions+1]={type='return_to_menu',parameters={},preconditions=array(),choices=array()}
++        return actions
++    end
+     local ready = not game_locked()
+     if not ready then return actions end
+     local function add(kind, params, limits, choices)
+@@ -587,11 +595,17 @@
+         or phase == 'BUFFOON_PACK' or phase == 'PLANET_PACK' then
+         local choices = array()
+         for index, card in ipairs((G.pack_cards and G.pack_cards.cards) or {}) do
+-            if can_select_pack_card(card) then choices[#choices + 1] = visible_card(card, 'pack', index) end
++            local target=(card.ability and card.ability.consumeable) or {}
++            local minimum=safe_number(target.min_highlighted) or (target.max_highlighted and 1 or 0)
++            local possible_targets=target.max_highlighted and #((G.hand and G.hand.cards) or {})>=minimum
++            if can_select_pack_card(card) or possible_targets then
++                choices[#choices + 1] = visible_card(card, 'pack', index)
++            end
+         end
+         if #choices > 0 then
+-            add('choose_pack_item', {id = {type = 'string', item_ids = choices}},
+-                {'choice is validated by the game before calling use_card'}, choices)
++            add('choose_pack_item', {id = {type = 'string', item_ids = choices},
++                cards={type='array',optional=true,item_ids=card_ids((G.hand and G.hand.cards) or {},'hand')}},
++                {'visible targets are selected first; the choice is validated by the game before calling use_card'}, choices)
+         end
+         if can_skip_pack() then add('skip_pack', {}, {'the in-game booster skip callback currently allows skipping'}) end
+     elseif phase == 'GAME_OVER' then
+@@ -788,6 +802,11 @@
+             table.sort(result)
+         end
+     end
++    local special_shop_tags=array()
++    local alters_shop={tag_uncommon=true,tag_rare=true,tag_negative=true,tag_foil=true,tag_holo=true,tag_polychrome=true,tag_coupon=true}
++    for _,tag in ipairs(game.tags or {}) do
++        if alters_shop[tag.key] and not tag.triggered then special_shop_tags[#special_shop_tags+1]=safe_string(tag.key,80) end
++    end
+     local kind=game.blind_on_deck
+     -- blind_on_deck is refreshed by the blind-select UI, after leaving the
+     -- shop. Use already public completed/skipped flags while still shopping.
+@@ -826,16 +845,19 @@
+     end
+     local base_hands=safe_number(game.round_resets and game.round_resets.hands)
+     local base_discards=safe_number(game.round_resets and game.round_resets.discards)
+-    return {schema_version=1, full_deck=deck_multiset(nil),
++    return {schema_version=1, market_schema_version=1, full_deck=deck_multiset(nil),
+         bankruptcy_floor=safe_number(game.bankrupt_at),
+         available_deck=not hidden and G.deck and deck_multiset(G.deck) or nil,
+         composition_scope='unordered public deck viewer; no area-to-instance mapping',
+-        generation={weights={Joker=safe_number(game.joker_rate),Tarot=safe_number(game.tarot_rate),
++        generation={nonordinary_shop_tags=special_shop_tags,weights={Joker=safe_number(game.joker_rate),Tarot=safe_number(game.tarot_rate),
+             Planet=safe_number(game.planet_rate),Spectral=safe_number(game.spectral_rate),
+             ['Playing Card']=safe_number(game.playing_card_rate)}, eligible=pools,telescope_hand=telescope,
+             slots_per_reroll=safe_number(game.shop and game.shop.joker_max),
+             special_allowed={['The Soul']=not (game.banned_keys or {}).c_soul and not ((game.used_jokers or {}).c_soul and not showman),
+-                ['Black Hole']=not (game.banned_keys or {}).c_black_hole and not ((game.used_jokers or {}).c_black_hole and not showman)},
++                ['Black Hole']=not (game.banned_keys or {}).c_soul and not (game.banned_keys or {}).c_black_hole and not ((game.used_jokers or {}).c_black_hole and not showman)},
++            stickers={eternal=not not modifiers.enable_eternals_in_shop,
++                perishable=not not modifiers.enable_perishables_in_shop,rental=not not modifiers.enable_rentals_in_shop,
++                all_eternal=not not modifiers.all_eternal},
+             fallbacks={Joker='Joker',Tarot='Strength',Planet='Pluto',Spectral='Incantation'}},
+         pricing={schema_version=1,discount_percent=safe_number(game.discount_percent),
+             inflation=safe_number(game.inflation),edition_rate=safe_number(game.edition_rate)},
+@@ -856,11 +878,22 @@
+ end
+ 
+ local function observed_state(phase)
++    if Bridge.pending_started_run and phase~='MENU' and G and G.STAGES and G.STAGE==G.STAGES.RUN then
++        Bridge.started_run=Bridge.pending_started_run
++        Bridge.started_run.game=G.GAME
++        Bridge.pending_started_run=nil
++    end
+     local game = G and G.GAME or nil
+     local current = game and game.current_round or nil
+     local blind = game and game.blind or nil
+     local state = {
+         phase = phase,
++        benchmark_schema_version=1,
++        profile_id=G and G.SETTINGS and G.SETTINGS.profile or nil,
++        profile_all_unlocked=not not (G and G.SETTINGS and G.PROFILES and G.PROFILES[G.SETTINGS.profile] and G.PROFILES[G.SETTINGS.profile].all_unlocked),
++        profile_name=G and G.SETTINGS and G.PROFILES and G.PROFILES[G.SETTINGS.profile] and safe_string(G.PROFILES[G.SETTINGS.profile].name,100) or nil,
++        run_id=Bridge.started_run and Bridge.started_run.game==game and Bridge.started_run.id or nil,
++        run_outcome=phase~='MENU' and game and (game.won and 'win' or phase=='GAME_OVER' and 'loss') or nil,
+         stage = (G and G.STAGES and G.STAGE) and (G.STAGE == G.STAGES.RUN and 'RUN' or 'MENU') or 'UNKNOWN',
+         state_complete = not not (G and G.STATE_COMPLETE),
+         busy = game_locked(),
+@@ -940,6 +973,7 @@
+     local actions = actions_for(phase)
+     local action_signature = JSON.encode({state = {
+         phase = state.phase, busy = state.busy, ante = state.ante, blind = state.blind,
++        run_id=state.run_id,run_outcome=state.run_outcome,
+         hands_left = state.hands_left, discards_left = state.discards_left, money = state.money,
+         hand = state.hand, jokers = state.jokers, consumables = state.consumables,
+         vouchers = state.vouchers, shop = state.shop, pack = state.pack,
+@@ -1077,22 +1111,39 @@
+     if type(action) ~= 'table' or type(action.type) ~= 'string' then return false, 400, 'invalid_action', 'action object is invalid' end
+     local kind = action.type
+     local phase = phase_name()
+-    if game_locked() then return false, 409, 'game_busy', 'the game is transitioning, paused, or locked by an animation' end
++    local menu_action=kind=='return_to_menu' and G and G.GAME and (phase=='GAME_OVER' or G.GAME.won or
++        (action.abandon==true and Bridge.started_run and Bridge.started_run.game==G.GAME and action.run_id==Bridge.started_run.id))
++    if game_locked() and not menu_action then return false, 409, 'game_busy', 'the game is transitioning, paused, or locked by an animation' end
+ 
+     if kind == 'start_run' then
+         if phase ~= 'MENU' or not (G and G.FUNCS and type(G.FUNCS.start_run) == 'function') then
+             return false, 409, 'wrong_phase', 'start_run is available only from the main menu'
+         end
+-        if profile_has_save() then return false, 409, 'save_exists', 'a saved run exists in the selected profile; use continue_run or switch profile before starting a fresh run' end
++        if profile_has_save() and not (action.seed and action.replace_saved==true) then
++            return false,409,'save_exists','a saved run exists; seeded replacement must be requested explicitly'
++        end
++        if action.seed and (type(action.seed)~='string' or #action.seed~=8 or action.seed:find('[^A-Z0-9]')) then
++            return false,400,'invalid_seed','seed must contain exactly eight uppercase ASCII letters/digits'
++        end
+         local stake = action.stake or 1
+         if type(stake) ~= 'number' or stake ~= math.floor(stake) or stake < 1 or stake > 8 then
+             return false, 400, 'invalid_stake', 'stake must be an integer from 1 through 8'
+         end
+         local selected_deck = G.GAME and G.GAME.viewed_back and G.GAME.viewed_back.key or nil
+-        if action.deck and selected_deck and action.deck ~= selected_deck then
+-            return false, 409, 'deck_mismatch', 'deck must match the deck currently selected in Balatro'
+-        end
+-        G.FUNCS.start_run(nil, {stake = stake})
++        if action.seed and action.deck then
++            local center=G.P_CENTERS and G.P_CENTERS[action.deck]
++            if not center or center.set~='Back' then return false,400,'invalid_deck','deck prototype is unavailable' end
++            local ok,back=pcall(function() return Back(action.deck) end)
++            if not ok then return false,503,'deck_setup_failed','native Back constructor failed' end
++            G.GAME.viewed_back=back
++        elseif action.deck and selected_deck and action.deck ~= selected_deck then
++            return false,409,'deck_mismatch','deck must match the currently selected deck'
++        end
++        G.FUNCS.start_run(nil, {stake = stake,seed=action.seed})
++        if action.seed then
++            Bridge.started_run_count=(Bridge.started_run_count or 0)+1
++            Bridge.pending_started_run={id=tostring(Bridge.session_id or 'bridge')..':run:'..Bridge.started_run_count}
++        end
+         return true, 200, 'accepted', 'fresh run requested through G.FUNCS.start_run'
+     elseif kind == 'continue_run' then
+         if phase ~= 'MENU' or not can_continue() then return false, 409, 'not_available', 'no compatible saved run is available in the selected profile' end
+@@ -1230,7 +1281,16 @@
+             return false, 409, 'wrong_phase', 'there is no open booster pack'
+         end
+         local card = find_pack_card(action.id)
+-        if not card or not can_select_pack_card(card) then return false, 409, 'choice_not_legal', 'pack item is stale or the game disabled its selection' end
++        if not card then return false,409,'stale_item','pack item is no longer available' end
++        local old={}
++        for _,selected in ipairs((G.hand and G.hand.highlighted) or {}) do old[#old+1]=selected end
++        if action.cards~=nil then
++            local chosen,message=choose_hand_cards(action.cards)
++            if not chosen then return false,409,'invalid_selection',message end
++            local ok,reason=set_hand_selection(chosen)
++            if not ok then restore_selection(old);return false,409,'invalid_selection',reason end
++        end
++        if not can_select_pack_card(card) then restore_selection(old);return false, 409, 'choice_not_legal', 'pack item is stale or the game disabled its selection' end
+         G.FUNCS.use_card({config = {ref_table = card}})
+         return true, 200, 'accepted', 'pack choice dispatched through G.FUNCS.use_card'
+     elseif kind == 'skip_pack' then
+@@ -1238,7 +1298,12 @@
+         G.FUNCS.skip_booster({config = {}})
+         return true, 200, 'accepted', 'pack skip dispatched through G.FUNCS.skip_booster'
+     elseif kind == 'return_to_menu' then
+-        if phase ~= 'GAME_OVER' then return false, 409, 'wrong_phase', 'return_to_menu is available only after game over' end
++        local owned=Bridge.started_run and Bridge.started_run.game==G.GAME and action.run_id==Bridge.started_run.id
++        if action.run_id and not owned then return false,409,'run_mismatch','run_id does not match the current API-started run' end
++        local terminal=phase=='GAME_OVER' or (G and G.GAME and G.GAME.won)
++        if not terminal and not (owned and action.abandon==true) then
++            return false,409,'wrong_phase','only a terminal run or explicitly abandoned owned run can return to menu'
++        end
+         if type(G.FUNCS.go_to_menu) ~= 'function' then return false, 503, 'callback_missing', 'game go_to_menu callback is unavailable' end
+         G.FUNCS.go_to_menu({config = {}})
+         return true, 200, 'accepted', 'menu transition dispatched through G.FUNCS.go_to_menu'
+--- a/server.py
++++ b/server.py
+@@ -182,7 +182,7 @@
+         # Reject executable payloads and fields that are not part of the small
+         # action vocabulary. Game-specific identifiers are data only.
+         allowed = {
+-            "start_run": {"type", "stake", "deck"},
++            "start_run": {"type", "stake", "deck", "seed", "replace_saved"},
+             "continue_run": {"type"},
+             "select_blind": {"type", "blind"},
+             "skip_blind": {"type", "blind"},
+@@ -197,9 +197,9 @@
+             "sort_hand": {"type", "mode"},
+             "reorder_jokers": {"type", "order"},
+             "cash_out": {"type"},
+-            "choose_pack_item": {"type", "id"},
++            "choose_pack_item": {"type", "id", "cards"},
+             "skip_pack": {"type"},
+-            "return_to_menu": {"type"},
++            "return_to_menu": {"type", "run_id", "abandon"},
+         }[kind]
+         extra = sorted(set(value) - allowed)
+         if extra:
+@@ -210,7 +210,7 @@
+                 raise BridgeError(400, "invalid_card_ids", "cards deve ser uma lista de IDs de cartas.")
+             if len(set(cards)) != len(cards):
+                 raise BridgeError(400, "duplicate_card_ids", "A lista cards não pode repetir IDs.")
+-        if kind == "use_consumable" and "cards" in value:
++        if kind in {"use_consumable", "choose_pack_item"} and "cards" in value:
+             cards = value["cards"]
+             if not isinstance(cards, list) or len(cards) > 20 or any(not isinstance(card, str) or len(card) > 160 for card in cards):
+                 raise BridgeError(400, "invalid_card_ids", "cards deve ser uma lista de IDs de cartas.")
+@@ -226,6 +226,17 @@
+                 raise BridgeError(400, "invalid_stake", "stake deve ser um inteiro entre 1 e 8.")
+             if "deck" in value and (not isinstance(value["deck"], str) or len(value["deck"]) > 80):
+                 raise BridgeError(400, "invalid_deck", "deck deve ser um identificador curto.")
++        if kind == 'start_run':
++            seed=value.get('seed')
++            if 'seed' in value and (not isinstance(seed,str) or len(seed)!=8 or not seed.isascii() or not seed.isalnum() or seed.upper()!=seed):
++                raise BridgeError(400,'invalid_seed','seed must contain exactly eight uppercase ASCII letters/digits')
++            if 'replace_saved' in value and (type(value['replace_saved']) is not bool or seed is None):
++                raise BridgeError(400,'invalid_replace_saved','replace_saved requires an explicit seed and boolean')
++        if kind == 'return_to_menu':
++            if 'run_id' in value and (not isinstance(value['run_id'],str) or not value['run_id'] or len(value['run_id'])>200):
++                raise BridgeError(400,'invalid_run_id','run_id is invalid')
++            if 'abandon' in value and (type(value['abandon']) is not bool or not value.get('run_id')):
++                raise BridgeError(400,'invalid_abandon','abandon requires the current API-started run_id')
+         if kind == "sort_hand" and value.get("mode") not in ("rank", "suit"):
+             raise BridgeError(400,"invalid_sort_mode","mode deve ser rank ou suit.")
+         if kind == "reorder_cards":
+--- a/api.schema.json
++++ b/api.schema.json
+@@ -72,6 +72,42 @@
+               "then": {
+                 "$ref": "#/$defs/sortHandAction"
+               }
++            },
++            {
++              "if": {
++                "properties": {
++                  "type": {
++                    "const": "choose_pack_item"
++                  }
++                }
++              },
++              "then": {
++                "$ref": "#/$defs/choosePackItemAction"
++              }
++            },
++            {
++              "if": {
++                "properties": {
++                  "type": {
++                    "const": "start_run"
++                  }
++                }
++              },
++              "then": {
++                "$ref": "#/$defs/startRunAction"
++              }
++            },
++            {
++              "if": {
++                "properties": {
++                  "type": {
++                    "const": "return_to_menu"
++                  }
++                }
++              },
++              "then": {
++                "$ref": "#/$defs/returnMenuAction"
++              }
+             }
+           ]
+         }
+@@ -128,6 +164,89 @@
+         }
+       },
+       "additionalProperties": false
++    },
++    "choosePackItemAction": {
++      "type": "object",
++      "required": [
++        "type",
++        "id"
++      ],
++      "properties": {
++        "type": {
++          "const": "choose_pack_item"
++        },
++        "id": {
++          "type": "string",
++          "minLength": 1,
++          "maxLength": 160
++        },
++        "cards": {
++          "type": "array",
++          "items": {
++            "type": "string"
++          },
++          "uniqueItems": true,
++          "maxItems": 20
++        }
++      },
++      "additionalProperties": false
++    },
++    "startRunAction": {
++      "type": "object",
++      "required": [
++        "type"
++      ],
++      "properties": {
++        "type": {
++          "const": "start_run"
++        },
++        "stake": {
++          "type": "integer",
++          "minimum": 1,
++          "maximum": 8
++        },
++        "deck": {
++          "type": "string"
++        },
++        "seed": {
++          "type": "string",
++          "pattern": "^[A-Z0-9]{8}$"
++        },
++        "replace_saved": {
++          "type": "boolean"
++        }
++      },
++      "dependentRequired": {
++        "replace_saved": [
++          "seed"
++        ]
++      },
++      "additionalProperties": false
++    },
++    "returnMenuAction": {
++      "type": "object",
++      "required": [
++        "type"
++      ],
++      "properties": {
++        "type": {
++          "const": "return_to_menu"
++        },
++        "run_id": {
++          "type": "string",
++          "minLength": 1,
++          "maxLength": 200
++        },
++        "abandon": {
++          "type": "boolean"
++        }
++      },
++      "dependentRequired": {
++        "abandon": [
++          "run_id"
++        ]
++      },
++      "additionalProperties": false
+     }
+   }
+ }
+--- a/README.md
++++ b/README.md
+@@ -151,3 +151,9 @@
+ `shop_analysis.pricing` (schema 1) publica `discount_percent`, `inflation` e `edition_rate` observados. Reabrir Balatro carrega esse acréscimo Lua; reiniciar somente HTTP não o carrega. O Buyer conserva preços reais das ofertas e declara uma referência vanilla por vouchers quando esses campos ainda não existem.
+ 
+ A exigência da The Mouth é traduzida de `blind.debuff_text` para a máscara de tipos proibidos já existente no C. A primeira mão é livre; depois o rótulo público entre colchetes é obrigatório. Não deduz a restrição de last_hand_played nem inventa histórico. Nomes localizados não reconhecidos e ausência de mão pontuável suportada continuam causando interrupção; o C atual não retorna reposição nesse último caso.
++
++## Packs e benchmark de seeds
++
++`shop_analysis.market_schema_version=1` identifica alvos de pack e metadados de tamanho/escolhas. `choose_pack_item` aceita `cards` opcionais com IDs visíveis da mão; a seleção precede a validação nativa e é restaurada em caso de rejeição. Reroll renova só `shop_jokers`; packs e voucher são preservados.
++
++`state.benchmark_schema_version=1` publica perfil, `run_id` opaco e `run_outcome` público (`win`/`loss`). `start_run` aceita `seed` com oito caracteres ASCII maiúsculos/dígitos, `deck` e `stake`. `replace_saved=true` exige seed explícita e menu. A seed de entrada não vira campo de observação. `return_to_menu` aceita `run_id`; uma concessão não terminal exige `abandon=true` e a identidade exata de uma run iniciada pela API. Vitórias usam o callback normal de menu mesmo com a tela final pausada. Reabrir Balatro carrega esses acréscimos Lua.
+--- /dev/null
++++ b/tests/test_market_contract.py
+@@ -0,0 +1,83 @@
++"""Actual Bridge selection routing; no game RNG or real game mutations."""
++import ctypes as C
++import ctypes.util
++from pathlib import Path
++import unittest
++
++from server import IPCBridge, BridgeError
++
++LUA=ctypes.util.find_library('luajit-5.1')
++
++
++class MarketActionContractTests(unittest.TestCase):
++    def test_pack_choice_accepts_only_optional_unique_card_targets(self):
++        for action in ({'type':'choose_pack_item','id':'pack:7'},
++                       {'type':'choose_pack_item','id':'pack:7','cards':['hand:1','hand:2']}):
++            self.assertEqual(IPCBridge._validate_action(action),action)
++        for targets in (None,'hand:1',['hand:1','hand:1'],[3]):
++            with self.subTest(targets=targets),self.assertRaises(BridgeError):
++                IPCBridge._validate_action({'type':'choose_pack_item','id':'pack:7','cards':targets})
++        with self.assertRaises(BridgeError):
++            IPCBridge._validate_action({'type':'choose_pack_item','id':'pack:7','future_cards':[]})
++
++
++@unittest.skipUnless(LUA,'LuaJIT unavailable')
++class LuaMarketContractTests(unittest.TestCase):
++    def test_targets_precede_native_legality_and_failed_selection_restores_hand(self):
++        source=(Path(__file__).resolve().parents[1]/'bridge.lua').read_text().replace('return Bridge\n',
++            'Bridge.test_action=run_action\nBridge.test_state=observed_state\nBridge.test_actions=actions_for\nBridge.test_array=function(t) return setmetatable(t,ARR_MT) end\nreturn Bridge\n')
++        program=('local B=(function()\n'+source+'\nend)()\n'+r'''
++G={STATE=2,STATES={TAROT_PACK=2},STAGES={RUN=1},STAGE=1,FUNCS={},
++ GAME={round=1,current_round={},round_resets={ante=1},blind={name='Small Blind',chips=300},
++       hands={},shop={joker_max=3},modifiers={enable_rentals_in_shop=true},
++       discount_percent=25,inflation=0,edition_rate=1},
++ hand={cards={},highlighted={},config={highlighted_limit=5,card_limit=8}},
++ jokers={cards={},config={card_limit=5}},consumeables={cards={},config={card_limit=2}},
++ deck={cards={}},discard={cards={}},play={cards={}},pack_cards={cards={}},shop_booster={cards={}}}
++local a={ID=1,base={id=14,suit='Hearts'},config={center={}},ability={},facing='front',area=G.hand}
++local b={ID=2,base={id=2,suit='Clubs'},config={center={}},ability={},facing='front',area=G.hand}
++G.hand.cards={a,b};G.playing_cards={a,b}
++function G.hand:unhighlight_all() self.highlighted={} end
++function G.hand:add_to_highlighted(c,_) self.highlighted[#self.highlighted+1]=c end
++local tarot={ID=7,ability={name='The Empress',set='Tarot',consumeable={max_highlighted=2}},
++             config={center={key='c_empress',set='Tarot'}},facing='front'}
++G.pack_cards.cards={tarot}
++G.shop_booster.cards={{ID=8,ability={name='Mega Arcana Pack',set='Booster',extra=5},
++ config={center={key='p_arcana_mega_1',set='Booster',kind='Arcana',config={extra=5,choose=2}}},facing='front'}}
++function localize(_) return 'ERROR' end
++function G.FUNCS.can_select_card(e)
++ if #G.hand.highlighted==2 then e.config.button='use_card' end
++end
++local used=0
++function G.FUNCS.use_card(e)
++ assert(e.config.ref_table==tarot and #G.hand.highlighted==2)
++ used=used+1
++end
++local s=B.test_state('TAROT_PACK')
++assert(s.shop_analysis.market_schema_version==1)
++assert(s.shop_analysis.generation.slots_per_reroll==3)
++assert(s.shop_analysis.generation.stickers.rental==true)
++assert(s.shop.boosters[1].name=='Mega Arcana Pack')
++assert(s.shop.boosters[1].pack.kind=='Arcana' and s.shop.boosters[1].pack.size==5 and s.shop.boosters[1].pack.choose==2)
++assert(B.test_actions('TAROT_PACK')[1].type=='choose_pack_item','targeted choice remains discoverable before selecting targets')
++G.hand.highlighted={a}
++local ok=B.test_action({type='choose_pack_item',id='pack:7',cards=B.test_array({'hand:2'})})
++assert(not ok and used==0 and #G.hand.highlighted==1 and G.hand.highlighted[1]==a,'failed validation restores old selection')
++ok=B.test_action({type='choose_pack_item',id='pack:7',cards=B.test_array({'hand:1','hand:2'})})
++assert(ok and used==1,'targets must be applied before calling the normal game selector')
++ok=B.test_action({type='choose_pack_item',id='pack:7',cards=B.test_array({'hand:999'})})
++assert(not ok and used==1,'stale targets never execute an alternative')
++''').encode()
++        lib=C.CDLL(LUA);lib.luaL_newstate.restype=C.c_void_p
++        lib.luaL_openlibs.argtypes=[C.c_void_p];lib.luaL_loadstring.argtypes=[C.c_void_p,C.c_char_p]
++        lib.lua_pcall.argtypes=[C.c_void_p,C.c_int,C.c_int,C.c_int]
++        lib.lua_tolstring.argtypes=[C.c_void_p,C.c_int,C.c_void_p];lib.lua_tolstring.restype=C.c_char_p
++        lib.lua_close.argtypes=[C.c_void_p];state=lib.luaL_newstate()
++        try:
++            lib.luaL_openlibs(state);status=lib.luaL_loadstring(state,program)
++            if status==0:status=lib.lua_pcall(state,0,0,0)
++            if status:self.fail(lib.lua_tolstring(state,-1,None).decode())
++        finally:lib.lua_close(state)
++
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/tests/test_seed_contract.py
+@@ -0,0 +1,76 @@
++"""Seed parameters are user input, never an observed internal game seed."""
++import ctypes as C
++import ctypes.util
++from pathlib import Path
++import unittest
++
++from server import IPCBridge,BridgeError
++
++LUA=ctypes.util.find_library('luajit-5.1')
++
++
++class SeedActionContractTests(unittest.TestCase):
++    def test_seed_validation_and_explicit_ownership_for_abandonment(self):
++        good=[{'type':'start_run','stake':1,'deck':'b_red','seed':'D0000019'},
++              {'type':'start_run','seed':'D0000000','replace_saved':True},
++              {'type':'return_to_menu','run_id':'owned','abandon':True}]
++        for action in good:self.assertEqual(IPCBridge._validate_action(action),action)
++        bad=[{'type':'start_run','seed':s} for s in ('short','d0000000','D00000000','D00000!0',7)]
++        bad += [{'type':'start_run','replace_saved':True}, {'type':'return_to_menu','abandon':True},
++                {'type':'return_to_menu','run_id':'owned','abandon':'yes'}]
++        for action in bad:
++            with self.subTest(action=action),self.assertRaises(BridgeError):IPCBridge._validate_action(action)
++
++
++@unittest.skipUnless(LUA,'LuaJIT unavailable')
++class SeedLuaRoutingTests(unittest.TestCase):
++    def test_red_deck_seed_forwarding_terminal_observation_and_owned_concession(self):
++        source=(Path(__file__).resolve().parents[1]/'bridge.lua').read_text().replace('return Bridge\n',
++            'Bridge.test_action=run_action\nBridge.test_state=observed_state\nBridge.test_save=function(v) Bridge.test_saved=v end\nreturn Bridge\n')
++        # Stub only save availability. No saved-game data are read by this test.
++        a=source.index('local function profile_has_save()')
++        b=source.index('\nend',a)+4
++        source=source[:a]+'local function profile_has_save() return Bridge.test_saved or false end'+source[b:]
++        program=('local B=(function()\n'+source+'\nend)()\n'+r'''
++G={STATE=1,STATES={MENU=1,BLIND_SELECT=2,ROUND_EVAL=3},STAGES={RUN=1,MENU=2},STAGE=2,
++ SETTINGS={profile=2,paused=false},PROFILES={[2]={name='Derisor'}},FUNCS={},
++ P_CENTERS={b_red={set='Back'}},GAME={current_round={},round_resets={ante=1},hands={},modifiers={}},
++ hand={cards={},config={}},deck={cards={}},playing_cards={},jokers={cards={},config={}},
++ consumeables={cards={},config={}},discard={cards={}},play={cards={}}}
++function Back(key) assert(key=='b_red');return {key=key,name='Red Deck'} end
++local started,returned=0,0
++function G.FUNCS.start_run(_,args)
++ assert(args.seed=='D0000019' and args.stake==1)
++ assert(G.GAME.viewed_back.name=='Red Deck')
++ started=started+1;G.STATE=2;G.STAGE=1
++end
++function G.FUNCS.go_to_menu(_) returned=returned+1;G.STATE=1;G.STAGE=2;G.SETTINGS.paused=false end
++B.test_save(true)
++assert(not B.test_action({type='start_run',seed='D0000019',deck='b_red',stake=1}))
++assert(started==0,'saved initial run must remain protected without explicit replacement')
++assert(B.test_action({type='start_run',seed='D0000019',deck='b_red',stake=1,replace_saved=true}))
++local s=B.test_state('BLIND_SELECT')
++assert(s.benchmark_schema_version==1 and s.run_id and s.profile_name=='Derisor')
++assert(s.seed==nil,'the input seed must not become a strategic observation')
++assert(not B.test_action({type='return_to_menu',run_id='other',abandon=true}))
++assert(returned==0)
++assert(B.test_action({type='return_to_menu',run_id=s.run_id,abandon=true}))
++assert(returned==1)
++G.STATE=3;G.STAGE=1;G.GAME.won=true;G.SETTINGS.paused=true
++assert(B.test_state('ROUND_EVAL').run_outcome=='win')
++assert(B.test_action({type='return_to_menu',run_id=s.run_id}))
++assert(returned==2,'a terminal victory overlay permits the normal menu callback')
++''').encode()
++        lib=C.CDLL(LUA);lib.luaL_newstate.restype=C.c_void_p
++        lib.luaL_openlibs.argtypes=[C.c_void_p];lib.luaL_loadstring.argtypes=[C.c_void_p,C.c_char_p]
++        lib.lua_pcall.argtypes=[C.c_void_p,C.c_int,C.c_int,C.c_int]
++        lib.lua_tolstring.argtypes=[C.c_void_p,C.c_int,C.c_void_p];lib.lua_tolstring.restype=C.c_char_p
++        lib.lua_close.argtypes=[C.c_void_p];state=lib.luaL_newstate()
++        try:
++            lib.luaL_openlibs(state);code=lib.luaL_loadstring(state,program)
++            if code==0:code=lib.lua_pcall(state,0,0,0)
++            if code:self.fail(lib.lua_tolstring(state,-1,None).decode())
++        finally:lib.lua_close(state)
++
++
++if __name__=='__main__':unittest.main()

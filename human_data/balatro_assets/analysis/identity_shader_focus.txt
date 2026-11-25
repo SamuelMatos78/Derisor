@@ -1,0 +1,298 @@
+./game.lua:171:    self.shared_soul = Sprite(0, 0, self.CARD_W, self.CARD_H, self.ASSET_ATLAS["centers"], self.P_CENTERS.soul.pos)
+./game.lua:172:    self.shared_undiscovered_joker = Sprite(0, 0, self.CARD_W, self.CARD_H, self.ASSET_ATLAS["centers"], self.P_CENTERS.undiscovered_joker.pos)
+./game.lua:173:    self.shared_undiscovered_tarot = Sprite(0, 0, self.CARD_W, self.CARD_H, self.ASSET_ATLAS["centers"], self.P_CENTERS.undiscovered_tarot.pos)
+./game.lua:226:        tag_rare =          {name = 'Rare Tag',         set = 'Tag', discovered = false, min_ante = nil, order = 2, config = {type = 'store_joker_create', odds = 3}, requires = 'j_blueprint', pos = {x = 1,y = 0}},
+./game.lua:364:    self.P_CENTERS = {
+./game.lua:498:        j_blueprint=        {order = 123,  unlocked = false, discovered = false, blueprint_compat = true, perishable_compat = true, eternal_compat = true, rarity = 3, cost = 10,name = "Blueprint", pos = {x=0,y=3}, set = "Joker", effect = "Copycat", cost_mult = 1.0, config = {},unlock_condition = {type = 'win_custom'}},
+./game.lua:526:        j_perkeo=           {order = 150,  unlocked = false, discovered = false, blueprint_compat = true, perishable_compat = true, eternal_compat = true, rarity = 4, cost = 20, name = "Perkeo", pos = {x=7,y=8}, soul_pos = {x=7, y=9}, set = "Joker", effect = "", config = {}, unlock_condition = {type = '', extra = '', hidden = true}},
+./game.lua:745:    for k, v in pairs(self.P_CENTERS) do
+./game.lua:814:    for k, v in pairs(self.P_CENTERS) do
+./game.lua:1199:    for k, v in pairs(self.P_CENTERS) do
+./game.lua:1275:    self.GAME.selected_back = Back(G.P_CENTERS.b_red)
+./game.lua:1428:                SC = Card(G.ROOM.T.w/2 - SC_scale*G.CARD_W/2, 10. + G.ROOM.T.h/2 - SC_scale*G.CARD_H/2, SC_scale*G.CARD_W, SC_scale*G.CARD_H, G.P_CARDS.empty, G.P_CENTERS['j_joker'])
+./game.lua:1457:                                    card_size*G.CARD_W, card_size*G.CARD_H, pseudorandom_element(G.P_CARDS), G.P_CENTERS.c_base)
+./game.lua:1529:    self.GAME.selected_back = Back(G.P_CENTERS.b_red)
+./game.lua:1599:    local replace_card = Card(self.title_top.T.x, self.title_top.T.y, 1.2*G.CARD_W*SC_scale, 1.2*G.CARD_H*SC_scale, G.P_CARDS.S_A, G.P_CENTERS.c_base)
+./game.lua:1640:    if replace_card and (G.P_CENTERS.j_blueprint.unlocked) then
+./game.lua:1653:                    card = Card(self.title_top.T.x, self.title_top.T.y, 1.2*G.CARD_W*SC_scale, 1.2*G.CARD_H*SC_scale, nil, pseudorandom_element(viable_unlockables) or self.P_CENTERS.j_joker)
+./game.lua:1722:    self.GAME.selected_back = Back(G.P_CENTERS.b_red)
+./game.lua:1780:    local replace_card = Card(self.title_top.T.x, self.title_top.T.y, 1.2*G.CARD_W*SC_scale, 1.2*G.CARD_H*SC_scale, G.P_CARDS.S_A, G.P_CENTERS.c_base)
+./game.lua:2095:                            Card.apply_to_run(nil, G.P_CENTERS[v.id])
+./game.lua:3125:                                        if G.GAME.current_round.voucher and G.P_CENTERS[G.GAME.current_round.voucher] then
+./game.lua:3127:                                            G.shop_vouchers.T.y, G.CARD_W, G.CARD_H, G.P_CARDS.empty, G.P_CENTERS[G.GAME.current_round.voucher],{bypass_discovery_center = true, bypass_discovery_ui = true})
+./game.lua:3153:                                                G.shop_booster.T.y, G.CARD_W*1.27, G.CARD_H*1.27, G.P_CARDS.empty, G.P_CENTERS[G.GAME.current_round.used_packs[i]], {bypass_discovery_center = true, bypass_discovery_ui = true})
+./card.lua:213:            self.children.back = Sprite(self.T.x, self.T.y, self.T.w, self.T.h, G.ASSET_ATLAS["centers"], self.params.bypass_back or (self.playing_card and G.GAME[self.back].pos or G.P_CENTERS['b_red'].pos))
+./card.lua:229:    for k, v in pairs(G.P_CENTERS) do
+./card.lua:350:        for k, v in pairs(G.P_CENTERS) do
+./card.lua:392:        self.edition.mult = G.P_CENTERS.e_holo.config.extra
+./card.lua:397:        self.edition.chips = G.P_CENTERS.e_foil.config.extra
+./card.lua:402:        self.edition.x_mult = G.P_CENTERS.e_polychrome.config.extra
+./card.lua:422:            if not G.P_CENTERS['e_'..(self.edition.type)].discovered then 
+./card.lua:423:                discover_card(G.P_CENTERS['e_'..(self.edition.type)])
+./card.lua:426:            if not G.P_CENTERS['e_base'].discovered then 
+./card.lua:427:                discover_card(G.P_CENTERS['e_base'])
+./card.lua:578:            if not G.P_CENTERS['e_'..(self.edition.type)].discovered then 
+./card.lua:579:                discover_card(G.P_CENTERS['e_'..(self.edition.type)])
+./card.lua:582:            if not G.P_CENTERS['e_base'].discovered then 
+./card.lua:583:                discover_card(G.P_CENTERS['e_base'])
+./card.lua:1143:                G.E_MANAGER:add_event(Event({trigger = 'after',delay = 0.1,func = function() G.hand.highlighted[i]:set_ability(G.P_CENTERS[self.ability.consumeable.mod_conv]);return true end }))
+./card.lua:2297:                    message = localize{type = 'variable', key = 'a_xmult', vars = {G.P_CENTERS.v_observatory.config.extra}},
+./card.lua:2298:                    Xmult_mod = G.P_CENTERS.v_observatory.config.extra
+./card.lua:2468:                            center = G.P_CENTERS.c_base}, G.hand, nil, nil, {G.C.SECONDARY_SET.Enhanced})
+./card.lua:2585:                        local card = Card(G.play.T.x + G.play.T.w/2, G.play.T.y, G.CARD_W, G.CARD_H, front, G.P_CENTERS.m_stone, {playing_card = G.playing_card})
+./card.lua:3448:                                v:set_ability(G.P_CENTERS.m_gold, nil, true)
+./card.lua:3468:                            if v.config.center ~= G.P_CENTERS.c_base and not v.debuff and not v.vampired then 
+./card.lua:3471:                                v:set_ability(G.P_CENTERS.c_base, nil, true)
+./card.lua:4182:                if v.config.center ~= G.P_CENTERS.c_base then self.ability.driver_tally = self.ability.driver_tally+1 end
+./card.lua:4188:                if v.config.center == G.P_CENTERS.m_steel then self.ability.steel_tally = self.ability.steel_tally+1 end
+./card.lua:4200:                if v.config.center == G.P_CENTERS.m_stone then self.ability.stone_tally = self.ability.stone_tally+1 end
+./card.lua:4663:    self.config.center = G.P_CENTERS[self.config.center_key]
+./card.lua:4742:        for k, v in pairs(G.P_CENTERS) do
+./game.lua:114:    boot_timer('savemanager', 'shaders',0.4)
+./game.lua:126:    --Load all shaders from resources
+./game.lua:127:    self.SHADERS = {}
+./game.lua:128:    local shader_files = love.filesystem.getDirectoryItems("resources/shaders")
+./game.lua:133:            self.SHADERS[shader_name] = love.graphics.newShader("resources/shaders/"..filename)
+./game.lua:137:    boot_timer('shaders', 'controllers',0.7)
+./game.lua:1394:            --Prep the splash screen shaders for both the background(colour swirl) and the foreground(white flash), starting at black
+./game.lua:1519:        --Skip the timer to 14 seconds for all shaders that need it
+./game.lua:2742:    love.graphics.setShader()
+./game.lua:2940:        G.SHADERS['CRT']:send('distortion_fac', {1.0 + 0.07*G.SETTINGS.GRAPHICS.crt/100, 1.0 + 0.1*G.SETTINGS.GRAPHICS.crt/100})
+./game.lua:2941:        G.SHADERS['CRT']:send('scale_fac', {1.0 - 0.008*G.SETTINGS.GRAPHICS.crt/100, 1.0 - 0.008*G.SETTINGS.GRAPHICS.crt/100})
+./game.lua:2942:        G.SHADERS['CRT']:send('feather_fac', 0.01)
+./game.lua:2943:        G.SHADERS['CRT']:send('bloom_fac', G.SETTINGS.GRAPHICS.bloom - 1)
+./game.lua:2944:        G.SHADERS['CRT']:send('time',400 + G.TIMERS.REAL)
+./game.lua:2945:        G.SHADERS['CRT']:send('noise_fac',0.001*G.SETTINGS.GRAPHICS.crt/100)
+./game.lua:2946:        G.SHADERS['CRT']:send('crt_intensity', 0.16*G.SETTINGS.GRAPHICS.crt/100)
+./game.lua:2947:        G.SHADERS['CRT']:send('glitch_intensity', 0)--0.1*G.SETTINGS.GRAPHICS.crt/100 + (G.screenwipe_amt) + 1)
+./game.lua:2948:        G.SHADERS['CRT']:send('scanlines', G.CANVAS:getPixelHeight()*0.75/G.CANV_SCALE)
+./game.lua:2949:        G.SHADERS['CRT']:send('mouse_screen_pos', G.video_control and {love.graphics.getWidth( )/2, love.graphics.getHeight( )/2} or {G.ARGS.eased_cursor_pos.sx, G.ARGS.eased_cursor_pos.sy})
+./game.lua:2950:        G.SHADERS['CRT']:send('screen_scale', G.TILESCALE*G.TILESIZE)
+./game.lua:2951:        G.SHADERS['CRT']:send('hovering', 1)
+./game.lua:2952:        love.graphics.setShader( G.SHADERS['CRT'])
+./game.lua:2960:    love.graphics.setShader()
+./card.lua:4348:        self.ARGS.send_to_shader = self.ARGS.send_to_shader or {}
+./card.lua:4349:        self.ARGS.send_to_shader[1] = math.min(self.VT.r*3, 1) + G.TIMERS.REAL/(28) + (self.juice and self.juice.r*20 or 0) + self.tilt_var.amt
+./card.lua:4350:        self.ARGS.send_to_shader[2] = G.TIMERS.REAL
+./card.lua:4413:            love.graphics.setShader()
+./card.lua:4417:                self.children.center:draw_shader('negative', nil, self.ARGS.send_to_shader)
+./card.lua:4419:                    self.children.front:draw_shader('negative', nil, self.ARGS.send_to_shader)
+./card.lua:4440:                self.children.center:draw_shader('voucher', nil, self.ARGS.send_to_shader)
+./card.lua:4447:                    self.children.center:draw_shader('voucher', nil, self.ARGS.send_to_shader)
+./card.lua:4450:                    self.children.center:draw_shader('booster', nil, self.ARGS.send_to_shader)
+./card.lua:4453:                    self.children.center:draw_shader('holo', nil, self.ARGS.send_to_shader)
+./card.lua:4455:                        self.children.front:draw_shader('holo', nil, self.ARGS.send_to_shader)
+./card.lua:4459:                    self.children.center:draw_shader('foil', nil, self.ARGS.send_to_shader)
+./card.lua:4461:                        self.children.front:draw_shader('foil', nil, self.ARGS.send_to_shader)
+./card.lua:4465:                    self.children.center:draw_shader('polychrome', nil, self.ARGS.send_to_shader)
+./card.lua:4467:                        self.children.front:draw_shader('polychrome', nil, self.ARGS.send_to_shader)
+./card.lua:4471:                    self.children.center:draw_shader('negative_shine', nil, self.ARGS.send_to_shader)
+./card.lua:4476:                    if self.seal == 'Gold' then G.shared_seals[self.seal]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center) end
+./card.lua:4481:                    G.shared_sticker_eternal:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4486:                    G.shared_sticker_perishable:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4491:                    G.shared_sticker_rental:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4496:                    G.shared_stickers[self.sticker]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4500:                    G.shared_stickers[self.sticker_run]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua:4518:                        self.children.floating_sprite:draw_shader('hologram', nil, self.ARGS.send_to_shader, nil, self.children.center, 2*scale_mod, 2*rotate_mod)
+./card.lua:4527:                    self.children.center:draw_shader('debuff', nil, self.ARGS.send_to_shader)
+./card.lua:4529:                        self.children.front:draw_shader('debuff', nil, self.ARGS.send_to_shader)
+./card.lua:4533:                    self.children.center:draw_shader('played', nil, self.ARGS.send_to_shader)
+./card.lua:4535:                        self.children.front:draw_shader('played', nil, self.ARGS.send_to_shader)
+./card.lua:4559:                if self.sticker == 'Gold' then G.shared_stickers[self.sticker]:draw_shader('voucher', nil, self.ARGS.send_to_shader, true, self.children.center) end
+./card.lua-4352-        for k, v in pairs(self.children) do
+./card.lua-4353-            v.VT.scale = self.VT.scale
+./card.lua-4354-        end
+./card.lua-4355-    end
+./card.lua-4356-
+./card.lua-4357-    G.shared_shadow = self.sprite_facing == 'front' and self.children.center or self.children.back
+./card.lua-4358-
+./card.lua-4359-    --Draw the shadow
+./card.lua-4360-    if not self.no_shadow and G.SETTINGS.GRAPHICS.shadows == 'On' and((layer == 'shadow' or layer == 'both') and (self.ability.effect ~= 'Glass Card' and not self.greyed) and ((self.area and self.area ~= G.discard and self.area.config.type ~= 'deck') or not self.area or self.states.drag.is)) then
+./card.lua-4361-        self.shadow_height = 0*(0.08 + 0.4*math.sqrt(self.velocity.x^2)) + ((((self.highlighted and self.area == G.play) or self.states.drag.is) and 0.35) or (self.area and self.area.config.type == 'title_2') and 0.04 or 0.1)
+./card.lua:4362:        G.shared_shadow:draw_shader('dissolve', self.shadow_height)
+./card.lua-4363-    end
+./card.lua-4364-
+./card.lua-4365-    if (layer == 'card' or layer == 'both') and self.area ~= G.hand then 
+./card.lua-4366-        if self.children.focused_ui then self.children.focused_ui:draw() end
+./card.lua-4367-    end
+./card.lua-4368-    
+./card.lua-4369-    if (layer == 'card' or layer == 'both') then
+./card.lua-4370-        -- for all hover/tilting:
+./card.lua-4371-        self.tilt_var = self.tilt_var or {mx = 0, my = 0, dx = self.tilt_var.dx or 0, dy = self.tilt_var.dy or 0, amt = 0}
+./card.lua-4372-        local tilt_factor = 0.3
+--
+./card.lua-4395-                    self.children.buy_and_use_button:draw()
+./card.lua-4396-                end
+./card.lua-4397-            else
+./card.lua-4398-                self.children.buy_button.states.visible = false
+./card.lua-4399-            end
+./card.lua-4400-        end
+./card.lua-4401-        if self.children.use_button and self.highlighted then self.children.use_button:draw() end
+./card.lua-4402-
+./card.lua-4403-        if self.vortex then
+./card.lua-4404-            if self.facing == 'back' then 
+./card.lua:4405:                self.children.back:draw_shader('vortex')
+./card.lua-4406-            else
+./card.lua:4407:                self.children.center:draw_shader('vortex')
+./card.lua-4408-                if self.children.front then 
+./card.lua:4409:                    self.children.front:draw_shader('vortex')
+./card.lua-4410-                end
+./card.lua-4411-            end
+./card.lua-4412-
+./card.lua-4413-            love.graphics.setShader()
+./card.lua-4414-        elseif self.sprite_facing == 'front' then 
+./card.lua-4415-            --Draw the main part of the card
+./card.lua-4416-            if (self.edition and self.edition.negative) or (self.ability.name == 'Antimatter' and (self.config.center.discovered or self.bypass_discovery_center)) then
+./card.lua:4417:                self.children.center:draw_shader('negative', nil, self.ARGS.send_to_shader)
+./card.lua-4418-                if self.children.front and self.ability.effect ~= 'Stone Card' then
+./card.lua:4419:                    self.children.front:draw_shader('negative', nil, self.ARGS.send_to_shader)
+./card.lua-4420-                end
+./card.lua-4421-            elseif not self.greyed then
+./card.lua:4422:                self.children.center:draw_shader('dissolve')
+./card.lua-4423-                --If the card has a front, draw that next
+./card.lua-4424-                if self.children.front and self.ability.effect ~= 'Stone Card' then
+./card.lua:4425:                    self.children.front:draw_shader('dissolve')
+./card.lua-4426-                end
+./card.lua-4427-            end
+./card.lua-4428-
+./card.lua-4429-            --If the card is not yet discovered
+./card.lua-4430-            if not self.config.center.discovered and (self.ability.consumeable or self.config.center.unlocked) and not self.config.center.demo and not self.bypass_discovery_center then
+./card.lua-4431-                local shared_sprite = (self.ability.set == 'Edition' or self.ability.set == 'Joker') and G.shared_undiscovered_joker or G.shared_undiscovered_tarot
+./card.lua-4432-                local scale_mod = -0.05 + 0.05*math.sin(1.8*G.TIMERS.REAL)
+./card.lua-4433-                local rotate_mod = 0.03*math.sin(1.219*G.TIMERS.REAL)
+./card.lua-4434-
+./card.lua-4435-                shared_sprite.role.draw_major = self
+./card.lua:4436:                shared_sprite:draw_shader('dissolve', nil, nil, nil, self.children.center, scale_mod, rotate_mod)
+./card.lua-4437-            end
+./card.lua-4438-
+./card.lua-4439-            if self.ability.name == 'Invisible Joker' and (self.config.center.discovered or self.bypass_discovery_center) then
+./card.lua:4440:                self.children.center:draw_shader('voucher', nil, self.ARGS.send_to_shader)
+./card.lua-4441-            end
+./card.lua-4442-
+./card.lua-4443-            --If the card has any edition/seal, add that here
+./card.lua-4444-            if self.edition or self.seal or self.ability.eternal or self.ability.rental or self.ability.perishable or self.sticker or ((self.sticker_run and self.sticker_run ~= 'NONE') and G.SETTINGS.run_stake_stickers) or (self.ability.set == 'Spectral') or self.debuff or self.greyed or (self.ability.name == 'The Soul') or (self.ability.set == 'Voucher') or (self.ability.set == 'Booster') or self.config.center.soul_pos or self.config.center.demo then
+./card.lua-4445-                
+./card.lua-4446-                if (self.ability.set == 'Voucher' or self.config.center.demo) and (self.ability.name ~= 'Antimatter' or not (self.config.center.discovered or self.bypass_discovery_center)) then
+./card.lua:4447:                    self.children.center:draw_shader('voucher', nil, self.ARGS.send_to_shader)
+./card.lua-4448-                end
+./card.lua-4449-                if self.ability.set == 'Booster' or self.ability.set == 'Spectral' then
+./card.lua:4450:                    self.children.center:draw_shader('booster', nil, self.ARGS.send_to_shader)
+./card.lua-4451-                end
+./card.lua-4452-                if self.edition and self.edition.holo then
+./card.lua:4453:                    self.children.center:draw_shader('holo', nil, self.ARGS.send_to_shader)
+./card.lua-4454-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+./card.lua:4455:                        self.children.front:draw_shader('holo', nil, self.ARGS.send_to_shader)
+./card.lua-4456-                    end
+./card.lua-4457-                end
+./card.lua-4458-                if self.edition and self.edition.foil then
+./card.lua:4459:                    self.children.center:draw_shader('foil', nil, self.ARGS.send_to_shader)
+./card.lua-4460-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+./card.lua:4461:                        self.children.front:draw_shader('foil', nil, self.ARGS.send_to_shader)
+./card.lua-4462-                    end
+./card.lua-4463-                end
+./card.lua-4464-                if self.edition and self.edition.polychrome then
+./card.lua:4465:                    self.children.center:draw_shader('polychrome', nil, self.ARGS.send_to_shader)
+./card.lua-4466-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+./card.lua:4467:                        self.children.front:draw_shader('polychrome', nil, self.ARGS.send_to_shader)
+./card.lua-4468-                    end
+./card.lua-4469-                end
+./card.lua-4470-                if (self.edition and self.edition.negative) or (self.ability.name == 'Antimatter' and (self.config.center.discovered or self.bypass_discovery_center)) then
+./card.lua:4471:                    self.children.center:draw_shader('negative_shine', nil, self.ARGS.send_to_shader)
+./card.lua-4472-                end
+./card.lua-4473-                if self.seal then
+./card.lua-4474-                    G.shared_seals[self.seal].role.draw_major = self
+./card.lua:4475:                    G.shared_seals[self.seal]:draw_shader('dissolve', nil, nil, nil, self.children.center)
+./card.lua:4476:                    if self.seal == 'Gold' then G.shared_seals[self.seal]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center) end
+./card.lua-4477-                end
+./card.lua-4478-                if self.ability.eternal then
+./card.lua-4479-                    G.shared_sticker_eternal.role.draw_major = self
+./card.lua:4480:                    G.shared_sticker_eternal:draw_shader('dissolve', nil, nil, nil, self.children.center)
+./card.lua:4481:                    G.shared_sticker_eternal:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua-4482-                end
+./card.lua-4483-                if self.ability.perishable then
+./card.lua-4484-                    G.shared_sticker_perishable.role.draw_major = self
+./card.lua:4485:                    G.shared_sticker_perishable:draw_shader('dissolve', nil, nil, nil, self.children.center)
+./card.lua:4486:                    G.shared_sticker_perishable:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua-4487-                end
+./card.lua-4488-                if self.ability.rental then
+./card.lua-4489-                    G.shared_sticker_rental.role.draw_major = self
+./card.lua:4490:                    G.shared_sticker_rental:draw_shader('dissolve', nil, nil, nil, self.children.center)
+./card.lua:4491:                    G.shared_sticker_rental:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua-4492-                end
+./card.lua-4493-                if self.sticker and G.shared_stickers[self.sticker] then
+./card.lua-4494-                    G.shared_stickers[self.sticker].role.draw_major = self
+./card.lua:4495:                    G.shared_stickers[self.sticker]:draw_shader('dissolve', nil, nil, nil, self.children.center)
+./card.lua:4496:                    G.shared_stickers[self.sticker]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua-4497-                elseif (self.sticker_run and G.shared_stickers[self.sticker_run]) and G.SETTINGS.run_stake_stickers then
+./card.lua-4498-                    G.shared_stickers[self.sticker_run].role.draw_major = self
+./card.lua:4499:                    G.shared_stickers[self.sticker_run]:draw_shader('dissolve', nil, nil, nil, self.children.center)
+./card.lua:4500:                    G.shared_stickers[self.sticker_run]:draw_shader('voucher', nil, self.ARGS.send_to_shader, nil, self.children.center)
+./card.lua-4501-                end
+./card.lua-4502-
+./card.lua-4503-                if self.ability.name == 'The Soul' and (self.config.center.discovered or self.bypass_discovery_center) then
+./card.lua-4504-                    local scale_mod = 0.05 + 0.05*math.sin(1.8*G.TIMERS.REAL) + 0.07*math.sin((G.TIMERS.REAL - math.floor(G.TIMERS.REAL))*math.pi*14)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^3
+./card.lua-4505-                    local rotate_mod = 0.1*math.sin(1.219*G.TIMERS.REAL) + 0.07*math.sin((G.TIMERS.REAL)*math.pi*5)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^2
+./card.lua-4506-    
+./card.lua-4507-                    G.shared_soul.role.draw_major = self
+./card.lua:4508:                    G.shared_soul:draw_shader('dissolve',0, nil, nil, self.children.center,scale_mod, rotate_mod,nil, 0.1 + 0.03*math.sin(1.8*G.TIMERS.REAL),nil, 0.6)
+./card.lua:4509:                    G.shared_soul:draw_shader('dissolve', nil, nil, nil, self.children.center, scale_mod, rotate_mod)
+./card.lua-4510-                end
+./card.lua-4511-
+./card.lua-4512-                if self.config.center.soul_pos and (self.config.center.discovered or self.bypass_discovery_center) then
+./card.lua-4513-                    local scale_mod = 0.07 + 0.02*math.sin(1.8*G.TIMERS.REAL) + 0.00*math.sin((G.TIMERS.REAL - math.floor(G.TIMERS.REAL))*math.pi*14)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^3
+./card.lua-4514-                    local rotate_mod = 0.05*math.sin(1.219*G.TIMERS.REAL) + 0.00*math.sin((G.TIMERS.REAL)*math.pi*5)*(1 - (G.TIMERS.REAL - math.floor(G.TIMERS.REAL)))^2
+./card.lua-4515-    
+./card.lua-4516-                    if self.ability.name == 'Hologram' then
+./card.lua-4517-                        self.hover_tilt = self.hover_tilt*1.5
+./card.lua:4518:                        self.children.floating_sprite:draw_shader('hologram', nil, self.ARGS.send_to_shader, nil, self.children.center, 2*scale_mod, 2*rotate_mod)
+./card.lua-4519-                        self.hover_tilt = self.hover_tilt/1.5
+./card.lua-4520-                    else
+./card.lua:4521:                        self.children.floating_sprite:draw_shader('dissolve',0, nil, nil, self.children.center,scale_mod, rotate_mod,nil, 0.1 + 0.03*math.sin(1.8*G.TIMERS.REAL),nil, 0.6)
+./card.lua:4522:                        self.children.floating_sprite:draw_shader('dissolve', nil, nil, nil, self.children.center, scale_mod, rotate_mod)
+./card.lua-4523-                    end
+./card.lua-4524-                    
+./card.lua-4525-                end
+./card.lua-4526-                if self.debuff then
+./card.lua:4527:                    self.children.center:draw_shader('debuff', nil, self.ARGS.send_to_shader)
+./card.lua-4528-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+./card.lua:4529:                        self.children.front:draw_shader('debuff', nil, self.ARGS.send_to_shader)
+./card.lua-4530-                    end
+./card.lua-4531-                end
+./card.lua-4532-                if self.greyed then
+./card.lua:4533:                    self.children.center:draw_shader('played', nil, self.ARGS.send_to_shader)
+./card.lua-4534-                    if self.children.front and self.ability.effect ~= 'Stone Card' then
+./card.lua:4535:                        self.children.front:draw_shader('played', nil, self.ARGS.send_to_shader)
+./card.lua-4536-                    end
+./card.lua-4537-                end
+./card.lua-4538-            end 
+./card.lua-4539-        elseif self.sprite_facing == 'back' then
+./card.lua-4540-            local overlay = G.C.WHITE
+./card.lua-4541-            if self.area and self.area.config.type == 'deck' and self.rank > 3 then
+./card.lua-4542-                self.back_overlay = self.back_overlay or {}
+./card.lua-4543-                self.back_overlay[1] = 0.5 + ((#self.area.cards - self.rank)%7)/50
+./card.lua-4544-                self.back_overlay[2] = 0.5 + ((#self.area.cards - self.rank)%7)/50
+./card.lua-4545-                self.back_overlay[3] = 0.5 + ((#self.area.cards - self.rank)%7)/50
+./card.lua-4546-                self.back_overlay[4] = 1
+./card.lua-4547-                overlay = self.back_overlay
+./card.lua-4548-            end
+./card.lua-4549-
+./card.lua-4550-            if self.area and self.area.config.type == 'deck' then
+./card.lua-4551-                self.children.back:draw(overlay)
+./card.lua-4552-            else
+./card.lua:4553:                self.children.back:draw_shader('dissolve')
+./card.lua-4554-            end
+./card.lua-4555-
+./card.lua-4556-            if self.sticker and G.shared_stickers[self.sticker] then
+./card.lua-4557-                G.shared_stickers[self.sticker].role.draw_major = self
+./card.lua:4558:                G.shared_stickers[self.sticker]:draw_shader('dissolve', nil, nil, true, self.children.center)
+./card.lua:4559:                if self.sticker == 'Gold' then G.shared_stickers[self.sticker]:draw_shader('voucher', nil, self.ARGS.send_to_shader, true, self.children.center) end
+./card.lua-4560-            end
+./card.lua-4561-        end
+./card.lua-4562-
+./card.lua-4563-        for k, v in pairs(self.children) do
+./card.lua-4564-            if k ~= 'focused_ui' and k ~= "front" and k ~= "back" and k ~= "soul_parts" and k ~= "center" and k ~= 'floating_sprite' and k~= "shadow" and k~= "use_button" and k ~= 'buy_button' and k ~= 'buy_and_use_button' and k~= "debuff" and k ~= 'price' and k~= 'particles' and k ~= 'h_popup' then v:draw() end
+./card.lua-4565-        end
+./card.lua-4566-
+./card.lua-4567-        if (layer == 'card' or layer == 'both') and self.area == G.hand then 
+./card.lua-4568-            if self.children.focused_ui then self.children.focused_ui:draw() end
+./card.lua-4569-        end

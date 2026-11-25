@@ -1,0 +1,12 @@
+{
+  "strategic_core_unchanged": true,
+  "legacy_manifest_verified": true,
+  "original_first_run_unchanged": true,
+  "project_python_tests": 187,
+  "bridge_tests": 81,
+  "project_native_controls": "passed",
+  "sanitizers": "passed at identical native-code checkpoint; see provenance",
+  "live_state_read": "passed",
+  "live_actions": "not executed",
+  "seed_benchmark": "prepared, not rerun"
+}

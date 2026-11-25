@@ -1,0 +1,165 @@
+--- before/README.md
++++ after/README.md
+@@ -157,3 +157,11 @@
+ `shop_analysis.market_schema_version=1` identifica alvos de pack e metadados de tamanho/escolhas. `choose_pack_item` aceita `cards` opcionais com IDs visíveis da mão; a seleção precede a validação nativa e é restaurada em caso de rejeição. Reroll renova só `shop_jokers`; packs e voucher são preservados.
+ 
+ `state.benchmark_schema_version=1` publica perfil, `run_id` opaco e `run_outcome` público (`win`/`loss`). `start_run` aceita `seed` com oito caracteres ASCII maiúsculos/dígitos, `deck` e `stake`. `replace_saved=true` exige seed explícita e menu. A seed de entrada não vira campo de observação. `return_to_menu` aceita `run_id`; uma concessão não terminal exige `abandon=true` e a identidade exata de uma run iniciada pela API. Vitórias usam o callback normal de menu mesmo com a tela final pausada. Reabrir Balatro carrega esses acréscimos Lua.
++
++## Recompensas públicas de Skip
++
++`state.skip_schema_version=1` indica a leitura de tags. `state.skip_context` aparece apenas em `BLIND_SELECT`, lendo `select_blind_button` e `tag_container` das caixas já presentes no menu. Inclui nome/score/recompensa das blinds visíveis, tag e seus campos públicos, mão Orbital exibida e contadores públicos de Skips/mãos/descartes não usados. Não cria `Tag`, não usa RNG, não reconstrói caixas ausentes nem expõe bosses não exibidos.
++
++`state.skips` informa em todas as fases o total público de blinds puladas nesta run, necessário para avaliar um Throwback novo na loja. O xMult dos coringas possuídos continua sendo o valor observado no jogo.
++
++O cliente continua usando `skip_blind`, já existente, protegido pela blind atualmente oferecida e pela tag visível. Não foi criado endpoint de decisão nem alterado o motor C. Salvar e reabrir Balatro carrega a observação nova. A decisão e seus limites ficam documentados no Derisor em `docs/buyer-connections.pt-BR.md`.
+--- before/bridge.lua
++++ after/bridge.lua
+@@ -877,6 +877,54 @@
+         reroll_cost=safe_number(game.current_round and game.current_round.reroll_cost)}
+ end
+ 
++local function visible_skip_context(phase)
++    if phase~='BLIND_SELECT' or not (G and G.blind_select and G.GAME) then return nil end
++    local game=G.GAME
++    local result={schema_version=1,blinds=array(),owned_tags=array(),
++        skips=safe_number(game.skips) or 0,hands_played=safe_number(game.hands_played) or 0,
++        unused_discards=safe_number(game.unused_discards) or 0}
++    local function public_tag(tag)
++        if not tag or tag.hide_ability then return nil end
++        local config={}
++        for _,key in ipairs({'type','dollars','dollars_per_hand','dollars_per_discard','skip_bonus','max','levels','h_size','spawn_jokers','edition','odds'}) do
++            local v=(tag.config or {})[key]
++            if type(v)=='number' then config[key]=safe_number(v)
++            elseif type(v)=='string' then config[key]=safe_string(v,80) end
++        end
++        return {key=safe_string(tag.key,80),name=safe_string(tag.name,100),config=config,
++            triggered=not not tag.triggered,orbital_hand=safe_string((tag.ability or {}).orbital_hand,80)}
++    end
++    for _,kind in ipairs({'Small','Big','Boss'}) do
++        local box=G.blind_select_opts and G.blind_select_opts[string.lower(kind)]
++        if box and type(box.get_UIE_by_ID)=='function' then
++            local ok,button=pcall(box.get_UIE_by_ID,box,'select_blind_button')
++            local prototype=ok and button and button.config and button.config.ref_table
++            if prototype and type(prototype.mult)=='number' then
++                local amount=nil
++                if type(get_blind_amount)=='function' then
++                    local ante=game.round_resets and (game.round_resets.blind_ante or game.round_resets.ante)
++                    local success,value=pcall(get_blind_amount,ante)
++                    if success then amount=safe_number(value) end
++                end
++                local _,container=pcall(box.get_UIE_by_ID,box,'tag_container')
++                local tag=container and container.config and public_tag(container.config.ref_table)
++                local no_reward=(game.modifiers or {}).no_blind_reward
++                result.blinds[#result.blinds+1]={kind=kind,key=safe_string(prototype.key,80),
++                    name=safe_string(prototype.name,100),boss=not not prototype.boss,
++                    status=safe_string(((game.round_resets or {}).blind_states or {})[kind],24),
++                    score=amount and amount*prototype.mult*((game.starting_params or {}).ante_scaling or 1) or nil,
++                    reward=type(no_reward)=='table' and no_reward[kind] and 0 or safe_number(prototype.dollars),
++                    current=kind==game.blind_on_deck,tag=tag}
++            end
++        end
++    end
++    for _,tag in ipairs(game.tags or {}) do
++        local public=public_tag(tag)
++        if public then result.owned_tags[#result.owned_tags+1]=public end
++    end
++    return result
++end
++
+ local function observed_state(phase)
+     if Bridge.pending_started_run and phase~='MENU' and G and G.STAGES and G.STAGE==G.STAGES.RUN then
+         Bridge.started_run=Bridge.pending_started_run
+@@ -912,6 +960,7 @@
+         discards_left = safe_number(current and current.discards_left) or 0,
+         hands_played = safe_number(current and current.hands_played) or 0,
+         discards_used = safe_number(current and current.discards_used) or 0,
++        skips = safe_number(game and game.skips) or 0,
+         money = safe_number(game and game.dollars) or 0,
+         deck_key = safe_string(game and game.selected_back and game.selected_back.effect and
+                                game.selected_back.effect.center and game.selected_back.effect.center.key, 80),
+@@ -941,6 +990,7 @@
+         poker_hand_levels = {},
+         modifiers = visible_modifiers(game),
+         shop_analysis = shop_analysis(game),
++        skip_context = visible_skip_context(phase),skip_schema_version=1,
+         profile = safe_string(G and G.SETTINGS and G.SETTINGS.profile, 8),
+         tutorial_complete = not not (G and G.SETTINGS and G.SETTINGS.tutorial_complete),
+     }
+@@ -974,7 +1024,7 @@
+     local action_signature = JSON.encode({state = {
+         phase = state.phase, busy = state.busy, ante = state.ante, blind = state.blind,
+         run_id=state.run_id,run_outcome=state.run_outcome,
+-        hands_left = state.hands_left, discards_left = state.discards_left, money = state.money,
++        hands_left = state.hands_left, discards_left = state.discards_left, money = state.money,skips=state.skips,
+         hand = state.hand, jokers = state.jokers, consumables = state.consumables,
+         vouchers = state.vouchers, shop = state.shop, pack = state.pack,
+         selected_cards = state.selected_cards,
+@@ -983,7 +1033,7 @@
+         hand_limit = state.hand_limit, joker_limit = state.joker_limit,
+         consumable_limit = state.consumable_limit, tarot_usage = state.tarot_usage,
+         tarot_usage_scope = state.tarot_usage_scope,
+-        shop_analysis = state.shop_analysis, visibility = state.visibility,
++        shop_analysis = state.shop_analysis, visibility = state.visibility,skip_context=state.skip_context,
+         last_hand_played = state.last_hand_played,
+         deck_key = state.deck_key, deck_name = state.deck_name,
+     }, actions = actions})
+--- before/tests/test_market_contract.py
++++ after/tests/test_market_contract.py
+@@ -55,6 +55,9 @@
+ end
+ local s=B.test_state('TAROT_PACK')
+ assert(s.shop_analysis.market_schema_version==1)
++assert(s.skips==0)
++G.GAME.skips=3
++assert(B.test_state('TAROT_PACK').skips==3)
+ assert(s.shop_analysis.generation.slots_per_reroll==3)
+ assert(s.shop_analysis.generation.stickers.rental==true)
+ assert(s.shop.boosters[1].name=='Mega Arcana Pack')
+--- before/tests/test_skip_observation.py
++++ after/tests/test_skip_observation.py
+@@ -0,0 +1,45 @@
++"""Only already visible blind/tag UI metadata; no RNG or future blinds."""
++import ctypes.util
++from pathlib import Path
++import unittest
++
++from test_buyer_observation import run_lua
++
++
++@unittest.skipUnless(ctypes.util.find_library('luajit-5.1'),'LuaJIT unavailable')
++class SkipObservationTests(unittest.TestCase):
++    def test_visible_ui_only_no_tag_creation_rng_or_hidden_boss_access(self):
++        bridge=(Path(__file__).resolve().parents[1]/'bridge.lua').read_text().replace('return Bridge\n',
++            'Bridge.test_skip=visible_skip_context\nBridge.test_encode=JSON.encode\nreturn Bridge\n')
++        run_lua(self,'''local B=(function()\n'''+bridge+'''\nend)()
++function pseudorandom(_) error('RNG must not be read') end
++function Tag(_) error('extractor must not construct tags') end
++function get_blind_amount(ante) assert(ante==1);return 300 end
++local tag={key='tag_orbital',name='Orbital Tag',config={type='immediate',levels=3,seed='FORBIDDEN'},
++ ability={orbital_hand='Pair'}}
++local function box(proto,reward)
++ return {get_UIE_by_ID=function(_,id)
++  if id=='select_blind_button' then return {config={ref_table=proto}} end
++  if id=='tag_container' and reward then return {config={ref_table=reward}} end
++ end}
++end
++G={blind_select={},blind_select_opts={
++ small=box({key='bl_small',name='Small Blind',mult=1,dollars=3},tag),
++ big=box({key='bl_big',name='Big Blind',mult=1.5,dollars=4},nil)},
++ GAME={blind_on_deck='Small',skips=2,hands_played=7,unused_discards=9,starting_params={ante_scaling=1},
++ round_resets={ante=1,blind_states={Small='Select',Big='Upcoming'},blind_choices={Boss='HIDDEN'}},
++ tags={{key='tag_double',name='Double Tag',config={type='tag_add'}}}}}
++assert(B.test_skip('SHOP')==nil,'no menu-specific future blind leak in shops')
++local s=B.test_skip('BLIND_SELECT')
++assert(s.schema_version==1 and #s.blinds==2 and s.skips==2 and s.hands_played==7 and s.unused_discards==9)
++assert(s.blinds[1].score==300 and s.blinds[2].score==450)
++assert(s.blinds[1].tag.orbital_hand=='Pair' and s.blinds[1].tag.config.levels==3)
++assert(#s.owned_tags==1 and s.owned_tags[1].key=='tag_double')
++local text=B.test_encode(s)
++assert(not text:find('FORBIDDEN') and not text:find('HIDDEN') and not text:find('seed'))
++G.blind_select_opts.small=nil
++assert(#B.test_skip('BLIND_SELECT').blinds==1,'an absent UI box is not reconstructed from private game data')
++''')
++
++
++if __name__=='__main__':unittest.main()

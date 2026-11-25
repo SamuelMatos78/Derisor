@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-24",
+  "api_abi_version": 1,
+  "checks": {
+    "native_c_baseline": "passed",
+    "core_python": {
+      "tests": 29,
+      "passed": 29
+    },
+    "pair_api_and_legacy": {
+      "tests": 96,
+      "passed": 96
+    },
+    "bridge": {
+      "tests": 30,
+      "passed": 30
+    },
+    "address_and_undefined_sanitizers": "passed",
+    "live_observe": "passed; no play/discard dispatched"
+  },
+  "live": {
+    "actions": [
+      "reorder_cards by rank",
+      "reorder_cards by suit",
+      "restore original order"
+    ],
+    "identity_and_modifier_invariants": "passed",
+    "resources_spent": {
+      "hands": 0,
+      "discards": 0
+    },
+    "old_action": "DISCARD_CARDS",
+    "old_current_score": 220,
+    "hands_remaining": 4,
+    "blind_remaining_score": 300,
+    "updated_action_from_fixture": "PLAY_CARDS",
+    "updated_current_score": 220,
+    "updated_live_action": {
+      "type": "PLAY_CARDS",
+      "targets": [
+        {
+          "slot": 0,
+          "id": "hand:130066"
+        },
+        {
+          "slot": 1,
+          "id": "hand:129976"
+        },
+        {
+          "slot": 2,
+          "id": "hand:130101"
+        },
+        {
+          "slot": 3,
+          "id": "hand:130096"
+        },
+        {
+          "slot": 6,
+          "id": "hand:130026"
+        }
+      ]
+    },
+    "updated_live_evaluation": {
+      "hand": "Straight",
+      "hand_id": 4,
+      "play_slots": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "minimum_score": 220,
+      "maximum_score": 220,
+      "random_mult_processings": 0,
+      "expected_awarded_score": 220,
+      "chips": 55,
+      "mult": 4,
+      "lucky_step": 20,
+      "lucky_processings": 0,
+      "scored_processings": 5,
+      "held_queens": 0,
+      "required_hits": 1,
+      "win_probability": 0,
+      "expected_score": 220,
+      "expected_money": 0,
+      "permanent_mult": 0,
+      "permanent_xmult": 0
+    },
+    "resources_after_deployment": {
+      "hands_left": 4,
+      "discards_left": 4,
+      "money": 4,
+      "deck_count": 44
+    },
+    "api_reconnected": true,
+    "public_histogram_currently_available": false
+  },
+  "game_rule_source_sha256": {
+    "card.lua": "5073d834e08119da9516f1795a8c3d93110669aeb409c29ad1b308e0eb0be453",
+    "functions/state_events.lua": "6c86aefb42d0323d737f87aaa84f53e42b755e72cd0bfd163b7d9cca5c0a99a9"
+  },
+  "limitations": [
+    "Current-action statistics are not whole-round win probability.",
+    "Rank completion is not score improvement or winning probability.",
+    "New Lua public histogram/filter fields require game-module reload."
+  ],
+  "native_library_sha256": "be62c6d4bec0208ad56c576a82c1d4a239567543a3f63cca9fe83978bd217325",
+  "deployed_source_sha256": {
+    "engine/Makefile": "44029f117f622cc941b8d58ce17cdc8f3d4cc13992fd6a47f01daa54e0bc72e6",
+    "engine/decision.c": "bec77326da0e79235a7812a2da1bf39a9c6ed01c4a06320ba29e6b08da09b488",
+    "engine/README.md": "149de850f17ddbfa90db8c754e1bcd43b366ee5c6e2d12ab3dfedd2ce4feab3d",
+    "engine/derrisor.py": "950d9f52f982bd8fcf96fac79aa14799938fd8a43bbbf8a676eb05f4bc8d9519",
+    "engine/poker.c": "aef84408074019d02ecfe9ef17942b093bc64973c4605abe1629e413ad77b4aa",
+    "engine/blind.c": "cf6af75950f85c9043fa9211c4c28c16dd7a3400639e50dbf084cddd9d468a76",
+    "engine/derrisor_api.c": "f8e020e1a453f2fcbdaba64fab8df63a134e955f423c8efb865700ff609f1d51",
+    "engine/decision.h": "ad81cfa8a788f4c96dac035e17d0c7f497033f8196bd133c6ff40574ab699193",
+    "engine/human_data/jokers/jokers.json": "93f990d67d59e9916bff8b18b35f28da42ff29ba403415f7c213d0796f3d8544",
+    "engine/docs/integration-math-audit.md": "c616edf31903aac589f7d07563a0119edc1f22587b005bdfab3372224ad3f09c",
+    "engine/docs/integration-math-audit.pt-BR.md": "445c4c54e6c41faaac64962b5b72f047a0997eac56b17815bb86cfdf82538f06",
+    "engine/docs/pairplay-variables.md": "5468aeab100502ba107ae67adfe1ce3f5c76330507db6e4578a7c78c5b86be77",
+    "engine/tests/test_math_audit.py": "52ed04a488a924d68ab5a05808dcc45a366b13b840386fc45037aaa6fdf6a307",
+    "engine/tests/test_pairplay.py": "2590a0627d3db0dab27cc621b263f55fe283d0d71fd79420a0e257c5362cd610",
+    "engine/tests/fixtures/rank-suit-api.json": "2be33f85dfe1c1a9f754d286c32f10b80e3d4c82a387d828d6c7af97ecc90919",
+    "engine/pairplay/__main__.py": "e43fb0a26a6d12ed8e852adc5f0d2cb469d836f3862646ff4bc0573375f37eda",
+    "engine/pairplay/README.pt-BR.md": "265bbb85b01e71842acfd13f6870e028faf0fc87d20a38c8075131348a9d129b",
+    "engine/pairplay/README.md": "e48eae46cb8e35220f1f63e6634c2831a547df7f2dbad307124f8a248cdeb9a0",
+    "bridge/bridge.lua": "c38af47cf48f04bbe77e206ff65e8ae4fcb49b9ab4e3fa448535143d31094f68",
+    "bridge/README.md": "07f9381d14c124dd27a7967044a2157fc437434de7106e87a29715b9b533b9e4",
+    "bridge/engine_adapter.py": "093abf4b01d136c159b57b9110f3e4d4a3e54ebd390ab88f512452878faba957",
+    "bridge/tests/test_installed_game_rules.py": "c757a6108b3ad27831f8c43b81a7a3bd1e183249f18e281c9b2b936cf12aee39",
+    "bridge/tests/test_lua_observation.py": "c52d0693399f1aac8ae187e2c52b6141bdb1caf467b7ab36499b4202ffc756d9",
+    "bridge/tests/test_integration_audit.py": "c004f915f4e9b1a86410052391cec2d46216ceec25ca78189597aa6e12a58f6a",
+    "bridge/tests/test_engine_adapter.py": "4ea40ed35e93799eff67dc44efc3710e4e628770346bf19d4848a0201ec6bad7"
+  }
+}

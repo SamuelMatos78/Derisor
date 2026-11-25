@@ -1,0 +1,23 @@
+{
+  "engine_files": [
+    "Buyer/shop_search.py",
+    "Buyer/purchase.py",
+    "Buyer/README.md",
+    "Buyer/README.pt-BR.md",
+    "pairplay/__main__.py",
+    "docs/buyer-math.md",
+    "docs/buyer-math.pt-BR.md",
+    "human_data/buyer/rules.json",
+    "Makefile",
+    "Buyer/pricing.py",
+    "human_data/buyer/prices.json",
+    "tests/test_pricing.py"
+  ],
+  "bridge_files": [
+    "bridge.lua",
+    "tests/test_visibility.py"
+  ],
+  "native_unchanged_sha256": "2c6f046b114fb00ac22584dea56056fdafacc6520ddec6e365ff9453e775b4d1",
+  "pricing_lua_requires_next_game_open": true,
+  "game_was_not_restarted_for_price_change": true
+}

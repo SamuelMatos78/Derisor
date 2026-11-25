@@ -1,0 +1,10 @@
+{
+  "seconds": 31.616452674003085,
+  "peak_rss_kib": 37572,
+  "model": "connections-v2",
+  "action": "open_pack",
+  "plan": "boosters:13419",
+  "status": "evaluated",
+  "native_finalist_verification": false,
+  "mode": "offline public snapshot; no game actions"
+}

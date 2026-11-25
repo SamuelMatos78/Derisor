@@ -1,0 +1,43 @@
+{
+  "native_and_ffi_tests": "passed",
+  "hidden_checkpoint_python_tests": 125,
+  "installed_final_python_tests": 133,
+  "installed_bridge_tests": 76,
+  "native_sanitizers": "ASan+UBSan passed; Python/FFI UBSan passed",
+  "live_completed_hands": 16,
+  "live_exact_score_matches": 16,
+  "live_score_range_mismatches": 0,
+  "live_blinds_cleared": 5,
+  "live_hidden_hands": 0,
+  "real_native_sort_actions": 3,
+  "same_saved_run_restored": true,
+  "complete_run": false,
+  "status": "paused at Ante 2 The Mouth, 920/1600; no current Two Pair; native policy cannot choose redraw without a supported scoring action",
+  "recorded_stops": [
+    {
+      "time": "2026-10-28T03:21:14.995880+00:00",
+      "kind": "paused",
+      "reason": "Derisor Bridge stale_state: game action state changed before dispatch",
+      "error_type": "BridgeAPIError"
+    },
+    {
+      "time": "2026-10-28T03:24:07.007513+00:00",
+      "kind": "paused",
+      "reason": "Derisor Bridge engine_rejected_snapshot: O motor C não aceitou este snapshot observado.: The Mouth: o contrato C ainda não representa tipo obrigatório conforme a primeira mão da blind",
+      "error_type": "BridgeAPIError"
+    },
+    {
+      "time": "2026-10-28T03:27:42.549188+00:00",
+      "kind": "paused",
+      "reason": "Derisor Bridge engine_rejected_snapshot: O motor C não aceitou este snapshot observado.: No supported blind action; unresolved or unsupported scoring effect",
+      "error_type": "BridgeAPIError"
+    }
+  ],
+  "hidden_validation_scope": "joint/exact/Monte Carlo numeric controls, actual native Rank/Suit callbacks, archived read-only House replay; no live hidden-hand performance claim",
+  "limitations": [
+    "No hidden-card discard planning.",
+    "Hidden-target consumables excluded.",
+    "Private sorting tie breakers are modelled as exchangeable, not observed.",
+    "Mouth uses its public English hand-type label; missing/unknown labels stop."
+  ]
+}

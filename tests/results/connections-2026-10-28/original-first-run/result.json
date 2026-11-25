@@ -1,0 +1,35 @@
+{
+  "seed": "D0000000",
+  "status": "loss",
+  "run_id": "41e84c540c031e87a78c6dcc0bd8c400:run:1",
+  "started_utc": "2026-10-28T17:06:35.801615+00:00",
+  "return_code": 0,
+  "seconds": 1307.3338040359959,
+  "finished_utc": "2026-10-28T17:28:23.136046+00:00",
+  "history": {
+    "truncated_records": 0,
+    "play_actions": 40,
+    "discard_actions": 8,
+    "purchases": 18,
+    "rerolls": 1,
+    "pack_choices": 12,
+    "max_ante_observed": 5,
+    "last_observed": {
+      "phase": "GAME_OVER",
+      "ante": 5,
+      "money": 0,
+      "blind": {
+        "block_play": false,
+        "boss": true,
+        "debuff_text": "Cards played previously this Ante are debuffed ",
+        "disabled": false,
+        "name": "The Pillar",
+        "on_deck": "Boss",
+        "score": 19021,
+        "target_score": 22000
+      },
+      "run_outcome": "loss"
+    },
+    "pauses": []
+  }
+}

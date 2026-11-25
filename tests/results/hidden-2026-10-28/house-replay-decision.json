@@ -1,0 +1,334 @@
+{
+  "protocol_version": 1,
+  "action": {
+    "type": "PLAY_CARDS",
+    "targets": [
+      {
+        "slot": 1,
+        "id": "hand:15722"
+      },
+      {
+        "slot": 3,
+        "id": "hand:15632"
+      },
+      {
+        "slot": 4,
+        "id": "hand:15692"
+      },
+      {
+        "slot": 5,
+        "id": "hand:15812"
+      },
+      {
+        "slot": 6,
+        "id": "hand:15742"
+      }
+    ]
+  },
+  "win_probability_scope": "conditional_current_play; estimated unless enumeration is exact",
+  "decision_context": {
+    "hands_remaining": 4,
+    "discards_remaining": 4,
+    "remaining_score": 4000,
+    "score_per_remaining_hand": 1000,
+    "discard_probability_floor": 0.5,
+    "discard_reason": "current_hidden_distribution; observe again after this action"
+  },
+  "discard_rank_completion_probability": null,
+  "discard_rank_completion_probability_remaining": null,
+  "evaluation_scope": "current_action_under_public_hidden_distribution",
+  "evaluation": {
+    "hand": "Unresolved",
+    "hand_id": null,
+    "play_slots": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minimum_score": 0,
+    "maximum_score": null,
+    "random_mult_processings": null,
+    "expected_awarded_score": 666.4609375,
+    "guaranteed_money": 0,
+    "scored_rank_processings": {},
+    "scored_card_slots": [],
+    "chips": 153.796875,
+    "mult": 4.078125,
+    "lucky_step": 0,
+    "lucky_processings": null,
+    "scored_processings": null,
+    "held_queens": null,
+    "required_hits": null,
+    "win_probability": 0,
+    "expected_score": 666.4609375,
+    "expected_money": 0,
+    "permanent_mult": 0,
+    "permanent_xmult": 0,
+    "score_components_scope": "means over current hidden hypotheses; chips times mult is not expected score"
+  },
+  "inferences": [],
+  "uncertainty": {
+    "exact_over_public_model": false,
+    "outcomes": 128,
+    "attempts": 128,
+    "candidates": 225,
+    "evaluations": 28800,
+    "public_pool_count": 52,
+    "sample_minimum_score": 135,
+    "sample_maximum_score": 3610,
+    "win_probability_estimate": 0,
+    "simultaneous_probability_error_95": 0.20364296805692123,
+    "candidate_universe_bound": 1020,
+    "hand_probabilities": {
+      "High Card": 0.4296875,
+      "Pair": 0.4375,
+      "Two Pair": 0.1015625,
+      "Straight": 0.015625,
+      "Flush": 0.0078125,
+      "Full House": 0.0078125
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "rank_probabilities": {
+          "2": 0.0390625,
+          "3": 0.0859375,
+          "4": 0.0546875,
+          "5": 0.109375,
+          "6": 0.078125,
+          "7": 0.0625,
+          "8": 0.078125,
+          "9": 0.0859375,
+          "10": 0.1171875,
+          "11": 0.09375,
+          "12": 0.0546875,
+          "13": 0.078125,
+          "14": 0.0625
+        },
+        "suit_probabilities": {
+          "0": 0.2578125,
+          "1": 0.25,
+          "2": 0.265625,
+          "3": 0.2265625
+        },
+        "scoring_probability": 0
+      },
+      {
+        "slot": 1,
+        "rank_probabilities": {
+          "2": 0.1171875,
+          "3": 0.0859375,
+          "4": 0.0390625,
+          "5": 0.0625,
+          "6": 0.078125,
+          "7": 0.109375,
+          "8": 0.046875,
+          "9": 0.0703125,
+          "10": 0.078125,
+          "11": 0.03125,
+          "12": 0.09375,
+          "13": 0.09375,
+          "14": 0.09375
+        },
+        "suit_probabilities": {
+          "0": 0.3046875,
+          "1": 0.2421875,
+          "2": 0.1640625,
+          "3": 0.2890625
+        },
+        "scoring_probability": 0.3984375
+      },
+      {
+        "slot": 2,
+        "rank_probabilities": {
+          "2": 0.0859375,
+          "3": 0.0859375,
+          "4": 0.046875,
+          "5": 0.046875,
+          "6": 0.1171875,
+          "7": 0.125,
+          "8": 0.0546875,
+          "9": 0.078125,
+          "10": 0.1015625,
+          "11": 0.0546875,
+          "12": 0.109375,
+          "13": 0.046875,
+          "14": 0.046875
+        },
+        "suit_probabilities": {
+          "0": 0.2421875,
+          "1": 0.2578125,
+          "2": 0.2734375,
+          "3": 0.2265625
+        },
+        "scoring_probability": 0
+      },
+      {
+        "slot": 3,
+        "rank_probabilities": {
+          "2": 0.0625,
+          "3": 0.1015625,
+          "4": 0.0703125,
+          "5": 0.078125,
+          "6": 0.0546875,
+          "7": 0.078125,
+          "8": 0.0625,
+          "9": 0.0625,
+          "10": 0.078125,
+          "11": 0.0703125,
+          "12": 0.0703125,
+          "13": 0.1015625,
+          "14": 0.109375
+        },
+        "suit_probabilities": {
+          "0": 0.2734375,
+          "1": 0.2734375,
+          "2": 0.2734375,
+          "3": 0.1796875
+        },
+        "scoring_probability": 0.375
+      },
+      {
+        "slot": 4,
+        "rank_probabilities": {
+          "2": 0.078125,
+          "3": 0.0703125,
+          "4": 0.0703125,
+          "5": 0.0546875,
+          "6": 0.109375,
+          "7": 0.0546875,
+          "8": 0.0703125,
+          "9": 0.09375,
+          "10": 0.0390625,
+          "11": 0.125,
+          "12": 0.0859375,
+          "13": 0.078125,
+          "14": 0.0703125
+        },
+        "suit_probabilities": {
+          "0": 0.28125,
+          "1": 0.1640625,
+          "2": 0.2421875,
+          "3": 0.3125
+        },
+        "scoring_probability": 0.3125
+      },
+      {
+        "slot": 5,
+        "rank_probabilities": {
+          "2": 0.078125,
+          "3": 0.0625,
+          "4": 0.078125,
+          "5": 0.0703125,
+          "6": 0.09375,
+          "7": 0.09375,
+          "8": 0.0625,
+          "9": 0.046875,
+          "10": 0.0703125,
+          "11": 0.0859375,
+          "12": 0.0546875,
+          "13": 0.0859375,
+          "14": 0.1171875
+        },
+        "suit_probabilities": {
+          "0": 0.3125,
+          "1": 0.15625,
+          "2": 0.328125,
+          "3": 0.203125
+        },
+        "scoring_probability": 0.3828125
+      },
+      {
+        "slot": 6,
+        "rank_probabilities": {
+          "2": 0.1015625,
+          "3": 0.0390625,
+          "4": 0.0859375,
+          "5": 0.0234375,
+          "6": 0.1015625,
+          "7": 0.09375,
+          "8": 0.1015625,
+          "9": 0.0703125,
+          "10": 0.0703125,
+          "11": 0.0859375,
+          "12": 0.078125,
+          "13": 0.09375,
+          "14": 0.0546875
+        },
+        "suit_probabilities": {
+          "0": 0.265625,
+          "1": 0.2734375,
+          "2": 0.1953125,
+          "3": 0.265625
+        },
+        "scoring_probability": 0.3984375
+      },
+      {
+        "slot": 7,
+        "rank_probabilities": {
+          "2": 0.0546875,
+          "3": 0.109375,
+          "4": 0.0625,
+          "5": 0.078125,
+          "6": 0.1328125,
+          "7": 0.0703125,
+          "8": 0.0390625,
+          "9": 0.109375,
+          "10": 0.0859375,
+          "11": 0.0859375,
+          "12": 0.0625,
+          "13": 0.0625,
+          "14": 0.046875
+        },
+        "suit_probabilities": {
+          "0": 0.2109375,
+          "1": 0.28125,
+          "2": 0.2578125,
+          "3": 0.25
+        },
+        "scoring_probability": 0
+      }
+    ],
+    "win_probability_interval_95": [
+      0,
+      0.20364296805692123
+    ],
+    "evaluation_count_scope": "fixed-action aggregation; up to eight additional native proposal queries",
+    "public_model": {
+      "public_pool_count": 52,
+      "unseen_unavailable_count": 0,
+      "ordering": "none",
+      "all_backs_known_to_be_faces": false,
+      "hidden_identities_read": false,
+      "pool_source": "full public composition minus face-up observations"
+    },
+    "next_draw_face_down_probability": {
+      "after_play": 0,
+      "after_discard": 0,
+      "initial_deal": 1,
+      "source": "first deal while hands_played=0 and discards_used=0"
+    },
+    "discard_policy": "normal native discard policy resumes when identities are observed"
+  },
+  "bridge_action": {
+    "type": "play_cards",
+    "cards": [
+      "hand:15722",
+      "hand:15632",
+      "hand:15692",
+      "hand:15812",
+      "hand:15742"
+    ]
+  },
+  "information_boundary": {
+    "draw_pile_cards_read": false,
+    "rng_or_seed_read": false,
+    "public_deck_histogram_read": false,
+    "hidden_card_identities_read": false,
+    "hidden_cards_withheld": 8,
+    "public_full_deck_multiset_read": true,
+    "known_face_up_unavailable_counts_read": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-10-27T14:58:19.524811+00:00",
+  "engine": {
+    "command": "make check-all (DERISOR_BRIDGE_PROJECT set to tested bridge)",
+    "python_tests": 83,
+    "c_tests": "native baseline, extensions and API ABI/classification checks",
+    "result": "passed",
+    "skipped": 0
+  },
+  "sanitizers": {
+    "command": "make sanitize; final Python/FFI rerun against libderrisor-ubsan.so",
+    "result": "passed",
+    "python_tests": 83,
+    "skipped": 0
+  },
+  "bridge": {
+    "command": "DERRISOR_ROOT=<tested engine> python3 -m unittest discover -s tests -v",
+    "tests": 46,
+    "result": "passed",
+    "skipped": 0
+  },
+  "pairplay_legacy": {
+    "command": "venv/bin/python -m unittest -v tests.test_balatrobot tests.test_derisor_bridge tests.test_pairplay view.tests.test_reader view.tests.test_live_digits view.tests.test_consumables view.tests.test_tooltips",
+    "tests": 99,
+    "result": "passed",
+    "staging_note": "Initial staging run lacked six fixture files; copying existing fixtures fixed setup. No vision source was modified. Initial failed log retained."
+  },
+  "buyer_tests": 35,
+  "live": {
+    "status": "not_executed",
+    "reason": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  "coverage": {
+    "joker_current_or_partial": 91,
+    "joker_unsupported": 59,
+    "tarot_availability": 22,
+    "tarot_marginal_models": 17
+  },
+  "benchmarks": "benchmark.json: three fresh processes each for 52/80/104 cards; conditional quality only, no live win-rate claim"
+}

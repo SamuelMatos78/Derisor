@@ -1,0 +1,11 @@
+{
+  "original_benchmark_files_checked": 33,
+  "original_benchmark_differences": [],
+  "native_math_graph_source_unchanged": true,
+  "project_python_tests": 213,
+  "bridge_tests": 90,
+  "project_skipped": 0,
+  "bridge_skipped": 0,
+  "sanitizers": "ASan/UBSan native drivers and UBSan FFI passed; three local-HTTP cases skipped only in sandbox sanitizer run",
+  "live_game_actions_executed": 0
+}

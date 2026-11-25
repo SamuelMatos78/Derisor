@@ -1,0 +1,76 @@
+{
+  "protocol_version": 1,
+  "action": {
+    "type": "SELL_JOKER",
+    "slot": 1,
+    "id": "jokers:14042"
+  },
+  "win_probability_scope": "post_sale_current_play_closes_blind",
+  "decision_context": {
+    "hands_remaining": 4,
+    "discards_remaining": 4,
+    "remaining_score": 100000,
+    "score_per_remaining_hand": 25000,
+    "discard_probability_floor": 0.5,
+    "discard_reason": "sell_joker_to_clear_debuff_then_observe"
+  },
+  "discard_rank_completion_probability": null,
+  "discard_rank_completion_probability_remaining": null,
+  "evaluation_scope": "post_sale_current_play_projection",
+  "evaluation": {
+    "hand": "Straight",
+    "hand_id": 4,
+    "play_slots": [
+      0,
+      4,
+      5,
+      6,
+      7
+    ],
+    "minimum_score": 11890,
+    "maximum_score": 11890,
+    "random_mult_processings": 0,
+    "expected_awarded_score": 11890,
+    "guaranteed_money": 2,
+    "scored_rank_processings": {
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "14": 1
+    },
+    "scored_card_slots": [
+      0,
+      4,
+      5,
+      6,
+      7
+    ],
+    "chips": 205,
+    "mult": 58,
+    "lucky_step": 40,
+    "lucky_processings": 0,
+    "scored_processings": 5,
+    "held_queens": 1,
+    "required_hits": 11,
+    "win_probability": 0,
+    "expected_score": 11890,
+    "expected_money": 2,
+    "permanent_mult": 0,
+    "permanent_xmult": 0
+  },
+  "inferences": [],
+  "bridge_action": {
+    "type": "sell_item",
+    "id": "jokers:14042"
+  },
+  "information_boundary": {
+    "draw_pile_cards_read": false,
+    "rng_or_seed_read": false,
+    "public_deck_histogram_read": true,
+    "hidden_card_identities_read": false,
+    "hidden_cards_withheld": 0,
+    "public_full_deck_multiset_read": false,
+    "known_face_up_unavailable_counts_read": false
+  }
+}
